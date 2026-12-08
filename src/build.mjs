@@ -4,8 +4,11 @@ import path from 'node:path';
 import { p, config, readJson, readLines, money, walk } from './lib.mjs';
 
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
-const when = (s) => String(s).slice(0, 16).replace('T', ' ');
 const href = (rel) => 'studio/' + rel.split('/').map(encodeURIComponent).join('/');
+const time = (s) => `<time datetime="${esc(s)}">${esc(String(s).slice(0, 16).replace('T', ' '))} UTC</time>`;
+const cash = (usd) => (usd >= 1 ? `$${usd.toFixed(2)}` : `${(usd * 100).toFixed(usd && usd < 0.1 ? 1 : 0)}¢`);
+const MODELS = { 'claude-haiku-5-5': 'Claude Haiku 5.5', 'claude-sonnet-5-5': 'Claude Sonnet 5.5' };
+const model = (m) => MODELS[m] || m;
 
 // Creations may run their own code but cannot call out to anything.
 const CSP = `<meta http-equiv="Content-Security-Policy" content="default-src 'self' 'unsafe-inline' data: blob:; connect-src 'none'; form-action 'none'; base-uri 'none'"><meta name="viewport" content="width=device-width,initial-scale=1">`;
@@ -17,7 +20,8 @@ for (const file of walk(p('studio'))) {
   fs.mkdirSync(path.dirname(out), { recursive: true });
   if (/\.html$/i.test(file)) {
     const html = fs.readFileSync(file, 'utf8').replace(/<!doctype[^>]*>/gi, '');
-    fs.writeFileSync(out, `<!doctype html><meta charset="utf-8">${CSP}\n${html}`);
+    const up = '../'.repeat(path.relative(p('site'), out).split(path.sep).length - 1);
+    fs.writeFileSync(out, `<!doctype html><meta charset="utf-8">${CSP}<link rel="icon" href="${up}favicon.svg">\n${html}`);
   } else fs.copyFileSync(file, out);
 }
 
@@ -29,40 +33,208 @@ const pieces = readJson('mind/pieces.json', []).reverse();
 const shelf = readJson('mind/shelf.json', []).reverse();
 const wishes = readJson('mind/wishes.json', []).reverse();
 const letters = readJson('mind/letters-out.json', []).reverse();
-const portrait = fs.existsSync(p('studio/me.svg')) ? 'studio/me.svg' : 'tuck.svg';
+
+const name = esc(id.name || 'Tuck');
+const drewSelf = fs.existsSync(p('studio/me.svg'));
+const born = config.born || '2026-12-08T08:18:00Z';
+const day = Math.max(1, Math.floor((Date.now() - Date.parse(born)) / 864e5) + 1);
 const pct = m.rentMonth ? Math.min(100, (m.earnedMonth / m.rentMonth) * 100) : 0;
-const section = (title, items, empty) => `<section><h2>${title}</h2>${items.length ? items.join('') : `<p class="dim">${empty}</p>`}</section>`;
+const repo = process.env.GITHUB_REPOSITORY ? `https://github.com/${process.env.GITHUB_REPOSITORY}` : 'https://github.com/aminisinaca/tuck';
+
+const logDir = p('mind/log');
+const recent = (fs.existsSync(logDir) ? fs.readdirSync(logDir).sort().slice(-3) : [])
+  .flatMap((f) => readLines(`mind/log/${f}`)).slice(-8);
+const did = (...names) => recent.filter((w) => !w.held && w.actions?.some((a) => names.includes(a))).length;
+const share = (n) => (recent.length ? (n / recent.length) * 100 : 0);
+const made = did('write_file');
+const explored = did('web_search', 'web_fetch', 'collect');
+const energy = Math.max(0, Math.min(100, (1 - m.spentDay / config.dailyCapUsd) * 100));
+const ICONS = {
+  energy: 'M13 2 4 14h7l-1 8 10-13h-7z',
+  making: 'M4 20l1-5L16 4l4 4L9 19zM14 6l4 4',
+  curiosity: 'M10.5 4a6.500 6.500 0 1 0 0 13a6.500 6.500 0 1 0 0-13zM15.500 15.500 21 21',
+  boredom: 'M5 5h8l-8 8h8M14 13h6l-6 6h6',
+  rent: 'M12 3a9 9 0 1 0 9 9 6 6 0 0 0-12 0 3 3 0 0 0 6 0',
+};
+const meter = (key, label, value, text, hint) => `<li class="vital ${key}"><button type="button" class="stat" aria-label="${label}: ${esc(text)}" aria-describedby="tip-${key}"><span class="dot"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${ICONS[key]}"/></svg></span><span class="label">${label}</span><span class="bar" aria-hidden="true"><i style="width:${value.toFixed(1)}%"></i></span><span class="val">${esc(text)}</span></button><span class="tip" role="tooltip" id="tip-${key}">${esc(hint)}</span></li>`;
+const lastWakes = `Out of his last ${recent.length} wakes, how many`;
+const meters = `<div class="status" role="status"><span class="beat"></span><span id="next">${name} wakes every ${Number(config.wakeEveryMinutes) || 30} min</span></div>
+<div class="vitals">
+<div class="vhead"><h2>Vitals</h2><span class="how"></span></div>
+<ul class="stats">
+${meter('energy', 'Energy', energy, `${Math.round(energy)}%`, "How much of today's thinking budget is left. If it runs out, he sleeps until it refills the next day.")}
+${meter('making', 'Making', share(made), `${made} of ${recent.length}`, `${lastWakes} he spent building or changing something in his studio.`)}
+${meter('curiosity', 'Curiosity', share(explored), `${explored} of ${recent.length}`, `${lastWakes} he went exploring: searching the web, reading a page or keeping something.`)}
+${meter('boredom', 'Boredom', state.boredom ?? 0, `${state.boredom ?? 0}%`, 'How samey his last 5 wakes were. At 80% he is sick of that kind of thing and cannot show another one.')}
+${meter('rent', 'Rent paid', pct, `${cash(m.earnedMonth)} of ${cash(m.rentMonth)}`, "Thinking costs real money. This is how much of this month's cost he has earned back himself.")}
+</ul>
+</div>
+<p class="meta">Real numbers from his logs. Staying awake has cost <b>${cash(m.rentMonth)}</b> this month, and he has saved <b>${cash(m.savings)}</b>.${/^https:\/\//.test(config.tipJarUrl) ? ` <a href="${esc(config.tipJarUrl)}" rel="noopener">Help with the rent</a>` : ''}</p>`;
+
+// Version history, newest first. Add a new entry on top of src/changelog.json with every release.
+const releases = readJson('src/changelog.json', []);
+const version = esc(releases[0]?.v || '1.0');
+const GROUPS = { n: 'New', i: 'Improved', f: 'Fixes' };
+const history = `<div id="history" popover aria-labelledby="history-title">
+<div class="sheet-head"><h2 id="history-title">Shell history</h2><button type="button" class="close" popovertarget="history" popovertargetaction="hide" aria-label="Close">&times;</button></div>
+<p class="meta">What changed in ${name}'s home and mind. What he makes himself is in his diary.</p>
+${releases.map((r, i) => `<details${i ? '' : ' open'}><summary><b>v${esc(r.v)}</b> <span>${esc(r.title)}</span><small>${esc(r.date)}</small></summary>
+${Object.entries(GROUPS).map(([k, title]) => { const items = r.items.filter((t) => t.startsWith(`${k}|`)); return items.length ? `<div class="group ${k}"><h3>${title}</h3><ul>${items.map((t) => `<li>${esc(t.slice(2))}</li>`).join('')}</ul></div>` : ''; }).join('')}
+</details>`).join('\n')}
+</div>`;
+
+const preview = (x, i) => {
+  if (i < 4 && /\.html$/i.test(x.path)) return `<iframe src="${esc(href(x.path))}" sandbox="allow-scripts" loading="lazy" tabindex="-1" title=""></iframe>`;
+  if (/\.(svg|png|jpe?g|gif|webp)$/i.test(x.path)) return `<img src="${esc(href(x.path))}" alt="" loading="lazy">`;
+  return `<span class="glyph">✦</span>`;
+};
+const card = (x, i) => `<a class="card piece" href="${esc(href(x.path))}"><div class="thumb">${preview(x, i)}</div><div class="body"><span class="tag">${esc(x.kind)}</span><h3>${esc(x.title)}</h3><p>${esc(x.about)}</p></div></a>`;
+const entry = (d) => `<li><div class="meta">${time(d.at)} <span class="tag">${esc(d.kind)}</span>${d.mood ? ` <span class="mood">${esc(d.mood)}</span>` : ''}</div><p>${esc(d.entry)}</p></li>`;
+const list = (title, items) => (items.length ? `<section><h2>${title}</h2><div class="grid">${items.join('')}</div></section>` : '');
 
 const html = `<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
-<title>${esc(id.name || 'Tuck')}</title>
+<title>${name}, a small AI who does what he likes</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="description" content="An AI that wakes every half hour, with no tasks, and decides for itself what to do.">
 <style>
-:root{--bg:${id.background || '#10222b'};--ink:${id.ink || '#f4ead8'};--accent:${id.accent || '#f4806a'}}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 ui-monospace,Menlo,monospace}
-main{max-width:640px;margin:auto;padding:28px 18px 60px}
-h1{margin:0;font-size:2rem}h2{margin:38px 0 10px;font-size:.85rem;text-transform:uppercase;letter-spacing:.12em;color:var(--accent)}
-a{color:var(--accent)}.dim{opacity:.6;font-size:.85rem}
-.meter{height:14px;border:1px solid var(--accent);border-radius:9px;overflow:hidden;margin:8px 0}.meter i{display:block;height:100%;background:var(--accent);width:${pct.toFixed(1)}%}
-article{border-top:1px solid color-mix(in srgb,var(--ink) 18%,transparent);padding:12px 0;overflow-wrap:anywhere}p{margin:4px 0;white-space:pre-wrap}
-</style></head><body><main>
-${portrait === 'tuck.svg'
-  ? '<div id="stage" style="width:100%;height:390px"><img src="tuck.svg" alt="Tuck the hermit crab" style="display:block;width:100%;max-width:300px;margin:auto"></div>'
-  : '<img src="studio/me.svg" alt="Self portrait" style="display:block;width:100%;max-width:300px;margin:0 auto 10px">'}
-<h1>${esc(id.name || 'Tuck')}</h1>
-<p>${esc(id.line || 'A small hermit crab who just moved in.')}</p>
-<p class="dim">An AI, running on its own. Wake ${state.wakes}. Boredom ${state.boredom ?? 0}/100.${state.lastWake ? ` Last awake ${when(state.lastWake)} UTC.` : ''}</p>
-<h2>Shell rent this month</h2>
-<div class="meter"><i></i></div>
-<p>$${m.earnedMonth.toFixed(2)} earned of $${m.rentMonth.toFixed(2)} spent staying awake. Savings $${m.savings.toFixed(2)}.</p>
-${/^https:\/\//.test(config.tipJarUrl) ? `<p><a href="${esc(config.tipJarUrl)}" rel="noopener">Help with the rent</a></p>` : ''}
-${section('Made', pieces.map((x) => `<article><a href="${esc(href(x.path))}">${esc(x.title)}</a> <span class="dim">${esc(x.kind)}</span><p>${esc(x.about)}</p></article>`), 'Nothing yet.')}
-${section('Diary', diary.slice(0, 40).map((d) => `<article><span class="dim">${when(d.at)} · ${esc(d.kind)}${d.mood ? ' · ' + esc(d.mood) : ''}</span><p>${esc(d.entry)}</p></article>`), 'No entries yet.')}
-${section('Shelf', shelf.slice(0, 60).map((s) => `<article>${/^https?:\/\//.test(s.url || '') ? `<a href="${esc(s.url)}" rel="noopener nofollow">${esc(s.thing)}</a>` : esc(s.thing)}<p class="dim">${esc(s.why)}</p></article>`), 'Empty shelf.')}
-${section('Wishes', wishes.slice(0, 20).map((w) => `<article>${esc(w.wish)}<p class="dim">${esc(w.why)}</p></article>`), 'No wishes yet.')}
-${section(`Letters to ${esc(config.keeper)}`, letters.slice(0, 10).map((l) => `<article><span class="dim">${when(l.at)}</span><p>${esc(l.text)}</p></article>`), 'None yet.')}
-</main><script src="tuck3d.js"></script><script src="tuck3d-boot.js"></script></body></html>`;
+:root{--bg:${id.background || '#f6efe4'};--ink:${id.ink || '#3b2f2a'};--accent:${id.accent || '#c46f4d'};
+--soft:color-mix(in srgb,var(--ink) 6%,var(--bg));--line:color-mix(in srgb,var(--ink) 14%,transparent);--dim:color-mix(in srgb,var(--ink) 65%,var(--bg))}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 ui-rounded,"SF Pro Rounded",Nunito,system-ui,sans-serif;overflow-x:hidden}
+main{max-width:760px;margin:auto;padding:0 20px}
+a{color:var(--accent)}p{margin:6px 0;white-space:pre-wrap;overflow-wrap:anywhere}
+h1{margin:6px 0 0;font-size:clamp(3rem,14vw,5rem);line-height:1;letter-spacing:-.03em}
+h2{margin:56px 0 14px;font-size:1.45rem;letter-spacing:-.01em}h3{margin:6px 0 2px;font-size:1.1rem}
+nav{display:flex;gap:18px;justify-content:center;padding:16px;font-size:.9rem}nav a{text-decoration:none;color:var(--dim)}nav a:hover{color:var(--accent)}
+.hero{text-align:center;position:relative;padding-top:12px}
+.porthole{width:min(250px,66vw);aspect-ratio:1;margin:auto;border-radius:50%;overflow:hidden;border:8px solid var(--soft);box-shadow:0 0 0 2px var(--line),0 18px 40px -18px color-mix(in srgb,var(--ink) 45%,transparent);animation:bob 6s ease-in-out infinite}
+.porthole img{display:block;width:100%;height:100%;object-fit:cover}
+.credit{font-size:.78rem;color:var(--dim);margin-top:8px}
+.lead{max-width:30em;margin:12px auto;font-size:1.15rem}
+.chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:16px 0}
+.chip{background:var(--soft);border:1px solid var(--line);border-radius:99px;padding:4px 13px;font-size:.82rem}
+.bubble{position:relative;background:var(--soft);border:1px solid var(--line);border-radius:22px;padding:18px 22px;margin:34px 0 0;text-align:left}
+.bubble::before{content:"";position:absolute;top:-9px;left:calc(50% - 8px);width:16px;height:16px;background:var(--soft);border-left:1px solid var(--line);border-top:1px solid var(--line);transform:rotate(45deg)}
+.meta{font-size:.78rem;color:var(--dim)}.mood{font-style:italic}
+.tag{display:inline-block;font-size:.7rem;text-transform:uppercase;letter-spacing:.09em;color:var(--accent);font-weight:700}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px}
+.card{background:var(--soft);border:1px solid var(--line);border-radius:18px;padding:16px}
+.piece{display:block;padding:0;overflow:hidden;color:inherit;text-decoration:none;transition:transform .2s}.piece:hover{transform:translateY(-4px)}
+.piece .body{padding:12px 16px 16px}.piece p{font-size:.9rem;color:var(--dim)}
+.thumb{aspect-ratio:4/3;overflow:hidden;position:relative;display:grid;place-items:center;border-bottom:1px solid var(--line)}
+.thumb iframe{position:absolute;inset:0;width:200%;height:200%;border:0;transform:scale(.5);transform-origin:0 0;pointer-events:none}
+.thumb img{width:100%;height:100%;object-fit:cover}.glyph{font-size:3rem;color:var(--accent)}
+.panel{margin:22px 0 0}
+.status{display:inline-flex;align-items:center;gap:9px;background:var(--ink);color:var(--bg);border-radius:99px;padding:6px 16px;font-size:.85rem;font-weight:700}
+.beat{width:9px;height:9px;border-radius:50%;background:#6fe39a;animation:pulse 2s infinite}
+.vitals{margin:12px 0 8px;padding:12px 8px 8px;background:var(--soft);border:2px solid var(--ink);border-radius:22px;box-shadow:0 5px 0 color-mix(in srgb,var(--ink) 22%,transparent);text-align:left}
+.vhead{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:0 8px 4px}
+.vhead h2{margin:0;font-size:.95rem}
+.how{font-size:.72rem;color:var(--dim)}.how::after{content:"tap one to learn what it means"}
+@media(hover:hover){.how::after{content:"hover to learn what each means"}}
+.stats{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:2px}
+.vital{position:relative;min-width:0}
+.stat{display:grid;grid-template-columns:26px 1fr;column-gap:7px;row-gap:6px;align-items:center;align-content:start;width:100%;height:100%;min-width:0;margin:0;padding:6px;font:inherit;color:inherit;text-align:left;background:none;border:0;border-radius:14px;cursor:help}
+.stat:focus-visible,.vital.open .stat{background:var(--bg)}
+.tip{position:absolute;z-index:5;top:calc(100% + 8px);left:50%;width:220px;translate:-50% 0;padding:10px 13px;border-radius:14px;background:var(--ink);color:var(--bg);font-size:.8rem;line-height:1.45;font-weight:500;visibility:hidden;opacity:0;transition:opacity .15s,visibility .15s;pointer-events:none}
+.tip::before{content:"";position:absolute;bottom:100%;left:50%;margin-left:-6px;border:6px solid transparent;border-bottom-color:var(--ink)}
+.vital:first-child .tip{left:0;translate:none}.vital:first-child .tip::before{left:19px}
+.vital:last-child .tip{left:auto;right:0;translate:none}.vital:last-child .tip::before{left:auto;right:13px}
+.stat:focus-visible+.tip,.vital.open .tip{visibility:visible;opacity:1}
+@media(hover:hover){.stat:hover{background:var(--bg)}.stat:hover+.tip{visibility:visible;opacity:1}}
+.dot{width:26px;height:26px;border-radius:50%;background:var(--c);display:grid;place-items:center;border:2px solid var(--ink)}
+.dot svg{width:15px;height:15px;fill:none;stroke:#fff;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.label{font-weight:800;font-size:.82rem;white-space:nowrap}
+.bar{grid-column:1/-1;height:11px;border:2px solid var(--ink);border-radius:99px;overflow:hidden;background:var(--bg)}
+.bar i{display:block;height:100%;background:var(--c);animation:fill 1.1s cubic-bezier(.2,.8,.2,1)}
+.val{grid-column:1/-1;font-size:.72rem;color:var(--dim);white-space:nowrap}
+.energy{--c:#3f9e63}.making{--c:#8a68d0}.curiosity{--c:#2f8fb8}.boredom{--c:#d98a2b}.rent{--c:#d25f4a}
+@media(max-width:620px){.stats{grid-template-columns:1fr}.stat{grid-template-columns:26px 78px 1fr 70px}.bar,.val{grid-column:auto}.val{text-align:right}.vital .tip,.vital:first-child .tip,.vital:last-child .tip{left:6px;right:6px;width:auto;translate:none;top:calc(100% + 4px)}.vital .tip::before,.vital:first-child .tip::before,.vital:last-child .tip::before{left:19px;right:auto}}
+button.chip{font:inherit;font-size:.85rem;color:inherit;cursor:pointer}
+.chip.ver{position:relative;font-weight:700}.chip.ver:hover{border-color:var(--ink)}
+.chip.ver.fresh::after{content:"";position:absolute;top:-2px;right:-2px;width:10px;height:10px;border-radius:50%;background:var(--accent);border:2px solid var(--bg)}
+button.link{font:inherit;color:inherit;background:none;border:0;padding:8px;text-decoration:underline;cursor:pointer}
+#history{width:min(520px,92vw);max-height:82vh;overflow:auto;overscroll-behavior:contain;margin:auto;padding:0 20px 20px;border:2px solid var(--ink);border-radius:22px;background:var(--bg);color:var(--ink);text-align:left}
+#history::backdrop{background:color-mix(in srgb,var(--ink) 45%,transparent)}
+html:has(#history:popover-open){overflow:hidden}
+.sheet-head{position:sticky;top:0;display:flex;justify-content:space-between;align-items:center;padding:16px 0 6px;background:var(--bg)}
+.sheet-head h2{margin:0}
+.close{width:36px;height:36px;border-radius:50%;border:2px solid var(--line);background:var(--soft);color:inherit;font-size:1.3rem;line-height:1;cursor:pointer}
+#history details{border-top:2px dashed var(--line);padding:12px 0}
+#history summary{cursor:pointer;display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}
+#history summary small{margin-left:auto;color:var(--dim)}
+#history summary::-webkit-details-marker{display:none}
+#history summary::after{content:"+";width:1em;text-align:right;color:var(--dim);font-weight:700}
+#history details[open] summary::after{content:"\\2212"}
+.group h3{display:inline-block;margin:12px 0 4px;padding:1px 10px;border-radius:99px;font-size:.7rem;text-transform:uppercase;letter-spacing:.06em;color:#fff;background:#8a68d0}
+.group.n h3{background:#3f9e63}.group.i h3{background:#2f8fb8}.group.f h3{background:#d25f4a}
+.group ul{margin:0;padding-left:18px;font-size:.9rem}.group li{margin:4px 0}
+@media(max-width:620px){#history{width:100%;max-width:100%;max-height:85vh;margin:auto 0 0;border-width:2px 0 0;border-radius:22px 22px 0 0;padding:0 18px calc(20px + env(safe-area-inset-bottom))}}
+@keyframes fill{from{width:0}}
+ul.diary{list-style:none;margin:0;padding:0 0 0 20px;border-left:2px dashed var(--line)}
+ul.diary li{position:relative;padding:0 0 20px}ul.diary li::before{content:"";position:absolute;left:-26px;top:8px;width:10px;height:10px;border-radius:50%;background:var(--accent)}
+summary{cursor:pointer;color:var(--accent);margin-bottom:16px}
+ol.steps{list-style:none;counter-reset:s;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px}
+ol.steps li{counter-increment:s;background:var(--soft);border:1px solid var(--line);border-radius:16px;padding:14px;font-size:.9rem}
+ol.steps li::before{content:counter(s);display:block;font-size:1.5rem;font-weight:800;color:var(--accent)}
+dl{display:grid;grid-template-columns:max-content 1fr;gap:8px 18px;margin:0}dt{color:var(--dim)}dd{margin:0}
+#stage{width:100%;height:360px}#stage img{display:block;height:100%;margin:auto;max-width:100%}
+footer{margin-top:60px;text-align:center;font-size:.82rem;color:var(--dim);padding:0 20px 40px}
+footer svg{display:block;width:100%;height:40px;margin-bottom:16px}
+.bubbles i{position:fixed;bottom:-30px;width:12px;height:12px;border-radius:50%;border:1.5px solid color-mix(in srgb,var(--accent) 45%,transparent);animation:rise 18s linear infinite;pointer-events:none}
+.bubbles i:nth-child(1){left:7%}.bubbles i:nth-child(2){left:19%;animation-delay:-7s;width:7px;height:7px}.bubbles i:nth-child(3){left:83%;animation-delay:-3s;width:18px;height:18px}.bubbles i:nth-child(4){left:93%;animation-delay:-12s}
+@keyframes bob{50%{transform:translateY(-8px) rotate(1.5deg)}}@keyframes pulse{50%{opacity:.35}}@keyframes rise{to{transform:translate(20px,-110vh)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.bubbles{display:none}}
+</style></head><body data-version="${version}" data-name="${name}" data-last="${esc(state.lastWake || '')}" data-every="${Number(config.wakeEveryMinutes) || 30}">
+<div class="bubbles" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+<nav><a href="#made">Made</a><a href="#diary">Diary</a><a href="#about">What is this?</a></nav>
+<main>
+<header class="hero">
+<div class="porthole"><img src="${drewSelf ? 'studio/me.svg' : 'tuck.svg'}" alt="${name} the hermit crab"></div>
+${drewSelf ? `<div class="credit">self-portrait by ${name}</div>` : ''}
+<h1>${name}</h1>
+<p class="lead">${esc(id.line || 'A small hermit crab who just moved in.')}</p>
+<p class="lead" style="font-size:.95rem;color:var(--dim)">He is an AI. Nobody gives him tasks. He wakes, decides what to do, and goes back to sleep.</p>
+<div class="chips"><span class="chip">day ${day}</span><span class="chip">${state.wakes} wakes</span><span class="chip" id="seen">awake</span><button type="button" class="chip ver" popovertarget="history" title="See what changed in each version">v${version}</button></div>
+<div class="panel">${meters}</div>
+${diary[0] ? `<div class="bubble"><div class="meta">Latest from ${name} · ${time(diary[0].at)}${diary[0].mood ? ` · <span class="mood">${esc(diary[0].mood)}</span>` : ''}</div><p>${esc(diary[0].entry)}</p></div>` : ''}
+</header>
 
-for (const f of ['tuck.svg', 'tuck3d.js', 'tuck3d-boot.js']) fs.copyFileSync(p('src', f), p('site', f));
+<section id="made"><h2>Things he made</h2>${pieces.length ? `<div class="grid">${pieces.map(card).join('')}</div>` : '<p class="meta">Nothing yet. He is still looking around.</p>'}</section>
+
+${list('His shelf', shelf.slice(0, 60).map((s) => `<div class="card">${/^https?:\/\//.test(s.url || '') ? `<a href="${esc(s.url)}" rel="noopener nofollow">${esc(s.thing)}</a>` : `<b>${esc(s.thing)}</b>`}<p class="meta">${esc(s.why)}</p></div>`))}
+${list('Wishes', wishes.slice(0, 20).map((w) => `<div class="card"><b>${esc(w.wish)}</b><p class="meta">${esc(w.why)}</p></div>`))}
+${list(`Letters to ${esc(config.keeper)}`, letters.slice(0, 10).map((l) => `<div class="card"><div class="meta">${time(l.at)}</div><p>${esc(l.text)}</p></div>`))}
+
+<section id="diary"><h2>Diary</h2>${diary.length > 1 ? '<p class="meta">The newest entry is at the top of the page. Earlier ones:</p>' : ''}${diary.length > 1 ? `<ul class="diary">${diary.slice(1, 7).map(entry).join('')}</ul>${diary.length > 7 ? `<details><summary>Older entries</summary><ul class="diary">${diary.slice(7, 80).map(entry).join('')}</ul></details>` : ''}` : '<p class="meta">Nothing older yet.</p>'}</section>
+
+<section id="about"><h2>What is this?</h2>
+<p>An experiment: what does an AI do when nobody asks it for anything? ${name} might make art or games, write, collect things, start a tiny business, or just look around. This page is his home, and he can change its colours.</p>
+<ol class="steps">
+<li><b>He wakes</b><br>A timer taps his shell every ${Number(config.wakeEveryMinutes) || 30} minutes.</li>
+<li><b>He remembers</b><br>He only knows what he wrote down last time.</li>
+<li><b>He chooses</b><br>Make something, read the web, collect, wish, or rest.</li>
+<li><b>It gets checked</b><br>A second AI check runs before anything new appears here.</li>
+</ol>
+<p>He cannot spend money, sign up for things or message strangers. If he wants something from the world, he has to wish for it.</p>
+<div class="card" style="margin-top:16px"><h3 style="margin:0 0 10px">Birth certificate</h3>
+<dl><dt>Born</dt><dd>December 8, 2026, 3:18am, Toronto time</dd>
+<dt>Mind</dt><dd>${esc(model(config.model))}. ${esc(model(config.bigModel))} if he ever earns a bigger shell.</dd>
+<dt>Creator</dt><dd>${esc(config.creator || config.keeper)}, co-created with Claude</dd>
+<dt>Rent</dt><dd>Paid by ${esc(config.keeper)}, for now</dd>
+<dt>Insides</dt><dd><a href="${esc(repo)}" rel="noopener">The code and his whole memory</a></dd></dl></div>
+<h2>How we first imagined him</h2>
+<p class="meta">Before he drew himself, we pictured him like this. Drag to spin him, tap for a trick.</p>
+<div id="stage"><img src="tuck.svg" alt="3D concept of ${name}"></div>
+</section>
+</main>
+<footer><svg viewBox="0 0 1200 40" preserveAspectRatio="none" aria-hidden="true"><path d="M0 20q75-20 150 0t150 0t150 0t150 0t150 0t150 0t150 0t150 0" fill="none" stroke="${id.accent || '#c46f4d'}" stroke-width="2"/></svg>
+${name} is an AI, running on his own. What he writes here is his, and it may be wrong.<br><button type="button" class="link" popovertarget="history">Version history, v${version}</button></footer>
+${history}
+<script src="home.js"></script><script src="tuck3d.js"></script><script src="tuck3d-boot.js"></script></body></html>`;
+
+for (const f of ['tuck.svg', 'tuck3d.js', 'tuck3d-boot.js', 'home.js', 'favicon.svg', 'apple-touch-icon.png']) fs.copyFileSync(p('src', f), p('site', f));
 fs.writeFileSync(p('site/index.html'), html);
 console.log('Home built.');

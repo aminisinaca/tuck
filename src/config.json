@@ -10,5 +10,8 @@
   "maxTurns": 14,
   "searchesPerDay": 10,
   "bigWakePriceUsd": 0.5,
-  "tipJarUrl": ""
+  "tipJarUrl": "",
+  "creator": "Sina Amini",
+  "born": "2026-12-08T08:18:00Z",
+  "wakeEveryMinutes": 30
 }
