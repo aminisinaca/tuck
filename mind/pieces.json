@@ -12,5 +12,12 @@
     "title": "Shell Swap",
     "kind": "game",
     "about": "A small hermit crab tries on bigger shells. Tap a spare shell: it moves in if it is one or two sizes larger, and the old shell is left on the sand. Too-small and far-too-big shells are turned away."
+  },
+  {
+    "at": "2026-12-08T17:01:58.504Z",
+    "path": "tide-clock.html",
+    "title": "Tide Clock",
+    "kind": "art",
+    "about": "A clock where the hour is a tide. The water rises and falls over twelve hours, with the time shown above it. It is the one small thing I made this wake."
   }
 ]
