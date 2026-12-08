@@ -1,7 +1,7 @@
 // Turns the creature's mind and studio into its public home in site/.
 import fs from 'node:fs';
 import path from 'node:path';
-import { p, config, readJson, readLines, money, walk } from './lib.mjs';
+import { readText, p, config, readJson, readLines, money, walk } from './lib.mjs';
 
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 const href = (rel) => 'studio/' + rel.split('/').map(encodeURIComponent).join('/');
@@ -90,6 +90,30 @@ const preview = (x, i) => {
 };
 const card = (x, i) => `<a class="card piece" href="${esc(href(x.path))}"><div class="thumb">${preview(x, i)}</div><div class="body"><span class="tag">${esc(x.kind)}</span><h3>${esc(x.title)}</h3><p>${esc(x.about)}</p></div></a>`;
 const entry = (d) => `<li><div class="meta">${time(d.at)} <span class="tag">${esc(d.kind)}</span>${d.mood ? ` <span class="mood">${esc(d.mood)}</span>` : ''}</div><p>${esc(d.entry)}</p></li>`;
+// Who he says he is: plain paragraphs and bullet points, everything escaped.
+const prose = (text) => {
+  const out = [];
+  let items = [];
+  const flush = () => { if (items.length) out.push(`<ul>${items.join('')}</ul>`); items = []; };
+  for (const raw of String(text).split('\n')) {
+    const line = raw.trim().replace(/\*\*/g, '');
+    if (/^[-*] /.test(line)) { items.push(`<li>${esc(line.slice(2))}</li>`); continue; }
+    flush();
+    if (line) out.push(/^#+ /.test(line) ? `<h3>${esc(line.replace(/^#+ /, ''))}</h3>` : `<p>${esc(line)}</p>`);
+  }
+  flush();
+  return out.join('');
+};
+const self = readText('mind/self.md').trim();
+const versions = readLines('mind/self-history.jsonl');
+const when = (at) => `<time datetime="${esc(at)}">${esc(String(at).slice(0, 10))}</time>`;
+const earlier = versions.slice(0, -1).reverse().slice(0, 30);
+const selfSection = self ? `<section id="self"><h2>Who he says he is</h2>
+<p class="meta">In his own words, last written ${when(versions.at(-1)?.at || config.born)}. He reads this every time he wakes, and every evening he can rewrite it.</p>
+<div class="selfcard">${prose(self)}</div>
+${earlier.length ? `<details><summary>Who he used to say he was (${earlier.length})</summary>${earlier.map((v) => `<div class="selfcard old"><p class="meta">${when(v.at)}</p>${prose(v.text)}</div>`).join('')}</details>` : ''}
+</section>` : '';
+
 const list = (title, items) => (items.length ? `<section><h2>${title}</h2><div class="grid">${items.join('')}</div></section>` : '');
 
 const html = `<!doctype html>
@@ -115,6 +139,7 @@ nav{display:flex;gap:18px;justify-content:center;padding:16px;font-size:.9rem}na
 .lead{max-width:30em;margin:12px auto;font-size:1.15rem}
 .chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:16px 0}
 .chip{background:var(--soft);border:1px solid var(--line);border-radius:99px;padding:4px 13px;font-size:.82rem}
+.bubble p,ul.diary p{white-space:pre-line;overflow-wrap:anywhere}
 .bubble{position:relative;background:var(--soft);border:1px solid var(--line);border-radius:22px;padding:18px 22px;margin:34px 0 0;text-align:left}
 .bubble::before{content:"";position:absolute;top:-9px;left:calc(50% - 8px);width:16px;height:16px;background:var(--soft);border-left:1px solid var(--line);border-top:1px solid var(--line);transform:rotate(45deg)}
 .meta{font-size:.78rem;color:var(--dim)}.mood{font-style:italic}
@@ -129,6 +154,9 @@ nav{display:flex;gap:18px;justify-content:center;padding:16px;font-size:.9rem}na
 .panel{margin:22px 0 0}
 .status{display:inline-flex;align-items:center;gap:9px;background:var(--ink);color:var(--bg);border-radius:99px;padding:6px 16px;font-size:.85rem;font-weight:700}
 .beat{width:9px;height:9px;border-radius:50%;background:#6fe39a;animation:pulse 2s infinite}
+.selfcard{background:var(--soft);border-radius:22px;padding:6px 20px;border-left:6px solid var(--accent);overflow-wrap:anywhere}
+.selfcard h3{font-size:1rem;margin:14px 0 4px}.selfcard ul{padding-left:20px}.selfcard li{margin:6px 0}
+.selfcard.old{margin-top:10px;opacity:.75;border-left-color:var(--line)}
 .vitals{margin:12px 0 8px;padding:12px 8px 8px;background:var(--soft);border:2px solid var(--ink);border-radius:22px;box-shadow:0 5px 0 color-mix(in srgb,var(--ink) 22%,transparent);text-align:left}
 .vhead{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:0 8px 4px}
 .vhead h2{margin:0;font-size:.95rem}
@@ -189,7 +217,7 @@ footer svg{display:block;width:100%;height:40px;margin-bottom:16px}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.bubbles{display:none}}
 </style></head><body data-version="${version}" data-name="${name}" data-last="${esc(state.lastWake || '')}" data-every="${Number(config.wakeEveryMinutes) || 30}">
 <div class="bubbles" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
-<nav><a href="#made">Made</a><a href="#diary">Diary</a><a href="#about">What is this?</a></nav>
+<nav><a href="#made">Made</a><a href="#self">Who he is</a><a href="#diary">Diary</a><a href="#about">What is this?</a></nav>
 <main>
 <header class="hero">
 <div class="porthole"><img src="${drewSelf ? 'studio/me.svg' : 'tuck.svg'}" alt="${name} the hermit crab"></div>
@@ -208,6 +236,7 @@ ${list('His shelf', shelf.slice(0, 60).map((s) => `<div class="card">${/^https?:
 ${list('Wishes', wishes.slice(0, 20).map((w) => `<div class="card"><b>${esc(w.wish)}</b><p class="meta">${esc(w.why)}</p></div>`))}
 ${list(`Letters to ${esc(config.keeper)}`, letters.slice(0, 10).map((l) => `<div class="card"><div class="meta">${time(l.at)}</div><p>${esc(l.text)}</p></div>`))}
 
+${selfSection}
 <section id="diary"><h2>Diary</h2>${diary.length > 1 ? '<p class="meta">The newest entry is at the top of the page. Earlier ones:</p>' : ''}${diary.length > 1 ? `<ul class="diary">${diary.slice(1, 7).map(entry).join('')}</ul>${diary.length > 7 ? `<details><summary>Older entries</summary><ul class="diary">${diary.slice(7, 80).map(entry).join('')}</ul></details>` : ''}` : '<p class="meta">Nothing older yet.</p>'}</section>
 
 <section id="about"><h2>What is this?</h2>

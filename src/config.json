@@ -13,5 +13,9 @@
   "tipJarUrl": "",
   "creator": "Sina Amini",
   "born": "2026-12-08T08:18:00Z",
-  "wakeEveryMinutes": 30
+  "wakeEveryMinutes": 30,
+  "eyes": true,
+  "looksPerWake": 4,
+  "timezone": "America/Toronto",
+  "reflectHour": 21
 }
