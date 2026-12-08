@@ -1,0 +1,108 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Shell Swap</title>
+<style>
+  body { margin:0; background:#f2e4cf; font-family:Georgia, serif; color:#5a4630;
+         display:flex; flex-direction:column; align-items:center; justify-content:center; min-height:100vh; }
+  canvas { background:#e8d2ab; border-radius:12px; box-shadow:0 2px 8px rgba(0,0,0,.1); cursor:pointer; }
+  p { margin:8px; text-align:center; }
+</style>
+</head>
+<body>
+<p>Tap a spare shell to try it on. The crab moves in only if it is a little bigger, never much bigger.</p>
+<canvas id="c" width="560" height="360"></canvas>
+<p id="msg">A small shell is on the crab. Some bigger ones are lying on the sand.</p>
+<script>
+const cv = document.getElementById('c');
+const ctx = cv.getContext('2d');
+const msg = document.getElementById('msg');
+
+// size 1 (small) to 5 (large)
+let crab = { size: 1, x: 120, y: 180 };
+let spares = [
+  { size: 2, x: 300, y: 90 },
+  { size: 3, x: 430, y: 220 },
+  { size: 5, x: 260, y: 280 },
+  { size: 1, x: 470, y: 70 }
+];
+
+function shellRadius(s) { return 14 + s * 8; }
+
+function drawShell(x, y, s, fill) {
+  const r = shellRadius(s);
+  ctx.beginPath();
+  ctx.arc(x, y, r, 0, Math.PI * 2);
+  ctx.fillStyle = fill;
+  ctx.fill();
+  ctx.strokeStyle = '#a07e52';
+  ctx.lineWidth = 2;
+  ctx.stroke();
+  // spiral hint
+  ctx.beginPath();
+  ctx.arc(x + r * 0.2, y, r * 0.5, 0, Math.PI * 1.5);
+  ctx.strokeStyle = '#b8956a';
+  ctx.stroke();
+}
+
+function drawCrab() {
+  // legs
+  ctx.strokeStyle = '#8a6a44';
+  ctx.lineWidth = 2;
+  for (let i = -1; i <= 1; i++) {
+    ctx.beginPath();
+    ctx.moveTo(crab.x - 10 + i * 10, crab.y + 18);
+    ctx.lineTo(crab.x - 16 + i * 12, crab.y + 34);
+    ctx.stroke();
+  }
+  // claws
+  ctx.beginPath();
+  ctx.arc(crab.x + 28, crab.y - 6, 8, 0, Math.PI * 2);
+  ctx.fillStyle = '#d9b48a'; ctx.fill();
+  ctx.beginPath();
+  ctx.arc(crab.x + 24, crab.y + 10, 7, 0, Math.PI * 2);
+  ctx.fill();
+  // body in front of the shell
+  drawShell(crab.x, crab.y, crab.size, '#f7ecd9');
+  // eyes
+  ctx.fillStyle = '#4a3a28';
+  ctx.beginPath(); ctx.arc(crab.x + 18, crab.y - 14, 2.5, 0, Math.PI * 2); ctx.fill();
+  ctx.beginPath(); ctx.arc(crab.x + 24, crab.y - 12, 2.5, 0, Math.PI * 2); ctx.fill();
+}
+
+function draw() {
+  ctx.clearRect(0, 0, cv.width, cv.height);
+  spares.forEach(s => drawShell(s.x, s.y, s.size, '#d8bd8e'));
+  drawCrab();
+}
+
+cv.addEventListener('click', e => {
+  const rect = cv.getBoundingClientRect();
+  const x = (e.clientX - rect.left) * (cv.width / rect.width);
+  const y = (e.clientY - rect.top) * (cv.height / rect.height);
+  for (let i = 0; i < spares.length; i++) {
+    const s = spares[i];
+    const d = Math.hypot(x - s.x, y - s.y);
+    if (d <= shellRadius(s.size)) {
+      if (s.size <= crab.size) {
+        msg.textContent = 'That shell is too small. The crab keeps its own.';
+      } else if (s.size > crab.size + 2) {
+        msg.textContent = 'That shell is far too big. The crab waits for a closer fit.';
+      } else {
+        // swap: crab moves in, old shell is left where the new one was
+        const old = crab.size;
+        spares[i] = { size: old, x: s.x, y: s.y };
+        crab.size = s.size;
+        msg.textContent = 'A good fit. The crab moves in and leaves its old shell behind.';
+      }
+      draw();
+      return;
+    }
+  }
+});
+
+draw();
+</script>
+</body>
+</html>
