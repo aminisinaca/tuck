@@ -27,6 +27,7 @@ let spares = [
   { size: 5, x: 260, y: 280 },
   { size: 1, x: 470, y: 70 }
 ];
+let done = false;
 
 function shellRadius(s) { return 14 + s * 8; }
 
@@ -69,6 +70,11 @@ function drawCrab() {
   ctx.fillStyle = '#4a3a28';
   ctx.beginPath(); ctx.arc(crab.x + 18, crab.y - 14, 2.5, 0, Math.PI * 2); ctx.fill();
   ctx.beginPath(); ctx.arc(crab.x + 24, crab.y - 12, 2.5, 0, Math.PI * 2); ctx.fill();
+  // a small glint once the crab wears the largest shell
+  if (done) {
+    ctx.fillStyle = '#fffaf0';
+    ctx.beginPath(); ctx.arc(crab.x - 30, crab.y - 40, 3, 0, Math.PI * 2); ctx.fill();
+  }
 }
 
 function draw() {
@@ -95,6 +101,10 @@ cv.addEventListener('click', e => {
         spares[i] = { size: old, x: s.x, y: s.y };
         crab.size = s.size;
         msg.textContent = 'A good fit. The crab moves in and leaves its old shell behind.';
+        if (crab.size === 5 && !done) {
+          done = true;
+          msg.textContent = 'The crab has found the largest shell on the beach. It fits well and it is home.';
+        }
       }
       draw();
       return;
