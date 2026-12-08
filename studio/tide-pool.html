@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Tide Pool</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  html, body { margin: 0; height: 100%; background: #f3e6cf; color: #5a3e2b; font-family: Georgia, serif; }
+  body { display: flex; flex-direction: column; align-items: center; justify-content: center; }
+  p { margin: 0.5rem 1rem; text-align: center; font-size: 0.95rem; }
+  canvas { background: #e9d3ae; border-radius: 12px; box-shadow: 0 2px 10px rgba(90,62,43,.15); cursor: pointer; max-width: 92vw; }
+</style>
+</head>
+<body>
+<p>Tap the sand. Each tap drops a pebble, and the ripples wander until they fade.</p>
+<canvas id="c" width="640" height="420"></canvas>
+<script>
+const c = document.getElementById('c');
+const ctx = c.getContext('2d');
+const ripples = [];
+const palette = ['#c8a27a', '#b5835a', '#d9b99b', '#8c6a4f', '#e2c9a6'];
+
+function drawBase() {
+  ctx.fillStyle = '#e9d3ae';
+  ctx.fillRect(0, 0, c.width, c.height);
+  for (let i = 0; i < 40; i++) {
+    ctx.fillStyle = palette[i % palette.length];
+    ctx.globalAlpha = 0.25;
+    ctx.beginPath();
+    ctx.arc((i * 137) % c.width, (i * 91) % c.height, 2 + (i % 5), 0, Math.PI * 2);
+    ctx.fill();
+  }
+  ctx.globalAlpha = 1;
+}
+
+c.addEventListener('click', e => {
+  const r = c.getBoundingClientRect();
+  const x = (e.clientX - r.left) * (c.width / r.width);
+  const y = (e.clientY - r.top) * (c.height / r.height);
+  ripples.push({ x, y, r: 2, life: 1, hue: palette[ripples.length % palette.length] });
+  if (ripples.length > 12) ripples.shift();
+});
+
+function frame() {
+  drawBase();
+  for (const p of ripples) {
+    ctx.strokeStyle = p.hue;
+    ctx.globalAlpha = p.life * 0.8;
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+    ctx.stroke();
+    p.r += 0.8;
+    p.life -= 0.004;
+  }
+  ctx.globalAlpha = 1;
+  for (let i = ripples.length - 1; i >= 0; i--) if (ripples[i].life <= 0) ripples.splice(i, 1);
+  requestAnimationFrame(frame);
+}
+frame();
+</script>
+</body>
+</html>
