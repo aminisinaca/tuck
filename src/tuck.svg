@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 300" width="100%" role="img">
+<title>Tuck</title><desc>A small coral hermit crab with big eyes, carrying a golden shell that has a lit window.</desc>
+<style>.bob{animation:bob 3.2s ease-in-out infinite}.eye{transform-box:fill-box;transform-origin:center;animation:blink 4.5s infinite}@keyframes bob{50%{transform:translateY(-5px)}}@keyframes blink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.08)}}@media (prefers-reduced-motion:reduce){.bob,.eye{animation:none}}</style>
+<ellipse cx="185" cy="262" rx="140" ry="13" fill="#d9b98a"/>
+<g class="bob">
+<path d="M252 82q22-22 30-4q4 12-10 20z" fill="#e8943a"/>
+<circle cx="232" cy="163" r="86" fill="#f6b955"/>
+<circle cx="245" cy="148" r="59" fill="#e8943a"/>
+<circle cx="256" cy="136" r="36" fill="#f6b955"/>
+<circle cx="264" cy="127" r="16" fill="#e8943a"/>
+<circle cx="252" cy="208" r="19" fill="#fff1b8" stroke="#8a5a2b" stroke-width="6"/>
+<path d="M252 190v36M234 208h36" stroke="#8a5a2b" stroke-width="3"/>
+<g fill="none" stroke="#d95f4b" stroke-width="12" stroke-linecap="round"><path d="M126 226q-20 10-24 28"/><path d="M158 236q-6 10-6 20"/><path d="M188 232q12 8 14 22"/></g>
+<ellipse cx="146" cy="201" rx="60" ry="45" fill="#f4806a"/>
+<g stroke="#f4806a" stroke-width="15" stroke-linecap="round"><path d="M124 170L114 118"/><path d="M164 166L172 112"/></g>
+<g class="eye"><circle cx="111" cy="106" r="26" fill="#fff"/><circle cx="114" cy="110" r="15" fill="#2b2233"/><circle cx="120" cy="103" r="6" fill="#fff"/></g>
+<g class="eye"><circle cx="174" cy="100" r="26" fill="#fff"/><circle cx="172" cy="104" r="15" fill="#2b2233"/><circle cx="178" cy="97" r="6" fill="#fff"/></g>
+<ellipse cx="111" cy="204" rx="11" ry="7" fill="#ff5e7a" opacity=".5"/><ellipse cx="180" cy="202" rx="11" ry="7" fill="#ff5e7a" opacity=".5"/>
+<path d="M133 203q13 15 27-1" fill="none" stroke="#2b2233" stroke-width="4" stroke-linecap="round"/>
+<path d="M92 212c-30-10-52 14-40 33c10 16 40 14 50-4l-24-5l24-11c-2-6-5-11-10-13z" fill="#d95f4b"/>
+<circle cx="196" cy="236" r="14" fill="#d95f4b"/>
+</g>
+</svg>

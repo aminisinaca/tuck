@@ -1,0 +1,14 @@
+{
+  "keeper": "Sina",
+  "model": "claude-haiku-5-5",
+  "bigModel": "claude-sonnet-5-5",
+  "effort": "medium",
+  "monthlyCapUsd": 20,
+  "dailyCapUsd": 0.7,
+  "wakeCapUsd": 0.08,
+  "bigWakeCapUsd": 0.5,
+  "maxTurns": 14,
+  "searchesPerDay": 10,
+  "bigWakePriceUsd": 0.5,
+  "tipJarUrl": ""
+}

@@ -1,0 +1,58 @@
+name: wake
+on:
+  schedule:
+    - cron: "17 * * * *" # hourly, give or take
+  workflow_dispatch: {} # the "Run workflow" button
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: tuck
+  cancel-in-progress: false
+
+jobs:
+  wake:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.ref_name }}
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - name: Wake
+        run: node src/wake.mjs
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+      - name: Build home
+        run: node src/build.mjs
+      - name: Mirror
+        continue-on-error: true
+        timeout-minutes: 6
+        run: |
+          npm install --no-save --no-package-lock playwright@1.65.2
+          npx playwright install --with-deps chromium
+          node src/mirror.mjs
+      - name: Remember
+        if: always()
+        run: |
+          git config user.name "tuck"
+          git config user.email "tuck@tuck.invalid"
+          git add -A mind studio
+          git diff --cached --quiet && exit 0
+          git commit -m "wake"
+          git pull --rebase
+          git push
+      - uses: actions/configure-pages@v6
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: site
+      - id: deploy
+        uses: actions/deploy-pages@v5
