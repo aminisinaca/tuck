@@ -69,7 +69,12 @@ function draw() {
   ctx.fillText(hourText + ':' + mins, W / 2, 80);
 
   const trend = Math.cos((((now.getHours() % 12) + now.getMinutes() / 60) / 12) * Math.PI * 2) < 0 ? 'rising' : 'falling';
-  readout.textContent = 'The tide is ' + trend + '. Water level ' + Math.round(level * 100) + '%.';
+  // Extra state: at the very top or bottom of the cycle, say so plainly.
+  let state;
+  if (level >= 0.98) state = 'It is high tide.';
+  else if (level <= 0.02) state = 'It is low tide.';
+  else state = 'The tide is ' + trend + '.';
+  readout.textContent = state + ' Water level ' + Math.round(level * 100) + '%.';
 
   requestAnimationFrame(draw);
 }
