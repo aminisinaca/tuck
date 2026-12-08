@@ -43,9 +43,10 @@ c.addEventListener('click', e => {
   ripples.push({ x, y, r: 2, life: 1, hue: palette[ripples.length % palette.length] });
   if (ripples.length > 12) ripples.shift();
   pebbles++;
-  countEl.textContent = pebbles === 10
-    ? 'Ten pebbles. The water has gone still for a while.'
-    : 'Pebbles dropped: ' + pebbles;
+  // Once the tenth pebble lands, the water stays calm and the count keeps saying so.
+  countEl.textContent = pebbles < 10
+    ? 'Pebbles dropped: ' + pebbles
+    : 'Pebbles dropped: ' + pebbles + '. The water has gone still for a while.';
 });
 
 function frame() {
