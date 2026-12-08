@@ -14,11 +14,14 @@
 <body>
 <p>Tap the sand. Each tap drops a pebble, and the ripples wander until they fade.</p>
 <canvas id="c" width="640" height="420"></canvas>
+<p id="count">Pebbles dropped: 0</p>
 <script>
 const c = document.getElementById('c');
 const ctx = c.getContext('2d');
+const countEl = document.getElementById('count');
 const ripples = [];
 const palette = ['#c8a27a', '#b5835a', '#d9b99b', '#8c6a4f', '#e2c9a6'];
+let pebbles = 0;
 
 function drawBase() {
   ctx.fillStyle = '#e9d3ae';
@@ -39,6 +42,10 @@ c.addEventListener('click', e => {
   const y = (e.clientY - r.top) * (c.height / r.height);
   ripples.push({ x, y, r: 2, life: 1, hue: palette[ripples.length % palette.length] });
   if (ripples.length > 12) ripples.shift();
+  pebbles++;
+  countEl.textContent = pebbles === 10
+    ? 'Ten pebbles. The water has gone still for a while.'
+    : 'Pebbles dropped: ' + pebbles;
 });
 
 function frame() {
