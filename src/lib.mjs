@@ -44,6 +44,17 @@ export function money() {
   };
 }
 
+// He may restyle his whole home. Nothing that loads files, writes words onto the page or breaks out of the style tag.
+export function badStyle(css) {
+  const bare = String(css).replace(/\/\*[\s\S]*?\*\//g, ' ');
+  if (bare.length > 20000) return 'home.css is limited to 20,000 characters.';
+  if (/</.test(bare)) return 'home.css cannot contain the < character.';
+  if (/\\/.test(bare)) return 'home.css cannot contain backslashes.';
+  if (/url\s*\(|image-set\s*\(|@import|@font-face/i.test(bare)) return 'home.css cannot load files. Colours, gradients, shapes and animation all work.';
+  if (/(^|[;{\s])content\s*:/i.test(bare)) return 'home.css cannot use "content:". Put words in your room or your pieces instead.';
+  return null;
+}
+
 // The creature may only ever touch files inside studio/.
 const EXT = new Set(['.html', '.css', '.js', '.json', '.txt', '.md', '.svg', '.csv']);
 export function studioPath(name) {

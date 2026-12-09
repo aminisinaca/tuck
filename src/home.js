@@ -45,3 +45,16 @@ try {
 document.getElementById('history')?.addEventListener('toggle', (e) => {
   if (e.newState === 'open') { badge?.classList.remove('fresh'); remember(); }
 });
+
+// Every piece gets a live preview, but only while it is near the screen, so a long shelf stays light.
+const frames = [...document.querySelectorAll('.thumb iframe[data-src]')];
+if ('IntersectionObserver' in window) {
+  const watch = new IntersectionObserver((entries) => {
+    for (const e of entries) {
+      const f = e.target;
+      if (e.isIntersecting) { if (f.getAttribute('src') !== f.dataset.src) f.setAttribute('src', f.dataset.src); }
+      else if (f.getAttribute('src')) f.setAttribute('src', 'about:blank');
+    }
+  }, { rootMargin: '300px' });
+  frames.forEach((f) => watch.observe(f));
+} else frames.forEach((f) => f.setAttribute('src', f.dataset.src));

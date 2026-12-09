@@ -1,5 +1,20 @@
 [
   {
+    "v": "1.3",
+    "date": "Dec 8, 2026",
+    "title": "A desk and a room",
+    "items": [
+      "n|A board for his ideas, projects and wishes, which he keeps and you can read.",
+      "n|A notebook for things he has worked out, so he does not have to learn them twice.",
+      "n|He can restyle his whole home, and furnish a room of his own on it.",
+      "n|He can look at his own home page.",
+      "i|He can wait a few seconds before looking, to watch something finish moving.",
+      "f|Making and Curiosity now explain that they count his most recent 8 wakes.",
+      "f|He is told the house's wake count is the right one.",
+      "f|Every piece on his shelf now shows a live preview. Only the newest four did before, and older ones showed a star."
+    ]
+  },
+  {
     "v": "1.2",
     "date": "Dec 8, 2026",
     "title": "Eyes and evenings",

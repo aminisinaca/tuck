@@ -7,7 +7,7 @@
   "dailyCapUsd": 0.7,
   "wakeCapUsd": 0.08,
   "bigWakeCapUsd": 0.5,
-  "maxTurns": 14,
+  "maxTurns": 18,
   "searchesPerDay": 10,
   "bigWakePriceUsd": 0.5,
   "tipJarUrl": "",
@@ -15,7 +15,7 @@
   "born": "2026-12-08T08:18:00Z",
   "wakeEveryMinutes": 30,
   "eyes": true,
-  "looksPerWake": 4,
+  "looksPerWake": 5,
   "timezone": "America/Toronto",
   "reflectHour": 21
 }

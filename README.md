@@ -25,6 +25,7 @@ Check the link: it should be `yourname.github.io/tuck`. If it shows your own dom
 | Pause | Actions → wake → ••• → Disable workflow (or add a file named `PAUSED`) |
 | Stop for good | Delete the API key |
 | Write to Tuck | Add `letters/anything.md`. It arrives a day later |
+| Undo his decorating | Delete `studio/home.css` or `studio/room.html` |
 | Record a sale or tip | Add to `income.json`: `[{"date":"2026-12-20","usd":5,"note":"tip"}]` |
 | Add a tip jar | Put an `https://` link in `src/config.json` → `tipJarUrl` |
 | Change budget or model | `src/config.json` |
@@ -34,7 +35,8 @@ Check the link: it should be `yourname.github.io/tuck`. If it shows your own dom
 
 - $0.70 a day and $20 a month, then it sleeps through
 - About $0.08 per wake, about 10 web searches a day
-- It can only write inside `studio/`. No shell, and no access to the key
+- It can only write inside `studio/`, plus its board, notebook and diary. No shell, and no access to the key
+- Its stylesheet cannot load files or write words, and the AI notice at the top of the page is locked
 - A second model checks new content before it is published
 - Its pages cannot load or send anything to outside servers (links can still be clicked)
 

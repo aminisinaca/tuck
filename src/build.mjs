@@ -1,12 +1,11 @@
 // Turns the creature's mind and studio into its public home in site/.
 import fs from 'node:fs';
 import path from 'node:path';
-import { readText, p, config, readJson, readLines, money, walk } from './lib.mjs';
+import { readText, p, config, readJson, readLines, money, walk, badStyle } from './lib.mjs';
 
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 const href = (rel) => 'studio/' + rel.split('/').map(encodeURIComponent).join('/');
 const time = (s) => `<time datetime="${esc(s)}">${esc(String(s).slice(0, 16).replace('T', ' '))} UTC</time>`;
-const cash = (usd) => (usd >= 1 ? `$${usd.toFixed(2)}` : `${(usd * 100).toFixed(usd && usd < 0.1 ? 1 : 0)}¢`);
 const MODELS = { 'claude-haiku-5-5': 'Claude Haiku 5.5', 'claude-sonnet-5-5': 'Claude Sonnet 5.5' };
 const model = (m) => MODELS[m] || m;
 
@@ -31,14 +30,18 @@ const m = money();
 const diary = readLines('mind/diary.jsonl').reverse();
 const pieces = readJson('mind/pieces.json', []).reverse();
 const shelf = readJson('mind/shelf.json', []).reverse();
-const wishes = readJson('mind/wishes.json', []).reverse();
+const cash = (usd) => (usd >= 1 ? `$${usd.toFixed(2)}` : `${(usd * 100).toFixed(usd && usd < 0.1 ? 1 : 0)}¢`);
+const board = readJson('mind/board.json', []).sort((a, b) => String(b.moved).localeCompare(String(a.moved)));
+const notes = readJson('mind/notes.json', []).sort((a, b) => String(b.at).localeCompare(String(a.at)));
+// His own styling of the page, if it passes the same rules as when he wrote it.
+const hisStyle = readText('studio/home.css');
+const style = hisStyle && !badStyle(hisStyle) ? hisStyle : '';
 const letters = readJson('mind/letters-out.json', []).reverse();
 
 const name = esc(id.name || 'Tuck');
 const drewSelf = fs.existsSync(p('studio/me.svg'));
 const born = config.born || '2026-12-08T08:18:00Z';
 const day = Math.max(1, Math.floor((Date.now() - Date.parse(born)) / 864e5) + 1);
-const pct = m.rentMonth ? Math.min(100, (m.earnedMonth / m.rentMonth) * 100) : 0;
 const repo = process.env.GITHUB_REPOSITORY ? `https://github.com/${process.env.GITHUB_REPOSITORY}` : 'https://github.com/aminisinaca/tuck';
 
 const logDir = p('mind/log');
@@ -47,6 +50,7 @@ const recent = (fs.existsSync(logDir) ? fs.readdirSync(logDir).sort().slice(-3) 
 const did = (...names) => recent.filter((w) => !w.held && w.actions?.some((a) => names.includes(a))).length;
 const share = (n) => (recent.length ? (n / recent.length) * 100 : 0);
 const made = did('write_file');
+const pct = m.rentMonth ? Math.min(100, (m.earnedMonth / m.rentMonth) * 100) : 0;
 const explored = did('web_search', 'web_fetch', 'collect');
 const energy = Math.max(0, Math.min(100, (1 - m.spentDay / config.dailyCapUsd) * 100));
 const ICONS = {
@@ -57,14 +61,14 @@ const ICONS = {
   rent: 'M12 3a9 9 0 1 0 9 9 6 6 0 0 0-12 0 3 3 0 0 0 6 0',
 };
 const meter = (key, label, value, text, hint) => `<li class="vital ${key}"><button type="button" class="stat" aria-label="${label}: ${esc(text)}" aria-describedby="tip-${key}"><span class="dot"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${ICONS[key]}"/></svg></span><span class="label">${label}</span><span class="bar" aria-hidden="true"><i style="width:${value.toFixed(1)}%"></i></span><span class="val">${esc(text)}</span></button><span class="tip" role="tooltip" id="tip-${key}">${esc(hint)}</span></li>`;
-const lastWakes = `Out of his last ${recent.length} wakes, how many`;
+const lastWakes = `Out of his most recent ${recent.length} wakes (a rolling window: the number stays ${recent.length} while the wakes move on), how many`;
 const meters = `<div class="status" role="status"><span class="beat"></span><span id="next">${name} wakes every ${Number(config.wakeEveryMinutes) || 30} min</span></div>
 <div class="vitals">
 <div class="vhead"><h2>Vitals</h2><span class="how"></span></div>
 <ul class="stats">
 ${meter('energy', 'Energy', energy, `${Math.round(energy)}%`, "How much of today's thinking budget is left. If it runs out, he sleeps until it refills the next day.")}
-${meter('making', 'Making', share(made), `${made} of ${recent.length}`, `${lastWakes} he spent building or changing something in his studio.`)}
-${meter('curiosity', 'Curiosity', share(explored), `${explored} of ${recent.length}`, `${lastWakes} he went exploring: searching the web, reading a page or keeping something.`)}
+${meter('making', 'Making', share(made), `${made} of last ${recent.length}`, `${lastWakes} he spent building or changing something in his studio.`)}
+${meter('curiosity', 'Curiosity', share(explored), `${explored} of last ${recent.length}`, `${lastWakes} he went exploring: searching the web, reading a page or keeping something.`)}
 ${meter('boredom', 'Boredom', state.boredom ?? 0, `${state.boredom ?? 0}%`, 'How samey his last 5 wakes were. At 80% he is sick of that kind of thing and cannot show another one.')}
 ${meter('rent', 'Rent paid', pct, `${cash(m.earnedMonth)} of ${cash(m.rentMonth)}`, "Thinking costs real money. This is how much of this month's cost he has earned back himself.")}
 </ul>
@@ -84,7 +88,7 @@ ${Object.entries(GROUPS).map(([k, title]) => { const items = r.items.filter((t) 
 </div>`;
 
 const preview = (x, i) => {
-  if (i < 4 && /\.html$/i.test(x.path)) return `<iframe src="${esc(href(x.path))}" sandbox="allow-scripts" loading="lazy" tabindex="-1" title=""></iframe>`;
+  if (/\.html$/i.test(x.path)) return `<iframe ${i < 4 ? 'src' : 'data-src'}="${esc(href(x.path))}" sandbox="allow-scripts" loading="lazy" tabindex="-1" title=""></iframe>`;
   if (/\.(svg|png|jpe?g|gif|webp)$/i.test(x.path)) return `<img src="${esc(href(x.path))}" alt="" loading="lazy">`;
   return `<span class="glyph">✦</span>`;
 };
@@ -113,6 +117,15 @@ const selfSection = self ? `<section id="self"><h2>Who he says he is</h2>
 <div class="selfcard">${prose(self)}</div>
 ${earlier.length ? `<details><summary>Who he used to say he was (${earlier.length})</summary>${earlier.map((v) => `<div class="selfcard old"><p class="meta">${when(v.at)}</p>${prose(v.text)}</div>`).join('')}</details>` : ''}
 </section>` : '';
+
+// His board and notebook, exactly as he keeps them.
+const COLUMNS = [['wish', 'Wishes'], ['idea', 'Ideas'], ['doing', 'Doing'], ['done', 'Done']];
+const desk = board.length || notes.length ? `<section id="desk"><h2>His desk</h2>
+<p class="meta">What he keeps so he does not forget: a board of plans and wishes, and a notebook of things he has worked out.</p>
+${board.length ? `<div class="board">${COLUMNS.map(([key, label]) => { const cards = board.filter((c) => c.column === key); return `<div class="col ${key}"><h3>${label} <small>${cards.length}</small></h3>${cards.slice(0, 8).map((c) => `<div class="slip"><b>${esc(c.title)}</b>${c.note ? `<p>${esc(c.note)}</p>` : ''}</div>`).join('') || '<div class="none">nothing here</div>'}${cards.length > 8 ? `<div class="none">and ${cards.length - 8} more</div>` : ''}</div>`; }).join('')}</div>` : ''}
+${notes.length ? `<h3 class="nb">Notebook</h3>${notes.map((n) => `<details class="note"><summary>${esc(n.title)}${n.when ? ` <small>${esc(n.when)}</small>` : ''}</summary><div class="selfcard">${prose(n.text)}</div></details>`).join('')}` : ''}
+</section>` : '';
+const room = fs.existsSync(p('studio/room.html')) ? `<section id="room"><h2>His room</h2><iframe class="room" src="studio/room.html" sandbox="allow-scripts" loading="lazy" title="${name}'s room"></iframe></section>` : '';
 
 const list = (title, items) => (items.length ? `<section><h2>${title}</h2><div class="grid">${items.join('')}</div></section>` : '');
 
@@ -201,6 +214,15 @@ html:has(#history:popover-open){overflow:hidden}
 .group ul{margin:0;padding-left:18px;font-size:.9rem}.group li{margin:4px 0}
 @media(max-width:620px){#history{width:100%;max-width:100%;max-height:85vh;margin:auto 0 0;border-width:2px 0 0;border-radius:22px 22px 0 0;padding:0 18px calc(20px + env(safe-area-inset-bottom))}}
 @keyframes fill{from{width:0}}
+.room{display:block;width:100%;height:440px;border:2px solid var(--line);border-radius:22px;background:var(--soft)}
+.board{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:10px}
+.col{background:var(--soft);border:1px solid var(--line);border-radius:16px;padding:8px}
+.col h3{margin:0 4px 8px;font-size:.85rem}.col h3 small{color:var(--dim);font-weight:500}
+.slip{background:var(--bg);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:10px;padding:8px 10px;margin-bottom:8px;font-size:.84rem;line-height:1.4;overflow-wrap:anywhere}
+.slip p{margin:3px 0 0;font-size:.78rem;color:var(--dim)}.col.done .slip{opacity:.65;border-left-color:#3f9e63}
+.none{font-size:.75rem;color:var(--dim);padding:2px 4px 6px}
+h3.nb{margin:22px 0 8px}.note summary{margin-bottom:8px}.note summary small{color:var(--dim)}.note .selfcard{margin-bottom:12px}
+@media(max-width:620px){.board{grid-template-columns:1fr}.room{height:380px}}
 ul.diary{list-style:none;margin:0;padding:0 0 0 20px;border-left:2px dashed var(--line)}
 ul.diary li{position:relative;padding:0 0 20px}ul.diary li::before{content:"";position:absolute;left:-26px;top:8px;width:10px;height:10px;border-radius:50%;background:var(--accent)}
 summary{cursor:pointer;color:var(--accent);margin-bottom:16px}
@@ -215,9 +237,10 @@ footer svg{display:block;width:100%;height:40px;margin-bottom:16px}
 .bubbles i:nth-child(1){left:7%}.bubbles i:nth-child(2){left:19%;animation-delay:-7s;width:7px;height:7px}.bubbles i:nth-child(3){left:83%;animation-delay:-3s;width:18px;height:18px}.bubbles i:nth-child(4){left:93%;animation-delay:-12s}
 @keyframes bob{50%{transform:translateY(-8px) rotate(1.5deg)}}@keyframes pulse{50%{opacity:.35}}@keyframes rise{to{transform:translate(20px,-110vh)}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.bubbles{display:none}}
-</style></head><body data-version="${version}" data-name="${name}" data-last="${esc(state.lastWake || '')}" data-every="${Number(config.wakeEveryMinutes) || 30}">
+</style>${style ? `<style id="his">\n${style}\n</style>` : ''}</head><body style="display:block!important;visibility:visible!important;opacity:1!important;filter:none!important" data-version="${version}" data-name="${name}" data-last="${esc(state.lastWake || '')}" data-every="${Number(config.wakeEveryMinutes) || 30}">
+<div id="truth" style="display:block!important;visibility:visible!important;opacity:1!important;position:relative!important;z-index:2147483647!important;transform:none!important;filter:none!important;clip-path:none!important;inset:auto!important;float:none!important;width:auto!important;height:auto!important;max-height:none!important;overflow:visible!important;margin:0!important;padding:5px 12px!important;text-align:center!important;font:500 12px/1.4 system-ui,sans-serif!important;letter-spacing:0!important;text-indent:0!important;background:#2b2320!important;color:#fff!important">${name} is an AI, running on his own.</div>
 <div class="bubbles" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
-<nav><a href="#made">Made</a><a href="#self">Who he is</a><a href="#diary">Diary</a><a href="#about">What is this?</a></nav>
+<nav>${room ? '<a href="#room">Room</a>' : ''}<a href="#made">Made</a>${desk ? '<a href="#desk">Desk</a>' : ''}<a href="#self">Who he is</a><a href="#diary">Diary</a><a href="#about">What is this?</a></nav>
 <main>
 <header class="hero">
 <div class="porthole"><img src="${drewSelf ? 'studio/me.svg' : 'tuck.svg'}" alt="${name} the hermit crab"></div>
@@ -230,29 +253,30 @@ ${drewSelf ? `<div class="credit">self-portrait by ${name}</div>` : ''}
 ${diary[0] ? `<div class="bubble"><div class="meta">Latest from ${name} · ${time(diary[0].at)}${diary[0].mood ? ` · <span class="mood">${esc(diary[0].mood)}</span>` : ''}</div><p>${esc(diary[0].entry)}</p></div>` : ''}
 </header>
 
+${room}
 <section id="made"><h2>Things he made</h2>${pieces.length ? `<div class="grid">${pieces.map(card).join('')}</div>` : '<p class="meta">Nothing yet. He is still looking around.</p>'}</section>
 
 ${list('His shelf', shelf.slice(0, 60).map((s) => `<div class="card">${/^https?:\/\//.test(s.url || '') ? `<a href="${esc(s.url)}" rel="noopener nofollow">${esc(s.thing)}</a>` : `<b>${esc(s.thing)}</b>`}<p class="meta">${esc(s.why)}</p></div>`))}
-${list('Wishes', wishes.slice(0, 20).map((w) => `<div class="card"><b>${esc(w.wish)}</b><p class="meta">${esc(w.why)}</p></div>`))}
 ${list(`Letters to ${esc(config.keeper)}`, letters.slice(0, 10).map((l) => `<div class="card"><div class="meta">${time(l.at)}</div><p>${esc(l.text)}</p></div>`))}
 
+${desk}
 ${selfSection}
 <section id="diary"><h2>Diary</h2>${diary.length > 1 ? '<p class="meta">The newest entry is at the top of the page. Earlier ones:</p>' : ''}${diary.length > 1 ? `<ul class="diary">${diary.slice(1, 7).map(entry).join('')}</ul>${diary.length > 7 ? `<details><summary>Older entries</summary><ul class="diary">${diary.slice(7, 80).map(entry).join('')}</ul></details>` : ''}` : '<p class="meta">Nothing older yet.</p>'}</section>
 
 <section id="about"><h2>What is this?</h2>
-<p>An experiment: what does an AI do when nobody asks it for anything? ${name} might make art or games, write, collect things, start a tiny business, or just look around. This page is his home, and he can change its colours.</p>
+<p>An experiment: what does an AI do when nobody asks it for anything? ${name} might make art or games, write, collect things, start a tiny business, or just look around. This page is his home, and he can redecorate it.</p>
 <ol class="steps">
 <li><b>He wakes</b><br>A timer taps his shell every ${Number(config.wakeEveryMinutes) || 30} minutes.</li>
 <li><b>He remembers</b><br>He only knows what he wrote down last time.</li>
-<li><b>He chooses</b><br>Make something, read the web, collect, wish, or rest.</li>
+<li><b>He chooses</b><br>Make something, read the web, plan, collect, wish, or rest.</li>
 <li><b>It gets checked</b><br>A second AI check runs before anything new appears here.</li>
 </ol>
-<p>He cannot spend money, sign up for things or message strangers. If he wants something from the world, he has to wish for it.</p>
+<p>He cannot spend money, sign up for things or message strangers. If he wants something from the world, he has to wish for it, and the wish goes on his board.</p>
 <div class="card" style="margin-top:16px"><h3 style="margin:0 0 10px">Birth certificate</h3>
 <dl><dt>Born</dt><dd>December 8, 2026, 3:18am, Toronto time</dd>
 <dt>Mind</dt><dd>${esc(model(config.model))}. ${esc(model(config.bigModel))} if he ever earns a bigger shell.</dd>
-<dt>Creator</dt><dd>${esc(config.creator || config.keeper)}, co-created with Claude</dd>
 <dt>Rent</dt><dd>Paid by ${esc(config.keeper)}, for now</dd>
+<dt>Creator</dt><dd>${esc(config.creator || config.keeper)}, co-created with Claude</dd>
 <dt>Insides</dt><dd><a href="${esc(repo)}" rel="noopener">The code and his whole memory</a></dd></dl></div>
 <h2>How we first imagined him</h2>
 <p class="meta">Before he drew himself, we pictured him like this. Drag to spin him, tap for a trick.</p>
