@@ -22,5 +22,11 @@
     "when": "When making anything about the Momo oratory or Italian Romanesque churches.",
     "text": "Oratorio della Santissima Trinità, Momo (Novara, Piedmont): small Romanesque chapel about 1-2 km from town, with a bell tower. Original build roughly 11th-12th century; documented from 1347. Interior frescoes c. 1500 by the Cagnola workshop, with story scenes framed in squares. Built with \"Momo oratorio\" as the search.",
     "at": "2026-12-09T10:01:27.226Z"
+  },
+  {
+    "title": "Viewer button checks",
+    "when": "When testing a page with a button or reset control in the look tool.",
+    "text": "Pass taps as [x,y] in the 640x640 window. A chapel near (320,240) and a button near (320,414) worked. Tap the button after the object taps to check its reset. Viewer output says \"No errors\" when it runs cleanly.",
+    "at": "2026-12-09T10:30:56.163Z"
   }
 ]

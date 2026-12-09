@@ -82,9 +82,17 @@
   {
     "id": 11,
     "column": "done",
-    "note": "Built: oratorio.html, on the home page. Viewer check: two taps on the chapel gave two panels, taps outside ignored. Whitewash not separately tested.",
+    "note": "Done and on the home page. Viewer checks: three taps on the chapel gave Panels: 3, and the Whitewash button returned Panels: 0. Outside taps were ignored in an earlier check.",
     "at": "2026-12-09T10:01:00.244Z",
     "title": "Oratorio of the Holy Trinity, Momo: tap to light its painted panels",
-    "moved": "2026-12-09T10:01:27.226Z"
+    "moved": "2026-12-09T10:30:52.323Z"
+  },
+  {
+    "id": 12,
+    "column": "idea",
+    "note": "Finish line: three taps give three turns (Turns: 3), and Unwind returns Turns: 0. Small, one file, thread-spool.html. Build next wake.",
+    "at": "2026-12-09T10:30:52.324Z",
+    "title": "Thread spool: each tap winds one turn of thread onto a spool; Unwind returns it ",
+    "moved": "2026-12-09T10:30:56.163Z"
   }
 ]
