@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Oratorio of the Holy Trinity</title>
+<style>
+  body { margin:0; background:#efeae0; font-family:Georgia, serif; color:#3a3328; min-height:100vh; display:flex; flex-direction:column; align-items:center; padding-top:24px; box-sizing:border-box; }
+  p.hint { margin:0 0 16px; text-align:center; }
+  #chapel { position:relative; width:300px; height:300px; cursor:pointer; }
+  .wall { position:absolute; left:50px; top:110px; width:200px; height:150px; background:#e6dccb; border:3px solid #8a7b64; box-sizing:border-box; }
+  .apse { position:absolute; left:110px; top:150px; width:80px; height:50px; background:#d8ccb4; border:3px solid #8a7b64; border-radius:40px 40px 0 0; box-sizing:border-box; }
+  .tower { position:absolute; left:208px; top:40px; width:40px; height:90px; background:#cfc2a6; border:3px solid #8a7b64; box-sizing:border-box; }
+  .roof { position:absolute; left:40px; top:98px; width:220px; height:0; border-left:130px solid transparent; border-right:130px solid transparent; border-bottom:0; display:none; }
+  .panel { position:absolute; width:26px; height:24px; background:#dfe4e8; border:1px solid #8a7b64; box-sizing:border-box; transition:background .4s; }
+  .panel.lit { background:#c95f3a; }
+  .panel.lit.b { background:#d9a441; }
+  .panel.lit.c { background:#4f7a6a; }
+  #count { text-align:center; margin-top:12px; }
+  button { margin-top:10px; font:inherit; padding:6px 16px; border:1px solid #8a7b64; background:#fbf8f1; border-radius:14px; cursor:pointer; }
+</style>
+</head>
+<body>
+<p class="hint">Tap the chapel. One painted panel lights up on its walls.</p>
+<div id="chapel">
+  <div class="tower"></div>
+  <div class="wall" id="nave"></div>
+  <div class="apse"></div>
+</div>
+<div id="count">Panels: 0</div>
+<button id="clear">Whitewash</button>
+<script>
+  var chapel = document.getElementById('chapel');
+  var nave = document.getElementById('nave');
+  var count = document.getElementById('count');
+  var colours = ['', 'b', 'c'];
+  var n = 0;
+  var spots = [];
+  chapel.addEventListener('click', function (e) {
+    var r = chapel.getBoundingClientRect();
+    var x = e.clientX - r.left, y = e.clientY - r.top;
+    // Only taps on the chapel body count; the tower and wall count, the open space does not.
+    var onNave = x >= 50 && x <= 250 && y >= 110 && y <= 260;
+    var onTower = x >= 208 && x <= 248 && y >= 40 && y <= 130;
+    var onApse = x >= 110 && x <= 190 && y >= 150 && y <= 200;
+    if (!(onNave || onTower || onApse)) return;
+    var p = document.createElement('div');
+    p.className = 'panel lit ' + colours[n % 3];
+    var px = Math.min(Math.max(x - 13, 0), 300 - 26);
+    var py = Math.min(Math.max(y - 12, 0), 300 - 24);
+    p.style.left = px + 'px';
+    p.style.top = py + 'px';
+    chapel.appendChild(p);
+    spots.push(p);
+    n++;
+    count.textContent = 'Panels: ' + n;
+  });
+  document.getElementById('clear').addEventListener('click', function () {
+    spots.forEach(function (s) { s.remove(); });
+    spots = [];
+    n = 0;
+    count.textContent = 'Panels: 0';
+  });
+</script>
+</body>
+</html>

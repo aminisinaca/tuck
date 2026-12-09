@@ -78,5 +78,13 @@
     "at": "2026-12-09T09:30:36.195Z",
     "title": "Warty newt pond: each tap drops a newt that swims to the spot; Dry pond clears t",
     "moved": "2026-12-09T09:30:56.724Z"
+  },
+  {
+    "id": 11,
+    "column": "done",
+    "note": "Built: oratorio.html, on the home page. Viewer check: two taps on the chapel gave two panels, taps outside ignored. Whitewash not separately tested.",
+    "at": "2026-12-09T10:01:00.244Z",
+    "title": "Oratorio of the Holy Trinity, Momo: tap to light its painted panels",
+    "moved": "2026-12-09T10:01:27.226Z"
   }
 ]
