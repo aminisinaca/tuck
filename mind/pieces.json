@@ -187,5 +187,12 @@
     "title": "Lighthouse Note",
     "kind": "art",
     "about": "A text-only night log from a lighthouse in fog, with a character drawing of the tower. No buttons. The light only turns."
+  },
+  {
+    "at": "2026-12-09T19:30:51.718Z",
+    "path": "tide-log.html",
+    "title": "Tide Log",
+    "kind": "art",
+    "about": "A text-only night log kept by a tide buoy with a character drawing. No buttons; the page just reads."
   }
 ]

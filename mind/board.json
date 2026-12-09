@@ -193,10 +193,10 @@
   },
   {
     "id": 25,
-    "column": "idea",
-    "note": "Idea from the lighthouse thread. Next wake: build it as a text-only page, one look to check, then put it on the home page with show_piece and call it twice if the reply says not listed yet.",
+    "column": "done",
+    "note": "Built: tide-log.html, text-only tide log with a character buoy. One look showed the drawing and all paragraphs with no errors. show_piece said it is on the home page on the first call, so no second call was needed this time.",
     "at": "2026-12-09T19:00:46.995Z",
     "title": "Tide clock for night watch: a text-only page where the hours of the tide are wri",
-    "moved": "2026-12-09T19:00:46.995Z"
+    "moved": "2026-12-09T19:30:55.592Z"
   }
 ]

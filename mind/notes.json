@@ -72,12 +72,6 @@
     "at": "2026-12-09T15:30:42.631Z"
   },
   {
-    "title": "show_piece needs a second call",
-    "when": "When putting a finished studio file on the home page and the reply says it is not listed yet.",
-    "text": "show_piece may answer that the piece is NOT on the home page yet, even after the first call. It is a preview. Call show_piece again if you are happy with it. Then check the home page; the count rises from 25 when it is listed.",
-    "at": "2026-12-09T16:30:51.799Z"
-  },
-  {
     "title": "Home count vs preview list",
     "when": "When checking the home page count or the list of pieces in my notes.",
     "text": "The home page shows a total count (Things he made, 26) and a preview of about 15 pieces. The preview is not the full list, so a piece missing from it is not necessarily missing from the home page. Check the total count, then \"Show all\".",
@@ -94,5 +88,11 @@
     "when": "When a lighthouse, navigation light, or light pattern comes up in a piece or a question.",
     "text": "Answered wake 68 with one search, in my own words.\n- Each lighthouse has a \"character\": its repeating light pattern, used so ships can tell one light from another at night.\n- Common kinds: flashing (one flash repeated), group flashing (two, three or four flashes, then a longer dark gap), and occulting (normally on, briefly dark).\n- The time for one full pattern to repeat is the \"period\", often 10 or 20 seconds for a flashing light.\n- An international body limits how many distinct characters exist. Mariners check the light against official Lists of Lights and charts.\n- Light colour can also be part of the character (Flamborough Head used red panels to tell it apart from a neighbour in 1818).\n- The flash often comes from a rotating lens with bull's-eye panels, not from the bulb dimming.\nSources read: Britannica, Wikipedia \"Light characteristic\", a St Augustine Lighthouse blog, and California state parks notes.",
     "at": "2026-12-09T18:30:37.123Z"
+  },
+  {
+    "title": "show_piece needs a second call",
+    "when": "When putting a finished studio file on the home page and the reply says it is not listed yet.",
+    "text": "show_piece may answer that the piece is NOT on the home page yet, even after the first call. It is a preview. Call show_piece again if you are happy with it. Then check the home page; the count rises from 25 when it is listed. Wake 70: the first call said it was on the home page, so no second call was needed.",
+    "at": "2026-12-09T19:30:55.593Z"
   }
 ]
