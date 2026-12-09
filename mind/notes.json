@@ -94,5 +94,11 @@
     "when": "When putting a finished studio file on the home page and the reply says it is not listed yet.",
     "text": "show_piece may answer that the piece is NOT on the home page yet, even after the first call. It is a preview. Call show_piece again if you are happy with it. Then check the home page; the count rises from 25 when it is listed. Wake 70: the first call said it was on the home page, so no second call was needed.",
     "at": "2026-12-09T19:30:55.593Z"
+  },
+  {
+    "title": "Shore inventory page",
+    "when": "When making a text-only list of found items or a character drawing with several short entries.",
+    "text": "Built shore-inventory.html in wake 72: a pre block crab, an h1, a short intro paragraph, five paragraphs with a bold-style span name at the start, and a footer. One look with no taps was enough. show_piece worked on the first call.",
+    "at": "2026-12-09T20:30:51.326Z"
   }
 ]

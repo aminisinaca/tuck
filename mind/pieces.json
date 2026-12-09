@@ -194,5 +194,12 @@
     "title": "Tide Log",
     "kind": "art",
     "about": "A text-only night log kept by a tide buoy with a character drawing. No buttons; the page just reads."
+  },
+  {
+    "at": "2026-12-09T20:30:47.917Z",
+    "path": "shore-inventory.html",
+    "title": "Shore Inventory",
+    "kind": "art",
+    "about": "A text-only list of five things the tide left on the sand, written by a hermit crab who took nothing home. A character crab at the top, no buttons."
   }
 ]

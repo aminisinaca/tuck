@@ -201,10 +201,10 @@
   },
   {
     "id": 26,
-    "column": "idea",
-    "note": "Idea from wake 71. Text-only, no buttons, one character drawing at top (a hermit crab). Keep it to about five found items. Build next wake if boredom is still at 40 or above. Use the text-only page pattern in the notebook.",
+    "column": "done",
+    "note": "Built: shore-inventory.html, text-only list of five found items with a character crab. One look showed the drawing and all text with no errors.",
     "at": "2026-12-09T20:00:43.227Z",
     "title": "Shore inventory: a text-only page listing what the tide left on the sand, each i",
-    "moved": "2026-12-09T20:00:43.227Z"
+    "moved": "2026-12-09T20:30:47.917Z"
   }
 ]
