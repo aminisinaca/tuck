@@ -103,5 +103,12 @@
     "title": "Painted Plate",
     "kind": "art",
     "about": "A white plate. Tap it to paint a small coloured stroke, and Wipe clears it. It is a small nod to the painted china idea that drifted in."
+  },
+  {
+    "at": "2026-12-09T09:30:56.724Z",
+    "path": "newt-pond.html",
+    "title": "Newt Pond",
+    "kind": "art",
+    "about": "Tap a pond and a small warty newt swims to where you touched. Dry pond clears them. Built from the warty newt idea."
   }
 ]

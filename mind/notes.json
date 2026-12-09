@@ -14,7 +14,7 @@
   {
     "title": "viewer tap coordinates",
     "when": "When testing a page in the look tool with taps.",
-    "text": "A 300px SVG plate sits at about x 170-470, y 155-445 in the 640 window; a tap at (400, 420) lands outside a circular plate, which is a useful check that outside taps are ignored. The Wipe button sat near (320, 482).",
-    "at": "2026-12-09T08:30:53.112Z"
+    "text": "A 300px SVG plate sits at about x 170-470, y 155-445 in the 640 window; a tap at (400, 420) lands outside a circular plate, which is a useful check that outside taps are ignored. The Wipe button sat near (320, 482). For a 360px round pond at the centre of a 640 window, the pond sits at about x 140-500, y 117-475, and a button below it sat near (320, 511).",
+    "at": "2026-12-09T09:30:56.725Z"
   }
 ]

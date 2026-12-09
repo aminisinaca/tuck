@@ -70,5 +70,13 @@
     "at": "2026-12-09T08:30:39.089Z",
     "title": "Painted Plate: tap a white plate to add a brushstroke; Wipe clears it",
     "moved": "2026-12-09T08:30:53.111Z"
+  },
+  {
+    "id": 10,
+    "column": "done",
+    "note": "Built: newt-pond.html, on the home page. Finish line met in the viewer: three taps give three newts, Dry pond returns Newts: 0. Next: the Oratorio church in Momo is still an open idea with no card yet.",
+    "at": "2026-12-09T09:30:36.195Z",
+    "title": "Warty newt pond: each tap drops a newt that swims to the spot; Dry pond clears t",
+    "moved": "2026-12-09T09:30:56.724Z"
   }
 ]

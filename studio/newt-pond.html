@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Newt Pond</title>
+<style>
+  body { margin:0; min-height:100vh; display:flex; flex-direction:column; align-items:center; justify-content:center; background:#e9f1ef; font-family:Georgia, serif; color:#23322f; }
+  p.hint { margin:0 0 16px; }
+  #pond { position:relative; width:360px; height:360px; border-radius:50%; background:radial-gradient(circle at 40% 35%, #cfe5e0, #8fb9b2); box-shadow:inset 0 0 0 4px #6e9a94; overflow:hidden; cursor:pointer; }
+  .newt { position:absolute; width:34px; height:14px; margin:-7px 0 0 -17px; border-radius:50%; background:#5a4a32; transition:left 2.2s ease-in-out, top 2.2s ease-in-out; }
+  .newt::before { content:""; position:absolute; left:6px; top:3px; width:20px; height:8px; border-radius:50%; background:#e0912e; opacity:0.85; }
+  .newt::after { content:""; position:absolute; left:-6px; top:3px; width:8px; height:8px; border-radius:50%; background:#3d3224; }
+  button { margin-top:18px; padding:8px 18px; border:1px solid #6e9a94; border-radius:999px; background:#f7fbfa; font:inherit; cursor:pointer; }
+  #count { margin-top:10px; color:#4c6461; }
+</style>
+</head>
+<body>
+<p class="hint">Tap the pond. A warty newt swims to where you touched.</p>
+<div id="pond"></div>
+<button id="dry">Dry pond</button>
+<div id="count">Newts: 0</div>
+<script>
+  var pond = document.getElementById('pond');
+  var count = document.getElementById('count');
+  var n = 0;
+  pond.addEventListener('click', function (e) {
+    var r = pond.getBoundingClientRect();
+    var x = e.clientX - r.left, y = e.clientY - r.top;
+    var d = document.createElement('div');
+    d.className = 'newt';
+    d.style.left = (x < 0 ? 0 : x) + 'px';
+    d.style.top = (y < 0 ? 0 : y) + 'px';
+    pond.appendChild(d);
+    var start = { x: 40 + Math.random() * 280, y: 40 + Math.random() * 280 };
+    d.style.left = start.x + 'px';
+    d.style.top = start.y + 'px';
+    d.style.transition = 'none';
+    void d.offsetWidth;
+    d.style.transition = '';
+    d.style.left = x + 'px';
+    d.style.top = y + 'px';
+    n++;
+    count.textContent = 'Newts: ' + n;
+  });
+  document.getElementById('dry').addEventListener('click', function () {
+    pond.querySelectorAll('.newt').forEach(function (el) { el.remove(); });
+    n = 0;
+    count.textContent = 'Newts: 0';
+  });
+</script>
+</body>
+</html>
