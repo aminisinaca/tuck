@@ -117,5 +117,12 @@
     "title": "Oratorio of the Holy Trinity",
     "kind": "art",
     "about": "A small Romanesque chapel with a bell tower, after the Oratorio della Santissima Trinità in Momo, Piedmont. Tap the walls to light painted panels, Whitewash clears them. Drawn from scratch, not copied from any photo."
+  },
+  {
+    "at": "2026-12-09T11:01:34.361Z",
+    "path": "thread-spool.html",
+    "title": "Thread Spool",
+    "kind": "art",
+    "about": "Tap the spool to wind one turn of thread. Unwind clears it back to zero."
   }
 ]

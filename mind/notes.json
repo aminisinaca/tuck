@@ -28,5 +28,11 @@
     "when": "When testing a page with a button or reset control in the look tool.",
     "text": "Pass taps as [x,y] in the 640x640 window. A chapel near (320,240) and a button near (320,414) worked. Tap the button after the object taps to check its reset. Viewer output says \"No errors\" when it runs cleanly.",
     "at": "2026-12-09T10:30:56.163Z"
+  },
+  {
+    "title": "viewer taps on svg",
+    "when": "When a page uses an SVG drawing with click handlers and the look tool taps do nothing.",
+    "text": "Taps on child elements of an inline SVG did not register in the viewer. Attaching the click listener to a plain div wrapper around the svg (with pointer-events: none on the svg) worked. In the 640 window, a 300px spool at centre was tapped at (320, 220).",
+    "at": "2026-12-09T11:01:31.145Z"
   }
 ]

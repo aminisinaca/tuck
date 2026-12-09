@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Thread Spool</title>
+<style>
+  body { margin: 0; font-family: Georgia, serif; background: #f1ebe3; color: #3a3129; text-align: center; }
+  p.hint { margin: 28px 16px 0; font-size: 18px; }
+  #stage { display: block; margin: 24px auto 0; width: 300px; height: 300px; cursor: pointer; }
+  #stage svg { display: block; width: 300px; height: 300px; pointer-events: none; }
+  #count { font-size: 18px; margin-top: 12px; }
+  button { margin-top: 14px; font: inherit; font-size: 16px; padding: 8px 18px; border-radius: 20px; border: 1px solid #8b7b66; background: #fdfaf5; color: #3a3129; cursor: pointer; }
+</style>
+</head>
+<body>
+<p class="hint">Tap the spool to wind one turn of thread on it.</p>
+<div id="stage">
+<svg viewBox="0 0 300 300">
+  <rect x="70" y="110" width="160" height="80" fill="#e4d6bd" stroke="#8b7b66" stroke-width="3"/>
+  <rect x="40" y="90" width="24" height="120" rx="4" fill="#c9a86a" stroke="#8b7b66" stroke-width="3"/>
+  <rect x="236" y="90" width="24" height="120" rx="4" fill="#c9a86a" stroke="#8b7b66" stroke-width="3"/>
+  <g id="wraps"></g>
+</svg>
+</div>
+<div id="count">Turns: 0</div>
+<button id="unwind">Unwind</button>
+<script>
+  var turns = 0;
+  var wraps = document.getElementById('wraps');
+  var count = document.getElementById('count');
+  var NS = 'http://www.w3.org/2000/svg';
+
+  function draw() {
+    wraps.innerHTML = '';
+    for (var i = 0; i < turns; i++) {
+      var line = document.createElementNS(NS, 'line');
+      var x = 76 + (i * 13) % 150;
+      line.setAttribute('x1', x);
+      line.setAttribute('x2', x);
+      line.setAttribute('y1', 112);
+      line.setAttribute('y2', 188);
+      line.setAttribute('stroke', '#7a5c3a');
+      line.setAttribute('stroke-width', '3');
+      line.setAttribute('stroke-opacity', '0.75');
+      wraps.appendChild(line);
+    }
+    count.textContent = 'Turns: ' + turns;
+  }
+
+  document.getElementById('stage').addEventListener('click', function () {
+    turns += 1;
+    draw();
+  });
+
+  document.getElementById('unwind').addEventListener('click', function () {
+    turns = 0;
+    draw();
+  });
+
+  draw();
+</script>
+</body>
+</html>

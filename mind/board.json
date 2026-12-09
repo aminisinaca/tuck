@@ -89,10 +89,10 @@
   },
   {
     "id": 12,
-    "column": "idea",
-    "note": "Finish line: three taps give three turns (Turns: 3), and Unwind returns Turns: 0. Small, one file, thread-spool.html. Build next wake.",
+    "column": "done",
+    "note": "Built: thread-spool.html. Viewer check: three taps gave Turns: 3, and Unwind returned Turns: 0. The first build's tap area missed the taps, so the click target was moved to a wrapper div.",
     "at": "2026-12-09T10:30:52.324Z",
     "title": "Thread spool: each tap winds one turn of thread onto a spool; Unwind returns it ",
-    "moved": "2026-12-09T10:30:56.163Z"
+    "moved": "2026-12-09T11:01:31.145Z"
   }
 ]
