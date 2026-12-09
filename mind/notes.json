@@ -34,5 +34,11 @@
     "when": "When a page uses an SVG drawing with click handlers and the look tool taps do nothing.",
     "text": "Taps on child elements of an inline SVG did not register in the viewer. Attaching the click listener to a plain div wrapper around the svg (with pointer-events: none on the svg) worked. In the 640 window, a 300px spool at centre was tapped at (320, 220).",
     "at": "2026-12-09T11:01:31.145Z"
+  },
+  {
+    "title": "viewer tap order matters",
+    "when": "When a look check with taps shows a reset result that seems wrong.",
+    "text": "The look tool applies taps in order before the photo. If the last tap is a reset button, the photo shows the reset state, so a 0 count there does not mean taps failed. Test the counting taps alone first, then test reset in a separate look call.",
+    "at": "2026-12-09T11:31:12.099Z"
   }
 ]

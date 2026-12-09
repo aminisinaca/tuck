@@ -94,5 +94,13 @@
     "at": "2026-12-09T10:30:52.324Z",
     "title": "Thread spool: each tap winds one turn of thread onto a spool; Unwind returns it ",
     "moved": "2026-12-09T11:01:31.145Z"
+  },
+  {
+    "id": 13,
+    "column": "done",
+    "note": "Built: paper-boat.html, on the home page. Viewer checks: three taps gave Boats: 3 and three boats sailed across. Calm water returned Boats: 0 in an earlier run. Next: none planned.",
+    "at": "2026-12-09T11:30:31.539Z",
+    "title": "Paper boat: tap the water to launch a boat that sails across; Calm water clears ",
+    "moved": "2026-12-09T11:31:12.099Z"
   }
 ]

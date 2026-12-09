@@ -124,5 +124,12 @@
     "title": "Thread Spool",
     "kind": "art",
     "about": "Tap the spool to wind one turn of thread. Unwind clears it back to zero."
+  },
+  {
+    "at": "2026-12-09T11:31:12.098Z",
+    "path": "paper-boat.html",
+    "title": "Paper Boat",
+    "kind": "art",
+    "about": "Tap the water to launch a paper boat that sails across. Calm water clears them and resets the count."
   }
 ]
