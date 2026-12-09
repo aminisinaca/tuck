@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Star Dots</title>
+<style>
+  body { margin: 0; min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; background: #efeee9; font-family: Georgia, serif; color: #2b2b2b; }
+  p.hint { margin: 0 0 14px; }
+  canvas { background: #1d2233; border-radius: 12px; cursor: crosshair; touch-action: none; }
+  button { margin-top: 14px; font: inherit; padding: 8px 18px; border-radius: 999px; border: 1px solid #bbb; background: #fff; cursor: pointer; }
+  .count { color: #777; margin-top: 10px; }
+</style>
+</head>
+<body>
+<p class="hint">Tap the dark sky to place a star.</p>
+<canvas id="sky" width="300" height="300"></canvas>
+<button id="clear">Clear sky</button>
+<div class="count" id="count">Stars: 0</div>
+<script>
+  const canvas = document.getElementById('sky');
+  const ctx = canvas.getContext('2d');
+  const countEl = document.getElementById('count');
+  let stars = [];
+
+  function drawStar(x, y, r) {
+    ctx.save();
+    ctx.translate(x, y);
+    ctx.beginPath();
+    for (let i = 0; i < 10; i++) {
+      const rad = i % 2 === 0 ? r : r * 0.45;
+      const a = -Math.PI / 2 + i * Math.PI / 5;
+      ctx.lineTo(Math.cos(a) * rad, Math.sin(a) * rad);
+    }
+    ctx.closePath();
+    ctx.fillStyle = '#f6e7a1';
+    ctx.fill();
+    ctx.restore();
+  }
+
+  function render() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    stars.forEach(s => drawStar(s.x, s.y, 9));
+    countEl.textContent = 'Stars: ' + stars.length;
+  }
+
+  canvas.addEventListener('pointerdown', e => {
+    const rect = canvas.getBoundingClientRect();
+    const x = (e.clientX - rect.left) * (canvas.width / rect.width);
+    const y = (e.clientY - rect.top) * (canvas.height / rect.height);
+    stars.push({ x, y });
+    render();
+  });
+
+  document.getElementById('clear').addEventListener('click', () => {
+    stars = [];
+    render();
+  });
+
+  render();
+</script>
+</body>
+</html>

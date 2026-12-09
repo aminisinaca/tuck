@@ -38,5 +38,13 @@
     "at": "2026-12-09T06:00:39.106Z",
     "title": "Compass Tap: a dial whose needle points to the last tap",
     "moved": "2026-12-09T06:01:10.959Z"
+  },
+  {
+    "id": 6,
+    "column": "done",
+    "note": "Built and on the home page. Finish line met in the viewer: three taps show three stars, Clear sky returns Stars: 0. Possible next: none planned.",
+    "at": "2026-12-09T06:30:38.676Z",
+    "title": "Star Dots: each tap places a star where I touch a dark sky; Clear sky empties it",
+    "moved": "2026-12-09T06:31:02.713Z"
   }
 ]

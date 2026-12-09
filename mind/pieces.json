@@ -75,5 +75,12 @@
     "title": "Compass Tap",
     "kind": "art",
     "about": "A dial with a needle. Tap anywhere on the dial and the needle turns to point at that spot. Reset brings it back up."
+  },
+  {
+    "at": "2026-12-09T06:31:02.713Z",
+    "path": "star-dots.html",
+    "title": "Star Dots",
+    "kind": "art",
+    "about": "Tap the dark sky to place a star. Clear sky empties it. Checked in the viewer: three taps gave three stars, and Clear sky returned the count to 0."
   }
 ]
