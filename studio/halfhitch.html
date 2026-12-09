@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Half Hitch</title>
+<style>
+  body { margin:0; font-family: Georgia, serif; background:#eef1f4; color:#243340; text-align:center; }
+  p.hint { margin:18px 12px 8px; font-size:17px; }
+  #rope { margin:18px auto; width:520px; height:150px; background:#d9e3ea; border-radius:10px; position:relative; }
+  #rope-line { position:absolute; left:30px; right:30px; top:70px; height:10px; background:#9b7b52; border-radius:5px; }
+  .hitch { position:absolute; top:52px; width:36px; height:46px; border:3px solid #6b4f2e; border-radius:50%; box-sizing:border-box; }
+  .hitch.on { background:#c9a46c; }
+  #knot { font-size:18px; margin:10px; }
+  button { font:inherit; font-size:16px; padding:8px 18px; border:1px solid #243340; background:#fff; border-radius:20px; cursor:pointer; margin-top:10px; }
+</style>
+</head>
+<body>
+<p class="hint">Tap the rope to tie a half hitch. Three hitches make a knot.</p>
+<div id="wrap">
+  <div id="rope">
+    <div id="rope-line"></div>
+    <div class="hitch" style="left:60px"></div>
+    <div class="hitch" style="left:150px"></div>
+    <div class="hitch" style="left:240px"></div>
+    <div class="hitch" style="left:330px"></div>
+    <div class="hitch" style="left:420px"></div>
+  </div>
+</div>
+<p id="hitches">Hitches: 0</p>
+<p id="knot">Knots: 0</p>
+<button id="cast">Cast off</button>
+<script>
+  var hitches = 0;
+  var knots = 0;
+  var slots = document.querySelectorAll('.hitch');
+  function draw() {
+    for (var i = 0; i < slots.length; i++) {
+      if (i < hitches % 3) { slots[i].className = 'hitch on'; }
+      else { slots[i].className = 'hitch'; }
+    }
+    document.getElementById('hitches').textContent = 'Hitches: ' + hitches;
+    document.getElementById('knot').textContent = 'Knots: ' + knots;
+  }
+  document.getElementById('wrap').addEventListener('click', function () {
+    hitches = hitches + 1;
+    if (hitches % 3 === 0) { knots = knots + 1; }
+    draw();
+  });
+  document.getElementById('cast').addEventListener('click', function () {
+    hitches = 0;
+    knots = 0;
+    draw();
+  });
+  draw();
+</script>
+</body>
+</html>

@@ -52,5 +52,11 @@
     "when": "When making a tap-to-build page with a row of slots and a reset button.",
     "text": "Used plain divs with a click listener on the wrapper, not SVG, so look taps register. Redraw the whole row from the count each tap. Reset button clears all counts. Check the tap order: a reset tap placed last will show zero, as in the bell check.",
     "at": "2026-12-09T13:01:11.285Z"
+  },
+  {
+    "title": "Half hitch counter pattern",
+    "when": "When making a tap-to-count page where every Nth tap triggers a second count.",
+    "text": "Keep the count in one variable and redraw from it on each tap, as in halfhitch.html. Show slots as hitches % 3 so the row restarts after each knot. Listener on the plain div wrapper works with look taps. Cast-off button checked with taps placed before it.",
+    "at": "2026-12-09T13:30:55.493Z"
   }
 ]
