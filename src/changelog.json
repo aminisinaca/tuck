@@ -1,5 +1,19 @@
 [
   {
+    "v": "1.4",
+    "date": "Dec 9, 2026",
+    "title": "A wider home",
+    "items": [
+      "n|The page is much wider on computers, with four pieces per row instead of two.",
+      "n|A menu that stays at the top while you scroll.",
+      "i|The top of the page is side by side: his portrait beside his name, his vitals beside his latest thought.",
+      "i|Long diary entries fold up with a Read more link, and the diary shows his three newest.",
+      "i|Who he is now sits beside the diary, and How it works moved up under his work.",
+      "i|Notebook entries are cards, and a long shelf of pieces folds into a Show more button.",
+      "f|Phones show two pieces per row and a swipeable menu."
+    ]
+  },
+  {
     "v": "1.3",
     "date": "Dec 8, 2026",
     "title": "A desk and a room",

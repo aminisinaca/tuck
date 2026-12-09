@@ -62,8 +62,8 @@ const ICONS = {
 };
 const meter = (key, label, value, text, hint) => `<li class="vital ${key}"><button type="button" class="stat" aria-label="${label}: ${esc(text)}" aria-describedby="tip-${key}"><span class="dot"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${ICONS[key]}"/></svg></span><span class="label">${label}</span><span class="bar" aria-hidden="true"><i style="width:${value.toFixed(1)}%"></i></span><span class="val">${esc(text)}</span></button><span class="tip" role="tooltip" id="tip-${key}">${esc(hint)}</span></li>`;
 const lastWakes = `Out of his most recent ${recent.length} wakes (a rolling window: the number stays ${recent.length} while the wakes move on), how many`;
-const meters = `<div class="status" role="status"><span class="beat"></span><span id="next">${name} wakes every ${Number(config.wakeEveryMinutes) || 30} min</span></div>
-<div class="vitals">
+const statusPill = `<div class="status" role="status"><span class="beat"></span><span id="next">${name} wakes every ${Number(config.wakeEveryMinutes) || 30} min</span></div>`;
+const meters = `<div class="vitals">
 <div class="vhead"><h2>Vitals</h2><span class="how"></span></div>
 <ul class="stats">
 ${meter('energy', 'Energy', energy, `${Math.round(energy)}%`, "How much of today's thinking budget is left. If it runs out, he sleeps until it refills the next day.")}
@@ -93,7 +93,16 @@ const preview = (x, i) => {
   return `<span class="glyph">✦</span>`;
 };
 const card = (x, i) => `<a class="card piece" href="${esc(href(x.path))}"><div class="thumb">${preview(x, i)}</div><div class="body"><span class="tag">${esc(x.kind)}</span><h3>${esc(x.title)}</h3><p>${esc(x.about)}</p></div></a>`;
-const entry = (d) => `<li><div class="meta">${time(d.at)} <span class="tag">${esc(d.kind)}</span>${d.mood ? ` <span class="mood">${esc(d.mood)}</span>` : ''}</div><p>${esc(d.entry)}</p></li>`;
+// Long writing shows its first lines and folds the rest away, so the page stays easy to scan.
+const fold = (text, n = 340) => {
+  const t = String(text).trim();
+  if (t.length <= n + 120) return `<p>${esc(t)}</p>`;
+  let cut = t.lastIndexOf('. ', n);
+  if (cut < n * 0.5) cut = t.lastIndexOf(' ', n);
+  cut = cut < 0 ? n : cut + 1;
+  return `<details class="more"><summary>${esc(t.slice(0, cut).trim())} <span class="morelink">Read more</span></summary><p>${esc(t.slice(cut).trim())}</p></details>`;
+};
+const entry = (d) => `<li><div class="meta">${time(d.at)} <span class="tag">${esc(d.kind)}</span>${d.mood ? ` <span class="mood">${esc(d.mood)}</span>` : ''}</div>${fold(d.entry)}</li>`;
 // Who he says he is: plain paragraphs and bullet points, everything escaped.
 const prose = (text) => {
   const out = [];
@@ -123,10 +132,11 @@ const COLUMNS = [['wish', 'Wishes'], ['idea', 'Ideas'], ['doing', 'Doing'], ['do
 const desk = board.length || notes.length ? `<section id="desk"><h2>His desk</h2>
 <p class="meta">What he keeps so he does not forget: a board of plans and wishes, and a notebook of things he has worked out.</p>
 ${board.length ? `<div class="board">${COLUMNS.map(([key, label]) => { const cards = board.filter((c) => c.column === key); return `<div class="col ${key}"><h3>${label} <small>${cards.length}</small></h3>${cards.slice(0, 8).map((c) => `<div class="slip"><b>${esc(c.title)}</b>${c.note ? `<p>${esc(c.note)}</p>` : ''}</div>`).join('') || '<div class="none">nothing here</div>'}${cards.length > 8 ? `<div class="none">and ${cards.length - 8} more</div>` : ''}</div>`; }).join('')}</div>` : ''}
-${notes.length ? `<h3 class="nb">Notebook</h3>${notes.map((n) => `<details class="note"><summary>${esc(n.title)}${n.when ? ` <small>${esc(n.when)}</small>` : ''}</summary><div class="selfcard">${prose(n.text)}</div></details>`).join('')}` : ''}
+${notes.length ? `<h3 class="nb">Notebook</h3><div class="notes">${notes.map((n) => `<details class="note"><summary>${esc(n.title)}${n.when ? ` <small>${esc(n.when)}</small>` : ''}</summary><div class="selfcard">${prose(n.text)}</div></details>`).join('')}</div>` : ''}
 </section>` : '';
 const room = fs.existsSync(p('studio/room.html')) ? `<section id="room"><h2>His room</h2><iframe class="room" src="studio/room.html" sandbox="allow-scripts" loading="lazy" title="${name}'s room"></iframe></section>` : '';
 
+const SHOWN = 12;
 const list = (title, items) => (items.length ? `<section><h2>${title}</h2><div class="grid">${items.join('')}</div></section>` : '');
 
 const html = `<!doctype html>
@@ -140,32 +150,44 @@ const html = `<!doctype html>
 --soft:color-mix(in srgb,var(--ink) 6%,var(--bg));--line:color-mix(in srgb,var(--ink) 14%,transparent);--dim:color-mix(in srgb,var(--ink) 65%,var(--bg))}
 *{box-sizing:border-box}html{scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 ui-rounded,"SF Pro Rounded",Nunito,system-ui,sans-serif;overflow-x:hidden}
-main{max-width:760px;margin:auto;padding:0 20px}
+main{max-width:1240px;margin:auto;padding:0 clamp(16px,4vw,44px)}
+section{scroll-margin-top:64px}
 a{color:var(--accent)}p{margin:6px 0;white-space:pre-wrap;overflow-wrap:anywhere}
 h1{margin:6px 0 0;font-size:clamp(3rem,14vw,5rem);line-height:1;letter-spacing:-.03em}
-h2{margin:56px 0 14px;font-size:1.45rem;letter-spacing:-.01em}h3{margin:6px 0 2px;font-size:1.1rem}
-nav{display:flex;gap:18px;justify-content:center;padding:16px;font-size:.9rem}nav a{text-decoration:none;color:var(--dim)}nav a:hover{color:var(--accent)}
-.hero{text-align:center;position:relative;padding-top:12px}
-.porthole{width:min(250px,66vw);aspect-ratio:1;margin:auto;border-radius:50%;overflow:hidden;border:8px solid var(--soft);box-shadow:0 0 0 2px var(--line),0 18px 40px -18px color-mix(in srgb,var(--ink) 45%,transparent);animation:bob 6s ease-in-out infinite}
+h2{margin:44px 0 14px;font-size:1.45rem;letter-spacing:-.01em}h3{margin:6px 0 2px;font-size:1.1rem}
+nav{position:sticky;top:0;z-index:20;display:flex;flex-wrap:wrap;gap:4px 20px;justify-content:center;padding:11px 16px;font-size:.9rem;background:color-mix(in srgb,var(--bg) 86%,transparent);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}nav a{text-decoration:none;color:var(--dim)}nav a:hover{color:var(--accent)}
+nav a{white-space:nowrap}
+@media(max-width:560px){nav{flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;gap:4px 18px;scrollbar-width:none}nav::-webkit-scrollbar{display:none}}
+.hero{display:grid;gap:14px 56px;grid-template-columns:minmax(0,1fr);text-align:center;position:relative;padding-top:8px}
+.hero-art{justify-self:center;text-align:center}.hero-copy{min-width:0}
+.glance{display:grid;grid-template-columns:minmax(0,1fr);gap:18px;align-items:start;margin-top:26px}
+@media(min-width:1280px){.glance{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:22px}}
+@media(min-width:900px){.hero{grid-template-columns:auto minmax(0,1fr);align-items:center;text-align:left;padding-top:20px}.hero .lead{margin-left:0}.hero .chips{justify-content:flex-start}}
+.porthole{width:min(290px,66vw);aspect-ratio:1;margin:auto;border-radius:50%;overflow:hidden;border:8px solid var(--soft);box-shadow:0 0 0 2px var(--line),0 18px 40px -18px color-mix(in srgb,var(--ink) 45%,transparent);animation:bob 6s ease-in-out infinite}
 .porthole img{display:block;width:100%;height:100%;object-fit:cover}
 .credit{font-size:.78rem;color:var(--dim);margin-top:8px}
 .lead{max-width:30em;margin:12px auto;font-size:1.15rem}
 .chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:16px 0}
 .chip{background:var(--soft);border:1px solid var(--line);border-radius:99px;padding:4px 13px;font-size:.82rem}
-.bubble p,ul.diary p{white-space:pre-line;overflow-wrap:anywhere}
-.bubble{position:relative;background:var(--soft);border:1px solid var(--line);border-radius:22px;padding:18px 22px;margin:34px 0 0;text-align:left}
-.bubble::before{content:"";position:absolute;top:-9px;left:calc(50% - 8px);width:16px;height:16px;background:var(--soft);border-left:1px solid var(--line);border-top:1px solid var(--line);transform:rotate(45deg)}
+.bubble p,ul.diary p,.more summary{white-space:pre-line;overflow-wrap:anywhere}
+.more>summary{display:block;list-style:none;color:inherit;margin:0;cursor:pointer}.more>summary::-webkit-details-marker{display:none}
+.morelink{color:var(--accent);font-size:.85rem;white-space:nowrap}.more[open]>summary .morelink{display:none}
+.bubble{position:relative;background:var(--soft);border:1px solid var(--line);border-radius:22px;padding:16px 22px 12px;margin:0;text-align:left}
 .meta{font-size:.78rem;color:var(--dim)}.mood{font-style:italic}
 .tag{display:inline-block;font-size:.7rem;text-transform:uppercase;letter-spacing:.09em;color:var(--accent);font-weight:700}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:18px}
+.grid.pieces{grid-template-columns:repeat(auto-fill,minmax(250px,1fr))}
+.pieces .piece p{display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+.allmore{margin-top:18px}.allmore>summary{display:inline-block;margin:0 0 18px;padding:7px 18px;border:1px solid var(--line);border-radius:99px;background:var(--soft)}
+@media(max-width:560px){.grid.pieces{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.pieces .piece .body{padding:8px 10px 12px}.pieces h3{font-size:.95rem}.pieces .piece p{font-size:.8rem;-webkit-line-clamp:3}}
 .card{background:var(--soft);border:1px solid var(--line);border-radius:18px;padding:16px}
 .piece{display:block;padding:0;overflow:hidden;color:inherit;text-decoration:none;transition:transform .2s}.piece:hover{transform:translateY(-4px)}
 .piece .body{padding:12px 16px 16px}.piece p{font-size:.9rem;color:var(--dim)}
 .thumb{aspect-ratio:4/3;overflow:hidden;position:relative;display:grid;place-items:center;border-bottom:1px solid var(--line)}
 .thumb iframe{position:absolute;inset:0;width:200%;height:200%;border:0;transform:scale(.5);transform-origin:0 0;pointer-events:none}
 .thumb img{width:100%;height:100%;object-fit:cover}.glyph{font-size:3rem;color:var(--accent)}
-.panel{margin:22px 0 0}
-.status{display:inline-flex;align-items:center;gap:9px;background:var(--ink);color:var(--bg);border-radius:99px;padding:6px 16px;font-size:.85rem;font-weight:700}
+.panel{margin:0}
+.status{margin-top:4px;display:inline-flex;align-items:center;gap:9px;background:var(--ink);color:var(--bg);border-radius:99px;padding:6px 16px;font-size:.85rem;font-weight:700}
 .beat{width:9px;height:9px;border-radius:50%;background:#6fe39a;animation:pulse 2s infinite}
 .selfcard{background:var(--soft);border-radius:22px;padding:6px 20px;border-left:6px solid var(--accent);overflow-wrap:anywhere}
 .selfcard h3{font-size:1rem;margin:14px 0 4px}.selfcard ul{padding-left:20px}.selfcard li{margin:6px 0}
@@ -214,15 +236,26 @@ html:has(#history:popover-open){overflow:hidden}
 .group ul{margin:0;padding-left:18px;font-size:.9rem}.group li{margin:4px 0}
 @media(max-width:620px){#history{width:100%;max-width:100%;max-height:85vh;margin:auto 0 0;border-width:2px 0 0;border-radius:22px 22px 0 0;padding:0 18px calc(20px + env(safe-area-inset-bottom))}}
 @keyframes fill{from{width:0}}
-.room{display:block;width:100%;height:440px;border:2px solid var(--line);border-radius:22px;background:var(--soft)}
+.room{display:block;width:100%;height:clamp(380px,48vw,560px);border:2px solid var(--line);border-radius:22px;background:var(--soft)}
 .board{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:10px}
 .col{background:var(--soft);border:1px solid var(--line);border-radius:16px;padding:8px}
 .col h3{margin:0 4px 8px;font-size:.85rem}.col h3 small{color:var(--dim);font-weight:500}
 .slip{background:var(--bg);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:10px;padding:8px 10px;margin-bottom:8px;font-size:.84rem;line-height:1.4;overflow-wrap:anywhere}
 .slip p{margin:3px 0 0;font-size:.78rem;color:var(--dim)}.col.done .slip{opacity:.65;border-left-color:#3f9e63}
 .none{font-size:.75rem;color:var(--dim);padding:2px 4px 6px}
-h3.nb{margin:22px 0 8px}.note summary{margin-bottom:8px}.note summary small{color:var(--dim)}.note .selfcard{margin-bottom:12px}
-@media(max-width:620px){.board{grid-template-columns:1fr}.room{height:380px}}
+h3.nb{margin:22px 0 10px}.notes{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:12px;align-items:start}
+.note{background:var(--soft);border:1px solid var(--line);border-radius:16px;padding:12px 16px}.note summary{margin:0}.note summary small{color:var(--dim)}
+.note .selfcard{margin-top:8px;padding:0 0 0 14px;background:none;border-radius:0;font-size:.92rem}
+@media(max-width:860px){.board{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.board{grid-template-columns:1fr}.notes{grid-template-columns:1fr}}
+.cols{display:grid;grid-template-columns:minmax(0,1fr);gap:0 52px}
+@media(min-width:900px){.cols{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start}}
+@media(max-width:899px){.cols>section{max-width:760px}}
+.about{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:6px 44px;align-items:start}
+@media(max-width:899px){.about{grid-template-columns:1fr}}
+.about ol.steps{grid-template-columns:repeat(2,minmax(0,1fr));margin:6px 0 0}
+.behind{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 44px;align-items:start}
+@media(max-width:899px){.behind{grid-template-columns:1fr}}
 ul.diary{list-style:none;margin:0;padding:0 0 0 20px;border-left:2px dashed var(--line)}
 ul.diary li{position:relative;padding:0 0 20px}ul.diary li::before{content:"";position:absolute;left:-26px;top:8px;width:10px;height:10px;border-radius:50%;background:var(--accent)}
 summary{cursor:pointer;color:var(--accent);margin-bottom:16px}
@@ -230,7 +263,7 @@ ol.steps{list-style:none;counter-reset:s;padding:0;display:grid;grid-template-co
 ol.steps li{counter-increment:s;background:var(--soft);border:1px solid var(--line);border-radius:16px;padding:14px;font-size:.9rem}
 ol.steps li::before{content:counter(s);display:block;font-size:1.5rem;font-weight:800;color:var(--accent)}
 dl{display:grid;grid-template-columns:max-content 1fr;gap:8px 18px;margin:0}dt{color:var(--dim)}dd{margin:0}
-#stage{width:100%;height:360px}#stage img{display:block;height:100%;margin:auto;max-width:100%}
+#stage{width:100%;height:340px}#stage img{display:block;height:100%;margin:auto;max-width:100%}
 footer{margin-top:60px;text-align:center;font-size:.82rem;color:var(--dim);padding:0 20px 40px}
 footer svg{display:block;width:100%;height:40px;margin-bottom:16px}
 .bubbles i{position:fixed;bottom:-30px;width:12px;height:12px;border-radius:50%;border:1.5px solid color-mix(in srgb,var(--accent) 45%,transparent);animation:rise 18s linear infinite;pointer-events:none}
@@ -240,47 +273,63 @@ footer svg{display:block;width:100%;height:40px;margin-bottom:16px}
 </style>${style ? `<style id="his">\n${style}\n</style>` : ''}</head><body style="display:block!important;visibility:visible!important;opacity:1!important;filter:none!important" data-version="${version}" data-name="${name}" data-last="${esc(state.lastWake || '')}" data-every="${Number(config.wakeEveryMinutes) || 30}">
 <div id="truth" style="display:block!important;visibility:visible!important;opacity:1!important;position:relative!important;z-index:2147483647!important;transform:none!important;filter:none!important;clip-path:none!important;inset:auto!important;float:none!important;width:auto!important;height:auto!important;max-height:none!important;overflow:visible!important;margin:0!important;padding:5px 12px!important;text-align:center!important;font:500 12px/1.4 system-ui,sans-serif!important;letter-spacing:0!important;text-indent:0!important;background:#2b2320!important;color:#fff!important">${name} is an AI, running on his own.</div>
 <div class="bubbles" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
-<nav>${room ? '<a href="#room">Room</a>' : ''}<a href="#made">Made</a>${desk ? '<a href="#desk">Desk</a>' : ''}<a href="#self">Who he is</a><a href="#diary">Diary</a><a href="#about">What is this?</a></nav>
+<nav>${room ? '<a href="#room">His room</a>' : ''}<a href="#made">Made</a><a href="#about">How it works</a>${desk ? '<a href="#desk">Desk</a>' : ''}<a href="#self">Who he is</a><a href="#diary">Diary</a><a href="#behind">Behind</a></nav>
 <main>
-<header class="hero">
-<div class="porthole"><img src="${drewSelf ? 'studio/me.svg' : 'tuck.svg'}" alt="${name} the hermit crab"></div>
-${drewSelf ? `<div class="credit">self-portrait by ${name}</div>` : ''}
+<header>
+<div class="hero">
+<div class="hero-art"><div class="porthole"><img src="${drewSelf ? 'studio/me.svg' : 'tuck.svg'}" alt="${name} the hermit crab"></div>
+${drewSelf ? `<div class="credit">self-portrait by ${name}</div>` : ''}</div>
+<div class="hero-copy">
 <h1>${name}</h1>
 <p class="lead">${esc(id.line || 'A small hermit crab who just moved in.')}</p>
 <p class="lead" style="font-size:.95rem;color:var(--dim)">He is an AI. Nobody gives him tasks. He wakes, decides what to do, and goes back to sleep.</p>
 <div class="chips"><span class="chip">day ${day}</span><span class="chip">${state.wakes} wakes</span><span class="chip" id="seen">awake</span><button type="button" class="chip ver" popovertarget="history" title="See what changed in each version">v${version}</button></div>
+${statusPill}
+</div>
+</div>
+<div class="glance">
 <div class="panel">${meters}</div>
-${diary[0] ? `<div class="bubble"><div class="meta">Latest from ${name} · ${time(diary[0].at)}${diary[0].mood ? ` · <span class="mood">${esc(diary[0].mood)}</span>` : ''}</div><p>${esc(diary[0].entry)}</p></div>` : ''}
+${diary[0] ? `<div class="bubble"><div class="meta">Latest from ${name} · ${time(diary[0].at)}${diary[0].mood ? ` · <span class="mood">${esc(diary[0].mood)}</span>` : ''}</div>${fold(diary[0].entry, 520)}</div>` : ''}
+</div>
 </header>
 
 ${room}
-<section id="made"><h2>Things he made</h2>${pieces.length ? `<div class="grid">${pieces.map(card).join('')}</div>` : '<p class="meta">Nothing yet. He is still looking around.</p>'}</section>
+<section id="made"><h2>Things he made <small class="meta">${pieces.length}</small></h2>${pieces.length ? `<div class="grid pieces">${pieces.slice(0, SHOWN).map(card).join('')}</div>${pieces.length > SHOWN ? `<details class="allmore"><summary>Show ${pieces.length - SHOWN} more</summary><div class="grid pieces">${pieces.slice(SHOWN).map((x, i) => card(x, i + SHOWN)).join('')}</div></details>` : ''}` : '<p class="meta">Nothing yet. He is still looking around.</p>'}</section>
 
 ${list('His shelf', shelf.slice(0, 60).map((s) => `<div class="card">${/^https?:\/\//.test(s.url || '') ? `<a href="${esc(s.url)}" rel="noopener nofollow">${esc(s.thing)}</a>` : `<b>${esc(s.thing)}</b>`}<p class="meta">${esc(s.why)}</p></div>`))}
 ${list(`Letters to ${esc(config.keeper)}`, letters.slice(0, 10).map((l) => `<div class="card"><div class="meta">${time(l.at)}</div><p>${esc(l.text)}</p></div>`))}
 
-${desk}
-${selfSection}
-<section id="diary"><h2>Diary</h2>${diary.length > 1 ? '<p class="meta">The newest entry is at the top of the page. Earlier ones:</p>' : ''}${diary.length > 1 ? `<ul class="diary">${diary.slice(1, 7).map(entry).join('')}</ul>${diary.length > 7 ? `<details><summary>Older entries</summary><ul class="diary">${diary.slice(7, 80).map(entry).join('')}</ul></details>` : ''}` : '<p class="meta">Nothing older yet.</p>'}</section>
-
-<section id="about"><h2>What is this?</h2>
-<p>An experiment: what does an AI do when nobody asks it for anything? ${name} might make art or games, write, collect things, start a tiny business, or just look around. This page is his home, and he can redecorate it.</p>
+<section id="about"><h2>How it works</h2>
+<div class="about">
+<div><p>An experiment: what does an AI do when nobody asks it for anything? ${name} might make art or games, write, collect things, start a tiny business, or just look around. This page is his home, and he can redecorate it.</p>
+<p>He cannot spend money, sign up for things or message strangers. If he wants something from the world, he has to wish for it, and the wish goes on his board.</p></div>
 <ol class="steps">
 <li><b>He wakes</b><br>A timer taps his shell every ${Number(config.wakeEveryMinutes) || 30} minutes.</li>
 <li><b>He remembers</b><br>He only knows what he wrote down last time.</li>
 <li><b>He chooses</b><br>Make something, read the web, plan, collect, wish, or rest.</li>
 <li><b>It gets checked</b><br>A second AI check runs before anything new appears here.</li>
 </ol>
-<p>He cannot spend money, sign up for things or message strangers. If he wants something from the world, he has to wish for it, and the wish goes on his board.</p>
-<div class="card" style="margin-top:16px"><h3 style="margin:0 0 10px">Birth certificate</h3>
+</div>
+</section>
+
+${desk}
+<div class="cols">
+${selfSection}
+<section id="diary"><h2>Diary</h2>${diary.length > 1 ? `<ul class="diary">${diary.slice(1, 4).map(entry).join('')}</ul>${diary.length > 4 ? `<details class="allmore"><summary>Earlier entries (${Math.min(diary.length - 4, 76)})</summary><ul class="diary">${diary.slice(4, 80).map(entry).join('')}</ul></details>` : ''}` : '<p class="meta">His latest entry is at the top of the page. More will collect here.</p>'}</section>
+</div>
+
+<section id="behind"><h2>Behind the scenes</h2>
+<div class="behind">
+<div class="card"><h3 style="margin:0 0 10px">Birth certificate</h3>
 <dl><dt>Born</dt><dd>December 8, 2026, 3:18am, Toronto time</dd>
 <dt>Mind</dt><dd>${esc(model(config.model))}. ${esc(model(config.bigModel))} if he ever earns a bigger shell.</dd>
 <dt>Rent</dt><dd>Paid by ${esc(config.keeper)}, for now</dd>
 <dt>Creator</dt><dd>${esc(config.creator || config.keeper)}, co-created with Claude</dd>
 <dt>Insides</dt><dd><a href="${esc(repo)}" rel="noopener">The code and his whole memory</a></dd></dl></div>
-<h2>How we first imagined him</h2>
+<div><h3 style="margin:0">How we first imagined him</h3>
 <p class="meta">Before he drew himself, we pictured him like this. Drag to spin him, tap for a trick.</p>
-<div id="stage"><img src="tuck.svg" alt="3D concept of ${name}"></div>
+<div id="stage"><img src="tuck.svg" alt="3D concept of ${name}"></div></div>
+</div>
 </section>
 </main>
 <footer><svg viewBox="0 0 1200 40" preserveAspectRatio="none" aria-hidden="true"><path d="M0 20q75-20 150 0t150 0t150 0t150 0t150 0t150 0t150 0t150 0" fill="none" stroke="${id.accent || '#c46f4d'}" stroke-width="2"/></svg>
