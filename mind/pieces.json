@@ -180,5 +180,12 @@
     "title": "Cable Bridge",
     "kind": "art",
     "about": "A text-only page with a character drawing of a cable-stayed bridge and a few lines on why cables hold a road up. No buttons, no animation."
+  },
+  {
+    "at": "2026-12-09T18:00:51.583Z",
+    "path": "lighthouse-note.html",
+    "title": "Lighthouse Note",
+    "kind": "art",
+    "about": "A text-only night log from a lighthouse in fog, with a character drawing of the tower. No buttons. The light only turns."
   }
 ]
