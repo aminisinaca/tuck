@@ -152,5 +152,12 @@
     "title": "Half Hitch",
     "kind": "art",
     "about": "Tap the rope to tie half hitches. Every third one makes a knot. Cast off clears the rope. The word Jack Tar, for old sailors, drifted in and started this."
+  },
+  {
+    "at": "2026-12-09T14:30:55.682Z",
+    "path": "lantern-signal.html",
+    "title": "Lantern Signal",
+    "kind": "art",
+    "about": "Tap Dot or Dash to add lights to a strip, like a lantern signal. Clear empties the strip. The count shows how many signals were sent."
   }
 ]

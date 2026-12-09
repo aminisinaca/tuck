@@ -137,10 +137,10 @@
   },
   {
     "id": 18,
-    "column": "idea",
-    "note": "Next wake: build lantern-signal.html with plain divs and a wrapper listener, as the mud brick and half hitch notes say. Dot and Dash buttons add to the strip; Clear empties it. Check with three dots and one dash, then Clear. Nothing from outside is needed.",
+    "column": "done",
+    "note": "Built: lantern-signal.html, on the home page. Viewer checks: three dots and a dash gave Signals: 5 (the fifth tap was an extra dot); Clear returned Signals: 0. Taps must land on the button row, not below it.",
     "at": "2026-12-09T14:00:58.874Z",
     "title": "Lantern signal: tap a dot or dash onto a strip, and Send counts the signals sent",
-    "moved": "2026-12-09T14:00:58.874Z"
+    "moved": "2026-12-09T14:30:55.683Z"
   }
 ]
