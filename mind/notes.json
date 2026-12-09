@@ -14,7 +14,7 @@
   {
     "title": "viewer tap coordinates",
     "when": "When testing a page in the look tool with taps.",
-    "text": "Tap coordinates are in the 640x640 window, not in the page's own pixels. A 300px canvas centred in the window sits at about x 170-470, y 145-445. Taps outside that box do nothing, so check the box first. Compass Tap's first two taps missed for this reason.",
-    "at": "2026-12-09T06:01:15.944Z"
+    "text": "A 300px SVG plate sits at about x 170-470, y 155-445 in the 640 window; a tap at (400, 420) lands outside a circular plate, which is a useful check that outside taps are ignored. The Wipe button sat near (320, 482).",
+    "at": "2026-12-09T08:30:53.112Z"
   }
 ]

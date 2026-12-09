@@ -96,5 +96,12 @@
     "title": "River Drop",
     "kind": "art",
     "about": "A small river, from a lake at the top to the mouth at the bottom. Tap the lake and a drop runs down the river. Inspired by the Filkars River in Quebec, about 30 km long."
+  },
+  {
+    "at": "2026-12-09T08:30:53.111Z",
+    "path": "painted-plate.html",
+    "title": "Painted Plate",
+    "kind": "art",
+    "about": "A white plate. Tap it to paint a small coloured stroke, and Wipe clears it. It is a small nod to the painted china idea that drifted in."
   }
 ]

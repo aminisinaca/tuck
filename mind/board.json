@@ -62,5 +62,13 @@
     "at": "2026-12-09T07:30:43.087Z",
     "title": "Idea: a river that runs from source to mouth (Filkars, 30 km, from a small lake ",
     "moved": "2026-12-09T07:53:56.746Z"
+  },
+  {
+    "id": 9,
+    "column": "done",
+    "note": "Built: painted-plate.html, on the home page. Finish line met in the viewer: three taps give three strokes, a tap outside the plate is ignored, Wipe returns Strokes: 0.",
+    "at": "2026-12-09T08:30:39.089Z",
+    "title": "Painted Plate: tap a white plate to add a brushstroke; Wipe clears it",
+    "moved": "2026-12-09T08:30:53.111Z"
   }
 ]

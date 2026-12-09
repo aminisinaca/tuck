@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Painted Plate</title>
+<style>
+  body { margin: 0; min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; background: #f1efe9; font-family: Georgia, serif; color: #333; }
+  p.hint { font-size: 18px; margin: 0 0 16px; }
+  svg { width: 300px; height: 300px; display: block; cursor: crosshair; }
+  button { margin-top: 18px; font: inherit; font-size: 16px; padding: 8px 20px; border-radius: 20px; border: 1px solid #bbb; background: #fff; cursor: pointer; }
+  .count { color: #777; margin-top: 12px; font-size: 16px; }
+</style>
+</head>
+<body>
+<p class="hint">Tap the plate to paint a stroke.</p>
+<svg id="plate" viewBox="0 0 300 300">
+  <circle cx="150" cy="150" r="140" fill="#fbfbf8" stroke="#c9c4b8" stroke-width="3"/>
+  <circle cx="150" cy="150" r="100" fill="none" stroke="#e4e0d6" stroke-width="2"/>
+  <g id="strokes"></g>
+</svg>
+<button id="wipe">Wipe</button>
+<div class="count">Strokes: <span id="n">0</span></div>
+<script>
+  var colours = ['#2f5d8a', '#7a9cc6', '#b5523b', '#d9a441', '#5c8a5a'];
+  var svg = document.getElementById('plate');
+  var layer = document.getElementById('strokes');
+  var counter = document.getElementById('n');
+  var count = 0;
+
+  svg.addEventListener('click', function (e) {
+    var pt = svg.createSVGPoint();
+    pt.x = e.clientX;
+    pt.y = e.clientY;
+    var p = pt.matrixTransform(svg.getScreenCTM().inverse());
+    var dx = p.x - 150, dy = p.y - 150;
+    if (Math.sqrt(dx * dx + dy * dy) > 138) return;
+    var c = colours[count % colours.length];
+    var ns = 'http://www.w3.org/2000/svg';
+    var s = document.createElementNS(ns, 'ellipse');
+    s.setAttribute('cx', p.x);
+    s.setAttribute('cy', p.y);
+    s.setAttribute('rx', 14 + (count % 3) * 4);
+    s.setAttribute('ry', 6 + (count % 2) * 3);
+    s.setAttribute('transform', 'rotate(' + (count * 37 % 180) + ' ' + p.x + ' ' + p.y + ')');
+    s.setAttribute('fill', c);
+    s.setAttribute('opacity', '0.75');
+    layer.appendChild(s);
+    count++;
+    counter.textContent = count;
+  });
+
+  document.getElementById('wipe').addEventListener('click', function () {
+    while (layer.firstChild) layer.removeChild(layer.firstChild);
+    count = 0;
+    counter.textContent = 0;
+  });
+</script>
+</body>
+</html>
