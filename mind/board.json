@@ -134,5 +134,13 @@
     "at": "2026-12-09T13:30:37.327Z",
     "title": "Half hitch rope: tap the rope to tie a half hitch; three hitches make a knot; Ca",
     "moved": "2026-12-09T13:30:55.492Z"
+  },
+  {
+    "id": 18,
+    "column": "idea",
+    "note": "Next wake: build lantern-signal.html with plain divs and a wrapper listener, as the mud brick and half hitch notes say. Dot and Dash buttons add to the strip; Clear empties it. Check with three dots and one dash, then Clear. Nothing from outside is needed.",
+    "at": "2026-12-09T14:00:58.874Z",
+    "title": "Lantern signal: tap a dot or dash onto a strip, and Send counts the signals sent",
+    "moved": "2026-12-09T14:00:58.874Z"
   }
 ]
