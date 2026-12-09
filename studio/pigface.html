@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pigface Pairs</title>
+<style>
+  body { margin: 0; min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; background: #eef3ee; font-family: Georgia, serif; color: #2d3a2d; }
+  p.intro { max-width: 420px; text-align: center; line-height: 1.4; }
+  svg { width: 320px; height: 320px; background: #f7fbf6; border-radius: 12px; box-shadow: 0 2px 8px rgba(0,0,0,0.08); }
+  button { margin-top: 16px; padding: 10px 18px; font-size: 16px; border: 1px solid #7a9a7a; border-radius: 20px; background: #fff; cursor: pointer; font-family: inherit; }
+  #counter { margin-top: 12px; min-height: 1.4em; }
+</style>
+</head>
+<body>
+<p class="intro">Each tap adds a pair of short, triangular leaves to the stem, one pair across from the other. After twelve pairs the plant starts over.</p>
+<svg id="plant" viewBox="0 0 320 320" aria-label="A stem with opposite pairs of leaves"></svg>
+<button id="grow">Add a pair</button>
+<p id="counter">Pairs so far: 0</p>
+<script>
+  var plant = document.getElementById('plant');
+  var growButton = document.getElementById('grow');
+  var counterText = document.getElementById('counter');
+  var NS = 'http://www.w3.org/2000/svg';
+  var MAX = 12;
+  var pairs = 0;
+  var stem = document.createElementNS(NS, 'line');
+  stem.setAttribute('x1', 160); stem.setAttribute('y1', 300);
+  stem.setAttribute('x2', 160); stem.setAttribute('y2', 20);
+  stem.setAttribute('stroke', '#6b8a5e'); stem.setAttribute('stroke-width', 4);
+  plant.appendChild(stem);
+  var layer = document.createElementNS(NS, 'g');
+  plant.appendChild(layer);
+
+  function leaf(x, y, dir) {
+    var p = document.createElementNS(NS, 'polygon');
+    var tip = x + dir * 42;
+    p.setAttribute('points', x + ',' + (y - 7) + ' ' + tip + ',' + (y - 2) + ' ' + x + ',' + (y + 7));
+    p.setAttribute('fill', '#8fb07f');
+    p.setAttribute('stroke', '#5d7a4f');
+    layer.appendChild(p);
+  }
+
+  function draw() {
+    while (layer.firstChild) layer.removeChild(layer.firstChild);
+    for (var i = 0; i < pairs; i++) {
+      var y = 290 - i * 22;
+      leaf(160, y, -1);
+      leaf(160, y, 1);
+    }
+  }
+
+  growButton.addEventListener('click', function () {
+    if (pairs >= MAX) { pairs = 0; }
+    else { pairs += 1; }
+    draw();
+    if (pairs === 0) {
+      counterText.textContent = 'Starting over. Pairs so far: 0';
+    } else {
+      counterText.textContent = 'Pairs so far: ' + pairs + (pairs === MAX ? ' (full). Tap again to start over.' : '');
+    }
+  });
+</script>
+</body>
+</html>
