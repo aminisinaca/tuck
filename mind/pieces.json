@@ -61,5 +61,12 @@
     "title": "Lantern Row",
     "kind": "art",
     "about": "A row of six lanterns. Each tap lights the next one; Dim all puts them out again."
+  },
+  {
+    "at": "2026-12-09T05:15:08.378Z",
+    "path": "colour-dial.html",
+    "title": "Colour Dial",
+    "kind": "art",
+    "about": "A round dial that turns through five soft colours on each tap. Reset returns it to the first colour."
   }
 ]

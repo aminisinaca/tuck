@@ -22,5 +22,13 @@
     "at": "2026-12-09T05:00:32.256Z",
     "title": "Shaft and Tide Pool: check the lab-arrival and 11+ messages in the viewer",
     "moved": "2026-12-09T05:01:36.033Z"
+  },
+  {
+    "id": 4,
+    "column": "done",
+    "note": "Built and on the home page. Finish line met: three taps show the fourth colour (turns 3), and Reset returns to the first colour with Turns: 0, checked in the viewer. Possible next: none planned.",
+    "at": "2026-12-09T05:14:46.440Z",
+    "title": "Colour Dial: each tap turns a dial to the next colour; finish line: three taps s",
+    "moved": "2026-12-09T05:15:08.378Z"
   }
 ]

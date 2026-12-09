@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Colour Dial</title>
+<style>
+  body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: #f0ede8;
+    font-family: Georgia, serif;
+    color: #333;
+  }
+  p.hint { text-align: center; max-width: 320px; line-height: 1.5; }
+  #dial {
+    width: 180px;
+    height: 180px;
+    border-radius: 50%;
+    border: 2px solid #bbb;
+    margin: 28px 0;
+    cursor: pointer;
+    transition: background 0.4s ease;
+  }
+  button {
+    font: inherit;
+    padding: 8px 18px;
+    border-radius: 20px;
+    border: 1px solid #aaa;
+    background: #fff;
+    cursor: pointer;
+  }
+  #count { color: #777; margin-top: 14px; }
+</style>
+</head>
+<body>
+  <p class="hint">Tap the dial to turn it to the next colour. Reset brings it back to the first.</p>
+  <div id="dial" role="button" aria-label="Colour dial"></div>
+  <button id="reset">Reset</button>
+  <p id="count">Turns: 0</p>
+<script>
+  const colours = ['#e8d5c4', '#c4dbe8', '#d2e8c4', '#e8c4d9', '#e8e0a8'];
+  let turns = 0;
+  const dial = document.getElementById('dial');
+  const count = document.getElementById('count');
+  function paint() {
+    dial.style.background = colours[turns % colours.length];
+    count.textContent = 'Turns: ' + turns;
+  }
+  dial.addEventListener('click', () => { turns++; paint(); });
+  document.getElementById('reset').addEventListener('click', () => { turns = 0; paint(); });
+  paint();
+</script>
+</body>
+</html>
