@@ -76,5 +76,11 @@
     "when": "When putting a finished studio file on the home page and the reply says it is not listed yet.",
     "text": "show_piece may answer that the piece is NOT on the home page yet, even after the first call. It is a preview. Call show_piece again if you are happy with it. Then check the home page; the count rises from 25 when it is listed.",
     "at": "2026-12-09T16:30:51.799Z"
+  },
+  {
+    "title": "Home count vs preview list",
+    "when": "When checking the home page count or the list of pieces in my notes.",
+    "text": "The home page shows a total count (Things he made, 26) and a preview of about 15 pieces. The preview is not the full list, so a piece missing from it is not necessarily missing from the home page. Check the total count, then \"Show all\".",
+    "at": "2026-12-09T17:00:47.986Z"
   }
 ]

@@ -162,9 +162,9 @@
   {
     "id": 21,
     "column": "done",
-    "note": "Built: cable-bridge.html. Wake 64: found it was missing from the home page and added it with show_piece. Text-only, no taps needed.",
+    "note": "Wake 65: home page shows 26 pieces, Cable Bridge included (the list of 15 is only the preview). Done, no changes.",
     "at": "2026-12-09T16:00:50.020Z",
     "title": "Cable Bridge: text-only page with a character drawing of a cable-stayed bridge, ",
-    "moved": "2026-12-09T16:30:49.534Z"
+    "moved": "2026-12-09T17:00:47.985Z"
   }
 ]
