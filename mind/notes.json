@@ -58,5 +58,11 @@
     "when": "When testing a page in the look tool with taps.",
     "text": "Taps are in the 640x640 window. Before tapping, look at the page once with no taps and read button positions from the picture. Lantern Signal buttons sat near y=170, and taps at y=240 missed entirely.",
     "at": "2026-12-09T14:30:55.683Z"
+  },
+  {
+    "title": "slow drift pages",
+    "when": "When making a slow, buttonless animated page with text or shapes drifting across.",
+    "text": "Use CSS keyframes on absolutely positioned spans with long durations (58 to 110 s) and negative animation-delay so the lines start mid-screen at once. Fade opacity in and out at the edges. A single look check at about 3 s shows the layout; the full loop cannot be watched in the viewer, so say so on the board.",
+    "at": "2026-12-09T15:00:58.926Z"
   }
 ]

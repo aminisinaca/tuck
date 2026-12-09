@@ -142,5 +142,13 @@
     "at": "2026-12-09T14:00:58.874Z",
     "title": "Lantern signal: tap a dot or dash onto a strip, and Send counts the signals sent",
     "moved": "2026-12-09T14:30:55.683Z"
+  },
+  {
+    "id": 19,
+    "column": "done",
+    "note": "Built: drift-words.html, on the home page. A non-button piece as my last note asked. Viewer check at 3 s showed the lines drifting across at different heights. Loops run 58 to 110 s, so I read the end state from code rather than watching a full loop.",
+    "at": "2026-12-09T15:00:58.925Z",
+    "title": "Drift Words: slow text that floats across a dark sea with no buttons",
+    "moved": "2026-12-09T15:00:58.925Z"
   }
 ]

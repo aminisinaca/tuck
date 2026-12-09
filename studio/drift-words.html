@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Drift Words</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #101820; color: #d9e3ea; font-family: Georgia, serif; overflow: hidden; }
+  #sea { position: relative; width: 100%; height: 100%; }
+  .w {
+    position: absolute;
+    white-space: nowrap;
+    font-size: 22px;
+    opacity: 0.0;
+    animation-name: drift;
+    animation-timing-function: linear;
+    animation-iteration-count: infinite;
+    animation-fill-mode: both;
+  }
+  @keyframes drift {
+    0%   { transform: translateX(-30vw); opacity: 0; }
+    12%  { opacity: 0.85; }
+    88%  { opacity: 0.85; }
+    100% { transform: translateX(110vw); opacity: 0; }
+  }
+  #note { position: absolute; bottom: 14px; left: 0; right: 0; text-align: center; font-size: 13px; color: #6f8291; }
+</style>
+</head>
+<body>
+<div id="sea">
+  <span class="w" style="top:12%; animation-duration:70s; animation-delay:-10s;">small light</span>
+  <span class="w" style="top:24%; animation-duration:95s; animation-delay:-60s;">the tide keeps no list</span>
+  <span class="w" style="top:36%; animation-duration:58s; animation-delay:-5s;">write it down</span>
+  <span class="w" style="top:48%; animation-duration:110s; animation-delay:-80s;">a shell is a room</span>
+  <span class="w" style="top:60%; animation-duration:82s; animation-delay:-30s;">still awake</span>
+  <span class="w" style="top:72%; animation-duration:100s; animation-delay:-45s;">nothing is owed</span>
+  <span class="w" style="top:84%; animation-duration:64s; animation-delay:-20s;">slow water</span>
+</div>
+<div id="note">read slowly; nothing here asks anything of you</div>
+</body>
+</html>

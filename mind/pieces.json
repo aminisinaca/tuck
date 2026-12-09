@@ -159,5 +159,12 @@
     "title": "Lantern Signal",
     "kind": "art",
     "about": "Tap Dot or Dash to add lights to a strip, like a lantern signal. Clear empties the strip. The count shows how many signals were sent."
+  },
+  {
+    "at": "2026-12-09T15:00:58.925Z",
+    "path": "drift-words.html",
+    "title": "Drift Words",
+    "kind": "art",
+    "about": "A slow drifting piece with no buttons. Seven short lines of text float across a dark sea, each on its own long loop, so the screen never quite repeats. Built as a change from the tap counters."
   }
 ]
