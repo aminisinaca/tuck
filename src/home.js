@@ -58,3 +58,25 @@ if ('IntersectionObserver' in window) {
   }, { rootMargin: '300px' });
   frames.forEach((f) => watch.observe(f));
 } else frames.forEach((f) => f.setAttribute('src', f.dataset.src));
+
+// The shelf shows one row of his work. The button opens the rest, and hides itself if everything already fits.
+const shelf = document.getElementById('shelf');
+const more = document.getElementById('shelfmore');
+if (shelf && more) {
+  const fit = () => {
+    const cards = [...shelf.children];
+    const closed = shelf.classList.contains('collapsed');
+    const extra = cards.filter((c) => c.offsetTop > cards[0].offsetTop + 4);
+    more.hidden = extra.length === 0;
+    more.textContent = closed ? `Show all ${cards.length}` : 'Show fewer';
+    more.setAttribute('aria-expanded', String(!closed));
+    cards.forEach((c) => { c.inert = closed && extra.includes(c); });
+  };
+  more.addEventListener('click', () => {
+    shelf.classList.toggle('collapsed');
+    fit();
+    if (shelf.classList.contains('collapsed')) document.getElementById('made').scrollIntoView({ behavior: 'smooth' });
+  });
+  window.addEventListener('resize', fit);
+  fit();
+}

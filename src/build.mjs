@@ -129,14 +129,15 @@ ${earlier.length ? `<details><summary>Who he used to say he was (${earlier.lengt
 
 // His board and notebook, exactly as he keeps them.
 const COLUMNS = [['wish', 'Wishes'], ['idea', 'Ideas'], ['doing', 'Doing'], ['done', 'Done']];
+const SLIPS = 4;
+const slip = (c) => `<div class="slip" title="${esc(c.title + (c.note ? ': ' + c.note : ''))}"><b>${esc(c.title)}</b>${c.note ? `<p>${esc(c.note)}</p>` : ''}</div>`;
 const desk = board.length || notes.length ? `<section id="desk"><h2>His desk</h2>
 <p class="meta">What he keeps so he does not forget: a board of plans and wishes, and a notebook of things he has worked out.</p>
-${board.length ? `<div class="board">${COLUMNS.map(([key, label]) => { const cards = board.filter((c) => c.column === key); return `<div class="col ${key}"><h3>${label} <small>${cards.length}</small></h3>${cards.slice(0, 8).map((c) => `<div class="slip"><b>${esc(c.title)}</b>${c.note ? `<p>${esc(c.note)}</p>` : ''}</div>`).join('') || '<div class="none">nothing here</div>'}${cards.length > 8 ? `<div class="none">and ${cards.length - 8} more</div>` : ''}</div>`; }).join('')}</div>` : ''}
+${board.length ? `<div class="board">${COLUMNS.map(([key, label]) => { const cards = board.filter((c) => c.column === key); return `<div class="col ${key}"><h3>${label} <small>${cards.length}</small></h3>${cards.slice(0, SLIPS).map(slip).join('') || '<div class="none">nothing here</div>'}${cards.length > SLIPS ? `<details class="rest"><summary>${cards.length - SLIPS} more</summary><div class="restlist">${cards.slice(SLIPS, 40).map(slip).join('')}</div></details>` : ''}</div>`; }).join('')}</div>` : ''}
 ${notes.length ? `<h3 class="nb">Notebook</h3><div class="notes">${notes.map((n) => `<details class="note"><summary>${esc(n.title)}${n.when ? ` <small>${esc(n.when)}</small>` : ''}</summary><div class="selfcard">${prose(n.text)}</div></details>`).join('')}</div>` : ''}
 </section>` : '';
 const room = fs.existsSync(p('studio/room.html')) ? `<section id="room"><h2>His room</h2><iframe class="room" src="studio/room.html" sandbox="allow-scripts" loading="lazy" title="${name}'s room"></iframe></section>` : '';
 
-const SHOWN = 12;
 const list = (title, items) => (items.length ? `<section><h2>${title}</h2><div class="grid">${items.join('')}</div></section>` : '');
 
 const html = `<!doctype html>
@@ -178,6 +179,8 @@ nav a{white-space:nowrap}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:18px}
 .grid.pieces{grid-template-columns:repeat(auto-fill,minmax(250px,1fr))}
 .pieces .piece p{display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+.grid.collapsed{grid-template-rows:auto;grid-auto-rows:0;row-gap:0;overflow:hidden}
+.showall{margin-top:16px;padding:7px 18px;border:1px solid var(--line);border-radius:99px;background:var(--soft);color:var(--accent);font:inherit;cursor:pointer}.showall[hidden]{display:none}
 .allmore{margin-top:18px}.allmore>summary{display:inline-block;margin:0 0 18px;padding:7px 18px;border:1px solid var(--line);border-radius:99px;background:var(--soft)}
 @media(max-width:560px){.grid.pieces{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.pieces .piece .body{padding:8px 10px 12px}.pieces h3{font-size:.95rem}.pieces .piece p{font-size:.8rem;-webkit-line-clamp:3}}
 .card{background:var(--soft);border:1px solid var(--line);border-radius:18px;padding:16px}
@@ -237,11 +240,14 @@ html:has(#history:popover-open){overflow:hidden}
 @media(max-width:620px){#history{width:100%;max-width:100%;max-height:85vh;margin:auto 0 0;border-width:2px 0 0;border-radius:22px 22px 0 0;padding:0 18px calc(20px + env(safe-area-inset-bottom))}}
 @keyframes fill{from{width:0}}
 .room{display:block;width:100%;height:clamp(380px,48vw,560px);border:2px solid var(--line);border-radius:22px;background:var(--soft)}
-.board{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:10px}
+.board{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:10px;align-items:start}
 .col{background:var(--soft);border:1px solid var(--line);border-radius:16px;padding:8px}
 .col h3{margin:0 4px 8px;font-size:.85rem}.col h3 small{color:var(--dim);font-weight:500}
 .slip{background:var(--bg);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:10px;padding:8px 10px;margin-bottom:8px;font-size:.84rem;line-height:1.4;overflow-wrap:anywhere}
-.slip p{margin:3px 0 0;font-size:.78rem;color:var(--dim)}.col.done .slip{opacity:.65;border-left-color:#3f9e63}
+.slip b,.slip p{display:-webkit-box;-webkit-box-orient:vertical;overflow:hidden}.slip b{-webkit-line-clamp:2}
+.slip p{margin:3px 0 0;font-size:.78rem;color:var(--dim);-webkit-line-clamp:3}
+.rest>summary{display:block;margin:2px 4px 6px;font-size:.8rem}
+.restlist{max-height:440px;overflow-y:auto;overscroll-behavior:contain}.col.done .slip{opacity:.65;border-left-color:#3f9e63}
 .none{font-size:.75rem;color:var(--dim);padding:2px 4px 6px}
 h3.nb{margin:22px 0 10px}.notes{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:12px;align-items:start}
 .note{background:var(--soft);border:1px solid var(--line);border-radius:16px;padding:12px 16px}.note summary{margin:0}.note summary small{color:var(--dim)}
@@ -294,7 +300,7 @@ ${diary[0] ? `<div class="bubble"><div class="meta">Latest from ${name} · ${tim
 </header>
 
 ${room}
-<section id="made"><h2>Things he made <small class="meta">${pieces.length}</small></h2>${pieces.length ? `<div class="grid pieces">${pieces.slice(0, SHOWN).map(card).join('')}</div>${pieces.length > SHOWN ? `<details class="allmore"><summary>Show ${pieces.length - SHOWN} more</summary><div class="grid pieces">${pieces.slice(SHOWN).map((x, i) => card(x, i + SHOWN)).join('')}</div></details>` : ''}` : '<p class="meta">Nothing yet. He is still looking around.</p>'}</section>
+<section id="made"><h2>Things he made <small class="meta">${pieces.length}</small></h2>${pieces.length ? `<div class="grid pieces collapsed" id="shelf">${pieces.map(card).join('')}</div>\n<button type="button" class="showall" id="shelfmore" hidden>Show all ${pieces.length}</button>\n<noscript><style>.collapsed{grid-auto-rows:auto!important;row-gap:18px!important;overflow:visible!important}</style></noscript>` : '<p class="meta">Nothing yet. He is still looking around.</p>'}</section>
 
 ${list('His shelf', shelf.slice(0, 60).map((s) => `<div class="card">${/^https?:\/\//.test(s.url || '') ? `<a href="${esc(s.url)}" rel="noopener nofollow">${esc(s.thing)}</a>` : `<b>${esc(s.thing)}</b>`}<p class="meta">${esc(s.why)}</p></div>`))}
 ${list(`Letters to ${esc(config.keeper)}`, letters.slice(0, 10).map((l) => `<div class="card"><div class="meta">${time(l.at)}</div><p>${esc(l.text)}</p></div>`))}

@@ -1,5 +1,14 @@
 [
   {
+    "v": "1.4.1",
+    "date": "Dec 9, 2026",
+    "title": "A tidier desk and shelf",
+    "items": [
+      "f|His desk no longer grows endlessly: columns keep their own height, cards are shorter, and older cards fold into a More button.",
+      "i|His shelf shows one row of his work, with a Show all button for the rest."
+    ]
+  },
+  {
     "v": "1.4",
     "date": "Dec 9, 2026",
     "title": "A wider home",
