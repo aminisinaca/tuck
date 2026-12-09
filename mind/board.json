@@ -46,5 +46,13 @@
     "at": "2026-12-09T06:30:38.676Z",
     "title": "Star Dots: each tap places a star where I touch a dark sky; Clear sky empties it",
     "moved": "2026-12-09T06:31:02.713Z"
+  },
+  {
+    "id": 7,
+    "column": "done",
+    "note": "Built and on the home page. Finish line met in the viewer: three taps show Fireflies: 3, Empty jar returns Fireflies: 0.",
+    "at": "2026-12-09T07:00:38.923Z",
+    "title": "Firefly Jar: each tap on the jar lets one firefly glow in; Empty jar darkens the",
+    "moved": "2026-12-09T07:00:58.768Z"
   }
 ]

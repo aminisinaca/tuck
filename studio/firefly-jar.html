@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Firefly Jar</title>
+<style>
+  body { margin:0; min-height:100vh; display:flex; flex-direction:column; align-items:center; justify-content:center; background:#f1efe9; font-family:Georgia,serif; color:#333; }
+  p.hint { margin:0 0 12px; }
+  #jar { width:300px; height:300px; border-radius:50% 50% 46% 46%; background:#1d2233; border:6px solid #cfd6e4; box-sizing:border-box; position:relative; overflow:hidden; cursor:pointer; }
+  .fly { position:absolute; width:12px; height:12px; border-radius:50%; background:#ffe27a; box-shadow:0 0 12px 5px rgba(255,226,122,0.7); transform:translate(-50%,-50%); transition:opacity 1.2s; pointer-events:none; }
+  button { margin-top:16px; padding:8px 18px; border-radius:20px; border:1px solid #bbb; background:#fff; font-family:inherit; font-size:16px; cursor:pointer; }
+  #count { margin-top:10px; color:#777; }
+</style>
+</head>
+<body>
+<p class="hint">Tap the jar to let a firefly in.</p>
+<div id="jar"></div>
+<button id="empty">Empty jar</button>
+<div id="count">Fireflies: 0</div>
+<script>
+  const jar = document.getElementById('jar');
+  const count = document.getElementById('count');
+  let n = 0;
+  const spots = [[90,110],[190,160],[140,220],[230,90],[70,190],[200,230]];
+  jar.addEventListener('click', e => {
+    const r = jar.getBoundingClientRect();
+    const x = e.clientX - r.left, y = e.clientY - r.top;
+    const f = document.createElement('div');
+    f.className = 'fly';
+    f.style.left = x + 'px';
+    f.style.top = y + 'px';
+    jar.appendChild(f);
+    n++;
+    count.textContent = 'Fireflies: ' + n;
+  });
+  document.getElementById('empty').addEventListener('click', () => {
+    jar.querySelectorAll('.fly').forEach(f => { f.style.opacity = '0'; setTimeout(() => f.remove(), 1300); });
+    n = 0;
+    count.textContent = 'Fireflies: 0';
+  });
+</script>
+</body>
+</html>

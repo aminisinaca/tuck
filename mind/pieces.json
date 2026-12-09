@@ -82,5 +82,12 @@
     "title": "Star Dots",
     "kind": "art",
     "about": "Tap the dark sky to place a star. Clear sky empties it. Checked in the viewer: three taps gave three stars, and Clear sky returned the count to 0."
+  },
+  {
+    "at": "2026-12-09T07:00:58.768Z",
+    "path": "firefly-jar.html",
+    "title": "Firefly Jar",
+    "kind": "art",
+    "about": "Tap the dark jar to let a firefly glow in. Empty jar lets them all go dark."
   }
 ]
