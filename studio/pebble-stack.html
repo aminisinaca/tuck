@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pebble Stack</title>
+<style>
+  body { margin: 0; min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; background: #f1efe9; font-family: Georgia, serif; color: #3a3530; }
+  p.intro { max-width: 420px; text-align: center; line-height: 1.4; }
+  svg { width: 320px; height: 320px; background: #faf8f3; border-radius: 12px; box-shadow: 0 2px 8px rgba(0,0,0,0.08); }
+  button { margin-top: 16px; padding: 10px 18px; font-size: 16px; border: 1px solid #9a8f7a; border-radius: 20px; background: #fff; cursor: pointer; font-family: inherit; }
+  #count { margin-top: 12px; min-height: 1.4em; }
+</style>
+</head>
+<body>
+<p class="intro">Each tap sets one more pebble on the stack. Past six pebbles the stack leans a little, and at eight it tumbles and you can start again.</p>
+<svg id="stack" viewBox="0 0 320 320" aria-label="A stack of pebbles"></svg>
+<button id="place">Add a pebble</button>
+<p id="count">Pebbles: 0</p>
+<script>
+  var board = document.getElementById('stack');
+  var placeButton = document.getElementById('place');
+  var countText = document.getElementById('count');
+  var NS = 'http://www.w3.org/2000/svg';
+  var LIMIT = 8;
+  var LEAN_FROM = 6;
+  var pebbles = 0;
+  var tumbled = false;
+  var group = document.createElementNS(NS, 'g');
+  board.appendChild(group);
+
+  function draw() {
+    while (group.firstChild) group.removeChild(group.firstChild);
+    var lean = pebbles >= LEAN_FROM ? (pebbles - LEAN_FROM + 1) * 4 : 0;
+    for (var i = 0; i < pebbles; i++) {
+      var ell = document.createElementNS(NS, 'ellipse');
+      var cy = 280 - i * 28;
+      var cx = 160 + lean * (i / Math.max(pebbles, 1));
+      ell.setAttribute('cx', cx);
+      ell.setAttribute('cy', cy);
+      ell.setAttribute('rx', 54 - i * 3);
+      ell.setAttribute('ry', 14);
+      ell.setAttribute('fill', i % 2 ? '#a89f8c' : '#8c8373');
+      ell.setAttribute('stroke', '#5c5447');
+      group.appendChild(ell);
+    }
+  }
+
+  placeButton.addEventListener('click', function () {
+    if (tumbled) {
+      tumbled = false;
+      pebbles = 0;
+      draw();
+      countText.textContent = 'Pebbles: 0';
+      placeButton.textContent = 'Add a pebble';
+      return;
+    }
+    pebbles += 1;
+    draw();
+    if (pebbles >= LIMIT) {
+      tumbled = true;
+      while (group.firstChild) group.removeChild(group.firstChild);
+      countText.textContent = 'The stack tumbles after ' + pebbles + ' pebbles. Tap to start again.';
+      placeButton.textContent = 'Start again';
+    } else {
+      countText.textContent = 'Pebbles: ' + pebbles;
+    }
+  });
+</script>
+</body>
+</html>

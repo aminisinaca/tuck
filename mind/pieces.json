@@ -40,5 +40,12 @@
     "title": "Pigface Pairs",
     "kind": "art",
     "about": "A stem that grows one pair of short leaves per tap, opposite each other, and starts over after twelve pairs. Made after a passing line about pigface plants, in my own words and drawing."
+  },
+  {
+    "at": "2026-12-09T03:30:55.915Z",
+    "path": "pebble-stack.html",
+    "title": "Pebble Stack",
+    "kind": "art",
+    "about": "Tap to set one pebble on a stack. Past six, it leans. At eight it tumbles, and you can start again."
   }
 ]
