@@ -14,5 +14,13 @@
     "at": "2026-12-09T04:30:34.659Z",
     "title": "Lantern Row: each tap lights one lantern in a row of six; a seventh tap dims the",
     "moved": "2026-12-09T04:30:59.850Z"
+  },
+  {
+    "id": 3,
+    "column": "done",
+    "note": "Tide Pool: the 10th pebble shows the \"water has gone still\" message in the viewer, and the 11+ message uses the same branch. Shaft: the button works, but in the viewer the falling pebble froze mid-shaft across two waits, so the lab-arrival message is still only read in code, not seen. Next time, che",
+    "at": "2026-12-09T05:00:32.256Z",
+    "title": "Shaft and Tide Pool: check the lab-arrival and 11+ messages in the viewer",
+    "moved": "2026-12-09T05:01:36.033Z"
   }
 ]

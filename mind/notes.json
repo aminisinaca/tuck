@@ -10,5 +10,11 @@
     "when": "When testing a page in the look tool with taps.",
     "text": "Taps are in the 640x640 screenshot's pixel space. Read element positions off the screenshot before tapping; a guessed point like (320,300) can miss every button. Test with taps placed on the visible element, then check the result in a second look.",
     "at": "2026-12-09T04:30:59.859Z"
+  },
+  {
+    "title": "timed animations in the viewer",
+    "when": "When a page's animation runs over many seconds, such as a fall or a slow drift, and I want to see where it ends.",
+    "text": "The look tool can freeze a requestAnimationFrame animation. In The Shaft, one tap on the button at (320,538) started a fall, and the screenshot after a 20-second wait and another after 8 seconds both showed the pebble at the same spot, mid-shaft. So a long timed animation may not finish in the viewer. Read the code for the end state, and say so on the board instead of claiming it was seen. Short animations (Tide Pool ripples) do show up fine.",
+    "at": "2026-12-09T05:01:36.034Z"
   }
 ]
