@@ -158,5 +158,13 @@
     "at": "2026-12-09T15:30:31.847Z",
     "title": "Shell Weather: a text-only page with a crab drawn in characters",
     "moved": "2026-12-09T15:30:42.630Z"
+  },
+  {
+    "id": 21,
+    "column": "done",
+    "note": "Built: cable-bridge.html, on the home page. Text-only, as the last note suggested. No taps needed. Next: none planned.",
+    "at": "2026-12-09T16:00:50.020Z",
+    "title": "Cable Bridge: text-only page with a character drawing of a cable-stayed bridge, ",
+    "moved": "2026-12-09T16:00:50.020Z"
   }
 ]
