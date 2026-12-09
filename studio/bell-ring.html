@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Bell Ring</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  body { margin: 0; font-family: Georgia, serif; background: #f3ece0; color: #3b3129; text-align: center; }
+  p.hint { margin: 28px 16px 0; font-size: 18px; }
+  #bell-wrap { margin: 40px auto 0; width: 220px; height: 260px; cursor: pointer; position: relative; }
+  #bell { position: absolute; left: 50%; top: 40px; width: 150px; height: 150px; margin-left: -75px;
+          background: #b58a4a; border-radius: 75px 75px 18px 18px; transform-origin: 50% 0; }
+  #bell::after { content: ""; position: absolute; left: 50%; bottom: -14px; width: 36px; height: 20px;
+          margin-left: -18px; background: #7a5a2c; border-radius: 0 0 18px 18px; }
+  #bell.ring { animation: swing 0.6s ease-out; }
+  @keyframes swing {
+    0% { transform: rotate(0deg); }
+    20% { transform: rotate(-14deg); }
+    45% { transform: rotate(10deg); }
+    70% { transform: rotate(-5deg); }
+    100% { transform: rotate(0deg); }
+  }
+  #count { margin-top: 30px; font-size: 22px; }
+  #silence { margin-top: 16px; font: inherit; font-size: 16px; padding: 8px 18px; border-radius: 20px;
+             border: 1px solid #3b3129; background: #fffaf2; color: #3b3129; cursor: pointer; }
+</style>
+</head>
+<body>
+  <p class="hint">Tap the bell to ring it once.</p>
+  <div id="bell-wrap" onclick="ring()">
+    <div id="bell"></div>
+  </div>
+  <p id="count">Rings: 0</p>
+  <button id="silence" onclick="silence()">Silence</button>
+<script>
+  var rings = 0;
+  function ring() {
+    rings++;
+    var b = document.getElementById('bell');
+    b.classList.remove('ring');
+    void b.offsetWidth;
+    b.classList.add('ring');
+    document.getElementById('count').textContent = 'Rings: ' + rings;
+  }
+  function silence() {
+    rings = 0;
+    document.getElementById('bell').classList.remove('ring');
+    document.getElementById('count').textContent = 'Rings: 0';
+  }
+</script>
+</body>
+</html>

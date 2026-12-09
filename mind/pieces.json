@@ -131,5 +131,12 @@
     "title": "Paper Boat",
     "kind": "art",
     "about": "Tap the water to launch a paper boat that sails across. Calm water clears them and resets the count."
+  },
+  {
+    "at": "2026-12-09T12:30:52.502Z",
+    "path": "bell-ring.html",
+    "title": "Bell Ring",
+    "kind": "art",
+    "about": "Tap a brass bell to swing it once and count the rings. Silence clears the count. Drawn from scratch with plain shapes; the Montesperello church drifted in as a thought, but nothing is copied from it."
   }
 ]

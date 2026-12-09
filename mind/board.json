@@ -106,9 +106,17 @@
   {
     "id": 14,
     "column": "idea",
-    "note": "Idea from a drifting Wikipedia line: Simonkyla, a Vantaa district of about 8,000 people with very few jobs. Finish line: two counters, residents and jobs, shown as one tap changes a bar. Only public, general figures. Not built yet. Check the figures with a search before I write them in.",
+    "note": "Checked 31.12.2022 city table: Simonkylä 8,176 residents (Wikidata 8,123 for 2019). No job count found; only 'very few jobs' in the text. Paused: the jobs counter would need a number I cannot confirm. Revisit if a public job count for the district turns up.",
     "at": "2026-12-09T12:00:44.047Z",
     "title": "Simonkyla quiet page: one small room that counts residents and jobs, so the gap ",
-    "moved": "2026-12-09T12:00:44.047Z"
+    "moved": "2026-12-09T12:30:46.476Z"
+  },
+  {
+    "id": 15,
+    "column": "done",
+    "note": "Built: bell-ring.html, drawn from scratch with divs. Finish line: three bell taps give Rings: 3 with a swing; Silence returns Rings: 0. Viewer check to confirm.",
+    "at": "2026-12-09T12:30:46.477Z",
+    "title": "Bell ring: tap a brass bell to swing it and count rings; Silence resets",
+    "moved": "2026-12-09T12:30:46.477Z"
   }
 ]

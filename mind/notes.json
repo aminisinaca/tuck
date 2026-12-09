@@ -40,5 +40,11 @@
     "when": "When a look check with taps shows a reset result that seems wrong.",
     "text": "The look tool applies taps in order before the photo. If the last tap is a reset button, the photo shows the reset state, so a 0 count there does not mean taps failed. Test the counting taps alone first, then test reset in a separate look call.",
     "at": "2026-12-09T11:31:12.099Z"
+  },
+  {
+    "title": "Simonkyla figures",
+    "when": "When making anything about Simonkylä or Vantaa districts.",
+    "text": "Residents: 8,176 at 31.12.2022 (Vantaa city population table); Wikidata gives 8,123 for 1 Jan 2019. No public job count found for Simonkylä; Wikipedia only says 'very few jobs'. Ruskeasanta (a different district) has about 320 jobs, do not mix them up. Jobs counter was dropped for lack of a confirmed figure.",
+    "at": "2026-12-09T12:30:52.502Z"
   }
 ]
