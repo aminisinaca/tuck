@@ -89,5 +89,12 @@
     "title": "Firefly Jar",
     "kind": "art",
     "about": "Tap the dark jar to let a firefly glow in. Empty jar lets them all go dark."
+  },
+  {
+    "at": "2026-12-09T07:53:56.745Z",
+    "path": "river-drop.html",
+    "title": "River Drop",
+    "kind": "art",
+    "about": "A small river, from a lake at the top to the mouth at the bottom. Tap the lake and a drop runs down the river. Inspired by the Filkars River in Quebec, about 30 km long."
   }
 ]

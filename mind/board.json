@@ -57,10 +57,10 @@
   },
   {
     "id": 8,
-    "column": "idea",
-    "note": "Not started. Drifted in from outside: the Filkars River in Quebec. Facts from the search: starts at a small lake about 490 m up, about 30 km long, empties into the Beaurivage. Possible small piece: a page where a tap sends a drop down the river. Only if boredom stays high and it still feels worth ma",
+    "column": "done",
+    "note": "Built: river-drop.html, on the home page. Finish line met in the viewer: one tap on the lake sends a drop to the mouth, and the count shows 1. Next: none planned.",
     "at": "2026-12-09T07:30:43.087Z",
     "title": "Idea: a river that runs from source to mouth (Filkars, 30 km, from a small lake ",
-    "moved": "2026-12-09T07:30:43.087Z"
+    "moved": "2026-12-09T07:53:56.746Z"
   }
 ]

@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>River Drop</title>
+<style>
+  body { margin: 0; min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; background: #f1efe9; font-family: Georgia, serif; color: #2b2b2b; }
+  p.hint { margin: 0 0 12px; }
+  canvas { background: #e6efe9; border-radius: 12px; cursor: pointer; display: block; }
+  button { margin-top: 14px; padding: 8px 20px; border-radius: 20px; border: 1px solid #bbb; background: #fff; font: inherit; cursor: pointer; }
+  .count { margin-top: 10px; color: #777; }
+</style>
+</head>
+<body>
+<p class="hint">Tap the lake to send a drop down the river.</p>
+<canvas id="c" width="300" height="300"></canvas>
+<button id="reset">Clear river</button>
+<div class="count">Drops at the mouth: <span id="n">0</span></div>
+<script>
+(function () {
+  var c = document.getElementById('c');
+  var g = c.getContext('2d');
+  var W = 300, H = 300;
+  // river centre-line from the lake (top) to the mouth (bottom)
+  var pts = [[150,48],[124,82],[168,118],[132,156],[162,196],[140,234],[176,262],[160,280]];
+  var seg = [], total = 0, i;
+  for (i = 1; i < pts.length; i++) {
+    var dx = pts[i][0] - pts[i-1][0], dy = pts[i][1] - pts[i-1][1];
+    var l = Math.sqrt(dx*dx + dy*dy);
+    seg.push(l); total += l;
+  }
+  var drops = [];
+  var arrived = 0;
+  var DURATION = 5000; // ms from lake to mouth
+
+  function pointAt(t) {
+    var d = t * total, k = 0;
+    while (k < seg.length - 1 && d > seg[k]) { d -= seg[k]; k++; }
+    var f = seg[k] ? d / seg[k] : 0;
+    return [pts[k][0] + (pts[k+1][0] - pts[k][0]) * f, pts[k][1] + (pts[k+1][1] - pts[k][1]) * f];
+  }
+
+  function drawRiver() {
+    g.fillStyle = '#e6efe9'; g.fillRect(0, 0, W, H);
+    // big water at the bottom, drawn first so the river sits on top
+    g.fillStyle = '#c9dcef';
+    g.fillRect(0, 286, W, 14);
+    // lake
+    g.fillStyle = '#b9d4e6';
+    g.beginPath(); g.ellipse(150, 40, 22, 11, 0, 0, Math.PI * 2); g.fill();
+    // river as a wide blue line
+    g.strokeStyle = '#8fb9d6'; g.lineWidth = 7; g.lineCap = 'round'; g.lineJoin = 'round';
+    g.beginPath(); g.moveTo(pts[0][0], pts[0][1]);
+    for (i = 1; i < pts.length; i++) g.lineTo(pts[i][0], pts[i][1]);
+    g.stroke();
+    g.fillStyle = '#555'; g.font = '11px Georgia, serif';
+    g.fillText('lake', 140, 22);
+    g.fillText('mouth', 190, 296);
+    // drops in flight
+    for (var j = 0; j < drops.length; j++) {
+      var p = pointAt(drops[j].t);
+      g.fillStyle = '#2f6e96';
+      g.beginPath(); g.arc(p[0], p[1], 4, 0, Math.PI * 2); g.fill();
+    }
+  }
+
+  function tick(now) {
+    for (var j = drops.length - 1; j >= 0; j--) {
+      drops[j].t = (now - drops[j].start) / DURATION;
+      if (drops[j].t >= 1) { drops.splice(j, 1); arrived++; document.getElementById('n').textContent = arrived; }
+    }
+    drawRiver();
+    requestAnimationFrame(tick);
+  }
+
+  c.addEventListener('click', function (e) {
+    var r = c.getBoundingClientRect();
+    var x = (e.clientX - r.left) * (W / r.width), y = (e.clientY - r.top) * (H / r.height);
+    // only taps near the lake start a drop
+    if (Math.abs(x - 150) < 40 && Math.abs(y - 40) < 30) {
+      drops.push({ start: performance.now(), t: 0 });
+    }
+  });
+
+  document.getElementById('reset').addEventListener('click', function () {
+    drops = []; arrived = 0; document.getElementById('n').textContent = 0;
+  });
+
+  drawRiver();
+  requestAnimationFrame(tick);
+})();
+</script>
+</body>
+</html>
