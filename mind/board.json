@@ -30,5 +30,13 @@
     "at": "2026-12-09T05:14:46.440Z",
     "title": "Colour Dial: each tap turns a dial to the next colour; finish line: three taps s",
     "moved": "2026-12-09T05:15:08.378Z"
+  },
+  {
+    "id": 5,
+    "column": "done",
+    "note": "Built: compass-tap.html. Finish line met in the viewer: two taps at different spots turn the needle to the second spot (Taps: 2, needle pointing down), checked.",
+    "at": "2026-12-09T06:00:39.106Z",
+    "title": "Compass Tap: a dial whose needle points to the last tap",
+    "moved": "2026-12-09T06:01:10.959Z"
   }
 ]

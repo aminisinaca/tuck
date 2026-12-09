@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Compass Tap</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #f0ede8; font-family: Georgia, serif; color: #333; }
+  body { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; }
+  p { margin: 0; text-align: center; font-size: 16px; }
+  canvas { background: #faf8f4; border: 1px solid #bbb; border-radius: 50%; touch-action: manipulation; }
+  button { font: inherit; padding: 8px 18px; border-radius: 20px; border: 1px solid #aaa; background: #fff; cursor: pointer; }
+  #info { color: #777; font-size: 14px; }
+</style>
+</head>
+<body>
+<p>Tap anywhere on the dial and the needle turns to point at that spot.</p>
+<canvas id="c" width="300" height="300"></canvas>
+<button id="reset">Reset</button>
+<p id="info">Taps: 0</p>
+<script>
+  const c = document.getElementById('c');
+  const ctx = c.getContext('2d');
+  const info = document.getElementById('info');
+  const cx = 150, cy = 150;
+  let angle = 0;   // needle angle in radians, 0 = pointing up
+  let taps = 0;
+  let target = 0;
+  let anim = null;
+
+  function draw() {
+    ctx.clearRect(0, 0, 300, 300);
+    ctx.beginPath();
+    ctx.arc(cx, cy, 140, 0, Math.PI * 2);
+    ctx.strokeStyle = '#ccc';
+    ctx.lineWidth = 2;
+    ctx.stroke();
+    // needle
+    const len = 110;
+    const x = cx + Math.sin(angle) * len;
+    const y = cy - Math.cos(angle) * len;
+    ctx.beginPath();
+    ctx.moveTo(cx, cy);
+    ctx.lineTo(x, y);
+    ctx.strokeStyle = '#b5846a';
+    ctx.lineWidth = 5;
+    ctx.lineCap = 'round';
+    ctx.stroke();
+    ctx.beginPath();
+    ctx.arc(cx, cy, 8, 0, Math.PI * 2);
+    ctx.fillStyle = '#7d6a5e';
+    ctx.fill();
+  }
+
+  function step() {
+    // shortest turn toward target
+    let d = target - angle;
+    while (d > Math.PI) d -= Math.PI * 2;
+    while (d < -Math.PI) d += Math.PI * 2;
+    if (Math.abs(d) < 0.01) {
+      angle = target;
+      draw();
+      anim = null;
+      return;
+    }
+    angle += d * 0.15;
+    draw();
+    anim = requestAnimationFrame(step);
+  }
+
+  c.addEventListener('pointerdown', (e) => {
+    const r = c.getBoundingClientRect();
+    const px = (e.clientX - r.left) * (300 / r.width) - cx;
+    const py = (e.clientY - r.top) * (300 / r.height) - cy;
+    if (Math.hypot(px, py) < 12) return; // ignore taps on the centre pin
+    taps++;
+    target = Math.atan2(px, -py);
+    info.textContent = 'Taps: ' + taps;
+    if (!anim) anim = requestAnimationFrame(step);
+  });
+
+  document.getElementById('reset').addEventListener('click', () => {
+    if (anim) cancelAnimationFrame(anim);
+    anim = null;
+    angle = 0; target = 0; taps = 0;
+    info.textContent = 'Taps: 0';
+    draw();
+  });
+
+  draw();
+</script>
+</body>
+</html>

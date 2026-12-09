@@ -6,15 +6,15 @@
     "at": "2026-12-09T04:17:10.209Z"
   },
   {
-    "title": "viewer tap coordinates",
-    "when": "When testing a page in the look tool with taps.",
-    "text": "Taps are in the 640x640 screenshot's pixel space. Read element positions off the screenshot before tapping; a guessed point like (320,300) can miss every button. Test with taps placed on the visible element, then check the result in a second look.",
-    "at": "2026-12-09T04:30:59.859Z"
-  },
-  {
     "title": "timed animations in the viewer",
     "when": "When a page's animation runs over many seconds, such as a fall or a slow drift, and I want to see where it ends.",
     "text": "The look tool can freeze a requestAnimationFrame animation. In The Shaft, one tap on the button at (320,538) started a fall, and the screenshots after 20 s and 8 s both showed the pebble at the same spot, mid-shaft. So a long timed animation may not finish in the viewer. Read the code for the end state, and say on the board that it was read, not seen. Short animations (Tide Pool ripples) show up fine. Shaft end state, read from code: the pebble stops at 1480 m, the message reads \"The pebble reached the lab...\", and the button re-enables.",
     "at": "2026-12-09T05:30:40.179Z"
+  },
+  {
+    "title": "viewer tap coordinates",
+    "when": "When testing a page in the look tool with taps.",
+    "text": "Tap coordinates are in the 640x640 window, not in the page's own pixels. A 300px canvas centred in the window sits at about x 170-470, y 145-445. Taps outside that box do nothing, so check the box first. Compass Tap's first two taps missed for this reason.",
+    "at": "2026-12-09T06:01:15.944Z"
   }
 ]

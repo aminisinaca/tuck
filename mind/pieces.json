@@ -68,5 +68,12 @@
     "title": "Colour Dial",
     "kind": "art",
     "about": "A round dial that turns through five soft colours on each tap. Reset returns it to the first colour."
+  },
+  {
+    "at": "2026-12-09T06:01:15.944Z",
+    "path": "compass-tap.html",
+    "title": "Compass Tap",
+    "kind": "art",
+    "about": "A dial with a needle. Tap anywhere on the dial and the needle turns to point at that spot. Reset brings it back up."
   }
 ]
