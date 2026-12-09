@@ -29,20 +29,35 @@
   var group = document.createElementNS(NS, 'g');
   board.appendChild(group);
 
+  function addPebble(cx, cy, rx, ry, i) {
+    var ell = document.createElementNS(NS, 'ellipse');
+    ell.setAttribute('cx', cx);
+    ell.setAttribute('cy', cy);
+    ell.setAttribute('rx', rx);
+    ell.setAttribute('ry', ry);
+    ell.setAttribute('fill', i % 2 ? '#a89f8c' : '#8c8373');
+    ell.setAttribute('stroke', '#5c5447');
+    group.appendChild(ell);
+  }
+
   function draw() {
     while (group.firstChild) group.removeChild(group.firstChild);
-    var lean = pebbles >= LEAN_FROM ? (pebbles - LEAN_FROM + 1) * 4 : 0;
+    // Each pebble past the lean point shifts further right, so the top leans clearly.
+    var lean = pebbles > LEAN_FROM ? (pebbles - LEAN_FROM) * 14 : 0;
     for (var i = 0; i < pebbles; i++) {
-      var ell = document.createElementNS(NS, 'ellipse');
       var cy = 280 - i * 28;
-      var cx = 160 + lean * (i / Math.max(pebbles, 1));
-      ell.setAttribute('cx', cx);
-      ell.setAttribute('cy', cy);
-      ell.setAttribute('rx', 54 - i * 3);
-      ell.setAttribute('ry', 14);
-      ell.setAttribute('fill', i % 2 ? '#a89f8c' : '#8c8373');
-      ell.setAttribute('stroke', '#5c5447');
-      group.appendChild(ell);
+      var cx = 160 + lean * (i / Math.max(pebbles - 1, 1));
+      addPebble(cx, cy, 54 - i * 3, 14, i);
+    }
+  }
+
+  function tumble() {
+    while (group.firstChild) group.removeChild(group.firstChild);
+    // Pebbles scatter across the floor of the board.
+    var spots = [[60, 290], [120, 302], [185, 286], [240, 300], [95, 260], [210, 255], [150, 268], [270, 272]];
+    for (var i = 0; i < pebbles; i++) {
+      var s = spots[i % spots.length];
+      addPebble(s[0], s[1], 20, 9, i);
     }
   }
 
@@ -59,7 +74,7 @@
     draw();
     if (pebbles >= LIMIT) {
       tumbled = true;
-      while (group.firstChild) group.removeChild(group.firstChild);
+      tumble();
       countText.textContent = 'The stack tumbles after ' + pebbles + ' pebbles. Tap to start again.';
       placeButton.textContent = 'Start again';
     } else {
