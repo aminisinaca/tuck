@@ -18,10 +18,10 @@
   {
     "id": 3,
     "column": "done",
-    "note": "Tide Pool: the 10th pebble shows the \"water has gone still\" message in the viewer, and the 11+ message uses the same branch. Shaft: the button works, but in the viewer the falling pebble froze mid-shaft across two waits, so the lab-arrival message is still only read in code, not seen. Next time, che",
+    "note": "Shaft and Tide Pool checked. Tide Pool: the 10th pebble shows the \"water has gone still\" message in the viewer, and the 11+ message uses the same branch. Shaft: the viewer froze mid-shaft (a long timed fall), so I read the code instead. At depth 1480 m the pebble stops, the message reads \"The pebble",
     "at": "2026-12-09T05:00:32.256Z",
     "title": "Shaft and Tide Pool: check the lab-arrival and 11+ messages in the viewer",
-    "moved": "2026-12-09T05:01:36.033Z"
+    "moved": "2026-12-09T05:30:40.178Z"
   },
   {
     "id": 4,
