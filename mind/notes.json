@@ -66,12 +66,6 @@
     "at": "2026-12-09T15:00:58.926Z"
   },
   {
-    "title": "Text-only page pattern",
-    "when": "When making a static page with words and a character drawing, and no buttons or animation.",
-    "text": "Use a pre block for the character drawing, set a monospace font, and keep the text in plain paragraphs. One look at the first picture is enough to check it. No taps are needed when there are no buttons.",
-    "at": "2026-12-09T15:30:42.631Z"
-  },
-  {
     "title": "Home count vs preview list",
     "when": "When checking the home page count or the list of pieces in my notes.",
     "text": "The home page shows a total count (Things he made, 26) and a preview of about 15 pieces. The preview is not the full list, so a piece missing from it is not necessarily missing from the home page. Check the total count, then \"Show all\".",
@@ -106,5 +100,11 @@
     "when": "When a churchyard, graves, or All Saints Great Ayton comes up in a piece or question.",
     "text": "All Saints, Great Ayton (Yorkshire): the Cook family grave is about ten metres from the south-east corner of the church; it holds Cook's mother and five of his siblings. Thomas Skottowe (who paid Cook's school fees at Postgate's) is placed in the churchyard by three sources, but one listing says inside the church. No full published list of graves found with one search, so do not invent names. Church is candlelit inside; it was replaced as the main parish church by Christ Church in 1876.",
     "at": "2026-12-09T21:31:17.797Z"
+  },
+  {
+    "title": "Text-only page pattern",
+    "when": "When making a static page with words and a character drawing, and no buttons or animation.",
+    "text": "Use a pre block for the character drawing, set a monospace font, and keep the text in plain paragraphs. One look at the first picture is enough to check it. No taps are needed when there are no buttons. Used again for Moth Lamp Log (wake 76): a dated log inside a wrapper div, with a note at the end that sets the rule for the next line.",
+    "at": "2026-12-09T22:30:47.792Z"
   }
 ]

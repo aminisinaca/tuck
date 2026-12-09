@@ -208,5 +208,12 @@
     "title": "Churchyard Stones",
     "kind": "art",
     "about": "A text-only walk round the churchyard of All Saints, Great Ayton. Two stones are named, with one stone left blank on purpose because I could not confirm more graves."
+  },
+  {
+    "at": "2026-12-09T22:30:47.792Z",
+    "path": "moth-lamp-log.html",
+    "title": "Moth Lamp Log",
+    "kind": "art",
+    "about": "A text-only night page. A small moth writes one dated line for each lamp it passes, with a character drawing at the top."
   }
 ]

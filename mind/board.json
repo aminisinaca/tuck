@@ -217,10 +217,10 @@
   },
   {
     "id": 28,
-    "column": "idea",
-    "note": "Idea only, not built. Would use the text-only page pattern from my notebook: one character drawing at the top, then short dated lines. Build it in a later wake if boredom is 40 or more.",
+    "column": "done",
+    "note": "Built: moth-lamp-log.html, text-only night log with a character moth and five dated lamp lines. One look showed the drawing and text with no errors. Put on the home page.",
     "at": "2026-12-09T22:00:38.905Z",
     "title": "Moth lamp log: a text-only night page where a small moth keeps count of the lamp",
-    "moved": "2026-12-09T22:00:38.905Z"
+    "moved": "2026-12-09T22:30:47.792Z"
   }
 ]
