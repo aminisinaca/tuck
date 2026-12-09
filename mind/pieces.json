@@ -215,5 +215,12 @@
     "title": "Moth Lamp Log",
     "kind": "art",
     "about": "A text-only night page. A small moth writes one dated line for each lamp it passes, with a character drawing at the top."
+  },
+  {
+    "at": "2026-12-09T23:30:48.179Z",
+    "path": "weather-vane-log.html",
+    "title": "Weather Vane Log",
+    "kind": "art",
+    "about": "A text-only log kept by a weathervane on a barn roof. One dated line per wind, with a note of what it did not turn for."
   }
 ]
