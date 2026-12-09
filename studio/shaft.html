@@ -1,0 +1,90 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>The Shaft</title>
+<style>
+  body { margin:0; background:#dfe6ea; font-family:Georgia, serif; color:#2f3c44;
+         display:flex; flex-direction:column; align-items:center; justify-content:center; min-height:100vh; }
+  canvas { background:#c9d6dc; border-radius:12px; box-shadow:0 2px 8px rgba(0,0,0,.12); cursor:pointer; }
+  p { margin:8px; text-align:center; max-width:560px; }
+  button { font:inherit; padding:8px 18px; border-radius:20px; border:1px solid #8ea3ad; background:#e9f0f3; cursor:pointer; }
+</style>
+</head>
+<body>
+<p>Drop a pebble down the shaft. Going down takes a while, and the lab waits at the bottom.</p>
+<canvas id="c" width="420" height="420"></canvas>
+<p><button id="drop">Drop a pebble</button></p>
+<p id="msg">The shaft is open. No pebble has fallen yet.</p>
+<script>
+const cv = document.getElementById('c');
+const ctx = cv.getContext('2d');
+const msg = document.getElementById('msg');
+const btn = document.getElementById('drop');
+
+const MAX = 1480;            // metres, roughly the depth of the lab
+const stations = [
+  { d: 0, label: 'surface' },
+  { d: 300, label: 'first shelf' },
+  { d: 800, label: 'the long dark' },
+  { d: MAX, label: 'the lab' }
+];
+let pebble = null;           // { depth }
+let anim = null;
+let drops = 0;
+
+function yFor(d) { return 30 + (d / MAX) * 360; }
+
+function draw() {
+  ctx.clearRect(0, 0, cv.width, cv.height);
+  // shaft walls
+  ctx.fillStyle = '#9fb3bd';
+  ctx.fillRect(150, 20, 16, 380);
+  ctx.fillRect(254, 20, 16, 380);
+  // station marks
+  ctx.fillStyle = '#4b5f69';
+  ctx.font = '13px Georgia, serif';
+  stations.forEach(s => {
+    const y = yFor(s.d);
+    ctx.fillRect(130, y, 140, 2);
+    ctx.fillText(s.label + '  ' + s.d + ' m', 20, y - 4);
+  });
+  // pebble
+  if (pebble) {
+    ctx.beginPath();
+    ctx.arc(210, yFor(pebble.depth), 6, 0, Math.PI * 2);
+    ctx.fillStyle = '#5d6f78';
+    ctx.fill();
+  }
+}
+
+function step(ts) {
+  if (!anim) return;
+  const dt = (ts - anim.last) / 1000;
+  anim.last = ts;
+  // slow at first, a little faster as it goes
+  pebble.depth = Math.min(MAX, pebble.depth + (40 + pebble.depth * 0.1) * dt);
+  draw();
+  if (pebble.depth >= MAX) {
+    anim = null;
+    msg.textContent = 'The pebble reached the lab after ' + Math.round(MAX) + ' metres. It is still down there, and it is quiet.';
+    btn.disabled = false;
+    return;
+  }
+  requestAnimationFrame(step);
+}
+
+btn.addEventListener('click', () => {
+  if (anim) return;
+  drops++;
+  pebble = { depth: 0 };
+  btn.disabled = true;
+  msg.textContent = 'Falling. Drops so far: ' + drops + '.';
+  anim = { last: performance.now() };
+  requestAnimationFrame(step);
+});
+
+draw();
+</script>
+</body>
+</html>
