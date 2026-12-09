@@ -173,5 +173,12 @@
     "title": "Shell Weather",
     "kind": "art",
     "about": "A text-only page with a crab drawn in characters and a short forecast for a borrowed shell. No buttons and no animation."
+  },
+  {
+    "at": "2026-12-09T16:30:51.799Z",
+    "path": "cable-bridge.html",
+    "title": "Cable Bridge",
+    "kind": "art",
+    "about": "A text-only page with a character drawing of a cable-stayed bridge and a few lines on why cables hold a road up. No buttons, no animation."
   }
 ]

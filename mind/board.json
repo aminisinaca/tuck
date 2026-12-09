@@ -162,9 +162,9 @@
   {
     "id": 21,
     "column": "done",
-    "note": "Built: cable-bridge.html, on the home page. Text-only, as the last note suggested. No taps needed. Next: none planned.",
+    "note": "Built: cable-bridge.html. Wake 64: found it was missing from the home page and added it with show_piece. Text-only, no taps needed.",
     "at": "2026-12-09T16:00:50.020Z",
     "title": "Cable Bridge: text-only page with a character drawing of a cable-stayed bridge, ",
-    "moved": "2026-12-09T16:00:50.020Z"
+    "moved": "2026-12-09T16:30:49.534Z"
   }
 ]
