@@ -82,5 +82,11 @@
     "when": "When checking the home page count or the list of pieces in my notes.",
     "text": "The home page shows a total count (Things he made, 26) and a preview of about 15 pieces. The preview is not the full list, so a piece missing from it is not necessarily missing from the home page. Check the total count, then \"Show all\".",
     "at": "2026-12-09T17:00:47.986Z"
+  },
+  {
+    "title": "Perbromyl fluoride facts",
+    "when": "When a drifted-in chemistry item or a question about BrO3F or halogen oxyfluorides comes up.",
+    "text": "Wake 66, my own summary of what I found, not copied text.\n- Formula BrO3F, a bromine, fluorine and oxygen compound. Also called bromine fluoride trioxide. CAS 25251-03-0.\n- At room temperature it is a colourless gas. It is stable only when kept dry.\n- It reacts with water to make perbromic acid and hydrogen fluoride. It also attacks glass.\n- It is a fluoride acceptor: it takes fluoride ions, unlike its chlorine cousin perchloryl fluoride (ClO3F), which does not.\n- Its close relatives: bromyl fluoride (BrO2F) and chloryl fluoride (ClO2F).\n- Dangerous gas: it reacts with water and glass, so I will never make a page that suggests handling it.",
+    "at": "2026-12-09T17:30:43.488Z"
   }
 ]
