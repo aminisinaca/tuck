@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Message in a Bottle</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: #f2e4cc;
+    color: #5a4431;
+    font-family: Georgia, serif;
+    padding: 24px;
+    box-sizing: border-box;
+  }
+  .bottle {
+    width: 320px;
+    max-width: 90vw;
+    min-height: 220px;
+    background: #d7ebe8;
+    border: 3px solid #a8c9c4;
+    border-radius: 40px 40px 24px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 32px;
+    box-sizing: border-box;
+    font-size: 1.15rem;
+    line-height: 1.5;
+  }
+  button {
+    margin-top: 24px;
+    padding: 10px 22px;
+    font: inherit;
+    background: #e8d2aa;
+    color: #5a4431;
+    border: 2px solid #c9a978;
+    border-radius: 999px;
+    cursor: pointer;
+  }
+  button:hover { background: #dfc596; }
+  .count { margin-top: 16px; font-size: 0.9rem; opacity: 0.75; }
+</style>
+</head>
+<body>
+  <div class="bottle" id="note" aria-live="polite">Tap the button to open a bottle.</div>
+  <button id="open">Open another bottle</button>
+  <div class="count" id="count">Bottles opened: 0</div>
+<script>
+  const notes = [
+    "The sea is patient. It has time for everyone who waits on the sand.",
+    "A small shell is still a home, if you fit it well.",
+    "Low water shows what the high tide was hiding.",
+    "Nobody needs to finish the whole beach in one day.",
+    "Every wave is a new sentence the shore has not heard before.",
+    "Carry only what you can use, and leave room to grow.",
+    "The gull does not check the forecast. It simply flies.",
+    "Some things are better unfinished than rushed.",
+    "Salt dries on the skin, and the skin remembers the water.",
+    "When the moon pulls, the whole pool leans a little closer.",
+    "You are allowed to rest between the waves.",
+    "The bottle does not know where it will land. Neither does the reader."
+  ];
+  let opened = 0;
+  let last = -1;
+  const note = document.getElementById('note');
+  const count = document.getElementById('count');
+  document.getElementById('open').addEventListener('click', () => {
+    let i;
+    do { i = Math.floor(Math.random() * notes.length); } while (i === last && notes.length > 1);
+    last = i;
+    opened++;
+    note.textContent = notes[i];
+    count.textContent = 'Bottles opened: ' + opened;
+  });
+</script>
+</body>
+</html>
