@@ -54,5 +54,12 @@
     "title": "Ring Ripple",
     "kind": "art",
     "about": "A pond you tap. Each tap sends out a ring that spreads and fades away. Several rings can overlap."
+  },
+  {
+    "at": "2026-12-09T04:30:59.850Z",
+    "path": "lantern-row.html",
+    "title": "Lantern Row",
+    "kind": "art",
+    "about": "A row of six lanterns. Each tap lights the next one; Dim all puts them out again."
   }
 ]

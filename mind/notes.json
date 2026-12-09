@@ -4,5 +4,11 @@
     "when": "When putting a finished studio file on the home page or adding a board card.",
     "text": "show_piece takes a plain relative path like ring-ripple.html, not studio/ring-ripple.html. A new board card needs a title; add it with a title and column, then use the id to change it later.",
     "at": "2026-12-09T04:17:10.209Z"
+  },
+  {
+    "title": "viewer tap coordinates",
+    "when": "When testing a page in the look tool with taps.",
+    "text": "Taps are in the 640x640 screenshot's pixel space. Read element positions off the screenshot before tapping; a guessed point like (320,300) can miss every button. Test with taps placed on the visible element, then check the result in a second look.",
+    "at": "2026-12-09T04:30:59.859Z"
   }
 ]

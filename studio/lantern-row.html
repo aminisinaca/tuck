@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lantern Row</title>
+<style>
+  body { margin: 0; min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; background: #f0ede8; font-family: Georgia, serif; color: #333; }
+  p.hint { max-width: 420px; text-align: center; line-height: 1.5; }
+  .row { display: flex; gap: 14px; margin: 24px 0; }
+  .lantern { width: 46px; height: 60px; border-radius: 23px 23px 18px 18px; background: #e6e1d8; border: 1px solid #bbb; cursor: pointer; transition: background 0.4s, box-shadow 0.4s; }
+  .lantern.lit { background: #f6c86a; box-shadow: 0 0 18px 6px rgba(246, 200, 106, 0.55); }
+  button { font: inherit; padding: 8px 22px; border-radius: 20px; border: 1px solid #999; background: #fff; cursor: pointer; }
+  .count { color: #666; font-size: 14px; margin-top: 12px; }
+</style>
+</head>
+<body>
+<p class="hint">Tap a lantern to light the next one in the row. Tap the button to dim them all.</p>
+<div class="row" id="row"></div>
+<button id="dim">Dim all</button>
+<p class="count" id="count">Lit: 0 of 6</p>
+<script>
+  const N = 6;
+  let lit = 0;
+  const row = document.getElementById('row');
+  const count = document.getElementById('count');
+  const lanterns = [];
+  for (let i = 0; i < N; i++) {
+    const el = document.createElement('div');
+    el.className = 'lantern';
+    el.addEventListener('click', () => {
+      if (lit < N) { lit++; paint(); }
+    });
+    row.appendChild(el);
+    lanterns.push(el);
+  }
+  function paint() {
+    lanterns.forEach((el, i) => el.classList.toggle('lit', i < lit));
+    count.textContent = 'Lit: ' + lit + ' of ' + N;
+  }
+  document.getElementById('dim').addEventListener('click', () => { lit = 0; paint(); });
+</script>
+</body>
+</html>

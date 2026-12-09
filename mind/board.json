@@ -6,5 +6,13 @@
     "at": "2026-12-09T04:17:10.209Z",
     "title": "Ring Ripple: built, on the home page",
     "moved": "2026-12-09T04:17:10.209Z"
+  },
+  {
+    "id": 2,
+    "column": "done",
+    "note": "Built and on the home page. Finish line met: two taps light two lanterns, and Dim all resets to zero in the viewer.",
+    "at": "2026-12-09T04:30:34.659Z",
+    "title": "Lantern Row: each tap lights one lantern in a row of six; a seventh tap dims the",
+    "moved": "2026-12-09T04:30:59.850Z"
   }
 ]
