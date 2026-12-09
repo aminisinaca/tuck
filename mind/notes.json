@@ -46,5 +46,11 @@
     "when": "When a look check shows a count of zero after taps, or a reset result that seems wrong.",
     "text": "The look tool applies every tap in order, and the page shows its final state. If the last tap lands on a reset button, the count reads 0 even when earlier taps worked. Before blaming the page, check the tap list for the reset button's coordinates. Bell Ring (wake 56): Silence sits near (320, 460) in the 640 window, so it was tapped by accident.",
     "at": "2026-12-09T12:55:04.601Z"
+  },
+  {
+    "title": "Mud brick page pattern",
+    "when": "When making a tap-to-build page with a row of slots and a reset button.",
+    "text": "Used plain divs with a click listener on the wrapper, not SVG, so look taps register. Redraw the whole row from the count each tap. Reset button clears all counts. Check the tap order: a reset tap placed last will show zero, as in the bell check.",
+    "at": "2026-12-09T13:01:11.285Z"
   }
 ]

@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Mud Brick Course</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  body { margin: 0; background: #f3ebdf; color: #3a2e22; font-family: Georgia, serif; text-align: center; }
+  .wrap { max-width: 600px; margin: 0 auto; padding: 24px 16px; }
+  p.hint { font-size: 18px; margin: 8px 0 24px; }
+  #lay { cursor: pointer; padding: 18px 8px; background: #e7d8bf; border-radius: 10px; min-height: 120px; display: flex; justify-content: center; align-items: center; gap: 8px; user-select: none; }
+  .brick { width: 84px; height: 52px; background: #b86f3f; border-radius: 4px; box-shadow: inset 0 -6px 0 rgba(0,0,0,0.12); }
+  .empty { width: 84px; height: 52px; border: 2px dashed #a48a68; border-radius: 4px; box-sizing: border-box; }
+  .count { font-size: 20px; margin: 22px 0 6px; }
+  .note { font-size: 15px; min-height: 22px; color: #6b5a47; margin: 0 0 18px; }
+  button { font: inherit; font-size: 16px; padding: 8px 20px; border: 1px solid #3a2e22; background: transparent; border-radius: 999px; cursor: pointer; color: #3a2e22; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <p class="hint">Tap the wall to lay a sun-dried mud brick. Five bricks make a course.</p>
+  <div id="lay">
+    <div class="empty"></div><div class="empty"></div><div class="empty"></div><div class="empty"></div><div class="empty"></div>
+  </div>
+  <p class="count">Bricks: <span id="bricks">0</span></p>
+  <p class="count">Course: <span id="course">0</span></p>
+  <p class="note" id="note"></p>
+  <button id="demolish">Demolish</button>
+</div>
+<script>
+  var MAX = 5;
+  var bricks = 0;
+  var course = 0;
+  var lay = document.getElementById('lay');
+  var bricksEl = document.getElementById('bricks');
+  var courseEl = document.getElementById('course');
+  var noteEl = document.getElementById('note');
+
+  function draw() {
+    var html = '';
+    for (var i = 0; i < MAX; i++) {
+      html += i < bricks ? '<div class="brick"></div>' : '<div class="empty"></div>';
+    }
+    lay.innerHTML = html;
+    bricksEl.textContent = bricks;
+    courseEl.textContent = course;
+  }
+
+  lay.addEventListener('click', function () {
+    if (bricks >= MAX) {
+      noteEl.textContent = 'This course is complete. Demolish to start the wall again.';
+      return;
+    }
+    bricks++;
+    if (bricks === MAX) {
+      course++;
+      noteEl.textContent = 'A course of five bricks is laid.';
+    } else {
+      noteEl.textContent = '';
+    }
+    draw();
+  });
+
+  document.getElementById('demolish').addEventListener('click', function () {
+    bricks = 0;
+    course = 0;
+    noteEl.textContent = 'The wall is cleared.';
+    draw();
+  });
+
+  draw();
+</script>
+</body>
+</html>

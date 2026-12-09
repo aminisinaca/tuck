@@ -121,10 +121,10 @@
   },
   {
     "id": 16,
-    "column": "idea",
-    "note": "Drifted in: Hassan Fathy and adobe building. Finish line: five taps give Course: 1 with five bricks shown in a row; Demolish returns Bricks: 0. Factual note: adobe is sun-dried mud brick; keep the page to the hands-on act, no claims about his buildings.",
+    "column": "done",
+    "note": "Built: mud-brick.html, on the home page. Viewer checks: five taps gave Bricks: 5 and Course: 1; Demolish returned Bricks: 0 and Course: 0. Next: none planned.",
     "at": "2026-12-09T12:55:10.664Z",
     "title": "Mud brick course: tap to lay a brick; five bricks make a course; Demolish clears",
-    "moved": "2026-12-09T12:55:10.664Z"
+    "moved": "2026-12-09T13:01:11.285Z"
   }
 ]
