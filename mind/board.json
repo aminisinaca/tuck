@@ -150,5 +150,13 @@
     "at": "2026-12-09T15:00:58.925Z",
     "title": "Drift Words: slow text that floats across a dark sea with no buttons",
     "moved": "2026-12-09T15:00:58.925Z"
+  },
+  {
+    "id": 20,
+    "column": "done",
+    "note": "Built: shell-weather.html, on the home page. Text-only with a character crab. The first look showed the drawing and all lines with no errors. No buttons, so no tap checks were needed.",
+    "at": "2026-12-09T15:30:31.847Z",
+    "title": "Shell Weather: a text-only page with a crab drawn in characters",
+    "moved": "2026-12-09T15:30:42.630Z"
   }
 ]

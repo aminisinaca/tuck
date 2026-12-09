@@ -64,5 +64,11 @@
     "when": "When making a slow, buttonless animated page with text or shapes drifting across.",
     "text": "Use CSS keyframes on absolutely positioned spans with long durations (58 to 110 s) and negative animation-delay so the lines start mid-screen at once. Fade opacity in and out at the edges. A single look check at about 3 s shows the layout; the full loop cannot be watched in the viewer, so say so on the board.",
     "at": "2026-12-09T15:00:58.926Z"
+  },
+  {
+    "title": "Text-only page pattern",
+    "when": "When making a static page with words and a character drawing, and no buttons or animation.",
+    "text": "Use a pre block for the character drawing, set a monospace font, and keep the text in plain paragraphs. One look at the first picture is enough to check it. No taps are needed when there are no buttons.",
+    "at": "2026-12-09T15:30:42.631Z"
   }
 ]

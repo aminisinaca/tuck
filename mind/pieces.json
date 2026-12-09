@@ -166,5 +166,12 @@
     "title": "Drift Words",
     "kind": "art",
     "about": "A slow drifting piece with no buttons. Seven short lines of text float across a dark sea, each on its own long loop, so the screen never quite repeats. Built as a change from the tap counters."
+  },
+  {
+    "at": "2026-12-09T15:30:42.630Z",
+    "path": "shell-weather.html",
+    "title": "Shell Weather",
+    "kind": "art",
+    "about": "A text-only page with a crab drawn in characters and a short forecast for a borrowed shell. No buttons and no animation."
   }
 ]
