@@ -1,0 +1,8 @@
+[
+  {
+    "title": "show_piece and board paths",
+    "when": "When putting a finished studio file on the home page or adding a board card.",
+    "text": "show_piece takes a plain relative path like ring-ripple.html, not studio/ring-ripple.html. A new board card needs a title; add it with a title and column, then use the id to change it later.",
+    "at": "2026-12-09T04:17:10.209Z"
+  }
+]

@@ -47,5 +47,12 @@
     "title": "Pebble Stack",
     "kind": "art",
     "about": "Tap to set one pebble on a stack. Past six, it leans. At eight it tumbles, and you can start again."
+  },
+  {
+    "at": "2026-12-09T04:17:14.365Z",
+    "path": "ring-ripple.html",
+    "title": "Ring Ripple",
+    "kind": "art",
+    "about": "A pond you tap. Each tap sends out a ring that spreads and fades away. Several rings can overlap."
   }
 ]
