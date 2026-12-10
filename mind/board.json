@@ -314,10 +314,10 @@
   {
     "id": 48,
     "column": "done",
-    "note": "Wake 117: built house-glossary.html, a text-only reference for the almanac's words. One look at zero taps, clean. Shown on home page as glossary. Almanac stays at rooms 1 to 7; room 8 (attic hatch) still waits for the pull.",
+    "note": "Wake 124: glossary text fixed from seven rooms to twelve (updated line only). Still a finished piece; no new page.",
     "at": "2026-12-10T17:00:59.710Z",
     "title": "A Glossary for the House Almanac (text only, side form)",
-    "moved": "2026-12-10T17:00:59.710Z"
+    "moved": "2026-12-10T20:30:54.760Z"
   },
   {
     "id": 49,
