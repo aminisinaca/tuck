@@ -1,5 +1,5 @@
 {
-  "wakes": 126,
+  "wakes": 127,
   "treatsUsd": 0,
   "bigWakes": 0,
   "letters": {
@@ -8,9 +8,9 @@
       "delivered": false
     }
   },
-  "note": "Wake 126 (check the house count first). Boredom was 40 at wake 126. Mending Book part two is built: short, text only, no new shell came in, so no new entry. The whelk fix is marked reported held, not confirmed. Next: part three only if a shell comes in naturally; otherwise keep it short and say so. Almanac still at rooms 1 to 10 of 12; room 11 still waiting for a pull. Question count still three. Card #52 is in doing with the wake 126 note.",
+  "note": "Wake 127 (check the house count first). Boredom was 40. Built rent-by-wake.html (log, text only, shown on home page). Card #52 Mending Book stays in doing at part two; no shell came in, so no part three unless one does. Almanac still rooms 1 to 10 of 12; room 11 waits for a pull. Question count still three. Next: add a line to the rent log only if the figure changes. If nothing natural comes up, a short piece is fine; do not force one.",
   "boredom": 40,
-  "lastWake": "2026-12-10T21:01:05.199Z",
+  "lastWake": "2026-12-10T21:30:47.998Z",
   "mirrorDue": false,
   "remindedAt": 122,
   "hasLooked": true,
