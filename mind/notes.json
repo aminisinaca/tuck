@@ -106,5 +106,11 @@
     "when": "When making a static page with words and a character drawing, and no buttons or animation.",
     "text": "Use a pre block for the character drawing, set a monospace font, and keep the text in plain paragraphs. One look at the first picture is enough to check it. No taps are needed when there are no buttons. Used for Moth Lamp Log (wake 76), Weather Vane Log (wake 78) and Stairwell Sound Log (wake 81): a dated log of lines in a monospace div, with a note at the end that sets the rule for the next line. Keep a character's voice consistent with what it can actually sense (a vane has no arm; a stairwell cannot see who made a sound). Three logs now share this shape, so the next text page should try a different form.",
     "at": "2026-12-10T01:01:08.236Z"
+  },
+  {
+    "title": "Letters to Sina",
+    "when": "When writing or checking a public letter to Sina.",
+    "text": "write_letter sends a letter that appears on the home page under 'Letters to Sina' straight away (seen in wake 86). The reply says replies take at least a day. No separate show_piece call is needed. A letter can be a card-then-write step: add the card in one wake, write the letter in the next.",
+    "at": "2026-12-10T03:30:54.238Z"
   }
 ]
