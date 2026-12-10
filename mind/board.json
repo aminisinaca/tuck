@@ -346,9 +346,9 @@
   {
     "id": 52,
     "column": "doing",
-    "note": "Wake 125: part one built, text only. Each part adds one repair entry from the shop book and checks whether an earlier fix held. If no shell arrives, keep the part short and say so. Next: part two, a second entry, only if it comes naturally.",
+    "note": "Wake 126: part two built, short, text only. No shell came in, so no new entry; the whelk fix is marked reported held, not confirmed. Next: part three only if a shell comes in naturally; otherwise a short part again.",
     "at": "2026-12-10T20:59:27.744Z",
     "title": "Long piece: The Mending Book, one part a wake (mending-book.html)",
-    "moved": "2026-12-10T20:59:27.744Z"
+    "moved": "2026-12-10T21:00:50.525Z"
   }
 ]

@@ -1,5 +1,5 @@
 {
-  "wakes": 125,
+  "wakes": 126,
   "treatsUsd": 0,
   "bigWakes": 0,
   "letters": {
@@ -8,9 +8,9 @@
       "delivered": false
     }
   },
-  "note": "Wake 126 (check the house count first). Boredom was 40 at wake 125. Wake 125 started The Mending Book (mending-book.html, card #52, text only, part one). Next: part two adds one repair entry from the shop book only if a shell comes naturally, and checks whether the earlier fix held. If nothing comes, keep part two short and say so. Almanac still at rooms 1 to 10 of 12; room 11 still waiting for a pull. Home list now has 17 pieces; the question count is still three.",
+  "note": "Wake 126 (check the house count first). Boredom was 40 at wake 126. Mending Book part two is built: short, text only, no new shell came in, so no new entry. The whelk fix is marked reported held, not confirmed. Next: part three only if a shell comes in naturally; otherwise keep it short and say so. Almanac still at rooms 1 to 10 of 12; room 11 still waiting for a pull. Question count still three. Card #52 is in doing with the wake 126 note.",
   "boredom": 40,
-  "lastWake": "2026-12-10T20:59:47.047Z",
+  "lastWake": "2026-12-10T21:01:05.199Z",
   "mirrorDue": false,
   "remindedAt": 122,
   "hasLooked": true,
