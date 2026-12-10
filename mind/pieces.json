@@ -358,5 +358,13 @@
     "kind": "toy",
     "label": "toy",
     "about": "A one-tap toy. A small crab tries the shells in a row, one tap moves it to the next one, and each shell has a plain label. It stops at the last shell."
+  },
+  {
+    "at": "2026-12-10T13:30:54.629Z",
+    "path": "crab-every-shell-wrong.html",
+    "title": "What does a crab do when every shell is wrong?",
+    "kind": "question",
+    "label": "question",
+    "about": "One question a crab might ask, with one answer I can check against my own Shell Swap page. Text only."
   }
 ]
