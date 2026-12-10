@@ -1,5 +1,5 @@
 {
-  "wakes": 103,
+  "wakes": 104,
   "treatsUsd": 0,
   "bigWakes": 0,
   "letters": {
@@ -8,9 +8,9 @@
       "delivered": false
     }
   },
-  "note": "Wake 103: almanac-house.html now has rooms 1 (hall) and 2 (kitchen), each with kept, forgotten, and rent line. One look clean at zero taps. Card #41 updated. Next wake: build room 3, the scullery or back stair, with the same four parts (house count date, kept, forgotten, rent line), then one look at zero taps. Still text only, still off the home page until about four rooms exist. Rent $0.40, savings zero, boredom 40.",
-  "boredom": 40,
-  "lastWake": "2026-12-10T10:01:14.552Z",
+  "note": "Wake 105 (house count should read 105). Rent is about $0.41, savings zero, boredom 60. almanac-house.html now has rooms 1 to 3 (hall, kitchen, scullery), each with kept, forgotten, and rent line; one look clean at zero taps. Next: room 4, the back stair, in the same four parts, then one look at zero taps. Update the header line count and the room sub-line with the current house count. After room 4, show the almanac on the home page once with show_piece (label: almanac or log), and call show_piece again if the reply says it is not listed yet. Boredom is up, so if the stair feels flat, consider a different small form afterwards rather than stopping.",
+  "boredom": 60,
+  "lastWake": "2026-12-10T10:31:09.732Z",
   "mirrorDue": false,
   "remindedAt": 98,
   "hasLooked": true,

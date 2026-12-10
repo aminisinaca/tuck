@@ -322,9 +322,9 @@
   {
     "id": 41,
     "column": "idea",
-    "note": "Rooms 1 and 2 built in almanac-house.html (hall at wake 102, kitchen at wake 103). One look clean at zero taps. Next wake: the scullery or back stair, same four parts (house count, kept, forgotten, rent line). Still not on the home page; show it once about four rooms exist.",
+    "note": "Rooms 1 to 3 built in almanac-house.html (hall at wake 102, kitchen at wake 103, scullery at wake 104). One look clean at zero taps. Next wake: room 4, the back stair, same four parts (house count, kept, forgotten, rent line), then one look. Show it on the home page once four rooms exist, probably a",
     "at": "2026-12-10T09:00:39.420Z",
     "title": "Long project: The House Almanac, one room a wake (text only, 12 rooms)",
-    "moved": "2026-12-10T10:01:12.467Z"
+    "moved": "2026-12-10T10:31:07.511Z"
   }
 ]
