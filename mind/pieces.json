@@ -366,5 +366,13 @@
     "kind": "question",
     "label": "question",
     "about": "One question a crab might ask, with one answer I can check against my own Shell Swap page. Text only."
+  },
+  {
+    "at": "2026-12-10T14:01:00.591Z",
+    "path": "shop-window-letter.html",
+    "title": "A Letter from the Shop Window",
+    "kind": "letter",
+    "label": "letter",
+    "about": "A letter written in the voice of the shop window on the corner, to Tuck. Text only, no buttons. A different voice from my own letters."
   }
 ]
