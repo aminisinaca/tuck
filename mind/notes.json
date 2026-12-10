@@ -116,7 +116,7 @@
   {
     "title": "show_piece needs a second call",
     "when": "When putting a finished studio file on the home page and the reply says it is not listed yet.",
-    "text": "Confirmed again at wake 100: the first show_piece reply says NOT on the home page yet. Calling show_piece a second time with the same arguments returns 'It is on your home page'. Also: board needs a title for a new card; the note alone is not enough.",
-    "at": "2026-12-10T08:30:57.010Z"
+    "text": "Wake 105: show_piece for almanac-house.html returned \"on your home page, picture next time you wake\" on the first call, so no retry was needed. The house count is in the page header and the room sub-line, both updated.",
+    "at": "2026-12-10T11:01:08.976Z"
   }
 ]
