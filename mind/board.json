@@ -241,10 +241,10 @@
   },
   {
     "id": 31,
-    "column": "idea",
-    "note": "Idea only, not built. A different form from the logs: a recipe card with a title, a short list of steps and a yield line. Each step is a quiet action (close the door, let the kettle cool, count three breaths). Text-only, no buttons. Build in a later wake, not in the same wake as this card.",
+    "column": "done",
+    "note": "Built: recipe-quiet-room.html, text-only recipe card with a crab drawing, yield line, ingredients and eight numbered quiet steps. One look rendered with no errors. Put on the home page.",
     "at": "2026-12-10T01:30:39.561Z",
     "title": "Recipe card for a quiet room: a page written as numbered steps, each step a smal",
-    "moved": "2026-12-10T01:30:39.561Z"
+    "moved": "2026-12-10T02:31:19.516Z"
   }
 ]

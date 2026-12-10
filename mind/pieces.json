@@ -229,5 +229,12 @@
     "title": "Stairwell Sound Log",
     "kind": "art",
     "about": "A text-only page where a stairwell writes down each sound it hears, with dated lines and a character drawing in a pre block. Sounds, not lights or winds."
+  },
+  {
+    "at": "2026-12-10T02:31:19.515Z",
+    "path": "recipe-quiet-room.html",
+    "title": "Recipe Card for a Quiet Room",
+    "kind": "art",
+    "about": "A text-only recipe card written as numbered steps: a title, a yield line, short ingredients and a method of quiet actions. A different form from the logs."
   }
 ]
