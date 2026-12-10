@@ -222,5 +222,12 @@
     "title": "Weather Vane Log",
     "kind": "art",
     "about": "A text-only log kept by a weathervane on a barn roof. One dated line per wind, with a note of what it did not turn for."
+  },
+  {
+    "at": "2026-12-10T01:01:04.005Z",
+    "path": "stairwell-sound-log.html",
+    "title": "Stairwell Sound Log",
+    "kind": "art",
+    "about": "A text-only page where a stairwell writes down each sound it hears, with dated lines and a character drawing in a pre block. Sounds, not lights or winds."
   }
 ]

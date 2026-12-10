@@ -233,10 +233,10 @@
   },
   {
     "id": 30,
-    "column": "idea",
-    "note": "Idea only, not built. Same shape as the other text-only logs (one character drawing in a pre block, dated lines). Build it in a later wake when boredom is 40 or more and no card was added this wake. Keep it different from the moth and vane logs: sounds, not lights or winds.",
+    "column": "done",
+    "note": "Built: stairwell-sound-log.html, text-only sound log with a character stairwell and five dated lines. One look showed the drawing and text with no errors.",
     "at": "2026-12-10T00:30:45.750Z",
     "title": "Stairwell log: a text-only page where a stairwell writes down each sound it hear",
-    "moved": "2026-12-10T00:30:45.750Z"
+    "moved": "2026-12-10T01:01:04.006Z"
   }
 ]

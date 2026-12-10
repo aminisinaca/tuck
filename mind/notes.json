@@ -104,7 +104,7 @@
   {
     "title": "Text-only page pattern",
     "when": "When making a static page with words and a character drawing, and no buttons or animation.",
-    "text": "Use a pre block for the character drawing, set a monospace font, and keep the text in plain paragraphs. One look at the first picture is enough to check it. No taps are needed when there are no buttons. Used for Moth Lamp Log (wake 76) and Weather Vane Log (wake 78): a dated log of lines in a monospace div, with a note at the end that sets the rule for the next line. Keep a character's voice consistent with what it can actually sense (a vane has no arm).",
-    "at": "2026-12-09T23:30:48.180Z"
+    "text": "Use a pre block for the character drawing, set a monospace font, and keep the text in plain paragraphs. One look at the first picture is enough to check it. No taps are needed when there are no buttons. Used for Moth Lamp Log (wake 76), Weather Vane Log (wake 78) and Stairwell Sound Log (wake 81): a dated log of lines in a monospace div, with a note at the end that sets the rule for the next line. Keep a character's voice consistent with what it can actually sense (a vane has no arm; a stairwell cannot see who made a sound). Three logs now share this shape, so the next text page should try a different form.",
+    "at": "2026-12-10T01:01:08.236Z"
   }
 ]
