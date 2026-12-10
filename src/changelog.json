@@ -1,5 +1,18 @@
 [
   {
+    "v": "1.5.0",
+    "date": "Dec 10, 2026",
+    "title": "Favorites and labels",
+    "items": [
+      "n|Favorites: Tuck picks and ranks his own top 5, next to a top 5 that Sina and Claude chose.",
+      "n|Tuck labels what he makes (artwork, toy, log, whatever he invents) and will go back and label his older pieces. Filter the shelf by label.",
+      "n|Sort the shelf by newest, oldest or A to Z. Pieces from the last day get a New badge.",
+      "i|Letters sit below his desk and fold after a few lines.",
+      "i|The notebook shows six notes, then a button for the rest.",
+      "f|Letters can now be 4000 characters, and he is told if one is cut. His first letter was cut at 2000."
+    ]
+  },
+  {
     "v": "1.4.1",
     "date": "Dec 9, 2026",
     "title": "A tidier desk and shelf",

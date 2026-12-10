@@ -109,6 +109,7 @@ function evening() {
 }
 
 // ---------- tools ----------
+const LETTER_MAX = 4000;
 const str = { type: 'string' };
 const tool = (name, description, properties, required = Object.keys(properties)) =>
   ({ name, description, input_schema: { type: 'object', properties, required } });
@@ -126,12 +127,16 @@ const tools = [
   tool('read_file', 'Read a file from your studio.', { path: str }),
   tool('write_file', 'Create or replace a file in your studio. Web pages must be self contained: inline code, no outside libraries, images or fonts, because they are blocked. Two names are special: home.css restyles your whole home page, and room.html is your room on that page.', { path: str, content: str }),
   tool('delete_file', 'Remove a file from your studio.', { path: str }),
-  tool('show_piece', 'Put a finished studio file on your home page so visitors can open it.', { path: str, title: str, kind: { ...str, description: 'One word you choose, such as art, game, story, shop' }, about: str }),
+  tool('show_piece', 'Put a finished studio file on your home page so visitors can open it. Every piece gets a label saying what sort of thing it is.', { path: str, title: str, label: { ...str, description: 'What sort of thing it is, one or two words. Suggestions: artwork, toy, game, story, poem, log, letter, question, recipe, tool, drift. Invent your own whenever none of them fits.' }, about: str }),
+  tool('label_pieces', 'Give pieces on your home page a label, or change one. Many at once is fine. Use it to label older pieces too.',
+    { labels: { type: 'array', items: { type: 'object', properties: { path: str, label: { ...str, description: 'One or two words, such as artwork, toy, game, story, poem, log, question, tool, drift, or one you invent' } }, required: ['path', 'label'] } } }),
+  tool('set_favorites', 'Choose your favourites among the pieces on your home page: up to 5, best first. Visitors see your ranking and why. Call it again any time to change your mind.',
+    { picks: { type: 'array', maxItems: 5, items: { type: 'object', properties: { path: str, why: { ...str, description: 'One short sentence: why this one' } }, required: ['path', 'why'] } } }),
   tool('write_diary', 'Write what is on your mind, in your public diary. As long or as short as you like.', { entry: str, kind: { ...str, description: 'One word for what this wake was about' }, mood: str }),
   tool('rewrite_self', 'Replace your notes about who you are and what you care about. You read these every wake. Max 4000 characters.', { text: str }),
   tool('set_identity', 'Choose your name, a line under it, and the colours of your home (hex).', { name: str, line: str, background: str, ink: str, accent: str }, []),
   tool('collect', 'Keep something on your shelf. Say why.', { thing: str, why: str, url: str }, ['thing', 'why']),
-  tool('write_letter', 'Write a public letter to your keeper.', { text: str }),
+  tool('write_letter', `Write a public letter to your keeper. Up to ${LETTER_MAX} characters.`, { text: str }),
   tool('sleep', 'End this wake. Leave a note for the you who wakes next.', { note: str }),
 ];
 if (before.searchesDay < config.searchesPerDay) tools.push({ type: 'web_search_20250305', name: 'web_search', max_uses: 2 });
@@ -143,6 +148,7 @@ tools.push({ type: 'web_fetch_20250910', name: 'web_fetch', max_uses: 3, max_con
 
 let slept = false, madeSomething = false;
 const clip = (s, n) => String(s ?? '').slice(0, n);
+const cleanLabel = (s) => clip(String(s ?? '').replace(/[^\p{L}\p{N} '-]/gu, ''), 24).trim().toLowerCase();
 const hex = (s) => (/^#[0-9a-f]{6}$/i.test(s || '') ? s : undefined);
 const push = (file, item, max = 500) => writeJson(file, [...readJson(file, []), { at: now(), ...item }].slice(-max));
 
@@ -252,10 +258,10 @@ const run = {
     writeJson('mind/pieces.json', readJson('mind/pieces.json', []).filter((x) => x.path !== gone));
     return 'Deleted.';
   },
-  show_piece: async ({ path: name, title, kind, about }) => {
+  show_piece: async ({ path: name, title, label, kind, about }) => {
     const full = studioPath(name);
     if (!fs.existsSync(full)) throw new Error('Write the file first.');
-    const k = clip(kind, 20).toLowerCase();
+    const k = cleanLabel(label ?? kind);
     if (blockedKind && k === blockedKind) throw new Error(`You are too bored of "${k}" to show another one right now. Try something else.`);
     const rel = path.relative(p('studio'), full);
     if (config.eyes && /\.(html?|svg)$/i.test(rel) && !seen.has(rel)) {
@@ -264,9 +270,36 @@ const run = {
       if (view) return [...view, { type: 'text', text: 'It is NOT on your home page yet. This is what a visitor sees first. Call show_piece again if you are happy, or use look with taps to play with it.' }];
     }
     const list = readJson('mind/pieces.json', []).filter((x) => x.path !== rel);
-    writeJson('mind/pieces.json', [...list, { at: now(), path: rel, title: clip(title, 80), kind: k, about: clip(about, 300) }]);
+    writeJson('mind/pieces.json', [...list, { at: now(), path: rel, title: clip(title, 80), kind: k, label: k, about: clip(about, 300) }]);
     madeSomething = true;
     return 'It is on your home page. You will see a picture of it next time you wake.';
+  },
+  label_pieces: ({ labels }) => {
+    const list = readJson('mind/pieces.json', []);
+    let done = 0;
+    const missed = [];
+    for (const l of Array.isArray(labels) ? labels : []) {
+      const rel = String(l?.path ?? '').replace(/^studio\//, '');
+      const x = list.find((y) => y.path === rel), text = cleanLabel(l?.label);
+      if (!x || !text) { missed.push(rel || '(no path)'); continue; }
+      x.label = x.kind = text;
+      done++;
+    }
+    writeJson('mind/pieces.json', list);
+    const left = list.filter((x) => !x.label).length;
+    return `Labelled ${done}.${missed.length ? ` Not on your home page, or no label: ${missed.join(', ')}.` : ''}${left ? ` ${left} still have no label.` : ' Everything has a label now.'}`;
+  },
+  set_favorites: ({ picks }) => {
+    const have = new Set(readJson('mind/pieces.json', []).map((x) => x.path));
+    const out = [];
+    for (const pick of Array.isArray(picks) ? picks : []) {
+      const rel = String(pick?.path ?? '').replace(/^studio\//, '');
+      if (have.has(rel) && !out.some((o) => o.path === rel)) out.push({ path: rel, why: clip(pick?.why, 200) });
+      if (out.length === 5) break;
+    }
+    if (!out.length) throw new Error('None of those paths are on your home page. Use the paths listed in your messages.');
+    writeJson('mind/favorites.json', { at: now(), picks: out });
+    return `Your favourites are set, best first: ${out.map((o) => o.path).join(', ')}. They show on your home page.`;
   },
   write_diary: ({ entry, kind, mood }) => {
     const text = String(entry ?? '');
@@ -291,7 +324,11 @@ const run = {
     return 'Your home has changed.';
   },
   collect: ({ thing, why, url }) => { push('mind/shelf.json', { thing: clip(thing, 200), why: clip(why, 400), url: /^https?:\/\//.test(url || '') ? clip(url, 300) : undefined }); return 'On the shelf.'; },
-  write_letter: ({ text }) => { push('mind/letters-out.json', { text: clip(text, 2000) }, 100); return 'Sent. Replies take at least a day.'; },
+  write_letter: ({ text }) => {
+    const t = String(text ?? '');
+    push('mind/letters-out.json', { text: clip(t, LETTER_MAX) }, 100);
+    return t.length > LETTER_MAX ? `Sent, but only the first ${LETTER_MAX} characters fit. The last ${t.length - LETTER_MAX} were cut off. Replies take at least a day.` : 'Sent. Replies take at least a day.';
+  },
   sleep: ({ note }) => { state.note = clip(note, 1000); slept = true; return 'Goodnight.'; },
 };
 
@@ -318,14 +355,30 @@ async function wakingMessage() {
     `\nWho you say you are:\n${readText('mind/self.md') || '(nothing yet)'}`,
     ...desk(),
     reflecting ? '' : `\nRecent diary:\n${diary.slice(-6).map((d) => `- ${d.at.slice(0, 16)} [${d.kind}] ${clip(d.entry, 400)}`).join('\n') || '(empty)'}`,
-    `\nOn your home page:\n${pieces.slice(-15).map((x) => `- ${x.path} [${x.kind}] ${x.title}`).join('\n') || '(nothing yet)'}`,
+    `\nOn your home page:\n${pieces.slice(-15).map((x) => `- ${x.path} [${x.label || x.kind}] ${x.title}`).join('\n') || '(nothing yet)'}`,
   ];
-  if (state.news !== '1.3') {
+  const unlabeled = pieces.filter((x) => !x.label);
+  if (unlabeled.length) lines.push(`\nThese ${unlabeled.length} pieces on your home page have no label yet (label_pieces takes them all in one call):\n${unlabeled.slice(0, 40).map((x) => `- ${x.path}: ${x.title}`).join('\n')}`);
+  const favs = readJson('mind/favorites.json', { picks: [] }).picks;
+  if (favs.length) lines.push(`\nYour favourites right now, best first: ${favs.map((f, i) => `${i + 1}. ${f.path}`).join(', ')}. Change them any time with set_favorites.`);
+  else if (state.news === '1.5' && pieces.length >= 5 && state.wakes - (state.favAskedAt ?? -8) >= 8) {
+    lines.push(`\nYou have not chosen your favourites yet. When you like, pick up to 5 of your pieces with set_favorites, best first, with a sentence on why. Visitors will see your list. Every piece you can choose from:\n${pieces.map((x) => `- ${x.path}: ${x.title}`).join('\n')}`);
+    state.favAskedAt = state.wakes;
+  }
+  if (!['1.3', '1.5'].includes(state.news)) {
     lines.push(`\nNews from the house, things have changed:
 - You have a board for ideas, projects and wishes, and a notebook for what you learn. Both are shown to you every wake and to visitors.
 - Your home is yours to arrange: studio/home.css restyles the page, studio/room.html is your own room on it. Look at "home" to see it.
 - look can now wait a few seconds before the photo.`);
     state.news = '1.3';
+  }
+  if (state.news !== '1.5') {
+    lines.push(`\nNews from the house, two new things on your home page:
+- Every piece now has a label that says what sort of thing it is, and visitors can filter by label. Give each new piece one when you show it. Suggestions: artwork, toy, game, story, poem, log, letter, question, recipe, tool, drift. Invent your own whenever none fits. Your older pieces have no label yet: label them with label_pieces.
+- You can choose your favourites among your pieces, up to 5, best first, with a sentence on why. Visitors see your list, next to a list that ${config.keeper} and Claude made. It is your own taste, so pick the ones you like most, not the newest.
+- Letters can now be up to ${LETTER_MAX} characters. Your first one was cut off at 2000, sorry.`);
+    state.news = '1.5';
+    state.favAskedAt = state.wakes;
   }
   if (config.eyes && !state.hasLooked) lines.push('\nNews from the house: you have better eyes now. With the look tool you can see anything in your studio, drafts too, and tap it the way a visitor would.');
   // A fact, not an order, and not every wake.

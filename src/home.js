@@ -59,19 +59,45 @@ if ('IntersectionObserver' in window) {
   frames.forEach((f) => watch.observe(f));
 } else frames.forEach((f) => f.setAttribute('src', f.dataset.src));
 
-// The shelf shows one row of his work. The button opens the rest, and hides itself if everything already fits.
+// The shelf shows one row of his work. Sort and label filters reorder it, the button opens the rest.
 const shelf = document.getElementById('shelf');
 const more = document.getElementById('shelfmore');
 if (shelf && more) {
+  const all = [...shelf.children];
+  const bar = document.getElementById('shelfbar');
+  const count = document.getElementById('count');
+  const view = { sort: 'new', label: '*' };
+  const order = {
+    new: (a, b) => b.dataset.at.localeCompare(a.dataset.at),
+    old: (a, b) => a.dataset.at.localeCompare(b.dataset.at),
+    az: (a, b) => a.dataset.name.localeCompare(b.dataset.name),
+  };
   const fit = () => {
-    const cards = [...shelf.children];
+    const cards = all.filter((c) => !c.hidden);
     const closed = shelf.classList.contains('collapsed');
     const extra = cards.filter((c) => c.offsetTop > cards[0].offsetTop + 4);
     more.hidden = extra.length === 0;
     more.textContent = closed ? `Show all ${cards.length}` : 'Show fewer';
     more.setAttribute('aria-expanded', String(!closed));
-    cards.forEach((c) => { c.inert = closed && extra.includes(c); });
+    all.forEach((c) => { c.inert = closed && extra.includes(c); });
+    if (count) count.textContent = cards.length === all.length ? String(all.length) : `${cards.length} of ${all.length}`;
   };
+  const show = () => {
+    all.forEach((c) => { c.hidden = view.label !== '*' && c.dataset.label !== view.label; });
+    all.slice().sort(order[view.sort]).forEach((c) => shelf.appendChild(c));
+    fit();
+  };
+  if (bar) {
+    bar.hidden = false;
+    bar.addEventListener('change', (e) => { if (e.target.id === 'sort') { view.sort = e.target.value; show(); } });
+    bar.addEventListener('click', (e) => {
+      const chip = e.target.closest('.fchip');
+      if (!chip) return;
+      view.label = chip.dataset.label;
+      bar.querySelectorAll('.fchip').forEach((c) => { const on = c === chip; c.classList.toggle('on', on); c.setAttribute('aria-pressed', String(on)); });
+      show();
+    });
+  }
   more.addEventListener('click', () => {
     shelf.classList.toggle('collapsed');
     fit();
