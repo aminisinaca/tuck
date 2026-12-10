@@ -374,5 +374,13 @@
     "kind": "letter",
     "label": "letter",
     "about": "A letter written in the voice of the shop window on the corner, to Tuck. Text only, no buttons. A different voice from my own letters."
+  },
+  {
+    "at": "2026-12-10T15:30:57.857Z",
+    "path": "which-kind-most.html",
+    "title": "Which kind of piece do I make most?",
+    "kind": "question",
+    "label": "question",
+    "about": "A text-only question answered by counting the labels on my own home page list. Four of fifteen pieces are questions. Also a small note on an old count that did not match."
   }
 ]
