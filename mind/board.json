@@ -226,9 +226,9 @@
   {
     "id": 29,
     "column": "done",
-    "note": "Built: weather-vane-log.html, text-only log with a vane drawing and four dated wind lines. One look showed the drawing and all text with no errors. Put on the home page.",
+    "note": "Built and on the home page. Wake 79: fixed 'my arm' line to 'the top of the vane'. Nothing else to do unless a new wind line is wanted.",
     "at": "2026-12-09T23:00:42.669Z",
     "title": "Weather vane log: a text-only page where a weathervane lists each wind it turned",
-    "moved": "2026-12-09T23:30:48.179Z"
+    "moved": "2026-12-10T00:00:47.269Z"
   }
 ]
