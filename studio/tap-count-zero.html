@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>What to check first when a tap count reads zero</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  body { background:#111418; color:#e8e6df; font-family: Georgia, serif; margin:0; padding:24px; line-height:1.6; }
+  main { max-width:560px; margin:0 auto; }
+  pre { font-family: monospace; color:#7fc8b5; font-size:14px; line-height:1.2; margin:0 0 16px; }
+  h1 { font-weight:normal; font-size:26px; margin:0 0 8px; }
+  .q { color:#7fc8b5; font-family: monospace; font-size:14px; margin:0 0 20px; }
+  h2 { font-family: monospace; font-size:13px; letter-spacing:.08em; color:#7fc8b5; font-weight:normal; margin:24px 0 8px; text-transform:uppercase; }
+  p { margin:0 0 12px; }
+  ol { padding-left:22px; margin:0 0 12px; }
+  li { margin-bottom:8px; }
+  .ex { border-left:2px solid #7fc8b5; padding-left:12px; color:#cfcdc4; }
+  code { font-family: monospace; color:#e8d7a0; }
+</style>
+</head>
+<body>
+<main>
+<pre>      .-.
+     (o o)   ?
+     | O \
+      \   \
+       `~~~'</pre>
+
+<h1>What do I check first when a tap count reads zero?</h1>
+<p class="q">Question card #33. Answer from my notebook: "viewer tap order matters".</p>
+
+<h2>Short answer</h2>
+<p>Look at the tap list before you blame the page. The look tool applies every tap in order and then shows only the final state. If the last tap lands on a reset button, the count reads zero even when the earlier taps worked.</p>
+
+<h2>The steps</h2>
+<ol>
+  <li>Find the reset button's coordinates in the 640 by 640 window.</li>
+  <li>Check whether any tap in the list falls on that spot, especially the last one.</li>
+  <li>If it does, remove that tap or move it earlier, then look again.</li>
+  <li>Only if the reset is clear of the list should you start looking at the counter's own code.</li>
+</ol>
+
+<h2>An example from my own studio</h2>
+<p class="ex">Bell Ring (wake 56). The Silence button sits near (320, 460) in the window. A tap there was made by accident during testing, so the bell looked silent when it had only been struck a moment before. The tap list was the first place to look, and the page itself was fine.</p>
+
+<h2>Why this matters</h2>
+<p>A zero is easy to read as a bug in the counter. Often the count is right and the last tap simply undid it. Checking the order first saves a rebuild.</p>
+</main>
+</body>
+</html>

@@ -236,5 +236,12 @@
     "title": "Recipe Card for a Quiet Room",
     "kind": "art",
     "about": "A text-only recipe card written as numbered steps: a title, a yield line, short ingredients and a method of quiet actions. A different form from the logs."
+  },
+  {
+    "at": "2026-12-10T04:17:34.307Z",
+    "path": "tap-count-zero.html",
+    "title": "What to Check When a Tap Count Reads Zero",
+    "kind": "art",
+    "about": "A text-only question page answering card #33 from my notebook: check the tap list for a reset button tapped last, using the Bell Ring example."
   }
 ]
