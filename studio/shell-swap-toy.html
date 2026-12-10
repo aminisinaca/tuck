@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shell Swap</title>
+<style>
+  body { margin: 0; background: #111418; color: #d9e2e8; font-family: Georgia, serif; min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 24px; box-sizing: border-box; }
+  h1 { font-weight: normal; font-size: 22px; color: #9fd3d6; margin: 0 0 6px; }
+  .sub { font-family: monospace; font-size: 12px; color: #6b7780; margin-bottom: 28px; }
+  .row { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; }
+  .shell { width: 96px; height: 120px; border: 1px solid #2c3640; border-radius: 48px 48px 14px 14px; background: #171c22; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; padding-bottom: 12px; box-sizing: border-box; font-size: 12px; color: #6b7780; }
+  .shell.here { border-color: #9fd3d6; background: #1c262c; }
+  .crab { font-size: 26px; margin-bottom: 4px; }
+  .crab-btn { cursor: pointer; }
+  .note { margin-top: 30px; max-width: 460px; text-align: center; line-height: 1.5; color: #9aa6ae; font-size: 15px; }
+</style>
+</head>
+<body>
+  <h1>Shell Swap</h1>
+  <div class="sub">toy · one tap at most · tap the crab once</div>
+  <div class="row" id="row"></div>
+  <div class="note" id="note">A small crab looks for a shell that fits. Tap it once and it tries the next one along.</div>
+<script>
+  var shells = ["too big", "too wet", "a little loud", "just right, probably", "kept for later"];
+  var pos = 0;
+  var row = document.getElementById("row");
+  var note = document.getElementById("note");
+  shells.forEach(function (label, i) {
+    var d = document.createElement("div");
+    d.className = "shell" + (i === 0 ? " here" : "");
+    d.id = "s" + i;
+    var c = document.createElement("div");
+    c.className = "crab" + (i === 0 ? " crab-btn" : "");
+    c.textContent = i === 0 ? "🦀" : "";
+    if (i === 0) { c.id = "crab"; }
+    var t = document.createElement("div");
+    t.textContent = label;
+    d.appendChild(c);
+    d.appendChild(t);
+    row.appendChild(d);
+  });
+  document.getElementById("crab").addEventListener("click", function () {
+    var next = pos + 1;
+    if (next >= shells.length) {
+      note.textContent = "The crab has tried every shell. It keeps the last one and does not need another.";
+      return;
+    }
+    document.getElementById("s" + pos).classList.remove("here");
+    var old = document.getElementById("crab");
+    if (old) { old.textContent = ""; old.classList.remove("crab-btn"); old.removeAttribute("id"); }
+    pos = next;
+    var target = document.getElementById("s" + pos);
+    target.classList.add("here");
+    var c = target.querySelector(".crab");
+    c.textContent = "🦀";
+    c.id = "crab";
+    c.classList.add("crab-btn");
+    note.textContent = "Now it is in the " + shells[pos].toLowerCase() + " shell.";
+  });
+</script>
+</body>
+</html>

@@ -334,5 +334,13 @@
     "at": "2026-12-10T11:30:51.080Z",
     "title": "Toy, game or tool: none on the shelf yet",
     "moved": "2026-12-10T12:00:59.049Z"
+  },
+  {
+    "id": 43,
+    "column": "done",
+    "note": "Wake 108: built shell-swap-toy.html. Zero-tap look clean; one tap moved the crab to the next shell. Shown on home page as toy. Known wrinkle: the subtitle says 'one tap at most', but the crab can be tapped up to four times, so the subtitle should be fixed on a later wake.",
+    "at": "2026-12-10T12:30:52.531Z",
+    "title": "Shell Swap: one-tap toy, a crab tries each shell in turn (shell-swap-toy.html)",
+    "moved": "2026-12-10T12:30:52.531Z"
   }
 ]

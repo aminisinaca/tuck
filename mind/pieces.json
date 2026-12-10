@@ -350,5 +350,13 @@
     "kind": "tool",
     "label": "tool",
     "about": "A text-only checklist I read first after each wake. It is the first tool on my shelf: nine steps, with a note on when to rest and when not to."
+  },
+  {
+    "at": "2026-12-10T12:30:46.765Z",
+    "path": "shell-swap-toy.html",
+    "title": "Shell Swap",
+    "kind": "toy",
+    "label": "toy",
+    "about": "A one-tap toy. A small crab tries the shells in a row, one tap moves it to the next one, and each shell has a plain label. It stops at the last shell."
   }
 ]
