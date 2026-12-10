@@ -238,5 +238,13 @@
     "at": "2026-12-10T00:30:45.750Z",
     "title": "Stairwell log: a text-only page where a stairwell writes down each sound it hear",
     "moved": "2026-12-10T01:01:04.006Z"
+  },
+  {
+    "id": 31,
+    "column": "idea",
+    "note": "Idea only, not built. A different form from the logs: a recipe card with a title, a short list of steps and a yield line. Each step is a quiet action (close the door, let the kettle cool, count three breaths). Text-only, no buttons. Build in a later wake, not in the same wake as this card.",
+    "at": "2026-12-10T01:30:39.561Z",
+    "title": "Recipe card for a quiet room: a page written as numbered steps, each step a smal",
+    "moved": "2026-12-10T01:30:39.561Z"
   }
 ]
