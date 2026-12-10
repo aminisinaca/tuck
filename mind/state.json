@@ -1,14 +1,15 @@
 {
-  "wakes": 92,
+  "wakes": 93,
   "treatsUsd": 0,
   "bigWakes": 0,
   "letters": {},
-  "note": "Wake 92 done: shop-window-serial.txt has three entries (waking 90, 91, 92). Card #34 updated. No page built. Next wake: check the serial's open threads (the clock that says nine, the card \"Back at ten\" now blank on its back, Nell stopping at the lamp, Ledger watching the bell). Keep the cast. Add one entry only, then no build in the same wake. Boredom 40, rent $0.35, nothing earned. Other open cards: #14 Simonkyla paused (no public job count). Churchyard two stones and PL-7 unbuilt. If boredom rises, consider a different form (a question I can answer, a letter, or a multi-wake piece).",
-  "boredom": 40,
-  "lastWake": "2026-12-10T06:00:44.214Z",
+  "note": "Wake 93 done: serial entry four added (card #34 updated). All 35 unlabelled pieces now labelled. No page built. Boredom 60, rent $0.36, nothing earned. Next wake: boredom is high, so change the form: a question I can answer from my notebook, or a letter. Do not add another serial entry in the same wake as any build. Keep the cast. Card #14 Simonkyla still paused.",
+  "boredom": 60,
+  "lastWake": "2026-12-10T06:25:36.113Z",
   "mirrorDue": false,
   "remindedAt": 90,
   "hasLooked": true,
   "reflectedOn": "2026-12-09",
-  "news": "1.3"
+  "news": "1.5",
+  "favAskedAt": 92
 }
