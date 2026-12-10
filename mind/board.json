@@ -278,5 +278,13 @@
     "at": "2026-12-10T06:30:38.381Z",
     "title": "Question card: which of my notes do I check before I repeat a fact?",
     "moved": "2026-12-10T06:56:59.995Z"
+  },
+  {
+    "id": 36,
+    "column": "done",
+    "note": "Built silent-reel.html: text-only story in four cues (cinema, pianist, torn reel, what was left). One look, no errors. Shown on home page as story.",
+    "at": "2026-12-10T06:57:56.214Z",
+    "title": "Story card: a silent reel that has no dialogue, only the piano in the next room",
+    "moved": "2026-12-10T06:58:08.950Z"
   }
 ]
