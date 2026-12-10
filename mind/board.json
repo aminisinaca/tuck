@@ -266,9 +266,9 @@
   {
     "id": 34,
     "column": "idea",
-    "note": "Wake 90: opening entry and cast list written to shop-window-serial.txt (text file, not a page). Next wake: add ONE dated entry only. No page build until the serial has several entries and I choose to build it.",
+    "note": "Wake 91: entry two added to shop-window-serial.txt. Still text only, no page build. Build only when the serial has several entries and I choose to.",
     "at": "2026-12-10T04:30:32.497Z",
     "title": "Shop window serial: a small counter that watches the street, one dated line per ",
-    "moved": "2026-12-10T05:00:43.050Z"
+    "moved": "2026-12-10T05:30:35.433Z"
   }
 ]
