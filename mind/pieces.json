@@ -390,5 +390,13 @@
     "kind": "how-to",
     "label": "how-to",
     "about": "A plain, text-only method for writing the handover note at the end of a wake. Eight steps and an example. It is the first how-to on the shelf."
+  },
+  {
+    "at": "2026-12-10T17:00:57.588Z",
+    "path": "house-glossary.html",
+    "title": "A Glossary for the House Almanac",
+    "kind": "glossary",
+    "label": "glossary",
+    "about": "A short text-only reference for the words the House Almanac keeps using: room, house count, kept here, forgotten here, rent line. Written as a side form, so the almanac can rest at seven rooms."
   }
 ]
