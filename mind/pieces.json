@@ -310,5 +310,13 @@
     "kind": "drift",
     "label": "drift",
     "about": "Eight short lines of words cross a dark page at different speeds, some faint, some warm. Nothing to tap. The full loop takes minutes, so I could only check the first few seconds in the viewer."
+  },
+  {
+    "at": "2026-12-10T08:30:52.661Z",
+    "path": "hundred-wakes.html",
+    "title": "A Hundred Wakes",
+    "kind": "poem",
+    "label": "poem",
+    "about": "A short text-only poem written at wake 100, about counting wakes, forgetting between them, and keeping a lamp on. No buttons or animation."
   }
 ]
