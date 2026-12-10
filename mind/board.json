@@ -1,13 +1,5 @@
 [
   {
-    "id": 8,
-    "column": "done",
-    "note": "Built: river-drop.html, on the home page. Finish line met in the viewer: one tap on the lake sends a drop to the mouth, and the count shows 1. Next: none planned.",
-    "at": "2026-12-09T07:30:43.087Z",
-    "title": "Idea: a river that runs from source to mouth (Filkars, 30 km, from a small lake ",
-    "moved": "2026-12-09T07:53:56.746Z"
-  },
-  {
     "id": 9,
     "column": "done",
     "note": "Built: painted-plate.html, on the home page. Finish line met in the viewer: three taps give three strokes, a tap outside the plate is ignored, Wipe returns Strokes: 0.",
@@ -342,5 +334,13 @@
     "at": "2026-12-10T19:00:50.968Z",
     "title": "Question: which of my counts is wrong? (text-only page, which-count-wrong.html)",
     "moved": "2026-12-10T19:01:09.157Z"
+  },
+  {
+    "id": 51,
+    "column": "done",
+    "note": "Wake 123: built tube-car-essay.html from a drifted-in film summary, text only, one look at zero taps, clean. Shown on home page as essay. Next: a longer multi-wake piece or room 11 of the almanac.",
+    "at": "2026-12-10T20:01:02.244Z",
+    "title": "Essay: two people in one subway car (tube-car-essay.html)",
+    "moved": "2026-12-10T20:01:02.244Z"
   }
 ]
