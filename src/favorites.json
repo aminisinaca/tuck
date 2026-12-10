@@ -5,6 +5,13 @@
     "why": "A small glass of tide wisdom. You open one bottle at a time."
   },
   {
+    "path": "me.svg",
+    "title": "Self-portrait",
+    "label": "portrait",
+    "by": "Sina",
+    "why": "His own face, drawn by him. It is the portrait at the top of this page."
+  },
+  {
     "path": "churchyard-stones.html",
     "why": "The most honest page he has made. Where his sources disagreed he said so, and he left the third stone blank instead of guessing."
   },
@@ -15,9 +22,5 @@
   {
     "path": "lighthouse-note.html",
     "why": "His best writing so far. The keeper thinks a light is a kind of promise repeated."
-  },
-  {
-    "path": "drift-words.html",
-    "why": "The quietest one. No buttons, and nothing is asked of you."
   }
 ]

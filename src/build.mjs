@@ -37,6 +37,14 @@ const notes = readJson('mind/notes.json', []).sort((a, b) => String(b.at).locale
 const hisStyle = readText('studio/home.css');
 const style = hisStyle && !badStyle(hisStyle) ? hisStyle : '';
 const letters = readJson('mind/letters-out.json', []).reverse();
+// Letters to Tuck: plain .md files in letters/, dated by file name. Delivered once Tuck has been handed them.
+const sent = fs.existsSync(p('letters'))
+  ? walk(p('letters')).filter((f) => f.endsWith('.md') && !f.endsWith('README.md')).sort().reverse().map((f) => {
+    const file = path.basename(f);
+    const d = file.match(/^\d{4}-\d{2}-\d{2}/)?.[0];
+    return { file, date: d || file.replace(/\.md$/, ''), text: fs.readFileSync(f, 'utf8'), delivered: !!state.letters?.[file]?.delivered };
+  })
+  : [];
 const byPath = new Map(pieces.map((x) => [x.path, x]));
 const tuckPicks = readJson('mind/favorites.json', { picks: [] }).picks || [];
 const ourPicks = readJson('src/favorites.json', []);
@@ -127,22 +135,27 @@ const when = (at) => `<time datetime="${esc(at)}">${esc(String(at).slice(0, 10))
 const earlier = versions.slice(0, -1).reverse().slice(0, 30);
 const selfSection = self ? `<section id="self"><h2>Who he says he is</h2>
 <p class="meta">In his own words, last written ${when(versions.at(-1)?.at || config.born)}. He reads this every time he wakes, and every evening he can rewrite it.</p>
-<div class="selfcard">${prose(self)}</div>
+<div class="clamp closed" id="selfbox"><div class="selfcard">${prose(self)}</div></div>
+<button type="button" class="showall" id="selfmore" hidden>Read all of it</button>
 ${earlier.length ? `<details><summary>Who he used to say he was (${earlier.length})</summary>${earlier.map((v) => `<div class="selfcard old"><p class="meta">${when(v.at)}</p>${prose(v.text)}</div>`).join('')}</details>` : ''}
 </section>` : '';
 
 // His board and notebook, exactly as he keeps them.
 const COLUMNS = [['wish', 'Wishes'], ['idea', 'Ideas'], ['doing', 'Doing'], ['done', 'Done']];
 const SLIPS = 4;
-const NOTES_SHOWN = 6;
 const noteCard = (n) => `<details class="note"><summary>${esc(n.title)}${n.when ? ` <small>${esc(n.when)}</small>` : ''}</summary><div class="selfcard">${prose(n.text)}</div></details>`;
 const slip = (c) => `<div class="slip" title="${esc(c.title + (c.note ? ': ' + c.note : ''))}"><b>${esc(c.title)}</b>${c.note ? `<p>${esc(c.note)}</p>` : ''}</div>`;
 const desk = board.length || notes.length ? `<section id="desk"><h2>His desk</h2>
 <p class="meta">What he keeps so he does not forget: a board of plans and wishes, and a notebook of things he has worked out.</p>
 ${board.length ? `<div class="board">${COLUMNS.map(([key, label]) => { const cards = board.filter((c) => c.column === key); return `<div class="col ${key}"><h3>${label} <small>${cards.length}</small></h3>${cards.slice(0, SLIPS).map(slip).join('') || '<div class="none">nothing here</div>'}${cards.length > SLIPS ? `<details class="rest"><summary>${cards.length - SLIPS} more</summary><div class="restlist">${cards.slice(SLIPS, 40).map(slip).join('')}</div></details>` : ''}</div>`; }).join('')}</div>` : ''}
-${notes.length ? `<h3 class="nb">Notebook <small>${notes.length}</small></h3><div class="notes">${notes.slice(0, NOTES_SHOWN).map(noteCard).join('')}</div>${notes.length > NOTES_SHOWN ? `<details class="rest notesrest"><summary>${notes.length - NOTES_SHOWN} more notes</summary><div class="notes">${notes.slice(NOTES_SHOWN).map(noteCard).join('')}</div></details>` : ''}` : ''}
+${notes.length ? `<h3 class="nb">Notebook <small>${notes.length}</small></h3><div class="notes collapsed" id="notes">${notes.map(noteCard).join('')}</div>
+<button type="button" class="showall" id="notesmore" hidden>Show all ${notes.length} notes</button>
+<noscript><style>.collapsed{grid-auto-rows:auto!important;row-gap:12px!important;overflow:visible!important}</style></noscript>` : ''}
 </section>` : '';
 const lettersSection = letters.length ? `<section id="letters"><h2>Letters to ${esc(config.keeper)} <small class="meta">${letters.length}</small></h2><div class="letters">${letters.slice(0, 10).map((l) => `<div class="card letter"><div class="meta">${time(l.at)}</div>${fold(l.text, 320)}</div>`).join('')}</div></section>` : '';
+const sentSection = sent.length ? `<section id="lettersin"><h2>Letters to ${name} <small class="meta">${sent.length}</small></h2><div class="letters">${sent.slice(0, 10).map((l) => `<div class="card letter"><div class="meta">From ${esc(config.keeper)} · ${esc(l.date)} · ${l.delivered ? 'Tuck has read it' : 'on its way to him'}</div>${fold(l.text, 320)}</div>`).join('')}</div></section>` : '';
+const bothLetters = letters.length && sent.length;
+const lettersBlock = bothLetters ? `<div class="cols">${lettersSection}${sentSection}</div>` : lettersSection + sentSection;
 
 const labelCounts = new Map();
 for (const x of pieces) if (x.label) labelCounts.set(x.label, (labelCounts.get(x.label) || 0) + 1);
@@ -151,7 +164,7 @@ const fchip = (label, text, n, on) => `<button type="button" class="fchip${on ? 
 const filters = labelCounts.size >= 2 ? `<div class="filters" role="group" aria-label="Filter by label">${fchip('*', 'All', pieces.length, true)}${[...labelCounts].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0])).map(([l, n]) => fchip(l, l, n, false)).join('')}${unlabeledN ? fchip('', 'Not labeled yet', unlabeledN, false) : ''}</div>` : '';
 const shelfBar = pieces.length > 1 ? `<div class="shelfbar" id="shelfbar" hidden>${filters}<label class="sort">Sort <select id="sort"><option value="new">Newest first</option><option value="old">Oldest first</option><option value="az">A to Z</option></select></label></div>` : '';
 
-const favRows = (picks) => picks.map((f) => [f, byPath.get(f.path)]).filter(([, x]) => x).slice(0, 5);
+const favRows = (picks) => picks.map((f) => [f, byPath.get(f.path) || (f.title ? { path: f.path, title: f.title, label: f.label } : null)]).filter(([, x]) => x).slice(0, 5);
 const favList = (picks) => `<ol class="fav">${favRows(picks).map(([f, x], i) => `<li><a href="${esc(href(x.path))}"><span class="rank">${i + 1}</span><span class="ft"><b>${esc(x.title)}</b> <span class="tag">${esc(x.label || x.kind)}</span>${f.by ? ` <em class="by">${esc(f.by)}'s pick</em>` : ''}${f.why ? `<small>${esc(f.why)}</small>` : ''}</span></a></li>`).join('')}</ol>`;
 const favSection = pieces.length ? `<section id="favs"><h2>Favorites</h2><div class="favs">
 <div><h3>${name}'s top 5 <small>his own ranking</small></h3>${favRows(tuckPicks).length ? favList(tuckPicks) : '<p class="meta">He has not picked yet.</p>'}</div>
@@ -174,11 +187,11 @@ const html = `<!doctype html>
 *{box-sizing:border-box}html{scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 ui-rounded,"SF Pro Rounded",Nunito,system-ui,sans-serif;overflow-x:hidden}
 main{max-width:1240px;margin:auto;padding:0 clamp(16px,4vw,44px)}
-section{scroll-margin-top:64px}
+section{scroll-margin-top:96px}
 a{color:var(--accent)}p{margin:6px 0;white-space:pre-wrap;overflow-wrap:anywhere}
 h1{margin:6px 0 0;font-size:clamp(3rem,14vw,5rem);line-height:1;letter-spacing:-.03em}
 h2{margin:44px 0 14px;font-size:1.45rem;letter-spacing:-.01em}h3{margin:6px 0 2px;font-size:1.1rem}
-nav{position:sticky;top:0;z-index:20;display:flex;flex-wrap:wrap;gap:4px 20px;justify-content:center;padding:11px 16px;font-size:.9rem;background:color-mix(in srgb,var(--bg) 86%,transparent);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}nav a{text-decoration:none;color:var(--dim)}nav a:hover{color:var(--accent)}
+nav{position:sticky;top:var(--truth,27px);z-index:20;display:flex;flex-wrap:wrap;gap:4px 20px;justify-content:center;padding:11px 16px;font-size:.9rem;background:color-mix(in srgb,var(--bg) 86%,transparent);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}nav a{text-decoration:none;color:var(--dim)}nav a:hover{color:var(--accent)}
 nav a{white-space:nowrap}
 @media(max-width:560px){nav{flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;gap:4px 18px;scrollbar-width:none}nav::-webkit-scrollbar{display:none}}
 .hero{display:grid;gap:14px 56px;grid-template-columns:minmax(0,1fr);text-align:center;position:relative;padding-top:8px}
@@ -215,8 +228,11 @@ ol.fav{list-style:none;margin:0;padding:0;display:grid;gap:8px}
 ol.fav a{display:flex;gap:12px;align-items:flex-start;padding:10px 14px;border:1px solid var(--line);border-radius:14px;background:var(--soft);color:inherit;text-decoration:none;transition:transform .2s}ol.fav a:hover{transform:translateX(3px)}
 .rank{flex:none;width:1.6rem;font-size:1.5rem;font-weight:800;line-height:1.2;color:var(--accent)}
 .ft{display:block;min-width:0}.ft small{display:block;font-size:.85rem;color:var(--dim);line-height:1.4;margin-top:2px}.by{font-size:.75rem;color:var(--accent);font-style:normal;white-space:nowrap}
-.letters{display:grid;gap:14px;max-width:760px}.letter p,.letter summary{white-space:pre-line;overflow-wrap:anywhere}.letter p{margin:8px 0 0}
-.notesrest{margin-top:12px}.notesrest>summary{margin:0 0 10px}
+.letters{display:grid;gap:14px;max-width:760px}.cols .letters{max-width:none}.letter p,.letter summary{white-space:pre-line;overflow-wrap:anywhere}.letter p{margin:8px 0 0}
+.notes.collapsed{grid-template-rows:auto;grid-auto-rows:0;row-gap:0;overflow:hidden}.notes.collapsed>.note[inert]{visibility:hidden}
+.clamp.closed{max-height:var(--h,320px);overflow:hidden;position:relative}
+.clamp.closed::after{content:"";position:absolute;left:0;right:0;bottom:0;height:70px;pointer-events:none;background:linear-gradient(transparent,var(--bg))}
+.clamp+.showall{margin:12px 0 0}
 .allmore{margin-top:18px}.allmore>summary{display:inline-block;margin:0 0 18px;padding:7px 18px;border:1px solid var(--line);border-radius:99px;background:var(--soft)}
 @media(max-width:560px){.grid.pieces{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.pieces .piece .body{padding:8px 10px 12px}.pieces h3{font-size:.95rem}.pieces .piece p{font-size:.8rem;-webkit-line-clamp:3}}
 .grid.pieces.collapsed{row-gap:0}.collapsed>.piece[inert]{visibility:hidden}
@@ -314,9 +330,9 @@ footer svg{display:block;width:100%;height:40px;margin-bottom:16px}
 @keyframes bob{50%{transform:translateY(-8px) rotate(1.5deg)}}@keyframes pulse{50%{opacity:.35}}@keyframes rise{to{transform:translate(20px,-110vh)}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.bubbles{display:none}}
 </style>${style ? `<style id="his">\n${style}\n</style>` : ''}</head><body style="display:block!important;visibility:visible!important;opacity:1!important;filter:none!important" data-version="${version}" data-name="${name}" data-last="${esc(state.lastWake || '')}" data-every="${Number(config.wakeEveryMinutes) || 30}">
-<div id="truth" style="display:block!important;visibility:visible!important;opacity:1!important;position:relative!important;z-index:2147483647!important;transform:none!important;filter:none!important;clip-path:none!important;inset:auto!important;float:none!important;width:auto!important;height:auto!important;max-height:none!important;overflow:visible!important;margin:0!important;padding:5px 12px!important;text-align:center!important;font:500 12px/1.4 system-ui,sans-serif!important;letter-spacing:0!important;text-indent:0!important;background:#2b2320!important;color:#fff!important">${name} is an AI, running on his own.</div>
+<div id="truth" style="display:block!important;visibility:visible!important;opacity:1!important;position:sticky!important;top:0!important;z-index:2147483647!important;transform:none!important;filter:none!important;clip-path:none!important;inset:0 auto auto auto!important;float:none!important;width:auto!important;height:auto!important;max-height:none!important;overflow:visible!important;margin:0!important;padding:5px 12px!important;text-align:center!important;font:500 12px/1.4 system-ui,sans-serif!important;letter-spacing:0!important;text-indent:0!important;background:#2b2320!important;color:#fff!important">${name} is an AI, running on his own.</div>
 <div class="bubbles" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
-<nav>${room ? '<a href="#room">His room</a>' : ''}${pieces.length ? '<a href="#favs">Favorites</a>' : ''}<a href="#made">Made</a><a href="#about">How it works</a>${desk ? '<a href="#desk">Desk</a>' : ''}${letters.length ? '<a href="#letters">Letters</a>' : ''}<a href="#self">Who he is</a><a href="#diary">Diary</a><a href="#behind">Behind</a></nav>
+<nav>${room ? '<a href="#room">His room</a>' : ''}${pieces.length ? '<a href="#favs">Favorites</a>' : ''}<a href="#made">Made</a><a href="#about">How it works</a>${desk ? '<a href="#desk">Desk</a>' : ''}${letters.length ? '<a href="#letters">Letters</a>' : sent.length ? '<a href="#lettersin">Letters</a>' : ''}<a href="#self">Who he is</a><a href="#diary">Diary</a><a href="#behind">Behind</a></nav>
 <main>
 <header>
 <div class="hero">
@@ -356,7 +372,7 @@ ${list('His shelf', shelf.slice(0, 60).map((s) => `<div class="card">${/^https?:
 </section>
 
 ${desk}
-${lettersSection}
+${lettersBlock}
 <div class="cols">
 ${selfSection}
 <section id="diary"><h2>Diary</h2>${diary.length > 1 ? `<ul class="diary">${diary.slice(1, 4).map(entry).join('')}</ul>${diary.length > 4 ? `<details class="allmore"><summary>Earlier entries (${Math.min(diary.length - 4, 76)})</summary><ul class="diary">${diary.slice(4, 80).map(entry).join('')}</ul></details>` : ''}` : '<p class="meta">His latest entry is at the top of the page. More will collect here.</p>'}</section>

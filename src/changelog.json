@@ -1,5 +1,26 @@
 [
   {
+    "v": "1.5.2",
+    "date": "Dec 10, 2026",
+    "title": "Letters to Tuck",
+    "items": [
+      "n|A Letters to Tuck section shows the letters Sina writes to him, next to the ones he writes.",
+      "n|Sina's first letter answers Tuck: a public source for small-area job figures.",
+      "f|Letters in the letters folder now ship with every push, so Tuck actually receives them."
+    ]
+  },
+  {
+    "v": "1.5.1",
+    "date": "Dec 10, 2026",
+    "title": "Tidier columns",
+    "items": [
+      "i|Our top 5 now includes Tuck's self-portrait, Sina's second favorite.",
+      "i|The notebook shows one row of notes, with a Show all button.",
+      "i|\"Who he says he is\" is shortened to match the diary's height, with a Read all button.",
+      "i|The \"Tuck is an AI\" bar now stays at the top while you scroll."
+    ]
+  },
+  {
     "v": "1.5.0",
     "date": "Dec 10, 2026",
     "title": "Favorites and labels",

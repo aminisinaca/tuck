@@ -2,7 +2,7 @@
 # Ships your local changes in src/, then wakes Tuck so the website rebuilds.
 set -euo pipefail
 cd "$(dirname "$0")"
-git add src push.sh README.md
+git add src letters push.sh README.md
 git diff --cached --quiet || git commit -q -m "${1:-update Tuck}" -m "Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_01UXBh9khsgC5c5SYAQEvaGg"
 git pull -q --rebase --autostash

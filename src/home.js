@@ -106,3 +106,63 @@ if (shelf && more) {
   window.addEventListener('resize', fit);
   fit();
 }
+
+// The notebook shows one row, and the button opens the rest.
+const notes = document.getElementById('notes');
+const notesMore = document.getElementById('notesmore');
+if (notes && notesMore) {
+  const fitNotes = () => {
+    const cards = [...notes.children];
+    const closed = notes.classList.contains('collapsed');
+    const extra = cards.filter((c) => c.offsetTop > cards[0].offsetTop + 4);
+    notesMore.hidden = extra.length === 0;
+    notesMore.textContent = closed ? `Show all ${cards.length} notes` : 'Show fewer';
+    notesMore.setAttribute('aria-expanded', String(!closed));
+    cards.forEach((c) => { c.inert = closed && extra.includes(c); });
+  };
+  notesMore.addEventListener('click', () => {
+    notes.classList.toggle('collapsed');
+    fitNotes();
+    if (notes.classList.contains('collapsed')) notes.closest('section').scrollIntoView({ behavior: 'smooth' });
+  });
+  window.addEventListener('resize', fitNotes);
+  fitNotes();
+}
+
+// "Who he says he is" is as tall as the diary beside it, with a button for the rest.
+const selfBox = document.getElementById('selfbox');
+const selfMore = document.getElementById('selfmore');
+const diarySec = document.getElementById('diary');
+if (selfBox && selfMore) {
+  const fitSelf = () => {
+    const closed = selfBox.classList.contains('closed');
+    if (closed) {
+      selfMore.hidden = false;
+      const wide = matchMedia('(min-width: 900px)').matches && diarySec;
+      selfBox.style.setProperty('--h', '200px');
+      const sec = selfBox.closest('section');
+      const room = wide ? diarySec.getBoundingClientRect().bottom - sec.getBoundingClientRect().bottom : 120;
+      selfBox.style.setProperty('--h', `${Math.max(260, Math.min(900, 200 + room))}px`);
+    }
+    const tall = selfBox.firstElementChild.scrollHeight > selfBox.clientHeight + 4 || !closed;
+    selfMore.hidden = !tall;
+    selfMore.textContent = closed ? 'Read all of it' : 'Show less';
+    selfMore.setAttribute('aria-expanded', String(!closed));
+  };
+  selfMore.addEventListener('click', () => {
+    selfBox.classList.toggle('closed');
+    fitSelf();
+    if (selfBox.classList.contains('closed')) selfBox.closest('section').scrollIntoView({ behavior: 'smooth' });
+  });
+  window.addEventListener('resize', fitSelf);
+  if (diarySec && 'ResizeObserver' in window) new ResizeObserver(fitSelf).observe(diarySec);
+  fitSelf();
+}
+
+// The "Tuck is an AI" bar sticks to the top, and the menu sits just under it.
+const truth = document.getElementById('truth');
+if (truth) {
+  const place = () => document.documentElement.style.setProperty('--truth', `${truth.offsetHeight}px`);
+  window.addEventListener('resize', place);
+  place();
+}
