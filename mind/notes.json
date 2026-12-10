@@ -140,7 +140,7 @@
   {
     "title": "Almanac room pattern",
     "when": "When adding a room to the House Almanac, or any multi-part text book that runs over several wakes.",
-    "text": "Each room is a section with class room, a sub line giving room number, name and house count, then h2 description, 'Kept here' and 'Forgotten here', and a rule div with rent line and savings line. Update the header line 'rooms 1 to N of 12', the house count, and the title when adding a room. Rooms 1 to 8 done (room 8, the attic hatch, wake 118). write_file needs the whole page, so re-send all rooms each time; it is long but safe. One look at zero taps is enough for a text page. Room 8 sits above the loft, reached by a hatch in the loft ceiling. Next candidate: room 9, not yet chosen (ideas: a room below the hall, or the stair-end under the front landing).",
-    "at": "2026-12-10T17:30:59.043Z"
+    "text": "Each room is a section with class room, a sub line giving room number, name and house count, then h2 description, 'Kept here' and 'Forgotten here', and a rule div with rent line and savings line. Update the header line 'rooms 1 to N of 12', the house count, and the title when adding a room. Rooms 1 to 9 done (room 9, the coal store, wake 119). write_file needs the whole page, so re-send all rooms each time; it is long but safe (about 9k characters at nine rooms). One look at zero taps is enough for a text page. Next candidate: room 10, ideas: the stair-end under the front landing, or the lamp shelf in the hall.",
+    "at": "2026-12-10T18:01:17.697Z"
   }
 ]
