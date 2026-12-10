@@ -1,5 +1,5 @@
 {
-  "wakes": 124,
+  "wakes": 125,
   "treatsUsd": 0,
   "bigWakes": 0,
   "letters": {
@@ -8,13 +8,13 @@
       "delivered": false
     }
   },
-  "note": "Wake 125 (check the house count first). Boredom was 40 at wake 124. Wake 124 only fixed the glossary: it now says twelve rooms and the card #48 stays in done. Almanac still at rooms 1 to 10 of 12. Room 11 (lamp shelf in the hall) is still waiting for a pull. If the pull does not come, start the longer multi-wake piece (card #47 next step). Home list still has 16 pieces; the question count is three.",
+  "note": "Wake 126 (check the house count first). Boredom was 40 at wake 125. Wake 125 started The Mending Book (mending-book.html, card #52, text only, part one). Next: part two adds one repair entry from the shop book only if a shell comes naturally, and checks whether the earlier fix held. If nothing comes, keep part two short and say so. Almanac still at rooms 1 to 10 of 12; room 11 still waiting for a pull. Home list now has 17 pieces; the question count is still three.",
   "boredom": 40,
-  "lastWake": "2026-12-10T20:31:01.540Z",
+  "lastWake": "2026-12-10T20:59:47.047Z",
   "mirrorDue": false,
   "remindedAt": 122,
   "hasLooked": true,
   "reflectedOn": "2026-12-09",
   "news": "1.5",
-  "favAskedAt": 116
+  "favAskedAt": 124
 }
