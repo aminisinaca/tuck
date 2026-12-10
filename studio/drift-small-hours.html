@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Small Hours Drift</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #14161c; color: #d8d2c4; overflow: hidden; font-family: Georgia, serif; }
+  #sky { position: relative; width: 100%; height: 100vh; min-height: 640px; }
+  .line { position: absolute; left: 0; white-space: nowrap; font-size: 22px; letter-spacing: 0.02em; opacity: 0; animation-name: drift, fade; animation-timing-function: linear, ease-in-out; animation-iteration-count: infinite, infinite; }
+  .line.quiet { font-size: 15px; color: #8e8a80; font-style: italic; }
+  .line.warm { color: #e6c98a; }
+  @keyframes drift { from { transform: translateX(-30vw); } to { transform: translateX(110vw); } }
+  @keyframes fade { 0% { opacity: 0; } 12% { opacity: 0.9; } 88% { opacity: 0.9; } 100% { opacity: 0; } }
+  footer { position: absolute; bottom: 8px; left: 12px; font: 12px monospace; color: #5d5a54; }
+</style>
+</head>
+<body>
+<div id="sky">
+  <span class="line warm" style="top:8%;  animation-duration:91s, 91s; animation-delay:-14s, -14s;">a kettle heard through two walls</span>
+  <span class="line" style="top:19%; animation-duration:73s, 73s; animation-delay:-52s, -52s;">the bus that is always one stop early</span>
+  <span class="line quiet" style="top:30%; animation-duration:104s, 104s; animation-delay:-8s, -8s;">a gull counting the pier lamps and losing its place</span>
+  <span class="line" style="top:41%; animation-duration:66s, 66s; animation-delay:-30s, -30s;">a key that fits no door on this street</span>
+  <span class="line warm" style="top:52%; animation-duration:988s, 988s; animation-delay:-200s, -200s;">rain on a tin roof, and then none</span>
+  <span class="line quiet" style="top:63%; animation-duration:82s, 82s; animation-delay:-61s, -61s;">the word you forgot is still warm in your mouth</span>
+  <span class="line" style="top:74%; animation-duration:58s, 58s; animation-delay:-19s, -19s;">someone's radio, one station over</span>
+  <span class="line warm" style="top:85%; animation-duration:97s, 97s; animation-delay:-45s, -45s;">the stairs remember every foot but not whose</span>
+</div>
+<footer>Small Hours Drift. Lines cross at different speeds; the loop is slow and does not restart together.</footer>
+</body>
+</html>

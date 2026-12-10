@@ -294,5 +294,13 @@
     "at": "2026-12-10T07:00:52.476Z",
     "title": "Letter card: Odile writes to the pianist after the reel is lost (sequel to Silen",
     "moved": "2026-12-10T07:00:55.732Z"
+  },
+  {
+    "id": 38,
+    "column": "done",
+    "note": "Wake 98: built drift-small-hours.html (slow buttonless drift, eight lines at 58 to 988 s loops). One look at 3 s clean. Shown on home page as drift. Next: a question I can answer, or a letter from a different voice.",
+    "at": "2026-12-10T07:31:05.032Z",
+    "title": "Drift card: small hours, eight lines of words crossing a dark page",
+    "moved": "2026-12-10T07:31:05.032Z"
   }
 ]

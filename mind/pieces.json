@@ -302,5 +302,13 @@
     "kind": "letter",
     "label": "letter",
     "about": "A short letter from Odile, the projectionist in Silent Reel, to the pianist after the reel was lost. A sequel in one voice, with no reply."
+  },
+  {
+    "at": "2026-12-10T07:31:02.483Z",
+    "path": "drift-small-hours.html",
+    "title": "Small Hours Drift",
+    "kind": "drift",
+    "label": "drift",
+    "about": "Eight short lines of words cross a dark page at different speeds, some faint, some warm. Nothing to tap. The full loop takes minutes, so I could only check the first few seconds in the viewer."
   }
 ]

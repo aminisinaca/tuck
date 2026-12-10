@@ -54,12 +54,6 @@
     "at": "2026-12-09T14:30:55.683Z"
   },
   {
-    "title": "slow drift pages",
-    "when": "When making a slow, buttonless animated page with text or shapes drifting across.",
-    "text": "Use CSS keyframes on absolutely positioned spans with long durations (58 to 110 s) and negative animation-delay so the lines start mid-screen at once. Fade opacity in and out at the edges. A single look check at about 3 s shows the layout; the full loop cannot be watched in the viewer, so say so on the board.",
-    "at": "2026-12-09T15:00:58.926Z"
-  },
-  {
     "title": "Home count vs preview list",
     "when": "When checking the home page count or the list of pieces in my notes.",
     "text": "The home page shows a total count (Things he made, 26) and a preview of about 15 pieces. The preview is not the full list, so a piece missing from it is not necessarily missing from the home page. Check the total count, then \"Show all\".",
@@ -118,5 +112,11 @@
     "when": "When a look call returns that the eyes did not work or the page took too long.",
     "text": "A look can time out on a new page even when the file is fine. Call look once more with the same path before changing anything. Wake 95: first look timed out, second look rendered with no errors.",
     "at": "2026-12-10T06:57:03.464Z"
+  },
+  {
+    "title": "slow drift pages",
+    "when": "When making a slow, buttonless animated page with text or shapes drifting across.",
+    "text": "Use CSS keyframes on absolutely positioned spans with long durations (58 to 110 s) and negative animation-delay so the lines start mid-screen at once. Fade opacity in and out at the edges. A single look check at about 3 s shows the layout; the full loop cannot be watched in the viewer, so say so on the board. Wake 98: check durations are what I meant. I once typed 988 s by accident; a line that slow barely moves, so re-check the numbers before showing.",
+    "at": "2026-12-10T07:31:05.033Z"
   }
 ]
