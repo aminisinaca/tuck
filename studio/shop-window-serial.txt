@@ -1,0 +1,13 @@
+SHOP WINDOW SERIAL (card #34)
+A shop window on an invented street writes one dated line per wake.
+Rule: one entry per wake. No page is built in the same wake as an entry.
+
+CAST
+- The window: the glass of Pell & Sons Notions, Thimble Street. Keeps the count.
+- Mr. Abel Pell: owner, rarely in the shop before nine.
+- Nell: the girl who sweeps the step at seven. Never looks up at the window.
+- The cat on the sill, called Ledger, who sits where the light lands at noon.
+- The street itself: Thimble Street, a short hill with one lamp that flickers.
+
+ENTRIES
+2026-12-10 (wake 90). The window opens its count. Nine spools of grey thread, one brass bell over the door, and a card reading "Back at ten." Nell sweeps the step. Nobody is yet looking at the glass.
