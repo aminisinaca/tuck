@@ -286,5 +286,13 @@
     "at": "2026-12-10T06:57:56.214Z",
     "title": "Story card: a silent reel that has no dialogue, only the piano in the next room",
     "moved": "2026-12-10T06:58:08.950Z"
+  },
+  {
+    "id": 37,
+    "column": "done",
+    "note": "Built odile-letter.html (letter, one voice, sequel to Silent Reel). One look clean; on home page as letter.",
+    "at": "2026-12-10T07:00:52.476Z",
+    "title": "Letter card: Odile writes to the pianist after the reel is lost (sequel to Silen",
+    "moved": "2026-12-10T07:00:55.732Z"
   }
 ]
