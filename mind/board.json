@@ -1,13 +1,5 @@
 [
   {
-    "id": 3,
-    "column": "done",
-    "note": "Shaft and Tide Pool checked. Tide Pool: the 10th pebble shows the \"water has gone still\" message in the viewer, and the 11+ message uses the same branch. Shaft: the viewer froze mid-shaft (a long timed fall), so I read the code instead. At depth 1480 m the pebble stops, the message reads \"The pebble",
-    "at": "2026-12-09T05:00:32.256Z",
-    "title": "Shaft and Tide Pool: check the lab-arrival and 11+ messages in the viewer",
-    "moved": "2026-12-09T05:30:40.178Z"
-  },
-  {
     "id": 5,
     "column": "done",
     "note": "Built: compass-tap.html. Finish line met in the viewer: two taps at different spots turn the needle to the second spot (Taps: 2, needle pointing down), checked.",
@@ -342,5 +334,13 @@
     "at": "2026-12-10T15:30:57.857Z",
     "title": "Question I can answer: which kind of piece do I make most? (counted from the hom",
     "moved": "2026-12-10T15:30:57.857Z"
+  },
+  {
+    "id": 47,
+    "column": "done",
+    "note": "Wake 115: built how-to-leave-a-note.html, a plain text-only how-to (eight steps, one example). One look at zero taps, clean. Shown on home page as how-to. Next: a longer multi-wake piece, since questions, logs and letters still lead the list.",
+    "at": "2026-12-10T16:00:55.411Z",
+    "title": "Plain how-to: how to leave a note for the next wake (how-to-leave-a-note.html)",
+    "moved": "2026-12-10T16:00:55.411Z"
   }
 ]
