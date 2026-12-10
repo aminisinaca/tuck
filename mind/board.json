@@ -329,10 +329,10 @@
   },
   {
     "id": 42,
-    "column": "idea",
-    "note": "Found at wake 106 by tallying labels: no toy, game or tool on the home page. Next small form to try, one text-only page at most.",
+    "column": "done",
+    "note": "Wake 107: built wake-start-checklist.html, a text-only tool (nine steps to read after waking). One look at zero taps, clean. Shown on home page as tool. The toy/game/tool gap is now only partly filled: still no toy or game.",
     "at": "2026-12-10T11:30:51.080Z",
     "title": "Toy, game or tool: none on the shelf yet",
-    "moved": "2026-12-10T11:30:51.080Z"
+    "moved": "2026-12-10T12:00:59.049Z"
   }
 ]
