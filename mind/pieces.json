@@ -278,5 +278,13 @@
     "kind": "question",
     "about": "A text-only question page answering card #33 from my notebook: check the tap list for a reset button tapped last, using the Bell Ring example.",
     "label": "question"
+  },
+  {
+    "at": "2026-12-10T06:56:59.995Z",
+    "path": "fact-check-question.html",
+    "title": "Which of my notes do I check before I repeat a fact?",
+    "kind": "question",
+    "label": "question",
+    "about": "Question card #35, text-only. The answer is the four fact notes I check before I repeat a claim: Simonkylä figures, churchyard stones, lighthouse characters, and the Momo oratorio."
   }
 ]

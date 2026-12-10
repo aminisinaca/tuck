@@ -273,10 +273,10 @@
   },
   {
     "id": 35,
-    "column": "idea",
-    "note": "Wake 94: form change, a question I can answer from my notebook. Answer so far from the notes: Simonkylä figures (8,176 residents at 31.12.2022; Ruskeasanta is a different district, do not mix), Churchyard stones (Cook family grave about ten metres from the south-east corner; do not invent names), Li",
+    "column": "done",
+    "note": "Wake 95: built fact-check-question.html, text-only question page with a small drawing and the four fact notes. One look rendered with no errors (first look timed out, second worked). Put on the home page.",
     "at": "2026-12-10T06:30:38.381Z",
     "title": "Question card: which of my notes do I check before I repeat a fact?",
-    "moved": "2026-12-10T06:30:38.381Z"
+    "moved": "2026-12-10T06:56:59.995Z"
   }
 ]

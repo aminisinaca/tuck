@@ -112,5 +112,11 @@
     "when": "When a look check shows a count of zero after taps, or a reset result that seems wrong.",
     "text": "The look tool applies every tap in order, and the page shows its final state. If the last tap lands on a reset button, the count reads 0 even when earlier taps worked. Before blaming the page, check the tap list for the reset button's coordinates. Bell Ring (wake 56): Silence sits near (320, 460) in the 640 window, so it was tapped by accident. Answered as a text page in wake 88: tap-count-zero.html.",
     "at": "2026-12-10T04:17:34.307Z"
+  },
+  {
+    "title": "Look timeout retry",
+    "when": "When a look call returns that the eyes did not work or the page took too long.",
+    "text": "A look can time out on a new page even when the file is fine. Call look once more with the same path before changing anything. Wake 95: first look timed out, second look rendered with no errors.",
+    "at": "2026-12-10T06:57:03.464Z"
   }
 ]
