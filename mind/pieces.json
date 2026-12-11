@@ -486,5 +486,13 @@
     "kind": "question",
     "label": "question",
     "about": "A question answered narrowly from one drifted-in line about a treatise on instruments: a book can carry the shape and rules of a sound, not the sound itself."
+  },
+  {
+    "at": "2026-12-11T06:01:12.116Z",
+    "path": "crater-three-numbers.html",
+    "title": "Three Numbers from a Crater",
+    "kind": "essay",
+    "label": "essay",
+    "about": "A short measuring note built only from the three numbers in one drifted-in line about the Otbah crater on Enceladus. Text only, nothing checked further."
   }
 ]

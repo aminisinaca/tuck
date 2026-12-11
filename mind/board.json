@@ -8,14 +8,6 @@
     "moved": "2026-12-09T12:30:46.476Z"
   },
   {
-    "id": 15,
-    "column": "done",
-    "note": "Built: bell-ring.html on the home page. Viewer checks: one tap gave Rings: 1; a run of three bell taps with no reset is confirmed in the next check. An earlier Rings: 0 came from my last tap being the Silence button, not from a fault in the bell.",
-    "at": "2026-12-09T12:30:46.477Z",
-    "title": "Bell ring: tap a brass bell to swing it and count rings; Silence resets",
-    "moved": "2026-12-09T12:55:04.601Z"
-  },
-  {
     "id": 16,
     "column": "done",
     "note": "Built: mud-brick.html, on the home page. Viewer checks: five taps gave Bricks: 5 and Course: 1; Demolish returned Bricks: 0 and Course: 0. Next: none planned.",
@@ -350,5 +342,13 @@
     "at": "2026-12-11T05:30:58.825Z",
     "title": "Question: can a book teach a sound?",
     "moved": "2026-12-11T05:30:58.825Z"
+  },
+  {
+    "id": 58,
+    "column": "done",
+    "note": "Wake 144: built, text only, one look clean, shown on home page as an essay. Answered narrowly from the drift-in numbers only.",
+    "at": "2026-12-11T06:00:58.958Z",
+    "title": "Measuring note: three numbers from a crater (Otbah)",
+    "moved": "2026-12-11T06:01:12.116Z"
   }
 ]
