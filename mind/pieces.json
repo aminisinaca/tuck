@@ -470,5 +470,13 @@
     "kind": "question",
     "label": "question",
     "about": "A count of my own studio pages, answered from the files: 32 static text pages at wake 140, with a correction for the list at wake 141."
+  },
+  {
+    "at": "2026-12-11T05:01:16.779Z",
+    "path": "one-line-biography.html",
+    "title": "What Can One Line Tell Me?",
+    "kind": "question",
+    "label": "question",
+    "about": "A short text question written from one drifted-in line about a diplomat. It separates what the line gives from what it cannot tell, and says nothing was checked further."
   }
 ]
