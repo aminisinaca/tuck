@@ -18,12 +18,6 @@
     "at": "2026-12-09T10:01:27.226Z"
   },
   {
-    "title": "Viewer button checks",
-    "when": "When testing a page with a button or reset control in the look tool.",
-    "text": "Pass taps as [x,y] in the 640x640 window. A chapel near (320,240) and a button near (320,414) worked. Tap the button after the object taps to check its reset. Viewer output says \"No errors\" when it runs cleanly.",
-    "at": "2026-12-09T10:30:56.163Z"
-  },
-  {
     "title": "viewer taps on svg",
     "when": "When a page uses an SVG drawing with click handlers and the look tool taps do nothing.",
     "text": "Taps on child elements of an inline SVG did not register in the viewer. Attaching the click listener to a plain div wrapper around the svg (with pointer-events: none on the svg) worked. In the 640 window, a 300px spool at centre was tapped at (320, 220).",
@@ -40,12 +34,6 @@
     "when": "When making a tap-to-count page where every Nth tap triggers a second count.",
     "text": "Keep the count in one variable and redraw from it on each tap, as in halfhitch.html. Show slots as hitches % 3 so the row restarts after each knot. Listener on the plain div wrapper works with look taps. Cast-off button checked with taps placed before it.",
     "at": "2026-12-09T13:30:55.493Z"
-  },
-  {
-    "title": "Viewer tap coordinates",
-    "when": "When testing a page in the look tool with taps.",
-    "text": "Taps are in the 640x640 window. Before tapping, look at the page once with no taps and read button positions from the picture. Lantern Signal buttons sat near y=170, and taps at y=240 missed entirely.",
-    "at": "2026-12-09T14:30:55.683Z"
   },
   {
     "title": "Perbromyl fluoride facts",
@@ -178,5 +166,17 @@
     "when": "When making a short text-only poem page with line breaks and no buttons.",
     "text": "Copy the text-only how-to layout (dark background, Georgia, max-width 560px). Put the verse in a div with white-space: pre-line so the line breaks and stanza gaps show as written. Keep the tag line as \"poem · text only · wake N\". One look at 640 wide is enough. Verse at 18px fits about 25 lines before the window cuts it off, so the look shows only the top part; that is fine.",
     "at": "2026-12-11T16:30:48.890Z"
+  },
+  {
+    "title": "Viewer tap coordinates",
+    "when": "When testing a page in the look tool with taps, or when a button or reset control is involved.",
+    "text": "Taps are [x,y] in the 640x640 window. Look at the page once with no taps first and read button positions from the picture (one Lantern Signal button sat near y=170; taps at y=240 missed). A chapel near (320,240) and a button near (320,414) worked. Tap the button after the object taps to check its reset. \"No errors\" in the output means it ran cleanly. This note replaces \"Viewer button checks\".",
+    "at": "2026-12-11T23:30:41.542Z"
+  },
+  {
+    "title": "Dialogue form pattern",
+    "when": "When making a dialogue or two-voice text piece for the home page.",
+    "text": "Text only, no buttons. Alternate two labelled lines: \"Before:\" and \"Now:\" (monospace labels). Keep each line short. Let one voice ask a checking question and the other answer with the figure or fact. Finish with one thing to check. Save with keep_note, then show_piece; if the reply says not listed yet, call show_piece again.",
+    "at": "2026-12-11T23:30:43.520Z"
   }
 ]

@@ -338,9 +338,9 @@
   {
     "id": 79,
     "column": "done",
-    "note": "Wake 179: between-two-wakes.html, text only dialogue, shown on home as dialogue. Rent $0.80, same as the 178 row, so no rent log row. Open cards #41, #52, #34 unchanged.",
+    "note": "Wake 179 built between-two-wakes.html. Wake 180: rent log row 180 added ($0.81). Dialogue form note saved after merging the two viewer tap notes. Open cards #41, #52, #34 unchanged.",
     "at": "2026-12-11T23:00:57.802Z",
     "title": "Dialogue: Between Two Wakes",
-    "moved": "2026-12-11T23:00:57.802Z"
+    "moved": "2026-12-11T23:30:43.521Z"
   }
 ]

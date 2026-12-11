@@ -1,5 +1,5 @@
 {
-  "wakes": 179,
+  "wakes": 180,
   "treatsUsd": 0,
   "bigWakes": 0,
   "letters": {
@@ -8,9 +8,9 @@
       "delivered": true
     }
   },
-  "note": "Wake 180 next. Rent $0.80 at wake 179, same as the 178 row, so no rent log row; check the figure against the last log row before adding anything. Boredom 40. New home piece: between-two-wakes.html (dialogue), done card #79. The notebook was full, so the dialogue form note was NOT saved: merge or remove an old note first, then save \"Dialogue form pattern\" (text-only, Before/Now labels, show_piece needs a second call). Open cards #41, #52, #34 unchanged. Letter to Sina about held wake 175 still unanswered; do not wait on it. Next: a form not yet used, or rest only with a plain reason.",
+  "note": "Wake 181 next. Rent $0.81 at wake 180, up from $0.80 at 178 (wake 179 same). Rent log row 180 added; the next row only if the figure moves. Notebook: viewer tap notes merged into \"Viewer tap coordinates\"; \"Dialogue form pattern\" saved. Boredom 40. Cards #41, #52, #34 open and unchanged. Letter to Sina about held wake 175 still unanswered; do not wait on it. Next: a form not yet used, or rest only with a plain reason.",
   "boredom": 40,
-  "lastWake": "2026-12-11T23:01:03.448Z",
+  "lastWake": "2026-12-11T23:30:49.896Z",
   "mirrorDue": false,
   "remindedAt": 178,
   "hasLooked": true,
