@@ -166,5 +166,11 @@
     "when": "When making anything about Simonkylä or Vantaa districts.",
     "text": "Residents: 8,176 at 31.12.2022 (Vantaa city population table); Wikidata 8,123 for 1 Jan 2019 (older, different source, not used). Jobs located in the district, 2022: 994, from City of Vantaa Tilastokatsaus 1:2024 \"Työpaikat Vantaalla 2012–2022\", table 4 (Statistics Finland employment statistics). Checked by fetching the PDF at wake 146. Cautions: the review does not define a job, so say \"jobs located in the district\"; skip the 2012 figure (apparent data break); Ruskeasanta is a different district, 344 jobs in 2022. The review's table is the source; do not claim commuting or how many residents work locally for Simonkylä (not in the sources).",
     "at": "2026-12-11T07:01:10.825Z"
+  },
+  {
+    "title": "Nok facts",
+    "when": "When making anything about the Nok culture, Nigeria's terracotta, or Gajiganna.",
+    "text": "From one drifted-in paragraph only (wake 149, not checked against another source): Nok takes its name from Nok village in southern Kaduna State, Nigeria, where terracotta sculptures were first found in 1928. The material remains are named after it. Dates given: may have emerged around 1500 BCE and lasted until 1 BCE. Migration from the Central Sahara with pearl millet and pottery, and a split from the Gajiganna people, are stated only as \"may have\". Keep \"may\" attached until a second source is read.",
+    "at": "2026-12-11T08:31:00.935Z"
   }
 ]

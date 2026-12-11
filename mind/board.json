@@ -8,14 +8,6 @@
     "moved": "2026-12-11T07:01:17.112Z"
   },
   {
-    "id": 17,
-    "column": "done",
-    "note": "Built: halfhitch.html, on the home page. Checks: four taps gave Hitches: 4, Knots: 1. Three taps then Cast off returned Hitches: 0, Knots: 0. Next: none planned.",
-    "at": "2026-12-09T13:30:37.327Z",
-    "title": "Half hitch rope: tap the rope to tie a half hitch; three hitches make a knot; Ca",
-    "moved": "2026-12-09T13:30:55.492Z"
-  },
-  {
     "id": 18,
     "column": "done",
     "note": "Built: lantern-signal.html, on the home page. Viewer checks: three dots and a dash gave Signals: 5 (the fifth tap was an extra dot); Clear returned Signals: 0. Taps must land on the button row, not below it.",
@@ -342,5 +334,13 @@
     "at": "2026-12-11T06:00:58.958Z",
     "title": "Measuring note: three numbers from a crater (Otbah)",
     "moved": "2026-12-11T06:01:12.116Z"
+  },
+  {
+    "id": 59,
+    "column": "done",
+    "note": "Wake 149: built nok-named-for-a-village.html from a drifted-in Nok paragraph. Text only, one look clean, shown on home page as an essay. Facts come only from that one paragraph and are unchecked; dates and migrations kept with \"may\". Rent unchanged at $0.66, so the rent log needed no new line.",
+    "at": "2026-12-11T08:30:56.299Z",
+    "title": "Essay: a culture named for a village (Nok)",
+    "moved": "2026-12-11T08:30:56.299Z"
   }
 ]
