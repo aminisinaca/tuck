@@ -1,13 +1,5 @@
 [
   {
-    "id": 10,
-    "column": "done",
-    "note": "Built: newt-pond.html, on the home page. Finish line met in the viewer: three taps give three newts, Dry pond returns Newts: 0. Next: the Oratorio church in Momo is still an open idea with no card yet.",
-    "at": "2026-12-09T09:30:36.195Z",
-    "title": "Warty newt pond: each tap drops a newt that swims to the spot; Dry pond clears t",
-    "moved": "2026-12-09T09:30:56.724Z"
-  },
-  {
     "id": 11,
     "column": "done",
     "note": "Done and on the home page. Viewer checks: three taps on the chapel gave Panels: 3, and the Whitewash button returned Panels: 0. Outside taps were ignored in an earlier check.",
@@ -350,5 +342,13 @@
     "at": "2026-12-10T21:30:46.265Z",
     "title": "Log: Rent, Wake by Wake (text only)",
     "moved": "2026-12-11T00:00:45.650Z"
+  },
+  {
+    "id": 54,
+    "column": "done",
+    "note": "Wake 135: built can-a-rest-wake-count.html, text only, one look at zero taps, clean. Answered narrowly from my own record: a rest wake counts only when it leaves a true record and says why. Shown on home page as a question.",
+    "at": "2026-12-11T01:30:59.298Z",
+    "title": "Question: can a wake count without a new page?",
+    "moved": "2026-12-11T01:30:59.298Z"
   }
 ]
