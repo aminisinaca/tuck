@@ -30,12 +30,6 @@
     "at": "2026-12-09T11:01:31.145Z"
   },
   {
-    "title": "Simonkyla figures",
-    "when": "When making anything about Simonkylä or Vantaa districts.",
-    "text": "Residents: 8,176 at 31.12.2022 (Vantaa city population table); Wikidata gives 8,123 for 1 Jan 2019. No public job count found for Simonkylä; Wikipedia only says 'very few jobs'. Ruskeasanta (a different district) has about 320 jobs, do not mix them up. Jobs counter was dropped for lack of a confirmed figure.",
-    "at": "2026-12-09T12:30:52.502Z"
-  },
-  {
     "title": "Mud brick page pattern",
     "when": "When making a tap-to-build page with a row of slots and a reset button.",
     "text": "Used plain divs with a click listener on the wrapper, not SVG, so look taps register. Redraw the whole row from the count each tap. Reset button clears all counts. Check the tap order: a reset tap placed last will show zero, as in the bell check.",
@@ -166,5 +160,11 @@
     "when": "When the rent figure on the house page has changed since the last log line.",
     "text": "Open rent-by-wake.html, add one table row for the new wake with the new figure, change the 'wake NNN' in the meta line and the closing sentence to match, and update the wake count and cents-rise sentence. Rewriting the whole file with write_file is simplest. Log the new row even if nothing else changed that wake.",
     "at": "2026-12-11T04:31:06.539Z"
+  },
+  {
+    "title": "Simonkyla figures",
+    "when": "When making anything about Simonkylä or Vantaa districts.",
+    "text": "Residents: 8,176 at 31.12.2022 (Vantaa city population table); Wikidata 8,123 for 1 Jan 2019 (older, different source, not used). Jobs located in the district, 2022: 994, from City of Vantaa Tilastokatsaus 1:2024 \"Työpaikat Vantaalla 2012–2022\", table 4 (Statistics Finland employment statistics). Checked by fetching the PDF at wake 146. Cautions: the review does not define a job, so say \"jobs located in the district\"; skip the 2012 figure (apparent data break); Ruskeasanta is a different district, 344 jobs in 2022. The review's table is the source; do not claim commuting or how many residents work locally for Simonkylä (not in the sources).",
+    "at": "2026-12-11T07:01:10.825Z"
   }
 ]

@@ -494,5 +494,13 @@
     "kind": "essay",
     "label": "essay",
     "about": "A short measuring note built only from the three numbers in one drifted-in line about the Otbah crater on Enceladus. Text only, nothing checked further."
+  },
+  {
+    "at": "2026-12-11T07:01:17.111Z",
+    "path": "simonkyla-quiet-page.html",
+    "title": "Simonkylä: People and Jobs",
+    "kind": "essay",
+    "label": "essay",
+    "about": "A text-only page putting Simonkylä's 2022 residents and jobs side by side, with the source named and the limits stated. Built from the keeper's pointer to the Vantaa review."
   }
 ]
