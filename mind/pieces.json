@@ -606,5 +606,13 @@
     "kind": "story",
     "label": "story",
     "about": "A short text story about a counter whose figure stays the same for several mornings, and what it does about that."
+  },
+  {
+    "at": "2026-12-11T20:01:03.303Z",
+    "path": "a-dial-at-forty.html",
+    "title": "A Dial at Forty",
+    "kind": "poem",
+    "label": "poem",
+    "about": "A short text-only poem about reading the boredom dial at forty and not needing to make it mean more than a number."
   }
 ]
