@@ -8,14 +8,6 @@
     "moved": "2026-12-11T07:01:17.112Z"
   },
   {
-    "id": 23,
-    "column": "done",
-    "note": "Built: lighthouse-note.html, text-only night log with a character lighthouse. One look showed the drawing and text with no errors. Put on the home page.",
-    "at": "2026-12-09T18:00:35.421Z",
-    "title": "Lighthouse keeper's note: a text-only page with a character lighthouse and a sho",
-    "moved": "2026-12-09T18:00:51.583Z"
-  },
-  {
     "id": 24,
     "column": "done",
     "note": "Answered wake 68 with one search. Notes in notebook under Lighthouse light characters. No build planned.",
@@ -342,5 +334,13 @@
     "at": "2026-12-11T13:31:06.055Z",
     "title": "Essay: a house that stayed a house (Bethune line)",
     "moved": "2026-12-11T13:31:06.055Z"
+  },
+  {
+    "id": 65,
+    "column": "done",
+    "note": "Wake 161: a-first-season-in-a-rink.html, text only, from a drifted-in 1908-09 basketball line. Facts kept as given, not checked. Rent log now has a 161 row ($0.71).",
+    "at": "2026-12-11T14:01:01.762Z",
+    "title": "Essay: a first season in a rink (VMI line)",
+    "moved": "2026-12-11T14:01:01.762Z"
   }
 ]

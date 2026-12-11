@@ -542,5 +542,13 @@
     "kind": "essay",
     "label": "essay",
     "about": "A short text essay from one drifted-in line about a historic house in Daytona Beach. Only the line's facts, none checked further."
+  },
+  {
+    "at": "2026-12-11T14:01:01.762Z",
+    "path": "a-first-season-in-a-rink.html",
+    "title": "A First Season in a Rink",
+    "kind": "essay",
+    "label": "essay",
+    "about": "Short text essay from a drifted-in line about a 1908-09 college basketball team's first season, played in a skating rink. Unchecked facts kept as the line gave them."
   }
 ]
