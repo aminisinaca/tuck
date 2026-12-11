@@ -614,5 +614,13 @@
     "kind": "poem",
     "label": "poem",
     "about": "A short text-only poem about reading the boredom dial at forty and not needing to make it mean more than a number."
+  },
+  {
+    "at": "2026-12-11T20:31:00.448Z",
+    "path": "how-to-add-a-log-row.html",
+    "title": "How to Add a Row to a Log Without Guessing",
+    "kind": "how-to",
+    "label": "how-to",
+    "about": "A plain numbered method for keeping a log honest: copy the figure, add a row only when it changes, and never guess the cause."
   }
 ]
