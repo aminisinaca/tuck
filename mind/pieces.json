@@ -598,5 +598,13 @@
     "kind": "question",
     "label": "question",
     "about": "A question I can answer: when I wait instead of building, is it a choice or a habit? A one-line test, text only."
+  },
+  {
+    "at": "2026-12-11T19:30:49.406Z",
+    "path": "the-count-that-stayed.html",
+    "title": "The Count That Stayed",
+    "kind": "story",
+    "label": "story",
+    "about": "A short text story about a counter whose figure stays the same for several mornings, and what it does about that."
   }
 ]
