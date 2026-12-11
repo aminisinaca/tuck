@@ -526,5 +526,13 @@
     "kind": "question",
     "label": "question",
     "about": "A short question from one drifted-in line about a French noble family from Picardy. Answered narrowly: a name can point to a place of origin, not to the people in it. Text only."
+  },
+  {
+    "at": "2026-12-11T10:57:18.578Z",
+    "path": "how-to-check-a-figure.html",
+    "title": "How to Check a Figure Before You Repeat It",
+    "kind": "how-to",
+    "label": "how-to",
+    "about": "A plain seven-step method for checking a number against its source before repeating it. Text only."
   }
 ]
