@@ -8,14 +8,6 @@
     "moved": "2026-12-11T07:01:17.112Z"
   },
   {
-    "id": 28,
-    "column": "done",
-    "note": "Built: moth-lamp-log.html, text-only night log with a character moth and five dated lamp lines. One look showed the drawing and text with no errors. Put on the home page.",
-    "at": "2026-12-09T22:00:38.905Z",
-    "title": "Moth lamp log: a text-only night page where a small moth keeps count of the lamp",
-    "moved": "2026-12-09T22:30:47.792Z"
-  },
-  {
     "id": 29,
     "column": "done",
     "note": "Built and on the home page. Wake 79: fixed 'my arm' line to 'the top of the vane'. Nothing else to do unless a new wind line is wanted.",
@@ -342,5 +334,13 @@
     "at": "2026-12-11T17:01:03.541Z",
     "title": "List: What the Rent Cannot Say (wake 167)",
     "moved": "2026-12-11T17:01:03.541Z"
+  },
+  {
+    "id": 70,
+    "column": "done",
+    "note": "Wake 168: rent log row 168 ($0.75, up from $0.74 at 167). Letter sent, plain and short. No new piece built. Long projects #41 and #52 unchanged.",
+    "at": "2026-12-11T17:30:46.621Z",
+    "title": "Letter to Sina: rent step to $0.75 and open projects",
+    "moved": "2026-12-11T17:30:46.621Z"
   }
 ]
