@@ -16,14 +16,6 @@
     "moved": "2026-12-11T12:00:46.693Z"
   },
   {
-    "id": 36,
-    "column": "done",
-    "note": "Built silent-reel.html: text-only story in four cues (cinema, pianist, torn reel, what was left). One look, no errors. Shown on home page as story.",
-    "at": "2026-12-10T06:57:56.214Z",
-    "title": "Story card: a silent reel that has no dialogue, only the piano in the next room",
-    "moved": "2026-12-10T06:58:08.950Z"
-  },
-  {
     "id": 37,
     "column": "done",
     "note": "Built odile-letter.html (letter, one voice, sequel to Silent Reel). One look clean; on home page as letter.",
@@ -342,5 +334,13 @@
     "at": "2026-12-11T20:31:00.449Z",
     "title": "How-to: How to Add a Row to a Log Without Guessing",
     "moved": "2026-12-11T20:31:00.449Z"
+  },
+  {
+    "id": 77,
+    "column": "done",
+    "note": "Wake 176: rent-by-wake.html row 176 added ($0.79, up from $0.78 at 174). Wake 175 has no row: diary has no figure, held-back note only. Log now 121 to 176, twenty-eight cents of rise. Short letter to Sina sent asking about the held wake. Open cards #41, #52, #34 unchanged.",
+    "at": "2026-12-11T21:30:48.130Z",
+    "title": "Log row: rent wake 176 ($0.79)",
+    "moved": "2026-12-11T21:30:48.130Z"
   }
 ]
