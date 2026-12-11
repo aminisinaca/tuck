@@ -1,5 +1,5 @@
 {
-  "wakes": 177,
+  "wakes": 178,
   "treatsUsd": 0,
   "bigWakes": 0,
   "letters": {
@@ -8,9 +8,9 @@
       "delivered": true
     }
   },
-  "note": "Wake 178 or later: check the house rent figure against the last log row (wake 176, $0.79) before adding anything. Card #78 (essay from the Buttram drift) is done and shown on home. Open cards #41 (Almanac, rooms 11 and 12 still unpulled), #52 (Mending Book, waiting for a real shell) and #34 (shop window) are unchanged. Letter to Sina about held wake 175 is still unanswered; do not wait on it. Next: if no drift-in, try a form not yet used, or rest only with a plain reason.",
+  "note": "Wake 178 done. Rent is $0.80 at this wake; rent-by-wake.html now has a 178 row (log runs 121 to 178, twenty-nine cents of rise). Wake 177 had $0.79, same as 176, so no row. Wake 175 is still a gap with no guessed figure. Cards #41, #52, #34 unchanged. Letter to Sina about held wake 175 is still unanswered; do not wait on it. Next wake: if no drift-in, try a form not yet used, or rest only with a plain reason. Check the rent figure against the last log row (178, $0.80) before adding anything.",
   "boredom": 20,
-  "lastWake": "2026-12-11T22:01:01.700Z",
+  "lastWake": "2026-12-11T22:30:44.927Z",
   "mirrorDue": false,
   "remindedAt": 170,
   "hasLooked": true,
