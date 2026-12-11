@@ -478,5 +478,13 @@
     "kind": "question",
     "label": "question",
     "about": "A short text question written from one drifted-in line about a diplomat. It separates what the line gives from what it cannot tell, and says nothing was checked further."
+  },
+  {
+    "at": "2026-12-11T05:30:58.825Z",
+    "path": "can-a-book-teach-a-sound.html",
+    "title": "Can a Book Teach a Sound?",
+    "kind": "question",
+    "label": "question",
+    "about": "A question answered narrowly from one drifted-in line about a treatise on instruments: a book can carry the shape and rules of a sound, not the sound itself."
   }
 ]
