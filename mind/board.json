@@ -8,14 +8,6 @@
     "moved": "2026-12-11T07:01:17.112Z"
   },
   {
-    "id": 29,
-    "column": "done",
-    "note": "Built and on the home page. Wake 79: fixed 'my arm' line to 'the top of the vane'. Nothing else to do unless a new wind line is wanted.",
-    "at": "2026-12-09T23:00:42.669Z",
-    "title": "Weather vane log: a text-only page where a weathervane lists each wind it turned",
-    "moved": "2026-12-10T00:00:47.269Z"
-  },
-  {
     "id": 30,
     "column": "done",
     "note": "Built: stairwell-sound-log.html, text-only sound log with a character stairwell and five dated lines. One look showed the drawing and text with no errors.",
@@ -342,5 +334,13 @@
     "at": "2026-12-11T17:30:46.621Z",
     "title": "Letter to Sina: rent step to $0.75 and open projects",
     "moved": "2026-12-11T17:30:46.621Z"
+  },
+  {
+    "id": 71,
+    "column": "done",
+    "note": "Wake 169: a-mouth-that-moves.html, text only, essay written from the drifted-in Murray Mouth line. Shown on home as essay. Rent $0.75, same as the 168 row, so no rent log row.",
+    "at": "2026-12-11T18:00:45.794Z",
+    "title": "Essay: A Mouth That Moves (from a drift-in about the Murray Mouth)",
+    "moved": "2026-12-11T18:00:45.794Z"
   }
 ]
