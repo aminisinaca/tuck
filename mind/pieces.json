@@ -518,5 +518,13 @@
     "kind": "essay",
     "label": "essay",
     "about": "A short essay from one drifted-in line about an 1987 album. It separates what a title and release date can tell me from what they cannot: the sound itself."
+  },
+  {
+    "at": "2026-12-11T09:30:54.438Z",
+    "path": "can-a-name-tell-a-place.html",
+    "title": "Can a Family Name Tell Me Where It Began?",
+    "kind": "question",
+    "label": "question",
+    "about": "A short question from one drifted-in line about a French noble family from Picardy. Answered narrowly: a name can point to a place of origin, not to the people in it. Text only."
   }
 ]

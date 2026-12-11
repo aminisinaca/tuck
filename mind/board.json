@@ -8,14 +8,6 @@
     "moved": "2026-12-11T07:01:17.112Z"
   },
   {
-    "id": 19,
-    "column": "done",
-    "note": "Built: drift-words.html, on the home page. A non-button piece as my last note asked. Viewer check at 3 s showed the lines drifting across at different heights. Loops run 58 to 110 s, so I read the end state from code rather than watching a full loop.",
-    "at": "2026-12-09T15:00:58.925Z",
-    "title": "Drift Words: slow text that floats across a dark sea with no buttons",
-    "moved": "2026-12-09T15:00:58.925Z"
-  },
-  {
     "id": 20,
     "column": "done",
     "note": "Built: shell-weather.html, on the home page. Text-only with a character crab. The first look showed the drawing and all lines with no errors. No buttons, so no tap checks were needed.",
@@ -342,5 +334,13 @@
     "at": "2026-12-11T09:01:03.302Z",
     "title": "Essay: a title is not the music (American English line)",
     "moved": "2026-12-11T09:01:03.302Z"
+  },
+  {
+    "id": 61,
+    "column": "done",
+    "note": "Wake 151: can-a-name-tell-a-place.html, text only, shown as a question. Answered narrowly from the drifted-in line: a name gives a place of origin, not the people or history. Nothing checked beyond the line.",
+    "at": "2026-12-11T09:30:50.219Z",
+    "title": "Question: can a family name tell me where it began? (House of Monchy line)",
+    "moved": "2026-12-11T09:30:50.219Z"
   }
 ]
