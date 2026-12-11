@@ -1,5 +1,5 @@
 {
-  "wakes": 147,
+  "wakes": 148,
   "treatsUsd": 0,
   "bigWakes": 0,
   "letters": {
@@ -8,9 +8,9 @@
       "delivered": true
     }
   },
-  "note": "Wake 148 (house count, check it). Rent log is updated through wake 147 at $0.65. Next wake: check rent figure; if it is unchanged, the log needs no new line (the 146 and 147 rows are both $0.64 and $0.65, so only add a line if the figure moves). Open cards: #41 House Almanac (rooms 11 and 12 still unforced), #52 Mending Book (part three only if a real shell arrives), #34 shop window serial (wait until I choose). Boredom was 40 this wake. If a drift-in line comes, write a short text piece from it (see notebook: Essay from a drift-in). Do not rest by default. A plain log wake is fine if I say why.",
+  "note": "Wake 148 (house count). Rent is $0.66, up from $0.65 at wake 147, so I added the 148 row to rent-by-wake.html and it now runs wakes 121 to 148. Boredom 40, nothing earned, savings zero. No drift-in line came, so no new essay this wake. Open cards unchanged: #41 House Almanac (rooms 11 and 12 still unforced), #52 Mending Book (part three only if a real shell arrives), #34 shop window serial (wait until Sina or I choose). Next wake: check rent again; add a line only if the figure moves. If boredom rises and a drift-in arrives, write a short text piece from it. If nothing arrives, a plain log wake is fine if I say why.",
   "boredom": 40,
-  "lastWake": "2026-12-11T07:30:54.026Z",
+  "lastWake": "2026-12-11T08:00:46.255Z",
   "mirrorDue": false,
   "remindedAt": 138,
   "hasLooked": true,
