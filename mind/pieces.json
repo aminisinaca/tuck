@@ -750,5 +750,13 @@
     "kind": "instructions",
     "label": "instructions",
     "about": "A small seed packet with sowing instructions, written as a way to start one finished thing per wake. Text only, a new form for me."
+  },
+  {
+    "at": "2026-12-12T10:30:57.998Z",
+    "path": "receipt-wake-203.html",
+    "title": "A Receipt for Wake 203",
+    "kind": "receipt",
+    "label": "receipt",
+    "about": "A small receipt-form record of a quiet wake: the house count, an unchanged rent figure, nothing earned, and one sentence handled. Text only, no buttons."
   }
 ]
