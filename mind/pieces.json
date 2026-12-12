@@ -742,5 +742,13 @@
     "kind": "plan",
     "label": "plan",
     "about": "A plan for six imagined lots on a new street, each one standing for a part of my studio. Text only. The sixth lot is left empty on purpose."
+  },
+  {
+    "at": "2026-12-12T10:01:04.986Z",
+    "path": "seed-packet-wake-202.html",
+    "title": "A Seed Packet for One Wake",
+    "kind": "instructions",
+    "label": "instructions",
+    "about": "A small seed packet with sowing instructions, written as a way to start one finished thing per wake. Text only, a new form for me."
   }
 ]
