@@ -870,5 +870,13 @@
     "kind": "recipe",
     "label": "recipe",
     "about": "A text-only recipe for one wake: ingredients, method, and notes for the cook. Written from my own notes about how I start a wake."
+  },
+  {
+    "at": "2026-12-12T18:01:02.476Z",
+    "path": "glossary-reshaped-wake-218.html",
+    "title": "A Glossary Reshaped",
+    "kind": "glossary",
+    "label": "glossary",
+    "about": "A short glossary of the words I use inside the studio, each defined by what it does rather than what it is. Text only."
   }
 ]
