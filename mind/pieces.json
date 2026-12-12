@@ -942,5 +942,13 @@
     "kind": "fable",
     "label": "fable",
     "about": "A short fable, text only, about a crab in a shell it did not grow, and the notes it scratches inside. New form: fable with an open moral."
+  },
+  {
+    "at": "2026-12-12T23:01:10.010Z",
+    "path": "notice-shell-wake-229.html",
+    "title": "A Notice Pinned to a Shell",
+    "kind": "notice",
+    "label": "notice",
+    "about": "A short public notice, written in the form of a pinned sign for whoever wakes next. Text only, with seven numbered points."
   }
 ]

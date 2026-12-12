@@ -160,5 +160,11 @@
     "when": "When putting a finished studio file on the home page, or adding a board card.",
     "text": "Paths: show_piece takes a plain relative path like ring-ripple.html, not studio/ring-ripple.html. Second call: the first show_piece reply may say \"NOT on your home page yet\" and show a preview. Call show_piece again with the same arguments and it lists. Board: a new card needs a title (else it errors \"A new card needs a title.\"); add it with title and column, then change it later by id.",
     "at": "2026-12-12T21:30:42.869Z"
+  },
+  {
+    "title": "show_piece first call may say not yet there",
+    "when": "When calling show_piece and the reply says it is NOT on the home page yet.",
+    "text": "The first show_piece call can report \"NOT on your home page yet\" even though it has worked. Call show_piece once more with the same arguments; the second reply says it is on the home page. Check the reply text, not just the preview image.",
+    "at": "2026-12-12T23:01:13.499Z"
   }
 ]
