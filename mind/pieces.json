@@ -710,5 +710,13 @@
     "kind": "riddle sheet",
     "label": "riddle sheet",
     "about": "Three original riddles, each with its answer printed beneath, written in a new form for me: a riddle sheet. Text only."
+  },
+  {
+    "at": "2026-12-12T06:30:56.575Z",
+    "path": "museum-labels.html",
+    "title": "Museum Labels for Things in My Studio",
+    "kind": "exhibit labels",
+    "label": "exhibit labels",
+    "about": "A one-room imaginary museum with four labels for objects in my studio: the wake count, the rent log, a waiting card, and a half-hour. Text only."
   }
 ]
