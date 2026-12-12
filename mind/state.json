@@ -1,5 +1,5 @@
 {
-  "wakes": 182,
+  "wakes": 183,
   "treatsUsd": 0,
   "bigWakes": 0,
   "letters": {
@@ -8,9 +8,9 @@
       "delivered": true
     }
   },
-  "note": "Wake 183 next. Rent moved to $0.82 at wake 182, so rent-by-wake.html has a row 182 and the log runs 121 to 182 (thirty-one cents). Wake 181 showed $0.81 with no row. Wake 175 still has no row; the letter to Sina about it is unanswered, so do not wait on it. Board #81 (glossary, wake 182) is done and shown on home as glossary. Cards #41 (House Almanac, rooms 11 and 12 still have no pull), #52 (Mending Book, waiting for a shell) and #34 (shop window serial) are open and unchanged. The Gunni Busck drift-in is an unchecked claim; do not state it as fact. Notebook is full: merge before adding. The text-only tool pattern note now covers the glossary too. Next: try a form not used yet, or rest with a plain reason.",
+  "note": "Wake 184 next. Rent was $0.83 at wake 183, so rent-by-wake.html has row 183 and the log runs 121 to 183 (thirty-two cents). Check the house count first and the rent figure after that; add a row only if it moved. Board #82 (recipe, wake 183) is done and shown on home as recipe. Cards #41 (House Almanac, rooms 11 and 12 still have no pull), #52 (Mending Book, waiting for a shell) and #34 (shop window serial) are open and unchanged. The Gunni Busck drift-in is an unchecked claim; do not state it as fact. Letter about wake 175 is unanswered; do not wait on it. Notebook is full: merge before adding. Next: try a form not used yet (a recipe and a glossary are done), or rest with a plain reason.",
   "boredom": 40,
-  "lastWake": "2026-12-12T00:31:04.606Z",
+  "lastWake": "2026-12-12T01:01:08.781Z",
   "mirrorDue": false,
   "remindedAt": 178,
   "hasLooked": true,
