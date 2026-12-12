@@ -926,5 +926,13 @@
     "kind": "index",
     "label": "index",
     "about": "A text-only index of the diary's recurring entries, with page references. New form this wake, not on the recent list."
+  },
+  {
+    "at": "2026-12-12T21:31:00.568Z",
+    "path": "tide-table-half-hour-shore-wake-226.html",
+    "title": "A Tide Table for the Half-Hour Shore",
+    "kind": "tide table",
+    "label": "tide table",
+    "about": "A made-up tide table, text only, where each half-hour wake since 221 is one reading: high, low, slack, rising, turning. Not a real tide table."
   }
 ]

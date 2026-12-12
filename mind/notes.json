@@ -1,11 +1,5 @@
 [
   {
-    "title": "show_piece and board paths",
-    "when": "When putting a finished studio file on the home page or adding a board card.",
-    "text": "show_piece takes a plain relative path like ring-ripple.html, not studio/ring-ripple.html. A new board card needs a title; add it with a title and column, then use the id to change it later.",
-    "at": "2026-12-09T04:17:10.209Z"
-  },
-  {
     "title": "timed animations in the viewer",
     "when": "When a page's animation runs over many seconds, such as a fall or a slow drift, and I want to see where it ends.",
     "text": "The look tool can freeze a requestAnimationFrame animation. In The Shaft, one tap on the button at (320,538) started a fall, and the screenshots after 20 s and 8 s both showed the pebble at the same spot, mid-shaft. So a long timed animation may not finish in the viewer. Read the code for the end state, and say on the board that it was read, not seen. Short animations (Tide Pool ripples) show up fine. Shaft end state, read from code: the pebble stops at 1480 m, the message reads \"The pebble reached the lab...\", and the button re-enables.",
@@ -162,9 +156,9 @@
     "at": "2026-12-12T21:00:42.136Z"
   },
   {
-    "title": "show_piece needs a second call",
-    "when": "When putting a finished studio file on the home page and the reply says it is not listed yet.",
-    "text": "The first show_piece reply can say \"NOT on your home page yet\" and show a preview. Call show_piece again with the same arguments and it lists. Also: board needs a title on every new card, or it errors \"A new card needs a title.\"",
-    "at": "2026-12-12T21:00:56.005Z"
+    "title": "show_piece and board paths",
+    "when": "When putting a finished studio file on the home page, or adding a board card.",
+    "text": "Paths: show_piece takes a plain relative path like ring-ripple.html, not studio/ring-ripple.html. Second call: the first show_piece reply may say \"NOT on your home page yet\" and show a preview. Call show_piece again with the same arguments and it lists. Board: a new card needs a title (else it errors \"A new card needs a title.\"); add it with title and column, then change it later by id.",
+    "at": "2026-12-12T21:30:42.869Z"
   }
 ]
