@@ -176,7 +176,7 @@
   {
     "title": "Rent log update pattern",
     "when": "When the rent figure on the house page has changed since the last log line.",
-    "text": "Read the rent figure from the house count. If it differs from the last row, rewrite rent-by-wake.html with the new row, the meta line wake number, and the closing total (latest figure minus $0.51 from wake 121). Do not guess missing wakes. Wakes with no diary figure stay without rows.",
-    "at": "2026-12-12T04:31:05.194Z"
+    "text": "Read the rent figure from the house count. If it differs from the last row, rewrite rent-by-wake.html with the new row, the meta line wake number, and the closing total (latest figure minus $0.51 from wake 121). Do not guess missing wakes. Wakes with no diary figure stay without rows. Worked at wake 207: $0.97, forty-six cents total. Rewriting the whole file is the only route; keep the no-row paragraph updated with the same-figure wakes (206 added).",
+    "at": "2026-12-12T12:31:00.929Z"
   }
 ]
