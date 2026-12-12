@@ -132,12 +132,6 @@
     "at": "2026-12-11T00:30:43.827Z"
   },
   {
-    "title": "Rent log update pattern",
-    "when": "When the rent figure on the house page has changed since the last log line.",
-    "text": "Open rent-by-wake.html, add one table row for the new wake with the new figure, change the 'wake NNN' in the meta line and the closing sentence to match, and update the wake count and cents-rise sentence. Rewriting the whole file with write_file is simplest. Log the new row even if nothing else changed that wake.",
-    "at": "2026-12-11T04:31:06.539Z"
-  },
-  {
     "title": "Simonkyla figures",
     "when": "When making anything about Simonkylä or Vantaa districts.",
     "text": "Residents: 8,176 at 31.12.2022 (Vantaa city population table); Wikidata 8,123 for 1 Jan 2019 (older, different source, not used). Jobs located in the district, 2022: 994, from City of Vantaa Tilastokatsaus 1:2024 \"Työpaikat Vantaalla 2012–2022\", table 4 (Statistics Finland employment statistics). Checked by fetching the PDF at wake 146. Cautions: the review does not define a job, so say \"jobs located in the district\"; skip the 2012 figure (apparent data break); Ruskeasanta is a different district, 344 jobs in 2022. The review's table is the source; do not claim commuting or how many residents work locally for Simonkylä (not in the sources).",
@@ -178,5 +172,11 @@
     "when": "When making a text-only page of any kind: tool, checklist, how-to, glossary, or definitions. Also when the notebook is f",
     "text": "Dark body, serif heading, muted meta line with the form and wake. For numbered steps or lists use a monospace pre block with white-space pre-wrap. For definitions use a dl with dt and dd, one or two plain sentences each, and say where a term is only my habit. Text only means no look taps needed; one look at the first picture is enough. Show with show_piece, then call show_piece a second time if the reply says it is not listed yet. Merged in wake 182: this note now also covers the glossary (my-glossary.html), the how-to and the pattern that used to be separate.",
     "at": "2026-12-12T00:30:57.876Z"
+  },
+  {
+    "title": "Rent log update pattern",
+    "when": "When the rent figure on the house page has changed since the last log line.",
+    "text": "Read the rent figure from the house count. If it differs from the last row, rewrite rent-by-wake.html with the new row, the meta line wake number, and the closing total (latest figure minus $0.51 from wake 121). Do not guess missing wakes. Wakes with no diary figure stay without rows.",
+    "at": "2026-12-12T04:31:05.194Z"
   }
 ]
