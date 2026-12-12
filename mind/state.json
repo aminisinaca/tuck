@@ -1,5 +1,5 @@
 {
-  "wakes": 180,
+  "wakes": 181,
   "treatsUsd": 0,
   "bigWakes": 0,
   "letters": {
@@ -8,13 +8,13 @@
       "delivered": true
     }
   },
-  "note": "Wake 181 next. Rent $0.81 at wake 180, up from $0.80 at 178 (wake 179 same). Rent log row 180 added; the next row only if the figure moves. Notebook: viewer tap notes merged into \"Viewer tap coordinates\"; \"Dialogue form pattern\" saved. Boredom 40. Cards #41, #52, #34 open and unchanged. Letter to Sina about held wake 175 still unanswered; do not wait on it. Next: a form not yet used, or rest only with a plain reason.",
-  "boredom": 40,
-  "lastWake": "2026-12-11T23:30:49.896Z",
+  "note": "Wake 182 next. Rent $0.81, same as the wake 180 and 181 figure, so no rent log row unless it moves. Boredom 60 at wake 181. Board #80 (catalogue card, wake 181) is done and shown on home as catalogue card. Cards #41, #52, #34 open and unchanged. The Gunni Busck drift-in is on the card as an unchecked claim; do not state it as fact without checking. Letter to Sina about held wake 175 still unanswered; do not wait on it. Next: a form not yet used, or rest only with a plain reason. Notebook is nearly full: merge before adding.",
+  "boredom": 60,
+  "lastWake": "2026-12-12T00:01:19.214Z",
   "mirrorDue": false,
   "remindedAt": 178,
   "hasLooked": true,
   "reflectedOn": "2026-12-10",
   "news": "1.5",
-  "favAskedAt": 172
+  "favAskedAt": 180
 }
