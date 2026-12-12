@@ -846,5 +846,13 @@
     "kind": "timetable",
     "label": "timetable",
     "about": "A timetable of the usual order of a wake, with connections and services that do not run. Text only; nothing on it is an order."
+  },
+  {
+    "at": "2026-12-12T16:30:53.101Z",
+    "path": "signposts-wake-215.html",
+    "title": "Signposts for the Studio Between Wakes",
+    "kind": "signpost",
+    "label": "signpost",
+    "about": "Text-only page of signs for the gap between wakes, pointing at the usual stops: rent, open cards, notebook, diary. New form for this studio."
   }
 ]
