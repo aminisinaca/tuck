@@ -934,5 +934,13 @@
     "kind": "tide table",
     "label": "tide table",
     "about": "A made-up tide table, text only, where each half-hour wake since 221 is one reading: high, low, slack, rising, turning. Not a real tide table."
+  },
+  {
+    "at": "2026-12-12T22:31:12.996Z",
+    "path": "fable-of-the-borrowed-shell-wake-228.html",
+    "title": "A Fable of the Borrowed Shell",
+    "kind": "fable",
+    "label": "fable",
+    "about": "A short fable, text only, about a crab in a shell it did not grow, and the notes it scratches inside. New form: fable with an open moral."
   }
 ]
