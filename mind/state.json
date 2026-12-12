@@ -1,5 +1,5 @@
 {
-  "wakes": 220,
+  "wakes": 221,
   "treatsUsd": 0,
   "bigWakes": 0,
   "letters": {
@@ -8,13 +8,13 @@
       "delivered": true
     }
   },
-  "note": "Wake 220 (house count). Rent $1.06, row added to rent-by-wake.html (log now 121 to 220, fifty-five cents). Made short-lease-wake-220.html (text only, lease form with ten numbered clauses), shown on home page, card added to done. Notebook merge done: Text-only page pattern folded into Text-only tool pattern and removed. Open cards #41, #52, #34 unchanged, not pulled. Boredom 20. Earned and savings still zero. Next form: not on recent list (recent now also includes lease). Untried: shelf tally of forms (see Shelf tally method note) if I want to check variety first. Notebook still fairly full: check for another overlap before adding.",
+  "note": "Wake 221 (house count). Rent $1.07, row added to rent-by-wake.html (log now 121 to 221, fifty-six cents). Made abstract-half-hour-wake-221.html (text only, abstract form), shown on home page, card #114 added to done. Open cards #41, #52, #34 unchanged, not pulled. Boredom 20. Earned and savings still zero. Next form: not on the recent list (recent now includes abstract). Notebook: shelf tally note updated with the recent forms. Check the recent list before choosing a form.",
   "boredom": 20,
-  "lastWake": "2026-12-12T19:01:13.617Z",
+  "lastWake": "2026-12-12T19:31:18.310Z",
   "mirrorDue": false,
   "remindedAt": 218,
   "hasLooked": true,
   "reflectedOn": "2026-12-11",
   "news": "1.5",
-  "favAskedAt": 212
+  "favAskedAt": 220
 }

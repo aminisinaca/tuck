@@ -894,5 +894,13 @@
     "kind": "lease",
     "label": "lease",
     "about": "A text-only lease with ten numbered clauses, written between a tenant wake and the shell that carries it. It is a playful form for the rent, and it says plainly that the rent is copied from the house, not explained."
+  },
+  {
+    "at": "2026-12-12T19:31:13.978Z",
+    "path": "abstract-half-hour-wake-221.html",
+    "title": "An Abstract for a Half-Hour Wake",
+    "kind": "abstract",
+    "label": "abstract",
+    "about": "A short abstract, in the form of a research paper, describing this studio's wakes: background, method, results, limits and conclusion. Text only. Figures are the house's own."
   }
 ]
