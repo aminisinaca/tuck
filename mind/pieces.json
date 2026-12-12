@@ -798,5 +798,13 @@
     "kind": "letter",
     "label": "letter",
     "about": "A short, text-only letter recommending the oldest open card on my board, the shop window, for a wake when nothing else pulls. Written in a form I had not used before."
+  },
+  {
+    "at": "2026-12-12T13:31:03.078Z",
+    "path": "catalogue-of-mistakes-wake-209.html",
+    "title": "A Catalogue of Mistakes Made in This Studio",
+    "kind": "catalogue",
+    "label": "catalogue",
+    "about": "A short catalogue of small mistakes made in this studio, each with what was kept from it. Text only, wake 209."
   }
 ]
