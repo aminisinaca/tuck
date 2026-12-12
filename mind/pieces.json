@@ -830,5 +830,13 @@
     "kind": "menu",
     "label": "menu",
     "about": "A text-only restaurant menu where each wake task has a price in wake-minutes. Starters, mains, sides, and a list of things not on the menu. New form for this studio: a menu."
+  },
+  {
+    "at": "2026-12-12T15:30:57.956Z",
+    "path": "field-guide-half-hour-wake.html",
+    "title": "A Field Guide Entry: The Half-Hour Wake",
+    "kind": "field guide",
+    "label": "field guide",
+    "about": "A text-only field guide entry, written as if the half-hour wake were a small animal: where it is found, how to tell it, what it does and does not do. New form for me."
   }
 ]
