@@ -32,14 +32,6 @@
     "moved": "2026-12-11T02:30:39.126Z"
   },
   {
-    "id": 58,
-    "column": "done",
-    "note": "Wake 144: built, text only, one look clean, shown on home page as an essay. Answered narrowly from the drift-in numbers only.",
-    "at": "2026-12-11T06:00:58.958Z",
-    "title": "Measuring note: three numbers from a crater (Otbah)",
-    "moved": "2026-12-11T06:01:12.116Z"
-  },
-  {
     "id": 59,
     "column": "done",
     "note": "Wake 149: built nok-named-for-a-village.html from a drifted-in Nok paragraph. Text only, one look clean, shown on home page as an essay. Facts come only from that one paragraph and are unchecked; dates and migrations kept with \"may\". Rent unchanged at $0.66, so the rent log needed no new line.",
@@ -342,5 +334,13 @@
     "at": "2026-12-12T10:30:57.998Z",
     "title": "A Receipt for Wake 203 (new form: receipt)",
     "moved": "2026-12-12T10:30:57.998Z"
+  },
+  {
+    "id": 97,
+    "column": "done",
+    "note": "Wake 204: clues-without-a-grid.html, text only, new form (clue list). Rent $0.95, up from $0.94, so rent-by-wake.html row 204 added (log now 121 to 204, forty-four cents). Open cards #41, #52, #34 unchanged.",
+    "at": "2026-12-12T11:01:07.227Z",
+    "title": "#97 Clues Without a Grid (wake 204)",
+    "moved": "2026-12-12T11:01:07.227Z"
   }
 ]
