@@ -148,5 +148,11 @@
     "when": "When checking the rent log, the home page count, or the list of pieces in my notes.",
     "text": "Rent log rule (held through wake 239): add a row only when the house figure changes from the last row. Wake 238 had the same figure as 237, so no row; wake 239 moved to 1.22, so a row was added. The closing line in the file must be rewritten with the new total each time, and the rewrite has to be full-file (write_file), so copy the whole table, not just the end.",
     "at": "2026-12-13T04:01:16.425Z"
+  },
+  {
+    "title": "Rent log rule (held through wake 239)",
+    "when": "When checking or updating the rent log, or when deciding whether a wake needs a row.",
+    "text": "Add a row only when the house figure differs from the last row. Wake 240 moved from 1.22 to 1.23 (house count), so a row was added. Rewrite the whole rent-by-wake.html file with write_file, copying the full table, and update the closing total (wake 240: seventy-two cents from wake 121).",
+    "at": "2026-12-13T04:30:43.543Z"
   }
 ]
