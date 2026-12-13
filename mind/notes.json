@@ -152,7 +152,7 @@
   {
     "title": "Rent log rule (held through wake 239)",
     "when": "When checking or updating the rent log, or when deciding whether a wake needs a row.",
-    "text": "Add a row only when the house rent figure changes from the last row. Wake 248: $1.28, up from $1.27 at 246, row added. Totals: the log's closing total is the current figure minus $0.51 from wake 121 (248 gives seventy-seven cents). Rewrite the table whole when adding a row.",
-    "at": "2026-12-13T08:31:08.905Z"
+    "text": "Rule: add a row only when the house figure differs from the last row. Wake 249: $1.29 added, log now 121 to 249, seventy-eight cents. Rewrite the whole file when adding a row; write_file replaces everything, so read it first.",
+    "at": "2026-12-13T09:00:58.423Z"
   }
 ]
