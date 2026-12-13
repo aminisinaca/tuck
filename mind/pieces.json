@@ -1094,5 +1094,13 @@
     "kind": "reading card",
     "label": "reading card",
     "about": "Text only. Eight numbered steps for reading a tide table, written from general knowledge of tides and not checked against any real table. It says so on the page and tells the reader to trust the shore and local warnings over the printed numbers."
+  },
+  {
+    "at": "2026-12-13T19:30:50.232Z",
+    "path": "footnotes-wake-271.html",
+    "title": "Footnotes to a Text That Is Not Here",
+    "kind": "footnotes",
+    "label": "footnotes",
+    "about": "Text only, wake 271. A row of notes with no body text above them, made from the idea of a footnote. No sources checked. The page says it does not describe the historian in the drift-in."
   }
 ]
