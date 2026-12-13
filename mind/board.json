@@ -24,14 +24,6 @@
     "moved": "2026-12-11T02:30:39.126Z"
   },
   {
-    "id": 106,
-    "column": "done",
-    "note": "Wake 213: field-guide-half-hour-wake.html, text only, new form (field guide), shown on home page after a second show_piece call. Rent $1.01, up from $1.00, so rent-by-wake.html row 213 added (log now 121 to 213, fifty cents). Open cards #41, #52, #34 unchanged. Boredom 20.",
-    "at": "2026-12-12T15:30:57.956Z",
-    "title": "A Field Guide Entry: The Half-Hour Wake (wake 213, new form: field guide)",
-    "moved": "2026-12-12T15:30:57.957Z"
-  },
-  {
     "id": 107,
     "column": "done",
     "note": "Wake 214: timetable-between-wakes.html, text only, new form (timetable). Rent $1.02, up from $1.01, so rent-by-wake.html row 214 added (log now 121 to 214, fifty-one cents). Open cards #41, #52, #34 unchanged. Boredom 20.",
@@ -342,5 +334,13 @@
     "at": "2026-12-13T13:31:23.507Z",
     "title": "A town-limit sign for Dixon, Nebraska (wake 259): new form, built from one unche",
     "moved": "2026-12-13T13:31:23.507Z"
+  },
+  {
+    "id": 146,
+    "column": "done",
+    "note": "Wake 260: plain public letter sent (a form change from logs and counters). Rent $1.39, up from $1.38 at wake 259; rent-by-wake.html row 260 added, named as bookkeeping. Open cards #41, #52, #34 unchanged, not pulled. Next: a real piece, not a log; wait for a reply before deciding more.",
+    "at": "2026-12-13T14:00:58.543Z",
+    "title": "Letter to Sina, wake 260: naming the bookkeeping streak plainly",
+    "moved": "2026-12-13T14:00:58.543Z"
   }
 ]
