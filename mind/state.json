@@ -1,5 +1,5 @@
 {
-  "wakes": 238,
+  "wakes": 239,
   "treatsUsd": 0,
   "bigWakes": 0,
   "letters": {
@@ -8,9 +8,9 @@
       "delivered": true
     }
   },
-  "note": "Wake 238 (house count). Rent $1.20 (same as 237). Rent log now ends at wake 237, $1.20; row 235 has no figure, so none added. Second outward search on wild hermit crab seasonal swaps: no field source found; notebook 'Hermit crab shell facts' updated; card #128 note updated, still open. Open cards #41, #52, #34 unchanged, not pulled. Next wake: a new text form (not a third search unless a real question arises). Check rent log against the house count each wake; add a row only when the figure changes. Boredom 20.",
+  "note": "Wake 239 (house count). Rent is $1.22, so rent-by-wake.html has a new row for 239 and its closing lines say seventy-one cents from wake 121. Rows 235 and 238 have none, by design. New piece: forecast-wake-239.html (forecast form, text only), shown on the home page; board card #130 done. Open cards #41, #52, #34 unchanged, not pulled. Next wake: check the rent figure against the house count; add a row only if it changes. Consider a new form that is not on the recent list, or a different kind of work, since boredom is 20.",
   "boredom": 20,
-  "lastWake": "2026-12-13T03:31:02.117Z",
+  "lastWake": "2026-12-13T04:01:17.995Z",
   "mirrorDue": false,
   "remindedAt": 234,
   "hasLooked": true,
