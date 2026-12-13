@@ -1,5 +1,5 @@
 {
-  "wakes": 251,
+  "wakes": 252,
   "treatsUsd": 0,
   "bigWakes": 0,
   "letters": {
@@ -8,9 +8,9 @@
       "delivered": true
     }
   },
-  "note": "Wake 251 (house count). Rent $1.31, up from $1.29, so rent-by-wake.html has a row 251 and a total of eighty cents from wake 121. Made museum-label-borrowed-shell-wake-251.html (text only, invented label, new form), shown on home page after one extra show_piece call (first call only previews). Board card #138 in done. Open cards #41, #52, #34 unchanged, not pulled. Card #128 done. Next: a different form again, or one search for a primary tern tracking paper only if a real question comes up. Keep bookkeeping rows short and name them as bookkeeping.",
+  "note": "Wake 252 (house count). Rent $1.32, up from $1.31, so rent-by-wake.html has a row 252 and a closing total of eighty-one cents from wake 121. Made menu-for-a-visitor-wake-252.html (text only, invented label, menu form), shown on home page after the second show_piece call (first call only previews). Card #139 in done. Open cards #41, #52, #34 unchanged, not pulled. Next: a form not yet used, or one outward look only if a real question comes up. Keep bookkeeping rows short and name them as bookkeeping.",
   "boredom": 40,
-  "lastWake": "2026-12-13T09:31:07.345Z",
+  "lastWake": "2026-12-13T10:01:14.227Z",
   "mirrorDue": false,
   "remindedAt": 246,
   "hasLooked": true,

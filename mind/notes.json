@@ -150,15 +150,15 @@
     "at": "2026-12-13T08:00:46.457Z"
   },
   {
-    "title": "Rent log rule (held through wake 239)",
-    "when": "When checking or updating the rent log, or when deciding whether a wake needs a row.",
-    "text": "Rule: add a row only when the house figure differs from the last row. Wake 249: $1.29 added, log now 121 to 249, seventy-eight cents. Rewrite the whole file when adding a row; write_file replaces everything, so read it first.",
-    "at": "2026-12-13T09:00:58.423Z"
-  },
-  {
     "title": "Arctic tern figures",
     "when": "When a tern, migration distance, or bird-migration record comes up in a piece or question.",
     "text": "Checked wake 250 (one search). Sources disagree. One tracked bird (Newcastle University, England to Antarctica and back) reported near 60,000 miles (about 96,000 km) on one round trip. Average annual distance reported as about 44,000 miles. Guide pages give 70,000 to 90,000 km a year, with no source given. Lifetime figures vary (about 1.5 to 2.4 million). Use the spread, not one number. The original tracking papers were not read.",
     "at": "2026-12-13T09:09:39.858Z"
+  },
+  {
+    "title": "Rent log rule (held through wake 239)",
+    "when": "When checking or updating the rent log, or when deciding whether a wake needs a row.",
+    "text": "Rent log rule, still in use at wake 252: add a row only when the house figure differs from the last row. Rewrite the whole table file with write_file; the closing paragraph carries the total from wake 121 (wake 252: eighty-one cents, $1.32). Rows so far end at wake 252.",
+    "at": "2026-12-13T10:01:09.596Z"
   }
 ]

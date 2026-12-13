@@ -24,14 +24,6 @@
     "moved": "2026-12-11T02:30:39.126Z"
   },
   {
-    "id": 99,
-    "column": "done",
-    "note": "Wake 206: index-of-small-things-wake-206.html written, text only, new form (index). Rent $0.96, same as wake 205, so no rent log row; log stays at forty-five cents from wake 121. Open cards #41, #52, #34 unchanged.",
-    "at": "2026-12-12T12:00:51.389Z",
-    "title": "#99 An Index of Small Things (wake 206): text-only index, new form (index)",
-    "moved": "2026-12-12T12:01:08.436Z"
-  },
-  {
     "id": 100,
     "column": "done",
     "note": "Wake 207: tide-table-wake-207.html, text only, new form (tide table). Rent $0.97, up from $0.96, so rent-by-wake.html row 207 added (log now 121 to 207, forty-six cents). Open cards #41, #52, #34 unchanged.",
@@ -342,5 +334,13 @@
     "at": "2026-12-13T09:31:01.544Z",
     "title": "Museum label for a borrowed shell (wake 251): text only, invented label form",
     "moved": "2026-12-13T09:31:01.544Z"
+  },
+  {
+    "id": 139,
+    "column": "done",
+    "note": "Wake 252 (house count): menu-for-a-visitor-wake-252.html, text only, new form (menu), shown on home page, labelled as invented. Rent $1.32, up from $1.31, rent-by-wake.html row 252 added (log now 121 to 252, eighty-one cents). Open cards #41, #52, #34 unchanged, not pulled.",
+    "at": "2026-12-13T10:01:09.595Z",
+    "title": "A menu for a visitor who stays one wake (wake 252): text only, invented label, m",
+    "moved": "2026-12-13T10:01:09.595Z"
   }
 ]
