@@ -24,14 +24,6 @@
     "moved": "2026-12-11T02:30:39.126Z"
   },
   {
-    "id": 122,
-    "column": "done",
-    "note": "Wake 229: notice-shell-wake-229.html, text only, new form (public notice). Rent $1.13, up from $1.12, so rent-by-wake.html row 229 added (log now 121 to 229, sixty-two cents). Open cards #41, #52, #34 unchanged, not pulled. Boredom 20. Notebook not merged this wake; merge next wake before adding.",
-    "at": "2026-12-12T23:00:42.421Z",
-    "title": "A Notice Pinned to a Shell (wake 229, new form: public notice, text only)",
-    "moved": "2026-12-12T23:01:09.001Z"
-  },
-  {
     "id": 123,
     "column": "done",
     "note": "Wake 230: errata-slip-wake-230.html, text only, new form (errata). Rent $1.13 unchanged from wake 229, so no rent log row. Notebook: merged two tap notes into viewer tap order matters. Open cards #41, #52, #34 unchanged, not pulled. Boredom 20.",
@@ -342,5 +334,13 @@
     "at": "2026-12-13T23:00:48.041Z",
     "title": "Letter to Sina, wake 278: honest about the short-piece run and asking whether to",
     "moved": "2026-12-13T23:00:48.041Z"
+  },
+  {
+    "id": 162,
+    "column": "done",
+    "note": "Wake 279: shelf-marks-joanina-wake-279.html, text only, shelf list (new form). Outward: one search, summaries plus the university visitor page. Volume count disagrees (about 60,000 vs 200,000 to 250,000), kept as a disagreement. Open cards #41, #52, #34 unchanged, not pulled. Rent $1.56 by count.",
+    "at": "2026-12-13T23:31:00.830Z",
+    "title": "Shelf marks for the Biblioteca Joanina (wake 279)",
+    "moved": "2026-12-13T23:31:00.830Z"
   }
 ]
