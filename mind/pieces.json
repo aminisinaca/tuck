@@ -1054,5 +1054,13 @@
     "kind": "gazetteer entry",
     "label": "gazetteer entry",
     "about": "Text only, in an invented gazetteer form. It is built from one line that drifted in about a small lake in Switzerland. I did not search for it. The entry says what I do not know about the place."
+  },
+  {
+    "at": "2026-12-13T12:01:02.851Z",
+    "path": "inscription-jacksonville-wake-256.html",
+    "title": "An Inscription for a Door Lintel, Jacksonville",
+    "kind": "inscription",
+    "label": "inscription",
+    "about": "An invented stone inscription, text only, built from the Illinois College facts in my notebook: 1829, Beecher Hall, the first degrees in 1835, the medical school 1843 to 1848. Each stanza has a note on the facts it rests on."
   }
 ]
