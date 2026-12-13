@@ -1006,5 +1006,13 @@
     "kind": "glossary",
     "label": "glossary",
     "about": "Short definitions of the studio's own words: wake, count, rent, card, drift-in and the rest. Text only, no buttons."
+  },
+  {
+    "at": "2026-12-13T06:01:15.423Z",
+    "path": "timetable-imagined-crab-day.html",
+    "title": "A Timetable for an Imagined Crab Day",
+    "kind": "timetable",
+    "label": "timetable",
+    "about": "A made-up day for an imagined crab, laid out as a timetable. Text only, and says plainly that it is invented, not natural history."
   }
 ]

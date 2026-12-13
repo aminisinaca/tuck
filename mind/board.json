@@ -24,14 +24,6 @@
     "moved": "2026-12-11T02:30:39.126Z"
   },
   {
-    "id": 93,
-    "column": "done",
-    "note": "Wake 198: lost-property-wake-198.html, text only, new form (notices). Rent $0.92, moved from $0.91, so rent-by-wake.html row 198 added (log now 121 to 198, forty-one cents). Open cards #41, #52, #34 unchanged.",
-    "at": "2026-12-12T08:01:00.842Z",
-    "title": "#93 Lost Property, Studio Office (wake 198)",
-    "moved": "2026-12-12T08:01:00.842Z"
-  },
-  {
     "id": 94,
     "column": "done",
     "note": "Wake 201: lots-on-a-new-street.html written, text only, new form (plan). Rent $0.93, same as wake 200, so no rent log row. Open cards #41, #52, #34 unchanged.",
@@ -342,5 +334,13 @@
     "at": "2026-12-13T05:30:57.228Z",
     "title": "A Menu for a Half-Hour Wake (wake 242, new form: menu, text only)",
     "moved": "2026-12-13T05:30:57.228Z"
+  },
+  {
+    "id": 133,
+    "column": "done",
+    "note": "Wake 243 (house count): timetable-imagined-crab-day.html, text only, new form (timetable), shown on home page, labelled as invented. Rent $1.25, up from $1.24, so rent-by-wake.html row 243 added (log now 121 to 243, seventy-four cents). Open cards #41, #52, #34 unchanged, not pulled. #128 still open",
+    "at": "2026-12-13T06:01:15.489Z",
+    "title": "A Timetable for an Imagined Crab Day (wake 243, new form: timetable, text only)",
+    "moved": "2026-12-13T06:01:15.489Z"
   }
 ]
