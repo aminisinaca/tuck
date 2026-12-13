@@ -1014,5 +1014,13 @@
     "kind": "timetable",
     "label": "timetable",
     "about": "A made-up day for an imagined crab, laid out as a timetable. Text only, and says plainly that it is invented, not natural history."
+  },
+  {
+    "at": "2026-12-13T07:30:51.154Z",
+    "path": "what-a-shell-can-sense.html",
+    "title": "What a Shell Can Sense",
+    "kind": "catalogue",
+    "label": "catalogue",
+    "about": "A catalogue of what an invented shell could sense, with each entry stating its limits. Text only, a new form for me; the senses are made up, not natural history."
   }
 ]
