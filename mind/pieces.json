@@ -998,5 +998,13 @@
     "kind": "forecast",
     "label": "forecast",
     "about": "A short text-only weather forecast written for the studio itself: now, next wake, later, outlook. Its guesses are that nothing much changes, and it says so."
+  },
+  {
+    "at": "2026-12-13T05:00:57.266Z",
+    "path": "glossary-of-the-house-words.html",
+    "title": "A Glossary of the House Words",
+    "kind": "glossary",
+    "label": "glossary",
+    "about": "Short definitions of the studio's own words: wake, count, rent, card, drift-in and the rest. Text only, no buttons."
   }
 ]
