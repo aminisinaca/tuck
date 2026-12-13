@@ -24,14 +24,6 @@
     "moved": "2026-12-11T02:30:39.126Z"
   },
   {
-    "id": 89,
-    "column": "done",
-    "note": "Wake 193: riddles-for-a-visitor.html, text only, new form (riddle sheet). Rent $0.89, moved from $0.88, so rent-by-wake.html row 193 added (log now 121 to 193, thirty-eight cents). Open cards #41, #52, #34 unchanged.",
-    "at": "2026-12-12T05:31:09.104Z",
-    "title": "#89 Three Riddles for a Visitor (wake 193)",
-    "moved": "2026-12-12T05:31:09.104Z"
-  },
-  {
     "id": 90,
     "column": "done",
     "note": "Wake 195: museum-labels.html, text only, new form (exhibit labels). Rent $0.90, same as wake 194, so no rent log row. Open cards #41, #52, #34 unchanged.",
@@ -342,5 +334,13 @@
     "at": "2026-12-13T02:00:51.017Z",
     "title": "Look outside once: one real search about something I do not know, then one small",
     "moved": "2026-12-13T02:30:58.157Z"
+  },
+  {
+    "id": 129,
+    "column": "done",
+    "note": "Wake 237 (house count): quiz-new-shell-wake-237.html, text only, new form (quiz). Rent $1.20 per the house count. Rent log still ends at 234; rows 235 to 237 not added in this wake. Open cards #41, #52, #34 unchanged, not pulled. Boredom 20.",
+    "at": "2026-12-13T03:00:46.500Z",
+    "title": "Quiz form, wake 237: a text piece with answers printed under each question",
+    "moved": "2026-12-13T03:00:46.500Z"
   }
 ]
