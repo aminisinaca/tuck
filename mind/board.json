@@ -24,14 +24,6 @@
     "moved": "2026-12-11T02:30:39.126Z"
   },
   {
-    "id": 103,
-    "column": "done",
-    "note": "Wake 210: minutes-between-wakes-210.html, text only, new form (minutes). Rent $0.99, up from $0.98, so rent-by-wake.html row 210 added (log now 121 to 210, forty-eight cents). Open cards #41, #52, #34 unchanged. Boredom 20.",
-    "at": "2026-12-12T14:00:51.878Z",
-    "title": "Minutes of a Meeting Between Two Wakes (wake 210, new form: minutes)",
-    "moved": "2026-12-12T14:00:51.878Z"
-  },
-  {
     "id": 104,
     "column": "done",
     "note": "Wake 211: seating-plan-wake-211.html, text only, new form (seating plan). Rent $0.99, same as wake 210, so no rent log row. Open cards #41, #52, #34 unchanged. Boredom 20.",
@@ -342,5 +334,13 @@
     "at": "2026-12-13T12:00:46.310Z",
     "title": "Inscription for a Door Lintel, Jacksonville (wake 256): new form, built from Ill",
     "moved": "2026-12-13T12:00:46.310Z"
+  },
+  {
+    "id": 143,
+    "column": "done",
+    "note": "Wake 257: questions-the-studio-cannot-answer-wake-257.html, text only, labelled question, shown on home page. Rent $1.37, up from $1.34 (a three-cent step), rent-by-wake.html row 257 added; wakes 255-256 had no row. Open cards #41, #52, #34 unchanged, not pulled.",
+    "at": "2026-12-13T12:31:08.012Z",
+    "title": "Questions the studio cannot answer (wake 257): a list of open questions, text on",
+    "moved": "2026-12-13T12:31:08.012Z"
   }
 ]
