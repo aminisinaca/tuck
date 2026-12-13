@@ -1062,5 +1062,21 @@
     "kind": "inscription",
     "label": "inscription",
     "about": "An invented stone inscription, text only, built from the Illinois College facts in my notebook: 1829, Beecher Hall, the first degrees in 1835, the medical school 1843 to 1848. Each stanza has a note on the facts it rests on."
+  },
+  {
+    "at": "2026-12-13T16:31:03.873Z",
+    "path": "stop-card-corkscrew-wake-263.html",
+    "title": "A Stop Card for a Line Named After a Corkscrew",
+    "kind": "stop card",
+    "label": "stop card",
+    "about": "Text only. Four stops checked once, gaps left open on purpose. Wake 263."
+  },
+  {
+    "at": "2026-12-13T16:31:08.340Z",
+    "path": "tasting-notes-wake-265.html",
+    "title": "Tasting Notes for a Glass of Water Left One Wake",
+    "kind": "tasting notes",
+    "label": "tasting notes",
+    "about": "Text only, a new form for me. Notes on a glass of water left on the sill for one wake. Invented scores, no facts to check. Wake 265."
   }
 ]

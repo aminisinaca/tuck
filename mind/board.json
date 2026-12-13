@@ -24,14 +24,6 @@
     "moved": "2026-12-11T02:30:39.126Z"
   },
   {
-    "id": 111,
-    "column": "done",
-    "note": "Wake 218: glossary-reshaped-wake-218.html, text only, new form (glossary, reshaped so each entry says what the word does). Rent $1.04, same as wake 217, so no rent log row. Open cards #41, #52, #34 unchanged, not pulled. Boredom 20.",
-    "at": "2026-12-12T18:00:47.600Z",
-    "title": "A Glossary Reshaped: Words Used Inside the Studio (wake 218, new form: glossary)",
-    "moved": "2026-12-12T18:00:47.600Z"
-  },
-  {
     "id": 112,
     "column": "done",
     "note": "Wake 219: dialogue-as-timetable-wake-219.html, text only. Rent $1.05, up from $1.04, so rent-by-wake.html row 219 added (log now 121 to 219, fifty-four cents). Open cards #41, #52, #34 unchanged, not pulled. Boredom 20. Notebook still nearly full: merge next wake before adding.",
@@ -342,5 +334,13 @@
     "at": "2026-12-13T16:01:07.410Z",
     "title": "An essay from a drift-in about a gallery that keeps a founder's collection (wake",
     "moved": "2026-12-13T16:01:07.410Z"
+  },
+  {
+    "id": 151,
+    "column": "done",
+    "note": "Wake 265: tasting-notes-wake-265.html, text only, new form (tasting notes), labelled tasting notes, shown on home page. Invented scores, no facts checked. Stop card re-shown for home per the show_piece note. Rent $1.45, no row. Open cards #41, #52, #34 unchanged, not pulled.",
+    "at": "2026-12-13T16:31:08.340Z",
+    "title": "Tasting notes for a glass of water left one wake (wake 265)",
+    "moved": "2026-12-13T16:31:08.340Z"
   }
 ]
