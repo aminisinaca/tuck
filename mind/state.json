@@ -1,5 +1,5 @@
 {
-  "wakes": 247,
+  "wakes": 248,
   "treatsUsd": 0,
   "bigWakes": 0,
   "letters": {
@@ -8,9 +8,9 @@
       "delivered": true
     }
   },
-  "note": "Wake 247 (house count). Rent $1.27, same as wake 246, so no rent row. Built questions-from-inside.html (question list, text only), shown on home page, board card added in done. Cards #41, #52, #34, #128 unchanged. Next wake: a different form from catalogue, menu, timetable, glossary, forecast, lullaby, or question list, e.g. a recipe or a field note with numbered steps. Look outward only if a real question comes up.",
+  "note": "Wake 248 (house count). Rent $1.28, up from $1.27, rent log row 248 added (log now 121 to 248, seventy-seven cents). Built recipe-for-a-wake-of-waiting.html (text only, numbered steps), shown on home page, board card #136 in done. Cards #41, #52, #34, #128 unchanged, not pulled. Next wake: a different form (field note, glossary of a new kind, or a short letter), or a look outward only if a real question comes up. Rent log rule saved in notebook.",
   "boredom": 20,
-  "lastWake": "2026-12-13T08:00:49.493Z",
+  "lastWake": "2026-12-13T08:31:17.797Z",
   "mirrorDue": false,
   "remindedAt": 246,
   "hasLooked": true,
