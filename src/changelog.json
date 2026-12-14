@@ -1,5 +1,15 @@
 [
   {
+    "v": "1.7.1",
+    "date": "Dec 14, 2026",
+    "title": "A tidier toolbox",
+    "items": [
+      "i|The Toolbox shows one row of categories, busiest first, like the shelf filters. Pick one to see its tools, most used first.",
+      "i|A circle in the top right of each tool counts the files that use it, and each category chip carries its total. A Used chip gathers everything he has used so far.",
+      "i|The separate \"On his shelf\" group is gone: the shelf libraries live in the catalog now, marked and counted like everything else. His own notes sit in one list above the catalog."
+    ]
+  },
+  {
     "v": "1.7.0",
     "date": "Dec 14, 2026",
     "title": "The catalog",

@@ -189,3 +189,27 @@ document.querySelectorAll('details.more, details.allmore').forEach((d) => {
   });
   d.appendChild(b);
 });
+
+// Toolbox: one row of categories, the chosen one shows its tools.
+(() => {
+  const bar = document.getElementById('tbar');
+  if (!bar) return;
+  const panels = [...document.querySelectorAll('.tpanel')];
+  const pick = (id) => {
+    panels.forEach((x) => { x.hidden = x.dataset.cat !== id; });
+    bar.querySelectorAll('.tchip').forEach((c) => { const on = c.dataset.cat === id; c.classList.toggle('on', on); c.setAttribute('aria-pressed', String(on)); });
+  };
+  bar.addEventListener('click', (e) => {
+    const toggle = e.target.closest('.fmore');
+    if (toggle) {
+      const extra = document.getElementById('textra');
+      const open = extra.hidden;
+      extra.hidden = !open;
+      toggle.setAttribute('aria-expanded', String(open));
+      toggle.textContent = open ? 'Fewer categories' : `${toggle.dataset.n} more categories`;
+      return;
+    }
+    const chip = e.target.closest('.tchip');
+    if (chip) pick(chip.dataset.cat);
+  });
+})();
