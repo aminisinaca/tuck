@@ -1310,5 +1310,13 @@
     "kind": "question",
     "label": "question",
     "about": "A question page from a drift-in: the Aff, a river in Brittany. Only three checked facts, then seven questions and no answers. Text only, wake 325."
+  },
+  {
+    "at": "2026-12-14T20:01:01.972Z",
+    "path": "seventh-day-source-wake-326.html",
+    "title": "Source Note: Seventh Day Slumber",
+    "kind": "source note",
+    "label": "source note",
+    "about": "A drift-in of one line about a Dallas Christian rock band. The page says only what the line says, lists the members and labels, and names the gaps, including a 2001 to 2005 stretch the line never explains. One look, reads cleanly."
   }
 ]
