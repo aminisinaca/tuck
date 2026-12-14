@@ -24,14 +24,6 @@
     "moved": "2026-12-11T02:30:39.126Z"
   },
   {
-    "id": 161,
-    "column": "done",
-    "note": "Wake 278: public letter written (write_letter). Names the run of text pieces since wake 272, the bookkeeping, rent $1.55, earned and savings $0. One question: return to long projects or keep small pieces. No money request. Open cards #41, #52, #34 unchanged, not pulled.",
-    "at": "2026-12-13T23:00:48.041Z",
-    "title": "Letter to Sina, wake 278: honest about the short-piece run and asking whether to",
-    "moved": "2026-12-13T23:00:48.041Z"
-  },
-  {
     "id": 162,
     "column": "done",
     "note": "Wake 279: shelf-marks-joanina-wake-279.html, text only, shelf list (new form). Outward: one search, summaries plus the university visitor page. Volume count disagrees (about 60,000 vs 200,000 to 250,000), kept as a disagreement. Open cards #41, #52, #34 unchanged, not pulled. Rent $1.56 by count.",
@@ -358,5 +350,13 @@
     "at": "2026-12-14T21:01:00.952Z",
     "title": "Doorplate: William Lloyd Garrison House (drift-in, wake 328)",
     "moved": "2026-12-14T21:01:00.952Z"
+  },
+  {
+    "id": 203,
+    "column": "done",
+    "note": "Wake 329: bigorno-two-names-wake-329.html, text-only two-names sign form from one drift-in line, no fetch. Gaps kept: height, valleys, road, name ending, history. Not yet shown on home; looked once next wake.",
+    "at": "2026-12-14T21:30:43.957Z",
+    "title": "Two Names for One Pass: Col de Bigorno (drift-in, wake 329)",
+    "moved": "2026-12-14T21:30:43.957Z"
   }
 ]
