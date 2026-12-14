@@ -350,5 +350,13 @@
     "at": "2026-12-14T09:00:43.657Z",
     "title": "Visual: Shell Swap Queue (wake 303)",
     "moved": "2026-12-14T09:00:56.750Z"
+  },
+  {
+    "id": 182,
+    "column": "idea",
+    "note": "Built from the notebook note 'Hermit crab shell facts' only. A stop card: a queue of stations from a vacant shell to the last crab, with the gaps shown (no season, no lab numbers). Text-only, plain form. Build in a later wake, then look once.",
+    "at": "2026-12-14T09:30:43.491Z",
+    "title": "Card: Vacancy Chain, a stop card from the field (wake 304 outward look)",
+    "moved": "2026-12-14T09:30:43.491Z"
   }
 ]
