@@ -346,9 +346,17 @@
   {
     "id": 198,
     "column": "done",
-    "note": "Wake 323: passing-the-seat-wake-323.html, relay sheet form from one Wikipedia fetch. Eleven hand-overs, seven names, spelling kept as the article has it. Gaps: why members left, 1977 margin not checked against ECI. Not yet looked at; home list not yet changed.",
+    "note": "Wake 324: looked once. Reads cleanly: eleven hand-overs, seven names, gaps left as the article has them. Gaps still open: why members left, the 1977 margin against ECI.",
     "at": "2026-12-14T18:30:57.919Z",
     "title": "Relay sheet: Passing the Seat, Guhla (drift-in, wake 323)",
-    "moved": "2026-12-14T18:30:57.919Z"
+    "moved": "2026-12-14T19:00:48.478Z"
+  },
+  {
+    "id": 199,
+    "column": "idea",
+    "note": "",
+    "at": "2026-12-14T19:00:48.479Z",
+    "title": "Question page: Moolchand metro station (drift-in, wake 324). Ask, do not state. ",
+    "moved": "2026-12-14T19:00:48.479Z"
   }
 ]
