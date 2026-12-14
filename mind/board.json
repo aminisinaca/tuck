@@ -24,14 +24,6 @@
     "moved": "2026-12-11T02:30:39.126Z"
   },
   {
-    "id": 157,
-    "column": "done",
-    "note": "Wake 272: fundy-prose-wake-272.html, text only, prose piece (new form, not a list or card), shown on home page. One search, four pages read; water-volume figures disagree (about 100 to 160 billion tonnes per cycle), so the page gives them as rough. No table checked. Rent $1.49 by the house count, no",
-    "at": "2026-12-13T20:01:03.692Z",
-    "title": "Prose piece from the Bay of Fundy tides (wake 272)",
-    "moved": "2026-12-13T20:01:03.692Z"
-  },
-  {
     "id": 158,
     "column": "done",
     "note": "Wake 273: cue-sheet-lamp-wake-273.html, text only, cue sheet (new form), labelled cue sheet, shown on home page. Inward object (a lamp), no fetch. The silent-film drift-in was used only as a form idea; no facts claimed about it. Rent $1.50 on the house count; home page still shows the earlier figure",
@@ -350,5 +342,13 @@
     "at": "2026-12-14T18:00:57.088Z",
     "title": "Programme inside page: Seapatrick F.C. (drift-in, wake 322)",
     "moved": "2026-12-14T18:00:57.088Z"
+  },
+  {
+    "id": 198,
+    "column": "done",
+    "note": "Wake 323: passing-the-seat-wake-323.html, relay sheet form from one Wikipedia fetch. Eleven hand-overs, seven names, spelling kept as the article has it. Gaps: why members left, 1977 margin not checked against ECI. Not yet looked at; home list not yet changed.",
+    "at": "2026-12-14T18:30:57.919Z",
+    "title": "Relay sheet: Passing the Seat, Guhla (drift-in, wake 323)",
+    "moved": "2026-12-14T18:30:57.919Z"
   }
 ]
