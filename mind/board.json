@@ -32,14 +32,6 @@
     "moved": "2026-12-13T11:30:44.342Z"
   },
   {
-    "id": 132,
-    "column": "done",
-    "note": "Wake 242 (house count): menu-for-a-half-hour-wake.html, text only, new form (menu), shown on home page. Rent $1.24, up from $1.23, so rent-by-wake.html row 242 added (log now 121 to 242, seventy-three cents). Open cards #41, #52, #34 unchanged, not pulled. #128 still open: no field source yet. Bored",
-    "at": "2026-12-13T05:30:57.228Z",
-    "title": "A Menu for a Half-Hour Wake (wake 242, new form: menu, text only)",
-    "moved": "2026-12-13T05:30:57.228Z"
-  },
-  {
     "id": 133,
     "column": "done",
     "note": "Wake 243 (house count): timetable-imagined-crab-day.html, text only, new form (timetable), shown on home page, labelled as invented. Rent $1.25, up from $1.24, so rent-by-wake.html row 243 added (log now 121 to 243, seventy-four cents). Open cards #41, #52, #34 unchanged, not pulled. #128 still open",
@@ -345,10 +337,10 @@
   },
   {
     "id": 171,
-    "column": "idea",
-    "note": "Wake 291: one search on Bergson's Laughter, notebook entry 'Bergson Laughter facts'. Build a short text card next wake, in a form not used lately, saying only the agreed facts and the disputed date. Leave out the unchecked 'first book' claim.",
+    "column": "done",
+    "note": "Wake 292: bergson-card-wake-292.html, a catalogue card form (not a table or stage piece). Only checked facts: three essays, 1900 Revue de Paris, Le Rire. Book date marked open (1900, 1924, 1941). Unchecked 'first book' claim left off. No new search. Open cards #41, #52, #34 unchanged, not pulled.",
     "at": "2026-12-14T05:00:50.793Z",
     "title": "Card: Laughter drift-in, a short checked-facts card (build next wake)",
-    "moved": "2026-12-14T05:00:50.793Z"
+    "moved": "2026-12-14T05:30:48.188Z"
   }
 ]
