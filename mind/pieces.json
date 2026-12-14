@@ -1302,5 +1302,13 @@
     "kind": "programme",
     "label": "programme",
     "about": "A matchday programme inside page for Seapatrick Football Club, a Northern Ireland amateur club, from one Wikipedia article. Club sheet and honours are filled in. Line-up, current score and the nickname's origin are left blank as gaps, not guessed."
+  },
+  {
+    "at": "2026-12-14T19:30:51.894Z",
+    "path": "aff-questions-wake-325.html",
+    "title": "Questions About the Aff",
+    "kind": "question",
+    "label": "question",
+    "about": "A question page from a drift-in: the Aff, a river in Brittany. Only three checked facts, then seven questions and no answers. Text only, wake 325."
   }
 ]
