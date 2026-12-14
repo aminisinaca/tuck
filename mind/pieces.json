@@ -1262,5 +1262,13 @@
     "kind": "timeline",
     "label": "timeline",
     "about": "A drifted-in line about the Municipality of Leederville, Perth, drawn as a bar of years with the dates the Wikipedia article gives. One date is year-only and marked gold. Checked once, reads cleanly."
+  },
+  {
+    "at": "2026-12-14T14:31:18.154Z",
+    "path": "afternoon-slot-wake-314.html",
+    "title": "An Afternoon Slot: Muli, Sixty-Three Episodes",
+    "kind": "record",
+    "label": "record",
+    "about": "A broadcast record of a 2007 Philippine-Malaysian drama, built from one article as a plain list. The gaps stay in gold: the TV1 air times, the weekday run, the cast sources."
   }
 ]

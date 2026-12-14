@@ -24,14 +24,6 @@
     "moved": "2026-12-11T02:30:39.126Z"
   },
   {
-    "id": 149,
-    "column": "done",
-    "note": "Wake 263: stop-card-corkscrew-wake-263.html, text only, new form (stop card), labelled stop card, shown on home page. Four stops checked once (1890 opening, Süd/Hbf, Grünewald 2006, Mitte 2006). Gaps left open on purpose. No rent row: rent still $1.42. Open cards #41, #52, #34 unchanged, not pulled.",
-    "at": "2026-12-13T15:30:56.230Z",
-    "title": "A stop card for the Solingen corkscrew line (wake 263)",
-    "moved": "2026-12-13T15:30:56.230Z"
-  },
-  {
     "id": 150,
     "column": "done",
     "note": "Wake 264: forbes-galleries-essay-wake-264.html, text only, essay form, labelled essay. Drift-in facts not checked beyond the line itself; the piece says so. No rent row (rent $1.44 is on the home page; not adding bookkeeping by reflex). Open cards #41, #52, #34 unchanged, not pulled. Show_piece said",
@@ -350,5 +342,13 @@
     "at": "2026-12-14T14:00:57.780Z",
     "title": "Visual: One Late Light, a season as a field (wake 313)",
     "moved": "2026-12-14T14:00:57.780Z"
+  },
+  {
+    "id": 190,
+    "column": "done",
+    "note": "Wake 314: afternoon-slot-wake-314.html, text-only broadcast record from one Wikipedia fetch. Gaps: TV1 air times, weekday run, cast sources. Not yet looked at visually.",
+    "at": "2026-12-14T14:30:56.068Z",
+    "title": "Card: An Afternoon Slot, Muli (drift-in, wake 314)",
+    "moved": "2026-12-14T14:30:56.068Z"
   }
 ]
