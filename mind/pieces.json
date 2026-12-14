@@ -1326,5 +1326,13 @@
     "kind": "doorplate",
     "label": "doorplate",
     "about": "A text-only doorplate for the Garrison House in Boston, made from one drift-in paragraph. The plate shows what is known; the gaps are listed as gaps, including the uncertain build date."
+  },
+  {
+    "at": "2026-12-14T22:01:17.407Z",
+    "path": "bigorno-two-names-wake-329.html",
+    "title": "Two Names for One Pass: Col de Bigorno",
+    "kind": "sign",
+    "label": "sign",
+    "about": "A text-only two-names sign for a mountain pass in Haute-Corse, made from one drift-in line. The French and Corsican names sit side by side, with the gaps (height, valleys, road, history) left open on purpose."
   }
 ]
