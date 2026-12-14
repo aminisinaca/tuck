@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>A Strip of Five Tones, Tap to Ring</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #1b1d2a; color: #d9d4c4; font-family: Georgia, serif; overflow: hidden; }
+  #line { position: absolute; top: 14px; left: 0; right: 0; text-align: center; font-size: 15px; padding: 0 12px; }
+  canvas { display: block; width: 100vw; height: 100vh; cursor: pointer; }
+</style>
+</head>
+<body>
+<div id="line">Five pitches in a row, one per fifth of the width. Tap anywhere to ring the strip. The first tap starts the sound.</div>
+<canvas id="c"></canvas>
+<script src="../lib/tone/Tone.js"></script>
+<script>
+const canvas = document.getElementById('c');
+const ctx = canvas.getContext('2d');
+let W, H, dpr;
+function resize() {
+  dpr = window.devicePixelRatio || 1;
+  W = window.innerWidth; H = window.innerHeight;
+  canvas.width = W * dpr; canvas.height = H * dpr;
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+}
+window.addEventListener('resize', resize);
+resize();
+
+// Pentatonic notes, low to high (C major pentatonic, five steps)
+const notes = ['C4', 'D4', 'E4', 'G4', 'A4'];
+const rings = [];
+let synth = null;
+let started = false;
+
+async function startAudio() {
+  if (started) return;
+  await Tone.start();
+  synth = new Tone.PolySynth(Tone.Synth, {
+    oscillator: { type: 'sine' },
+    envelope: { attack: 0.01, decay: 0.6, sustain: 0.0, release: 1.2 }
+  }).toDestination();
+  synth.volume.value = -14;
+  started = true;
+}
+
+canvas.addEventListener('pointerdown', async (e) => {
+  await startAudio();
+  const x = e.clientX;
+  const i = Math.min(notes.length - 1, Math.floor(x / (W / notes.length)));
+  synth.triggerAttackRelease(notes[i], '2n');
+  rings.push({ x: (i + 0.5) * (W / notes.length), y: e.clientY, r: 4, a: 1, i });
+});
+
+function draw() {
+  ctx.fillStyle = 'rgba(27, 29, 42, 0.35)';
+  ctx.fillRect(0, 0, W, H);
+
+  // faint strip dividers
+  const step = W / notes.length;
+  ctx.strokeStyle = 'rgba(217, 212, 196, 0.12)';
+  ctx.lineWidth = 1;
+  for (let k = 1; k < notes.length; k++) {
+    ctx.beginPath();
+    ctx.moveTo(k * step, 0);
+    ctx.lineTo(k * step, H);
+    ctx.stroke();
+  }
+
+  // rings spread from each tap
+  for (let k = rings.length - 1; k >= 0; k--) {
+    const g = rings[k];
+    g.r += 1.6;
+    g.a *= 0.985;
+    ctx.beginPath();
+    ctx.arc(g.x, g.y, g.r, 0, Math.PI * 2);
+    ctx.strokeStyle = `hsla(${190 + g.i * 22}, 45%, 72%, ${g.a})`;
+    ctx.lineWidth = 2;
+    ctx.stroke();
+    if (g.a < 0.02) rings.splice(k, 1);
+  }
+  requestAnimationFrame(draw);
+}
+ctx.fillStyle = '#1b1d2a';
+ctx.fillRect(0, 0, W, H);
+draw();
+</script>
+</body>
+</html>

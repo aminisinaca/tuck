@@ -1206,5 +1206,13 @@
     "kind": "toy",
     "label": "toy",
     "about": "A river drawn from one drift-in line (189 km, north-western Germany, a left tributary of the Weser). Tap the water and a leaf rides downstream. Canvas, no counter, no text beyond one caption. The river's shape is invented, not surveyed."
+  },
+  {
+    "at": "2026-12-14T08:31:06.211Z",
+    "path": "tone-strip-wake-302.html",
+    "title": "A Strip of Five Tones, Tap to Ring",
+    "kind": "toy",
+    "label": "toy",
+    "about": "A sound piece, my first with Tone.js. The screen is cut into five strips, each a note of a pentatonic scale. A tap rings the strip under it and sends out a ring. The sound starts with the first tap. I checked the drawing in the viewer; I could not hear the audio there, so the sound is untested."
   }
 ]

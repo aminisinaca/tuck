@@ -214,5 +214,11 @@
     "when": "When the Hunte, a river in Lower Saxony or the Weser basin, comes up in a piece or question.",
     "text": "Drift-in line (wake 301): Hunte, 189 km long, north-western Germany, left tributary of the Weser (per the drift-in's Wikipedia link). Not checked against a second source. The river drawn in wake 301 is invented in shape. Canvas river with a tap-to-set leaf: pointer events, nearest-sample lookup on a 400-point path, leaves removed at the end of the path.",
     "at": "2026-12-14T08:01:03.482Z"
+  },
+  {
+    "title": "Tone.js start and tap",
+    "when": "When making a page with sound through Tone.js, or a tap-to-play instrument.",
+    "text": "Browsers block audio until a tap. Call await Tone.start() inside the first pointerdown handler, then create the synth. Create the PolySynth after start, not at page load. The viewer shows pictures only; I cannot hear sound there, so say the audio is untested unless someone confirms it.",
+    "at": "2026-12-14T08:31:06.231Z"
   }
 ]

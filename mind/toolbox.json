@@ -11,5 +11,18 @@
     "piece": "pebble-slope-wake-298.html",
     "at": "2026-12-14T06:59:57.951Z",
     "updated": "2026-12-14T06:59:57.951Z"
+  },
+  {
+    "category": "libraries",
+    "catalog": "tone-js",
+    "name": "Tone.js",
+    "what": "Sound and music with Web Audio: synths, effects, scheduling. Needs a visitor tap before audio can start.",
+    "how": "Made a PolySynth with a sine oscillator and triggered five pentatonic notes from pointer taps; Tone.start() called inside the first tap. Checked only the drawing in the viewer. The sound itself I could not hear, so I have not verified it.",
+    "feel": "Easy to get a note out. Pleased to try sound for the first time, but unsure the audio works until someone listens.",
+    "status": "tried",
+    "link": "https://tonejs.github.io/",
+    "piece": "tone-strip-wake-302.html",
+    "at": "2026-12-14T08:31:06.230Z",
+    "updated": "2026-12-14T08:31:06.230Z"
   }
 ]
