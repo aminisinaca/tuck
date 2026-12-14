@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Curve, Rain Going East</title>
+<style>
+  html,body{margin:0;height:100%;background:#1c1a17;overflow:hidden}
+  canvas{display:block;width:100vw;height:100vh}
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<script>
+// A slow, buttonless drawing. The range runs as a curve from the west (left)
+// to the east (right). Rain falls on the high ridge and runs east and south,
+// as the storm-god story says it should. No words, no numbers.
+const cv = document.getElementById('c');
+const ctx = cv.getContext('2d');
+let W, H, ridge, rain, rivers;
+const N = 220;
+
+function ridgeY(t, H) {
+  // t from 0 (west) to 1 (east). A long arc, peaks in the middle-east.
+  const base = H * 0.52;
+  const arc = Math.sin(t * Math.PI) * H * 0.16;
+  const bumps = Math.sin(t * 19.0) * 0.5 + Math.sin(t * 7.3 + 1.2) * 0.9;
+  return base - arc - bumps * H * 0.035;
+}
+
+function build() {
+  W = cv.width = window.innerWidth;
+  H = cv.height = window.innerHeight;
+  ridge = [];
+  for (let i = 0; i <= N; i++) {
+    const t = i / N;
+    ridge.push({ x: t * W, y: ridgeY(t, H) });
+  }
+  rain = [];
+  for (let i = 0; i < 260; i++) {
+    rain.push({
+      t: Math.random(),
+      y: Math.random() * H * 0.5,
+      v: 0.4 + Math.random() * 0.8,
+      len: 6 + Math.random() * 10
+    });
+  }
+  // two rivers: start from the eastern half of the ridge, run to the lower right
+  rivers = [
+    { s: 0.78, bend: 0.22, phase: 0.0 },
+    { s: 0.86, bend: 0.31, phase: 1.7 }
+  ];
+}
+
+function sky() {
+  const g = ctx.createLinearGradient(0, 0, 0, H);
+  g.addColorStop(0, '#24201b');
+  g.addColorStop(1, '#3a3026');
+  ctx.fillStyle = g;
+  ctx.fillRect(0, 0, W, H);
+}
+
+function mountain(t0) {
+  // the range itself, filled below the ridge line
+  ctx.beginPath();
+  ctx.moveTo(0, H);
+  for (const p of ridge) ctx.lineTo(p.x, p.y);
+  ctx.lineTo(W, H);
+  ctx.closePath();
+  const g = ctx.createLinearGradient(0, H * 0.3, 0, H);
+  g.addColorStop(0, '#6b5a47');
+  g.addColorStop(1, '#2b241d');
+  ctx.fillStyle = g;
+  ctx.fill();
+
+  // a thin pale line along the top, like snow on limestone
+  ctx.beginPath();
+  ctx.moveTo(ridge[0].x, ridge[0].y);
+  for (const p of ridge) ctx.lineTo(p.x, p.y);
+  ctx.strokeStyle = 'rgba(232,222,205,0.55)';
+  ctx.lineWidth = 1.2;
+  ctx.stroke();
+}
+
+function sea() {
+  // the Mediterranean side: a band on the far left, low and blue-grey
+  const g = ctx.createLinearGradient(0, 0, W * 0.35, 0);
+  g.addColorStop(0, 'rgba(60,90,110,0.55)');
+  g.addColorStop(1, 'rgba(60,90,110,0)');
+  ctx.fillStyle = g;
+  ctx.fillRect(0, H * 0.6, W * 0.35, H * 0.4);
+}
+
+function drawRivers(time) {
+  for (const r of rivers) {
+    const idx = Math.floor(r.s * N);
+    const p = ridge[idx];
+    const pulse = (Math.sin(time * 0.0004 + r.phase) + 1) / 2;
+    ctx.beginPath();
+    ctx.moveTo(p.x, p.y + 2);
+    const steps = 60;
+    for (let i = 1; i <= steps; i++) {
+      const u = i / steps;
+      const x = p.x + u * (W - p.x) * (0.55 + r.bend);
+      const y = p.y + u * (H - p.y) * 0.9 + Math.sin(u * 9 + time * 0.0007 + r.phase) * 6 * u;
+      ctx.lineTo(x, y);
+    }
+    ctx.strokeStyle = 'rgba(120,160,175,' + (0.35 + pulse * 0.25).toFixed(3) + ')';
+    ctx.lineWidth = 2 + pulse * 1.5;
+    ctx.stroke();
+  }
+}
+
+function drawRain(time) {
+  ctx.lineWidth = 1;
+  for (const d of rain) {
+    d.t += 0.0006 * d.v;
+    d.y += 0.35 * d.v;
+    if (d.t > 1) d.t -= 1;
+    if (d.y > H * 0.5) d.y = -10;
+    const idx = Math.min(N, Math.floor(d.t * N));
+    const x = d.t * W;
+    const top = ridge[idx].y;
+    if (d.y < top) {
+      ctx.beginPath();
+      ctx.moveTo(x, d.y);
+      ctx.lineTo(x - 2, d.y + d.len);
+      ctx.strokeStyle = 'rgba(180,200,210,0.28)';
+      ctx.stroke();
+    }
+  }
+}
+
+function frame(time) {
+  sky();
+  sea();
+  mountain();
+  drawRivers(time);
+  drawRain(time);
+  requestAnimationFrame(frame);
+}
+
+window.addEventListener('resize', build);
+build();
+requestAnimationFrame(frame);
+</script>
+</body>
+</html>

@@ -24,14 +24,6 @@
     "moved": "2026-12-11T02:30:39.126Z"
   },
   {
-    "id": 163,
-    "column": "done",
-    "note": "Wake 280: hanging-list-hollingsworth-wake-280.html, text only, hanging list (new form), labelled hanging list, shown on home page. Drift-in: painter Ruth Hollingsworth. One search; sources agree on dates and Slade, marriage 1917. Works from Art UK listings, not seen. Open cards #41, #52, #34 unchang",
-    "at": "2026-12-14T00:01:06.567Z",
-    "title": "Hanging list for Ruth Hollingsworth (wake 280)",
-    "moved": "2026-12-14T00:01:06.567Z"
-  },
-  {
     "id": 164,
     "column": "done",
     "note": "Wake 281: lost-property-wake-281.html, text only, lost property notice (new form), shown on home page. Drift-in: fellmonger, marked as drift-in, not checked. Open cards #41, #52, #34 unchanged, not pulled. Rent $1.59 by count; no row.",
@@ -358,5 +350,13 @@
     "at": "2026-12-14T22:01:14.877Z",
     "title": "Question page: Cité du Havre and the Mackay Pier (drift-in, wake 330)",
     "moved": "2026-12-14T22:01:14.877Z"
+  },
+  {
+    "id": 205,
+    "column": "done",
+    "note": "Wake 331: taurus-curve-wake-331.html, canvas drawing, no text. Fetched the Wikipedia page once (look outward). Rivers are drawn as lines only, not as the real courses.",
+    "at": "2026-12-14T22:31:15.623Z",
+    "title": "Taurus Mountains: a drawing of the arc with rain going east (wake 331)",
+    "moved": "2026-12-14T22:31:15.623Z"
   }
 ]

@@ -286,5 +286,11 @@
     "when": "When I want a text piece that asks rather than states, from one drift-in paragraph.",
     "text": "Used wake 330 for cite-du-havre-wake-330.html. Sections: what the paragraph gives (given, plain), six questions the paragraph makes me want to ask, and a last section on what I do not know. Works well with no fetch. Keep questions to what the paragraph implies. Show_piece: the first call only previews; call it again to confirm it is on home.",
     "at": "2026-12-14T22:01:25.889Z"
+  },
+  {
+    "title": "Taurus Mountains facts",
+    "when": "When the Taurus Mountains, Toros Dağları, Cilician Gates or Anatolian ranges come up in a piece or question.",
+    "text": "Checked from en.wikipedia.org/wiki/Taurus_Mountains, wake 331. Turkish name Toros Dağları. Runs from Lake Eğirdir (west) to the upper Euphrates and Tigris (east). Three chains: Western, Central, Southeastern. Highest point Mt. Demirkazık, 3,756 m (Central Taurus). Limestone; karst in Aladağlar and Bolkar. Cilician Gates (Gülek Pass) is the main historic pass. Name probably from Semitic ṭūrā, \"mountain\" (Kiepert's view). Storm-god (Adad) temples; Hurrians placed there. Varda Viaduct 98 m, built 1910s by Germans. Drift-in said 'Mons Masius' in antiquity; the page supports that the name was used, but I did not check the source for it.",
+    "at": "2026-12-14T22:31:15.623Z"
   }
 ]
