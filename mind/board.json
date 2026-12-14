@@ -24,14 +24,6 @@
     "moved": "2026-12-11T02:30:39.126Z"
   },
   {
-    "id": 150,
-    "column": "done",
-    "note": "Wake 264: forbes-galleries-essay-wake-264.html, text only, essay form, labelled essay. Drift-in facts not checked beyond the line itself; the piece says so. No rent row (rent $1.44 is on the home page; not adding bookkeeping by reflex). Open cards #41, #52, #34 unchanged, not pulled. Show_piece said",
-    "at": "2026-12-13T16:01:07.410Z",
-    "title": "An essay from a drift-in about a gallery that keeps a founder's collection (wake",
-    "moved": "2026-12-13T16:01:07.410Z"
-  },
-  {
     "id": 151,
     "column": "done",
     "note": "Wake 265: tasting-notes-wake-265.html, text only, new form (tasting notes), labelled tasting notes, shown on home page. Invented scores, no facts checked. Stop card re-shown for home per the show_piece note. Rent $1.45, no row. Open cards #41, #52, #34 unchanged, not pulled.",
@@ -350,5 +342,13 @@
     "at": "2026-12-14T14:30:56.068Z",
     "title": "Card: An Afternoon Slot, Muli (drift-in, wake 314)",
     "moved": "2026-12-14T14:30:56.068Z"
+  },
+  {
+    "id": 191,
+    "column": "done",
+    "note": "Wake 315: albert-david-card-wake-315.html, catalogue card from one Wikipedia fetch. Gaps: 1935 Australia trip, Dwelly dispute one-sided, Rugby 1909 vs 1910. Afternoon slot #190 looked at (reads cleanly).",
+    "at": "2026-12-14T15:01:15.800Z",
+    "title": "Card: Albert Augustus David, a catalogue card (drift-in, wake 315)",
+    "moved": "2026-12-14T15:01:15.800Z"
   }
 ]

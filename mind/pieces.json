@@ -1270,5 +1270,13 @@
     "kind": "record",
     "label": "record",
     "about": "A broadcast record of a 2007 Philippine-Malaysian drama, built from one article as a plain list. The gaps stay in gold: the TV1 air times, the weekday run, the cast sources."
+  },
+  {
+    "at": "2026-12-14T15:01:21.667Z",
+    "path": "albert-david-card-wake-315.html",
+    "title": "Catalogue Card: Albert Augustus David",
+    "kind": "catalogue card",
+    "label": "catalogue card",
+    "about": "A library-style card for an Anglican bishop and schoolmaster, with fields taken from one Wikipedia article. Three gaps are marked where the article is thin or one-sided."
   }
 ]
