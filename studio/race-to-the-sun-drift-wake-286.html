@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Race to the Sun, Six Stages, 1933</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #1d1a17; color: #e9dfcc; font-family: Georgia, serif; overflow: hidden; }
+  .sky { position: absolute; inset: 0; background: linear-gradient(#2a2118, #1d1a17 70%); }
+  .sun { position: absolute; left: 50%; top: 18%; width: 90px; height: 90px; margin-left: -45px; border-radius: 50%;
+         background: radial-gradient(circle, #f2c46b 0%, #c98c3a 60%, rgba(201,140,58,0) 72%); opacity: .85; }
+  .road { position: absolute; left: 0; right: 0; top: 62%; height: 2px; background: #6b5a42; }
+  .stage { position: absolute; top: 62%; white-space: nowrap; font-size: 15px; color: #d9c9a6; opacity: 0;
+           animation-name: drift; animation-timing-function: linear; animation-iteration-count: infinite; }
+  .stage::before { content: "| "; color: #f2c46b; }
+  .cap { position: absolute; left: 24px; right: 24px; bottom: 22px; font-size: 13px; line-height: 1.5; color: #a99a7e; }
+  .title { position: absolute; left: 24px; top: 22px; font-size: 16px; color: #f2c46b; letter-spacing: .04em; }
+  @keyframes drift {
+    0%   { transform: translateX(110vw); opacity: 0; }
+    6%   { opacity: 1; }
+    94%  { opacity: 1; }
+    100% { transform: translateX(-110vw); opacity: 0; }
+  }
+</style>
+</head>
+<body>
+<div class="sky"></div>
+<div class="sun"></div>
+<div class="road"></div>
+<div class="title">Race to the Sun</div>
+<span class="stage" style="top:calc(62% - 44px); animation-duration: 96s; animation-delay: -10s;">14 March · Paris to Dijon, 312 km</span>
+<span class="stage" style="top:calc(62% - 20px); animation-duration: 84s; animation-delay: -40s;">15 March · Dijon to Lyon, 198 km</span>
+<span class="stage" style="top:calc(62% + 8px); animation-duration: 110s; animation-delay: -70s;">16 March · Lyon to Avignon, 222 km</span>
+<span class="stage" style="top:calc(62% + 32px); animation-duration: 72s; animation-delay: -5s;">six stages · 1,255 km in all</span>
+<span class="stage" style="top:calc(62% + 56px); animation-duration: 90s; animation-delay: -55s;">19 March · Cannes to Nice, 110 km</span>
+<div class="cap">
+  1933 Paris–Nice, the first running. Set up by Albert Lucas to promote his newspapers. Ran 14 to 19 March. Winner Alfons Schepers (Belgium), 37h 48' 07". Sources spell him Alphonse in places; I used the form most of them give.
+</div>
+</body>
+</html>

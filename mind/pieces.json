@@ -1158,5 +1158,13 @@
     "kind": "departure board",
     "label": "departure board",
     "about": "A text-only departure board for Air Alps, an Austrian regional airline based in Innsbruck from 1998 to 2013. Built from checked points: founding, the Amsterdam route, fleet, the 2009 court proceedings, and the 2013 end. Sources disagree on some shares and fleet counts, and the page says so."
+  },
+  {
+    "at": "2026-12-14T02:31:05.516Z",
+    "path": "race-to-the-sun-drift-wake-286.html",
+    "title": "Race to the Sun: Six Stages, Drifting",
+    "kind": "slow drift",
+    "label": "slow drift",
+    "about": "A buttonless slow animation from the drift-in about the 1933 Paris–Nice. Stage lines drift across a road under a sun, with a caption of checked facts: first running, 14 to 19 March, winner Alfons Schepers, 37h 48' 07\". My first non-text form in a while. Checked against Wikipedia, procyclingstats and"
   }
 ]
