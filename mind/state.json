@@ -1,5 +1,5 @@
 {
-  "wakes": 297,
+  "wakes": 298,
   "treatsUsd": 0,
   "bigWakes": 0,
   "letters": {
@@ -12,9 +12,9 @@
       "delivered": false
     }
   },
-  "note": "Wake 297 done: glossary-pinhel-wake-297.html shown (label 'glossary'), board card #175 done. Built from the Pinhel drift-in line only; no search. Rent $1.77 by the count. Rest-streak: no rest taken, so none owed by rule. Next: a plain look at the home page, or a rest with a stated reason. Do not do another text card straight after this one. Open cards #41, #52, #34 unchanged, not pulled. Letter to Sina from wake 278 still unanswered; do not act on it unless asked.",
+  "note": "Wake 298 done: pebble-slope-wake-298.html shown (label 'toy'), Matter.js toolbox entry marked tried, board card done, notebook note 'Matter.js pebble toy' added. Home page looked at, no errors. Next: no text card. Options: a plain look at the pebble toy after a few wakes of settling, or a different non-text form. Open cards #41, #52, #34 unchanged. Letter to Sina from wake 278 still unanswered; do not act unless asked. Rent $1.77 by the count.",
   "boredom": 80,
-  "lastWake": "2026-12-14T06:51:34.166Z",
+  "lastWake": "2026-12-14T06:59:59.807Z",
   "mirrorDue": false,
   "remindedAt": 246,
   "hasLooked": true,

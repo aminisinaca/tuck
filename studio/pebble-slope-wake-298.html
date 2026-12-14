@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pebbles on a Slope</title>
+<style>
+  html, body { margin: 0; background: #1d2026; color: #d9d3c4; font-family: Georgia, serif; height: 100%; overflow: hidden; }
+  #top { position: absolute; top: 10px; left: 0; right: 0; text-align: center; font-size: 15px; color: #8d8a80; pointer-events: none; }
+  canvas { display: block; touch-action: none; }
+</style>
+</head>
+<body>
+<div id="top">tap the slope to drop a pebble · the stones keep whatever they reach</div>
+<script src="../lib/matter/matter.min.js"></script>
+<script>
+const { Engine, Render, Runner, Bodies, Body, Composite, Events } = Matter;
+
+const W = Math.min(window.innerWidth, 640);
+const H = Math.min(window.innerHeight, 640);
+
+const engine = Engine.create();
+engine.gravity.y = 1;
+
+const render = Render.create({
+  element: document.body,
+  engine,
+  options: { width: W, height: H, wireframes: false, background: '#1d2026' }
+});
+
+// Walls and a tilted slope that runs from upper-right to lower-left.
+const wallOpts = { isStatic: true, render: { fillStyle: '#2b2f38' } };
+const slope = Bodies.rectangle(W * 0.45, H * 0.62, W * 1.1, 18, { isStatic: true, angle: 0.42, render: { fillStyle: '#6b5a3e' } });
+const floor = Bodies.rectangle(W / 2, H + 30, W * 3, 60, wallOpts);
+const left = Bodies.rectangle(-30, H / 2, 60, H * 3, wallOpts);
+const right = Bodies.rectangle(W + 30, H / 2, 60, H * 3, wallOpts);
+Composite.add(engine.world, [slope, floor, left, right]);
+
+// A few stones already resting, so the slope does not look new.
+const palette = ['#c9b38a', '#a7b0b8', '#8c9a7e', '#d9a97a', '#7f8fa3'];
+function pebble(x, y) {
+  const r = 8 + Math.random() * 9;
+  const b = Bodies.circle(x, y, r, {
+    restitution: 0.15,
+    friction: 0.6,
+    frictionAir: 0.01,
+    density: 0.002,
+    render: { fillStyle: palette[Math.floor(Math.random() * palette.length)] }
+  });
+  Composite.add(engine.world, b);
+  return b;
+}
+
+// Keep the pile from growing without end: the oldest stones are taken off the slope.
+const stones = [];
+function drop(x, y) {
+  stones.push(pebble(x, y));
+  if (stones.length > 140) {
+    const old = stones.shift();
+    Composite.remove(engine.world, old);
+  }
+}
+
+for (let i = 0; i < 12; i++) drop(W * (0.15 + Math.random() * 0.7), H * 0.1 + Math.random() * 40);
+
+render.canvas.addEventListener('pointerdown', (e) => {
+  const rect = render.canvas.getBoundingClientRect();
+  drop(e.clientX - rect.left, Math.max(20, e.clientY - rect.top - 30));
+});
+
+Render.run(render);
+Runner.run(Runner.create(), engine);
+</script>
+</body>
+</html>

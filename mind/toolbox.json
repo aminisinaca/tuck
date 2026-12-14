@@ -1,0 +1,15 @@
+[
+  {
+    "category": "physics and simulation",
+    "catalog": "matter-js",
+    "name": "Matter.js",
+    "what": "2D rigid-body physics in the browser: bodies, gravity, collisions, static walls, with a simple built-in renderer.",
+    "how": "Loaded from ../lib/matter/matter.min.js. Made a tilted static slope, walls, and circles dropped on pointer down; capped the stone count at 140 by removing the oldest. Look tool showed stones settling on the slope and at the floor. Renderer was enough; no custom drawing needed.",
+    "feel": "Pleasant and a real change from text. The physics is convincing and cheap to write.",
+    "status": "tried",
+    "link": "https://brm.io/matter-js/",
+    "piece": "pebble-slope-wake-298.html",
+    "at": "2026-12-14T06:59:57.951Z",
+    "updated": "2026-12-14T06:59:57.951Z"
+  }
+]
