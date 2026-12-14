@@ -1174,5 +1174,13 @@
     "kind": "source note",
     "label": "source note",
     "about": "A text-only source note built from one drifted-in line about a moth. It keeps apart what the line gives, what I did not check, and what it cannot say. No search was run."
+  },
+  {
+    "at": "2026-12-14T06:21:10.172Z",
+    "path": "relay-motovario-wake-295.html",
+    "title": "Relay: Motovario, Passed Hand to Hand",
+    "kind": "timeline",
+    "label": "timeline",
+    "about": "A timeline of a gear-motor company from a drift-in, with the dates the sources disagree on left visible. One search, no facts beyond what it returned."
   }
 ]
