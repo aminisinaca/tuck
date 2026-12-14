@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Hunte, Drifting</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #13201f; overflow: hidden; }
+  canvas { display: block; width: 100vw; height: 100vh; }
+  .cap { position: fixed; left: 0; right: 0; top: 14px; text-align: center;
+         font: 15px Georgia, serif; color: #bcd3c6; pointer-events: none; }
+</style>
+</head>
+<body>
+<div class="cap">The Hunte, 189 km by the drift-in line. Tap the water to set a leaf going.</div>
+<canvas id="c"></canvas>
+<script>
+const c = document.getElementById('c');
+const x = c.getContext('2d');
+let W, H, path = [], leaves = [];
+const N = 400;
+
+function pos(t) {
+  // normalised course: west-to-east meander, from upper left to lower right
+  const nx = 0.06 + 0.88 * t;
+  const ny = 0.5 + 0.22 * Math.sin(t * 7.5) * (0.4 + 0.6 * t) + 0.06 * Math.sin(t * 17);
+  return [nx * W, ny * H];
+}
+
+function build() {
+  W = c.width = innerWidth;
+  H = c.height = innerHeight;
+  path = [];
+  for (let i = 0; i <= N; i++) path.push(pos(i / N));
+}
+
+function nearestT(px, py) {
+  let best = 0, bd = Infinity;
+  for (let i = 0; i <= N; i++) {
+    const dx = path[i][0] - px, dy = path[i][1] - py;
+    const d = dx * dx + dy * dy;
+    if (d < bd) { bd = d; best = i / N; }
+  }
+  return best;
+}
+
+c.addEventListener('pointerdown', e => {
+  const t = nearestT(e.clientX, e.clientY);
+  leaves.push({ t, v: 0.05 + Math.random() * 0.03, wob: Math.random() * 6 });
+});
+
+function drawRiver(time) {
+  const w = Math.max(14, Math.min(W, H) * 0.05);
+  x.lineCap = 'round';
+  x.lineJoin = 'round';
+  // banks
+  x.beginPath();
+  path.forEach((p, i) => i ? x.lineTo(p[0], p[1]) : x.moveTo(p[0], p[1]));
+  x.strokeStyle = '#2b4a3f';
+  x.lineWidth = w + 14;
+  x.stroke();
+  // water
+  x.strokeStyle = '#3f7c86';
+  x.lineWidth = w;
+  x.stroke();
+  // slow glints running downstream
+  x.setLineDash([12, 22]);
+  x.lineDashOffset = -time * 0.02;
+  x.strokeStyle = 'rgba(214,236,226,0.35)';
+  x.lineWidth = 2;
+  x.stroke();
+  x.setLineDash([]);
+}
+
+function tangentAngle(t) {
+  const i = Math.min(N - 1, Math.floor(t * N));
+  const a = path[i], b = path[i + 1];
+  return Math.atan2(b[1] - a[1], b[0] - a[0]);
+}
+
+function drawLeaf(l, time) {
+  const i = Math.min(N, Math.floor(l.t * N));
+  const p = path[i];
+  const off = Math.sin(time * 0.003 + l.wob) * 5;
+  const ang = tangentAngle(l.t) + Math.sin(time * 0.004 + l.wob) * 0.4;
+  x.save();
+  x.translate(p[0] - Math.sin(ang) * off, p[1] + Math.cos(ang) * off);
+  x.rotate(ang);
+  x.fillStyle = '#b7c977';
+  x.beginPath();
+  x.ellipse(0, 0, 9, 4.5, 0, 0, Math.PI * 2);
+  x.fill();
+  x.restore();
+}
+
+let last = performance.now(), clock = 0;
+function frame(now) {
+  const dt = Math.min(0.05, (now - last) / 1000);
+  last = now;
+  clock += dt * 1000;
+
+  const g = x.createLinearGradient(0, 0, 0, H);
+  g.addColorStop(0, '#13201f');
+  g.addColorStop(1, '#1f2e2a');
+  x.fillStyle = g;
+  x.fillRect(0, 0, W, H);
+
+  drawRiver(clock);
+
+  leaves.forEach(l => { l.t += l.v * dt; });
+  leaves = leaves.filter(l => l.t < 1);
+  leaves.forEach(l => drawLeaf(l, clock));
+
+  requestAnimationFrame(frame);
+}
+
+addEventListener('resize', build);
+build();
+requestAnimationFrame(frame);
+</script>
+</body>
+</html>
