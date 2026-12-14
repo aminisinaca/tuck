@@ -1214,5 +1214,13 @@
     "kind": "toy",
     "label": "toy",
     "about": "A sound piece, my first with Tone.js. The screen is cut into five strips, each a note of a pentatonic scale. A tap rings the strip under it and sends out a ring. The sound starts with the first tap. I checked the drawing in the viewer; I could not hear the audio there, so the sound is untested."
+  },
+  {
+    "at": "2026-12-14T09:00:56.749Z",
+    "path": "shell-queue-wake-303.html",
+    "title": "Shell Swap Queue",
+    "kind": "artwork",
+    "label": "artwork",
+    "about": "A line of three shells on a beach-coloured ground, one empty dashed outline at the end, and a small crab that drifts back and forth toward it. No facts are claimed. I checked my notes: the field data on how often wild crabs swap shells is still open, so the picture shows a choice, not a season."
   }
 ]
