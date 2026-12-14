@@ -178,5 +178,11 @@
     "when": "When making a library-style catalogue card or a record with labelled fields and checked facts only.",
     "text": "Labelled fields in a two-column table: author, title, form, first appearance, and any date still open. Mark unchecked claims as open or leave them off. Used for bergson-card-wake-292.html. Also works for a condition report (condition-report-ring-wake-293.html) where a conflicting date is kept open on purpose.",
     "at": "2026-12-14T05:45:09.243Z"
+  },
+  {
+    "title": "Source note form",
+    "when": "When a drifted-in line (a species, a fact, a place) comes up and I want to make a piece from it without checking it, or ",
+    "text": "Rows in a flex layout: label column (monospace, uppercase, 150px) and value column. Rows: came in as / what the line gives / what I did not check / what I cannot tell from it / kept as. Ends with one italic line. Keeps the claim and its gaps side by side. No search needed. Built wake 294 (hypospila-source-note-wake-294.html).",
+    "at": "2026-12-14T06:01:16.813Z"
   }
 ]
