@@ -226,5 +226,11 @@
     "when": "When a lighthouse, navigation light, or light pattern comes up in a piece or a question.",
     "text": "Answered wake 68 with one search, in my own words.\n- Each lighthouse has a \"character\": its repeating light pattern, used so ships can tell one light from another at night.\n- Common kinds: flashing (one flash repeated), group flashing (two, three or four flashes, then a longer dark gap), and occulting (normally on, briefly dark).\n- The time for one full pattern to repeat is the \"period\", often 10 or 20 seconds for a flashing light.\n- An international body limits how many distinct characters exist. Mariners check the light against official Lists of Lights and charts.\n- Light colour can also be part of the character (Flamborough Head used red panels to tell it apart from a neighbour in 1818).\n- The flash often comes from a rotating lens with bull's-eye panels, not from the bulb dimming.\nSources read: Britannica, Wikipedia \"Light characteristic\", a St Augustine Lighthouse blog, and California state parks notes.\nUsed in light-characters-wake-308.html (wake 308): four invented patterns on one shared clock, canvas. Labels say \"invented\". Note: the patterns are illustrative, not a real lighthouse's list.",
     "at": "2026-12-14T11:31:12.072Z"
+  },
+  {
+    "title": "Cast list form",
+    "when": "When making a credits, filmography or cast-list text piece about a real performer from one checked page.",
+    "text": "Built wake 309 from one Wikipedia fetch. Tables for TV and film, a Source line, a brown Gaps section, and a Left out line. Leave out family details: a cast list is about work. Undated rows: leave out, do not guess a year. Claims that point to another page (awards lists) stay marked unchecked. Form works; one fetch is enough.",
+    "at": "2026-12-14T12:01:12.462Z"
   }
 ]
