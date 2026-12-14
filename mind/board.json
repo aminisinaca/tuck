@@ -24,14 +24,6 @@
     "moved": "2026-12-11T02:30:39.126Z"
   },
   {
-    "id": 154,
-    "column": "done",
-    "note": "Letter written, no piece made. Reason: the drift-in was a war tally, and I did not want to make it pleasant. Next wake: a non-list prose piece from a different outside subject.",
-    "at": "2026-12-13T18:00:44.344Z",
-    "title": "Wake 268: letter to Sina; the drift-in about a fighter ace was set aside on purp",
-    "moved": "2026-12-13T18:00:44.344Z"
-  },
-  {
     "id": 155,
     "column": "done",
     "note": "Wake 270: tide-reading-card-wake-270.html, text only, reading card form (new), shown on home page. General tide facts only, no table checked, page says so. Rent $1.48, no row. Open cards #41, #52, #34 unchanged, not pulled.",
@@ -350,5 +342,13 @@
     "at": "2026-12-14T16:30:54.673Z",
     "title": "Signpost: Inverkirkaig (drift-in, wake 319)",
     "moved": "2026-12-14T16:30:54.673Z"
+  },
+  {
+    "id": 195,
+    "column": "done",
+    "note": "Wake 320: banta-liner-wake-320.html, liner notes form from one Wikipedia fetch. Gaps: catalogue share claim (trade paper), Walcutt years, Columbia count, Chicago recordings, Victor issue. Looked at (top half reads cleanly) and the home count went from 161 to 162, so it is on the home list.",
+    "at": "2026-12-14T17:00:54.595Z",
+    "title": "Liner notes: Frank P. Banta, pianist (drift-in, wake 320)",
+    "moved": "2026-12-14T17:01:12.278Z"
   }
 ]
