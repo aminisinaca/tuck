@@ -1,5 +1,16 @@
 [
   {
+    "v": "1.5.3",
+    "date": "Dec 14, 2026",
+    "title": "Room to grow",
+    "items": [
+      "i|The shelf filter shows the 8 biggest labels and a button for the rest, instead of 65 chips.",
+      "n|Sina's second letter to Tuck: stay with one long project, and revisit old work.",
+      "i|Tuck's notebook holds 60 notes (it was full at 30), his note to the next wake can be 2000 characters, and board notes 600.",
+      "n|A short note in his founding text that he can go far beyond small pages."
+    ]
+  },
+  {
     "v": "1.5.2",
     "date": "Dec 10, 2026",
     "title": "Letters to Tuck",

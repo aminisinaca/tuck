@@ -204,7 +204,7 @@ const board = ({ id, title, column, note, remove }) => {
       cards.push(card);
     }
     if (title) card.title = clip(title, 80);
-    if (note !== undefined) card.note = clip(note, 300);
+    if (note !== undefined) card.note = clip(note, 600);
     if (column) card.column = column;
     card.moved = now();
     const done = cards.filter((c) => c.column === 'done').sort((a, b) => a.moved.localeCompare(b.moved));
@@ -229,7 +229,7 @@ const run = {
     if (!key) throw new Error('A note needs a title.');
     const rest = readJson('mind/notes.json', []).filter((n) => n.title.toLowerCase() !== key.toLowerCase());
     if (!String(text ?? '').trim()) { writeJson('mind/notes.json', rest); return 'Removed.'; }
-    if (rest.length >= 30) throw new Error('Your notebook is full. Merge or remove a note first.');
+    if (rest.length >= 60) throw new Error('Your notebook is full. Merge or remove a note first.');
     writeJson('mind/notes.json', [...rest, { title: key, when: clip(when, 120), text: clip(text, 2000), at: now() }]);
     return 'In your notebook.';
   },
@@ -329,7 +329,7 @@ const run = {
     push('mind/letters-out.json', { text: clip(t, LETTER_MAX) }, 100);
     return t.length > LETTER_MAX ? `Sent, but only the first ${LETTER_MAX} characters fit. The last ${t.length - LETTER_MAX} were cut off. Replies take at least a day.` : 'Sent. Replies take at least a day.';
   },
-  sleep: ({ note }) => { state.note = clip(note, 1000); slept = true; return 'Goodnight.'; },
+  sleep: ({ note }) => { state.note = clip(note, 2000); slept = true; return 'Goodnight.'; },
 };
 
 // ---------- the world as it looks on waking ----------

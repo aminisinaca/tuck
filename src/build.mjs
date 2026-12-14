@@ -161,7 +161,10 @@ const labelCounts = new Map();
 for (const x of pieces) if (x.label) labelCounts.set(x.label, (labelCounts.get(x.label) || 0) + 1);
 const unlabeledN = pieces.filter((x) => !x.label).length;
 const fchip = (label, text, n, on) => `<button type="button" class="fchip${on ? ' on' : ''}" data-label="${esc(label)}" aria-pressed="${on}">${esc(text)} <small>${n}</small></button>`;
-const filters = labelCounts.size >= 2 ? `<div class="filters" role="group" aria-label="Filter by label">${fchip('*', 'All', pieces.length, true)}${[...labelCounts].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0])).map(([l, n]) => fchip(l, l, n, false)).join('')}${unlabeledN ? fchip('', 'Not labeled yet', unlabeledN, false) : ''}</div>` : '';
+const FILTERS_SHOWN = 8;
+const sortedLabels = [...labelCounts].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
+const topLabels = sortedLabels.slice(0, FILTERS_SHOWN), restLabels = sortedLabels.slice(FILTERS_SHOWN);
+const filters = labelCounts.size >= 2 ? `<div class="filters" role="group" aria-label="Filter by label">${fchip('*', 'All', pieces.length, true)}${topLabels.map(([l, n]) => fchip(l, l, n, false)).join('')}${restLabels.length ? `<span class="fextra" id="fextra" hidden>${restLabels.map(([l, n]) => fchip(l, l, n, false)).join('')}</span><button type="button" class="fmore" id="fmore" aria-expanded="false" data-n="${restLabels.length}">${restLabels.length} more labels</button>` : ''}${unlabeledN ? fchip('', 'Not labeled yet', unlabeledN, false) : ''}</div>` : '';
 const shelfBar = pieces.length > 1 ? `<div class="shelfbar" id="shelfbar" hidden>${filters}<label class="sort">Sort <select id="sort"><option value="new">Newest first</option><option value="old">Oldest first</option><option value="az">A to Z</option></select></label></div>` : '';
 
 const favRows = (picks) => picks.map((f) => [f, byPath.get(f.path) || (f.title ? { path: f.path, title: f.title, label: f.label } : null)]).filter(([, x]) => x).slice(0, 5);
@@ -219,6 +222,7 @@ nav a{white-space:nowrap}
 .shelfbar{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between;margin:0 0 14px}.shelfbar[hidden]{display:none}
 .filters{display:flex;flex-wrap:wrap;gap:6px}
 .fchip{padding:4px 12px;border:1px solid var(--line);border-radius:99px;background:transparent;color:var(--ink);font:inherit;font-size:.85rem;cursor:pointer}.fchip small{color:var(--dim)}
+.fextra{display:contents}.fextra[hidden]{display:none}.fmore{padding:4px 12px;border:1px dashed var(--line);border-radius:99px;background:transparent;color:var(--dim);font:inherit;font-size:.85rem;cursor:pointer}.fmore:hover{color:var(--ink);border-color:var(--ink)}
 .fchip.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}.fchip.on small{color:inherit;opacity:.7}
 .sort{font-size:.85rem;color:var(--dim)}.sort select{margin-left:6px;padding:4px 8px;border:1px solid var(--line);border-radius:10px;background:var(--soft);color:var(--ink);font:inherit;font-size:.85rem}
 .piece[hidden]{display:none}.new{position:absolute;top:8px;left:8px;z-index:1;padding:1px 9px;border-radius:99px;background:var(--accent);color:#fff;font-size:.68rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase}

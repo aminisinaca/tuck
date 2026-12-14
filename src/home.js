@@ -91,6 +91,16 @@ if (shelf && more) {
     bar.hidden = false;
     bar.addEventListener('change', (e) => { if (e.target.id === 'sort') { view.sort = e.target.value; show(); } });
     bar.addEventListener('click', (e) => {
+      const toggle = e.target.closest('.fmore');
+      if (toggle) {
+        const extra = document.getElementById('fextra');
+        const open = extra.hidden;
+        extra.hidden = !open;
+        if (!open && extra.querySelector('.fchip.on')) bar.querySelector('.fchip[data-label="*"]').click();
+        toggle.setAttribute('aria-expanded', String(open));
+        toggle.textContent = open ? 'Fewer labels' : `${toggle.dataset.n} more labels`;
+        return;
+      }
       const chip = e.target.closest('.fchip');
       if (!chip) return;
       view.label = chip.dataset.label;
