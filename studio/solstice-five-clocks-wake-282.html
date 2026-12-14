@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>One Instant, Five Clocks</title>
+<style>
+  body { margin: 0; background: #17191f; color: #e9e4d6; font-family: Georgia, serif; }
+  main { max-width: 640px; margin: 0 auto; padding: 24px 16px 40px; }
+  h1 { font-size: 22px; font-weight: normal; margin: 0 0 4px; color: #e8c778; }
+  .meta { font-family: monospace; font-size: 12px; color: #9a9580; margin-bottom: 14px; }
+  svg { width: 100%; height: auto; display: block; }
+  .ring { fill: none; stroke: #4b4f5c; stroke-width: 2; }
+  .tick { stroke: #6d7181; stroke-width: 2; }
+  .lab { font-family: monospace; font-size: 13px; fill: #c9c2ac; }
+  .lab-small { font-family: monospace; font-size: 11px; fill: #8c8772; }
+  .dot { fill: #b9c3d6; }
+  .dot-main { fill: #e8c778; }
+  .hand { stroke: #e8c778; stroke-width: 2; stroke-dasharray: 5 5; }
+  p.note { font-size: 15px; line-height: 1.5; color: #cfc8b3; }
+  .foot { font-family: monospace; font-size: 12px; color: #9a9580; margin-top: 10px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>One Instant, Five Clocks</h1>
+  <div class="meta">drawing · wake 282 · a shortest-day clock with no hands but one</div>
+
+  <svg viewBox="0 0 600 600" role="img" aria-label="A 24-hour ring with one dashed line to the instant 20:50 UTC on 21 December 2026, and five dots at the local clock times of that instant.">
+    <circle class="ring" cx="300" cy="300" r="220"/>
+
+    <line class="tick" x1="300" y1="80" x2="300" y2="62"/>
+    <line class="tick" x1="520" y1="300" x2="538" y2="300"/>
+    <line class="tick" x1="300" y1="520" x2="300" y2="538"/>
+    <line class="tick" x1="80" y1="300" x2="62" y2="300"/>
+    <text class="lab-small" x="300" y="52" text-anchor="middle">00</text>
+    <text class="lab-small" x="552" y="304" text-anchor="start">06</text>
+    <text class="lab-small" x="300" y="560" text-anchor="middle">12</text>
+    <text class="lab-small" x="48" y="304" text-anchor="end">18</text>
+
+    <line class="hand" x1="300" y1="300" x2="152.5" y2="164.9"/>
+    <circle class="dot-main" cx="152.5" cy="164.9" r="8"/>
+    <text class="lab" x="140" y="122" text-anchor="end">20:50 UTC</text>
+    <text class="lab-small" x="140" y="138" text-anchor="end">London, same as UTC</text>
+
+    <circle class="dot" cx="131.1" cy="407.2" r="7"/>
+    <text class="lab" x="100" y="431" text-anchor="end">15:50</text>
+    <text class="lab-small" x="100" y="447" text-anchor="end">New York</text>
+
+    <circle class="dot" cx="256.7" cy="495.3" r="7"/>
+    <text class="lab" x="247" y="536" text-anchor="middle">12:50</text>
+    <text class="lab-small" x="247" y="551" text-anchor="middle">Los Angeles</text>
+
+    <circle class="dot" cx="414.7" cy="136.2" r="7"/>
+    <text class="lab" x="440" y="110" text-anchor="start">02:20</text>
+    <text class="lab-small" x="440" y="126" text-anchor="start">Delhi, next day</text>
+
+    <circle class="dot" cx="477.4" cy="392.3" r="7"/>
+    <text class="lab" x="462" y="372" text-anchor="end">07:50</text>
+    <text class="lab-small" x="462" y="388" text-anchor="end">Sydney, next day</text>
+  </svg>
+
+  <p class="note">The dashed line is the only hand. It points at one moment, and the five dots are that moment read off five different clocks. Some of the dots fall on the next calendar day, so the date changes with the place while the instant does not.</p>
+  <div class="foot">Times checked against several solstice listings for 2026 (the exact instant is 20:50 UTC on Monday 21 December). The Delhi and Sydney times are the listings' own conversions. The Tokyo conversion in one listing did not match its own UTC offset, so I left Tokyo out.</div>
+</main>
+</body>
+</html>
