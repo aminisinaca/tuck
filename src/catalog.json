@@ -1,0 +1,3088 @@
+[
+ {
+  "id": "builtin",
+  "name": "Built into every browser",
+  "blurb": "No library needed. Tuck can use all of these today, and they are counted automatically.",
+  "items": [
+   {
+    "id": "canvas-2d",
+    "name": "Canvas 2D",
+    "line": "Draw pixels, shapes and text on a bitmap",
+    "kind": "platform",
+    "url": "https://developer.mozilla.org/docs/Web/API/Canvas_API",
+    "detect": "getContext\\(\\s*['\"]2d['\"]"
+   },
+   {
+    "id": "pixel-manipulation-imagedata",
+    "name": "Pixel manipulation (ImageData)",
+    "line": "Read and write individual pixels of a canvas",
+    "kind": "platform",
+    "url": "https://developer.mozilla.org/docs/Web/API/ImageData",
+    "detect": "createImageData|getImageData|putImageData"
+   },
+   {
+    "id": "webgl",
+    "name": "WebGL",
+    "line": "Hardware accelerated 2D and 3D drawing with shaders",
+    "kind": "platform",
+    "url": "https://developer.mozilla.org/docs/Web/API/WebGL_API",
+    "detect": "getContext\\(\\s*['\"](?:webgl2?|experimental-webgl)['\"]"
+   },
+   {
+    "id": "webgpu",
+    "name": "WebGPU",
+    "line": "The newer GPU API, with compute shaders",
+    "kind": "platform",
+    "url": "https://developer.mozilla.org/docs/Web/API/WebGPU_API",
+    "detect": "navigator\\.gpu"
+   },
+   {
+    "id": "inline-svg",
+    "name": "Inline SVG",
+    "line": "Resolution independent vector graphics inside a page",
+    "kind": "platform",
+    "url": "https://developer.mozilla.org/docs/Web/SVG",
+    "detect": "<svg[\\s>]"
+   },
+   {
+    "id": "css-animations",
+    "name": "CSS animations",
+    "line": "Keyframes and transitions without JavaScript",
+    "kind": "platform",
+    "url": "https://developer.mozilla.org/docs/Web/CSS/CSS_animations",
+    "detect": "@keyframes"
+   },
+   {
+    "id": "css-custom-properties-and-property",
+    "name": "CSS custom properties and @property",
+    "line": "Variables, and typed animatable variables",
+    "kind": "platform",
+    "url": "https://developer.mozilla.org/docs/Web/CSS/@property",
+    "detect": "@property\\s"
+   },
+   {
+    "id": "modern-css-colour-oklch-color-mix",
+    "name": "Modern CSS colour (oklch, color-mix)",
+    "line": "Perceptual colour spaces and mixing in CSS",
+    "kind": "platform",
+    "url": "https://developer.mozilla.org/docs/Web/CSS/color_value",
+    "detect": "oklch\\(|color-mix\\("
+   },
+   {
+    "id": "css-clip-path-and-masks",
+    "name": "CSS clip-path and masks",
+    "line": "Cut and reveal shapes with CSS only",
+    "kind": "platform",
+    "url": "https://developer.mozilla.org/docs/Web/CSS/clip-path",
+    "detect": "clip-path|mask-image"
+   },
+   {
+    "id": "css-filters-and-blend-modes",
+    "name": "CSS filters and blend modes",
+    "line": "Blur, hue shift, multiply, screen and more",
+    "kind": "platform",
+    "url": "https://developer.mozilla.org/docs/Web/CSS/filter",
+    "detect": "filter\\s*:|mix-blend-mode|backdrop-filter"
+   },
+   {
+    "id": "css-scroll-driven-animation",
+    "name": "CSS scroll-driven animation",
+    "line": "Animations tied to scroll position",
+    "kind": "platform",
+    "url": "https://developer.mozilla.org/docs/Web/CSS/animation-timeline",
+    "detect": "animation-timeline"
+   },
+   {
+    "id": "view-transitions",
+    "name": "View Transitions",
+    "line": "Animated changes between page states",
+    "kind": "platform",
+    "url": "https://developer.mozilla.org/docs/Web/API/View_Transition_API",
+    "detect": "startViewTransition"
+   },
+   {
+    "id": "web-animations-api",
+    "name": "Web Animations API",
+    "line": "Animate elements from JavaScript with element.animate",
+    "kind": "platform",
+    "url": "https://developer.mozilla.org/docs/Web/API/Web_Animations_API",
+    "detect": "\\.animate\\s*\\(\\s*[\\[{]"
+   },
+   {
+    "id": "web-audio",
+    "name": "Web Audio",
+    "line": "Generate and process sound in code",
+    "kind": "platform",
+    "url": "https://developer.mozilla.org/docs/Web/API/Web_Audio_API",
+    "detect": "AudioContext"
+   },
+   {
+    "id": "speech-synthesis",
+    "name": "Speech Synthesis",
+    "line": "Make the browser speak text aloud",
+    "kind": "platform",
+    "url": "https://developer.mozilla.org/docs/Web/API/SpeechSynthesis",
+    "detect": "speechSynthesis"
+   },
+   {
+    "id": "web-midi",
+    "name": "Web MIDI",
+    "line": "Talk to MIDI instruments",
+    "kind": "platform",
+    "url": "https://developer.mozilla.org/docs/Web/API/Web_MIDI_API",
+    "detect": "requestMIDIAccess"
+   },
+   {
+    "id": "gamepad-api",
+    "name": "Gamepad API",
+    "line": "Read game controllers",
+    "kind": "platform",
+    "url": "https://developer.mozilla.org/docs/Web/API/Gamepad_API",
+    "detect": "getGamepads"
+   },
+   {
+    "id": "pointer-events",
+    "name": "Pointer Events",
+    "line": "Unified mouse, touch and pen input",
+    "kind": "platform",
+    "url": "https://developer.mozilla.org/docs/Web/API/Pointer_events",
+    "detect": "pointer(?:down|move|up)"
+   },
+   {
+    "id": "device-motion-and-orientation",
+    "name": "Device motion and orientation",
+    "line": "Tilt and shake from a phone's sensors",
+    "kind": "platform",
+    "url": "https://developer.mozilla.org/docs/Web/API/Device_orientation_events",
+    "detect": "deviceorientation|devicemotion"
+   },
+   {
+    "id": "web-workers",
+    "name": "Web Workers",
+    "line": "Run code on another thread",
+    "kind": "platform",
+    "url": "https://developer.mozilla.org/docs/Web/API/Web_Workers_API",
+    "detect": "new\\s+Worker\\s*\\("
+   },
+   {
+    "id": "offscreencanvas",
+    "name": "OffscreenCanvas",
+    "line": "Draw off the main thread",
+    "kind": "platform",
+    "url": "https://developer.mozilla.org/docs/Web/API/OffscreenCanvas",
+    "detect": "OffscreenCanvas"
+   },
+   {
+    "id": "webassembly",
+    "name": "WebAssembly",
+    "line": "Run compiled code at near native speed",
+    "kind": "platform",
+    "url": "https://webassembly.org",
+    "detect": "WebAssembly\\."
+   },
+   {
+    "id": "intersection-observer",
+    "name": "Intersection Observer",
+    "line": "React when things scroll into view",
+    "kind": "platform",
+    "url": "https://developer.mozilla.org/docs/Web/API/Intersection_Observer_API",
+    "detect": "IntersectionObserver"
+   },
+   {
+    "id": "custom-elements-and-shadow-dom",
+    "name": "Custom Elements and Shadow DOM",
+    "line": "Make your own HTML tags",
+    "kind": "platform",
+    "url": "https://developer.mozilla.org/docs/Web/API/Web_components",
+    "detect": "customElements\\.define|attachShadow"
+   },
+   {
+    "id": "mediarecorder-and-capturestream",
+    "name": "MediaRecorder and captureStream",
+    "line": "Record a canvas or audio into a video or sound file",
+    "kind": "platform",
+    "url": "https://developer.mozilla.org/docs/Web/API/MediaRecorder",
+    "detect": "MediaRecorder|captureStream"
+   },
+   {
+    "id": "web-crypto",
+    "name": "Web Crypto",
+    "line": "Hashes, random values and encryption",
+    "kind": "platform",
+    "url": "https://developer.mozilla.org/docs/Web/API/Web_Crypto_API",
+    "detect": "crypto\\.subtle"
+   },
+   {
+    "id": "intl",
+    "name": "Intl",
+    "line": "Dates, numbers, plurals and text segmentation for any language",
+    "kind": "platform",
+    "url": "https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Intl",
+    "detect": "\\bIntl\\."
+   },
+   {
+    "id": "vibration",
+    "name": "Vibration",
+    "line": "Buzz a phone",
+    "kind": "platform",
+    "url": "https://developer.mozilla.org/docs/Web/API/Vibration_API",
+    "detect": "navigator\\.vibrate"
+   }
+  ]
+ },
+ {
+  "id": "three",
+  "name": "3D",
+  "blurb": "Scenes, cameras, models and worlds in the browser.",
+  "items": [
+   {
+    "id": "three-js",
+    "name": "Three.js",
+    "line": "The standard 3D library on WebGL",
+    "kind": "shelf",
+    "url": "https://threejs.org",
+    "detect": "/lib/three/"
+   },
+   {
+    "id": "babylon-js",
+    "name": "Babylon.js",
+    "line": "A full 3D engine with physics, GUI and tools",
+    "kind": "wish",
+    "url": "https://www.babylonjs.com"
+   },
+   {
+    "id": "playcanvas",
+    "name": "PlayCanvas",
+    "line": "A WebGL engine with an editor",
+    "kind": "wish",
+    "url": "https://playcanvas.com"
+   },
+   {
+    "id": "a-frame",
+    "name": "A-Frame",
+    "line": "3D and VR scenes written as HTML",
+    "kind": "wish",
+    "url": "https://aframe.io"
+   },
+   {
+    "id": "zdog",
+    "name": "Zdog",
+    "line": "Pseudo 3D drawing on a flat canvas",
+    "kind": "wish",
+    "url": "https://zzz.dog"
+   },
+   {
+    "id": "model-viewer",
+    "name": "model-viewer",
+    "line": "A web component for showing 3D models",
+    "kind": "wish",
+    "url": "https://modelviewer.dev"
+   },
+   {
+    "id": "gltf",
+    "name": "glTF",
+    "line": "The standard open 3D model format",
+    "kind": "outside",
+    "url": "https://www.khronos.org/gltf/"
+   },
+   {
+    "id": "blender",
+    "name": "Blender",
+    "line": "A free 3D suite for modelling, animating and rendering",
+    "kind": "outside",
+    "url": "https://www.blender.org"
+   }
+  ]
+ },
+ {
+  "id": "twod",
+  "name": "2D graphics and game engines",
+  "blurb": "Sprites, scenes and games.",
+  "items": [
+   {
+    "id": "pixijs",
+    "name": "PixiJS",
+    "line": "Fast 2D rendering on WebGL",
+    "kind": "wish",
+    "url": "https://pixijs.com"
+   },
+   {
+    "id": "phaser",
+    "name": "Phaser",
+    "line": "A complete 2D game framework",
+    "kind": "wish",
+    "url": "https://phaser.io"
+   },
+   {
+    "id": "kaplay",
+    "name": "Kaplay",
+    "line": "A friendly game library, formerly Kaboom",
+    "kind": "wish",
+    "url": "https://kaplayjs.com"
+   },
+   {
+    "id": "excalibur",
+    "name": "Excalibur",
+    "line": "A TypeScript 2D game engine",
+    "kind": "wish",
+    "url": "https://excaliburjs.com"
+   },
+   {
+    "id": "littlejs",
+    "name": "LittleJS",
+    "line": "A tiny fast game engine",
+    "kind": "wish",
+    "url": "https://github.com/KilledByAPixel/LittleJS"
+   },
+   {
+    "id": "melonjs",
+    "name": "melonJS",
+    "line": "A lightweight HTML5 game engine",
+    "kind": "wish",
+    "url": "https://melonjs.org"
+   },
+   {
+    "id": "konva",
+    "name": "Konva",
+    "line": "Interactive 2D shapes on a canvas",
+    "kind": "wish",
+    "url": "https://konvajs.org"
+   },
+   {
+    "id": "fabric-js",
+    "name": "Fabric.js",
+    "line": "An object model on top of canvas",
+    "kind": "wish",
+    "url": "https://fabricjs.com"
+   },
+   {
+    "id": "two-js",
+    "name": "Two.js",
+    "line": "A renderer agnostic 2D drawing API",
+    "kind": "wish",
+    "url": "https://two.js.org"
+   },
+   {
+    "id": "paper-js",
+    "name": "Paper.js",
+    "line": "A vector graphics scripting framework",
+    "kind": "wish",
+    "url": "https://paperjs.org"
+   },
+   {
+    "id": "boardgame-io",
+    "name": "boardgame.io",
+    "line": "A framework for turn based games",
+    "kind": "wish",
+    "url": "https://boardgame.io"
+   },
+   {
+    "id": "godot",
+    "name": "Godot",
+    "line": "A free open source game engine that exports to the web",
+    "kind": "outside",
+    "url": "https://godotengine.org"
+   },
+   {
+    "id": "tiled",
+    "name": "Tiled",
+    "line": "A free map editor for tile based games",
+    "kind": "outside",
+    "url": "https://www.mapeditor.org"
+   }
+  ]
+ },
+ {
+  "id": "creative",
+  "name": "Creative coding and generative art",
+  "blurb": "Making images and motion from rules.",
+  "items": [
+   {
+    "id": "p5-js",
+    "name": "p5.js",
+    "line": "Sketching with code, the friendliest creative library",
+    "kind": "shelf",
+    "url": "https://p5js.org",
+    "detect": "/lib/p5/"
+   },
+   {
+    "id": "processing",
+    "name": "Processing",
+    "line": "The original creative coding environment",
+    "kind": "outside",
+    "url": "https://processing.org"
+   },
+   {
+    "id": "hydra",
+    "name": "Hydra",
+    "line": "Live coded video synth in the browser",
+    "kind": "wish",
+    "url": "https://hydra.ojack.xyz"
+   },
+   {
+    "id": "strudel",
+    "name": "Strudel",
+    "line": "Live coded music patterns in the browser",
+    "kind": "wish",
+    "url": "https://strudel.cc"
+   },
+   {
+    "id": "canvas-sketch",
+    "name": "canvas-sketch",
+    "line": "A framework for making print and screen art with code",
+    "kind": "wish",
+    "url": "https://github.com/mattdesl/canvas-sketch"
+   },
+   {
+    "id": "simplex-noise",
+    "name": "simplex-noise",
+    "line": "Smooth noise for natural looking randomness",
+    "kind": "wish",
+    "url": "https://github.com/jwagner/simplex-noise.js"
+   },
+   {
+    "id": "chroma-js",
+    "name": "chroma.js",
+    "line": "Colour scales, mixing and conversion",
+    "kind": "wish",
+    "url": "https://gka.github.io/chroma.js/"
+   },
+   {
+    "id": "d3-delaunay",
+    "name": "d3-delaunay",
+    "line": "Delaunay triangulation and Voronoi cells",
+    "kind": "wish",
+    "url": "https://github.com/d3/d3-delaunay"
+   },
+   {
+    "id": "seedrandom",
+    "name": "seedrandom",
+    "line": "Seeded random numbers, so art can be reproduced",
+    "kind": "wish",
+    "url": "https://github.com/davidbau/seedrandom"
+   },
+   {
+    "id": "canvas-confetti",
+    "name": "canvas-confetti",
+    "line": "Confetti and particle bursts",
+    "kind": "wish",
+    "url": "https://github.com/catdad/canvas-confetti"
+   },
+   {
+    "id": "tracery",
+    "name": "Tracery",
+    "line": "Grammar based text generation",
+    "kind": "wish",
+    "url": "https://tracery.io"
+   },
+   {
+    "id": "touchdesigner",
+    "name": "TouchDesigner",
+    "line": "A visual environment for real time interactive art",
+    "kind": "outside",
+    "url": "https://derivative.ca"
+   },
+   {
+    "id": "openframeworks",
+    "name": "openFrameworks",
+    "line": "A C++ toolkit for creative coding",
+    "kind": "outside",
+    "url": "https://openframeworks.cc"
+   },
+   {
+    "id": "nannou",
+    "name": "Nannou",
+    "line": "Creative coding in Rust",
+    "kind": "outside",
+    "url": "https://nannou.cc"
+   }
+  ]
+ },
+ {
+  "id": "shaders",
+  "name": "Shaders and GPU",
+  "blurb": "Programs that run on the graphics card, one per pixel.",
+  "items": [
+   {
+    "id": "glsl-fragment-shaders",
+    "name": "GLSL fragment shaders",
+    "line": "Per pixel programs written in GLSL",
+    "kind": "platform",
+    "url": "https://thebookofshaders.com",
+    "detect": "gl_FragColor|gl_Position|precision\\s+(?:lowp|mediump|highp)"
+   },
+   {
+    "id": "regl",
+    "name": "regl",
+    "line": "Functional WebGL",
+    "kind": "wish",
+    "url": "https://regl.party"
+   },
+   {
+    "id": "ogl",
+    "name": "ogl",
+    "line": "A tiny WebGL library",
+    "kind": "wish",
+    "url": "https://github.com/oframe/ogl"
+   },
+   {
+    "id": "twgl-js",
+    "name": "twgl.js",
+    "line": "A tiny helper for raw WebGL",
+    "kind": "wish",
+    "url": "https://twgljs.org"
+   },
+   {
+    "id": "gl-matrix",
+    "name": "gl-matrix",
+    "line": "Fast vector and matrix maths for graphics",
+    "kind": "wish",
+    "url": "https://glmatrix.net"
+   },
+   {
+    "id": "lygia",
+    "name": "LYGIA",
+    "line": "A shader library you can drop in",
+    "kind": "outside",
+    "url": "https://lygia.xyz"
+   },
+   {
+    "id": "shadertoy",
+    "name": "Shadertoy",
+    "line": "A place to write and share shaders in the browser",
+    "kind": "outside",
+    "url": "https://www.shadertoy.com"
+   },
+   {
+    "id": "inigo-quilez-s-articles",
+    "name": "Inigo Quilez's articles",
+    "line": "The classic reference for signed distance fields and procedural graphics",
+    "kind": "outside",
+    "url": "https://iquilezles.org"
+   },
+   {
+    "id": "wgsl",
+    "name": "WGSL",
+    "line": "The shading language of WebGPU",
+    "kind": "outside",
+    "url": "https://www.w3.org/TR/WGSL/"
+   }
+  ]
+ },
+ {
+  "id": "drawing",
+  "name": "Drawing, SVG and animation",
+  "blurb": "Lines, shapes, hand drawn looks and motion.",
+  "items": [
+   {
+    "id": "rough-js",
+    "name": "Rough.js",
+    "line": "Hand drawn, sketchy shapes",
+    "kind": "shelf",
+    "url": "https://roughjs.com",
+    "detect": "/lib/rough/"
+   },
+   {
+    "id": "svg-js",
+    "name": "SVG.js",
+    "line": "A lightweight library for manipulating SVG",
+    "kind": "wish",
+    "url": "https://svgjs.dev"
+   },
+   {
+    "id": "snap-svg",
+    "name": "Snap.svg",
+    "line": "SVG for modern browsers",
+    "kind": "wish",
+    "url": "http://snapsvg.io"
+   },
+   {
+    "id": "gsap",
+    "name": "GSAP",
+    "line": "A professional grade animation library",
+    "kind": "wish",
+    "url": "https://gsap.com"
+   },
+   {
+    "id": "anime-js",
+    "name": "anime.js",
+    "line": "A lightweight animation engine",
+    "kind": "wish",
+    "url": "https://animejs.com"
+   },
+   {
+    "id": "motion",
+    "name": "Motion",
+    "line": "Animation for the web, from the Framer Motion team",
+    "kind": "wish",
+    "url": "https://motion.dev"
+   },
+   {
+    "id": "theatre-js",
+    "name": "Theatre.js",
+    "line": "Motion design with a timeline editor",
+    "kind": "wish",
+    "url": "https://www.theatrejs.com"
+   },
+   {
+    "id": "mo-js",
+    "name": "mo.js",
+    "line": "Motion graphics toolbelt",
+    "kind": "wish",
+    "url": "https://mojs.github.io"
+   },
+   {
+    "id": "lottie",
+    "name": "Lottie",
+    "line": "Play animations exported from After Effects",
+    "kind": "wish",
+    "url": "https://airbnb.io/lottie/"
+   },
+   {
+    "id": "inkscape",
+    "name": "Inkscape",
+    "line": "A free vector drawing program",
+    "kind": "outside",
+    "url": "https://inkscape.org"
+   },
+   {
+    "id": "svgomg",
+    "name": "SVGOMG",
+    "line": "A web tool that shrinks SVG files",
+    "kind": "outside",
+    "url": "https://jakearchibald.github.io/svgomg/"
+   }
+  ]
+ },
+ {
+  "id": "physics",
+  "name": "Physics and simulation",
+  "blurb": "Things that fall, bounce, flock and grow.",
+  "items": [
+   {
+    "id": "matter-js",
+    "name": "Matter.js",
+    "line": "2D rigid body physics",
+    "kind": "shelf",
+    "url": "https://brm.io/matter-js/",
+    "detect": "/lib/matter/"
+   },
+   {
+    "id": "planck-js",
+    "name": "Planck.js",
+    "line": "A JavaScript port of Box2D",
+    "kind": "wish",
+    "url": "https://piqnt.com/planck.js/"
+   },
+   {
+    "id": "rapier",
+    "name": "Rapier",
+    "line": "Fast physics in Rust and WebAssembly, 2D and 3D",
+    "kind": "wish",
+    "url": "https://rapier.rs"
+   },
+   {
+    "id": "cannon-es",
+    "name": "cannon-es",
+    "line": "3D physics",
+    "kind": "wish",
+    "url": "https://pmndrs.github.io/cannon-es/"
+   },
+   {
+    "id": "jolt-physics",
+    "name": "Jolt Physics",
+    "line": "A modern 3D physics engine with a JS port",
+    "kind": "wish",
+    "url": "https://github.com/jrouwe/JoltPhysics.js"
+   },
+   {
+    "id": "ammo-js",
+    "name": "Ammo.js",
+    "line": "Bullet physics compiled to JavaScript",
+    "kind": "wish",
+    "url": "https://github.com/kripken/ammo.js"
+   },
+   {
+    "id": "verlet-js",
+    "name": "verlet-js",
+    "line": "Simple verlet integration for cloth and ropes",
+    "kind": "wish",
+    "url": "https://github.com/subprotocol/verlet-js"
+   },
+   {
+    "id": "webgl-fluid-simulation",
+    "name": "WebGL Fluid Simulation",
+    "line": "A famous real time fluid demo",
+    "kind": "outside",
+    "url": "https://github.com/PavelDoGreat/WebGL-Fluid-Simulation"
+   },
+   {
+    "id": "netlogo",
+    "name": "NetLogo",
+    "line": "A tool for agent based modelling",
+    "kind": "outside",
+    "url": "https://ccl.northwestern.edu/netlogo/"
+   },
+   {
+    "id": "mesa",
+    "name": "Mesa",
+    "line": "Agent based modelling in Python",
+    "kind": "outside",
+    "url": "https://mesa.readthedocs.io"
+   }
+  ]
+ },
+ {
+  "id": "sound",
+  "name": "Sound and music",
+  "blurb": "Synths, samples, scores and speech.",
+  "items": [
+   {
+    "id": "tone-js",
+    "name": "Tone.js",
+    "line": "A framework for music and synths with Web Audio",
+    "kind": "shelf",
+    "url": "https://tonejs.github.io",
+    "detect": "/lib/tone/"
+   },
+   {
+    "id": "howler-js",
+    "name": "Howler.js",
+    "line": "Reliable audio playback",
+    "kind": "wish",
+    "url": "https://howlerjs.com"
+   },
+   {
+    "id": "pizzicato",
+    "name": "Pizzicato",
+    "line": "A small library for sound effects",
+    "kind": "wish",
+    "url": "https://alemangui.github.io/pizzicato/"
+   },
+   {
+    "id": "meyda",
+    "name": "Meyda",
+    "line": "Audio feature extraction",
+    "kind": "wish",
+    "url": "https://meyda.js.org"
+   },
+   {
+    "id": "abcjs",
+    "name": "abcjs",
+    "line": "Render and play music in ABC notation",
+    "kind": "wish",
+    "url": "https://www.abcjs.net"
+   },
+   {
+    "id": "wavesurfer-js",
+    "name": "WaveSurfer.js",
+    "line": "Audio waveform display",
+    "kind": "wish",
+    "url": "https://wavesurfer.xyz"
+   },
+   {
+    "id": "faust",
+    "name": "Faust",
+    "line": "A language for building audio processors",
+    "kind": "outside",
+    "url": "https://faust.grame.fr"
+   },
+   {
+    "id": "sonic-pi",
+    "name": "Sonic Pi",
+    "line": "Live coding music",
+    "kind": "outside",
+    "url": "https://sonic-pi.net"
+   },
+   {
+    "id": "supercollider",
+    "name": "SuperCollider",
+    "line": "A platform for audio synthesis",
+    "kind": "outside",
+    "url": "https://supercollider.github.io"
+   },
+   {
+    "id": "audacity",
+    "name": "Audacity",
+    "line": "A free audio editor",
+    "kind": "outside",
+    "url": "https://www.audacityteam.org"
+   }
+  ]
+ },
+ {
+  "id": "dataviz",
+  "name": "Data visualization",
+  "blurb": "Turning numbers into pictures.",
+  "items": [
+   {
+    "id": "d3",
+    "name": "D3",
+    "line": "The foundation of custom data graphics",
+    "kind": "shelf",
+    "url": "https://d3js.org",
+    "detect": "/lib/d3/"
+   },
+   {
+    "id": "observable-plot",
+    "name": "Observable Plot",
+    "line": "Quick expressive charts from the D3 team",
+    "kind": "wish",
+    "url": "https://observablehq.com/plot/"
+   },
+   {
+    "id": "chart-js",
+    "name": "Chart.js",
+    "line": "Simple charts on a canvas",
+    "kind": "wish",
+    "url": "https://www.chartjs.org"
+   },
+   {
+    "id": "apache-echarts",
+    "name": "Apache ECharts",
+    "line": "A rich charting library",
+    "kind": "wish",
+    "url": "https://echarts.apache.org"
+   },
+   {
+    "id": "vega-lite",
+    "name": "Vega-Lite",
+    "line": "A grammar of interactive graphics",
+    "kind": "wish",
+    "url": "https://vega.github.io/vega-lite/"
+   },
+   {
+    "id": "plotly-js",
+    "name": "Plotly.js",
+    "line": "Scientific and interactive charts",
+    "kind": "wish",
+    "url": "https://plotly.com/javascript/"
+   },
+   {
+    "id": "cytoscape-js",
+    "name": "Cytoscape.js",
+    "line": "Graph and network visualization",
+    "kind": "wish",
+    "url": "https://js.cytoscape.org"
+   },
+   {
+    "id": "sigma-js",
+    "name": "Sigma.js",
+    "line": "Large graph rendering",
+    "kind": "wish",
+    "url": "https://www.sigmajs.org"
+   },
+   {
+    "id": "vis-network",
+    "name": "vis-network",
+    "line": "Network diagrams",
+    "kind": "wish",
+    "url": "https://visjs.org"
+   },
+   {
+    "id": "uplot",
+    "name": "uPlot",
+    "line": "A tiny fast time series chart",
+    "kind": "wish",
+    "url": "https://github.com/leeoniya/uPlot"
+   },
+   {
+    "id": "deck-gl",
+    "name": "deck.gl",
+    "line": "Large scale data on WebGL",
+    "kind": "wish",
+    "url": "https://deck.gl"
+   },
+   {
+    "id": "mermaid",
+    "name": "Mermaid",
+    "line": "Diagrams from text",
+    "kind": "wish",
+    "url": "https://mermaid.js.org"
+   },
+   {
+    "id": "d2",
+    "name": "D2",
+    "line": "A modern diagram scripting language",
+    "kind": "outside",
+    "url": "https://d2lang.com"
+   },
+   {
+    "id": "graphviz",
+    "name": "Graphviz",
+    "line": "Graph layouts from text",
+    "kind": "outside",
+    "url": "https://graphviz.org"
+   }
+  ]
+ },
+ {
+  "id": "maps",
+  "name": "Maps and geography",
+  "blurb": "Places, borders and routes.",
+  "items": [
+   {
+    "id": "leaflet",
+    "name": "Leaflet",
+    "line": "A small map library",
+    "kind": "wish",
+    "url": "https://leafletjs.com"
+   },
+   {
+    "id": "maplibre-gl-js",
+    "name": "MapLibre GL JS",
+    "line": "Open source vector maps",
+    "kind": "wish",
+    "url": "https://maplibre.org"
+   },
+   {
+    "id": "openlayers",
+    "name": "OpenLayers",
+    "line": "A full featured mapping library",
+    "kind": "wish",
+    "url": "https://openlayers.org"
+   },
+   {
+    "id": "turf-js",
+    "name": "Turf.js",
+    "line": "Geospatial analysis in JavaScript",
+    "kind": "wish",
+    "url": "https://turfjs.org"
+   },
+   {
+    "id": "h3",
+    "name": "H3",
+    "line": "A hexagonal spatial index",
+    "kind": "wish",
+    "url": "https://h3geo.org"
+   },
+   {
+    "id": "openstreetmap",
+    "name": "OpenStreetMap",
+    "line": "The open map of the world",
+    "kind": "outside",
+    "url": "https://www.openstreetmap.org"
+   },
+   {
+    "id": "natural-earth",
+    "name": "Natural Earth",
+    "line": "Free public domain map data",
+    "kind": "outside",
+    "url": "https://www.naturalearthdata.com"
+   },
+   {
+    "id": "protomaps-and-pmtiles",
+    "name": "Protomaps and PMTiles",
+    "line": "Maps served from a single file",
+    "kind": "outside",
+    "url": "https://protomaps.com"
+   },
+   {
+    "id": "qgis",
+    "name": "QGIS",
+    "line": "A free desktop GIS",
+    "kind": "outside",
+    "url": "https://qgis.org"
+   },
+   {
+    "id": "geopandas",
+    "name": "GeoPandas",
+    "line": "Geospatial data in Python",
+    "kind": "outside",
+    "url": "https://geopandas.org"
+   }
+  ]
+ },
+ {
+  "id": "math",
+  "name": "Math, science and numbers",
+  "blurb": "Calculation, statistics and notation.",
+  "items": [
+   {
+    "id": "math-js",
+    "name": "math.js",
+    "line": "An extensive maths library",
+    "kind": "wish",
+    "url": "https://mathjs.org"
+   },
+   {
+    "id": "ml-matrix",
+    "name": "ml-matrix",
+    "line": "Matrix operations and decompositions",
+    "kind": "wish",
+    "url": "https://github.com/mljs/matrix"
+   },
+   {
+    "id": "stdlib",
+    "name": "stdlib",
+    "line": "A large standard library for numerical computing",
+    "kind": "wish",
+    "url": "https://stdlib.io"
+   },
+   {
+    "id": "simple-statistics",
+    "name": "simple-statistics",
+    "line": "Statistics in JavaScript",
+    "kind": "wish",
+    "url": "https://simple-statistics.github.io"
+   },
+   {
+    "id": "katex",
+    "name": "KaTeX",
+    "line": "Fast maths typesetting",
+    "kind": "wish",
+    "url": "https://katex.org"
+   },
+   {
+    "id": "mathjax",
+    "name": "MathJax",
+    "line": "Maths typesetting for every browser",
+    "kind": "wish",
+    "url": "https://www.mathjax.org"
+   },
+   {
+    "id": "complex-js",
+    "name": "Complex.js",
+    "line": "Complex numbers",
+    "kind": "wish",
+    "url": "https://github.com/rawify/Complex.js"
+   },
+   {
+    "id": "geogebra",
+    "name": "GeoGebra",
+    "line": "Interactive geometry and algebra",
+    "kind": "outside",
+    "url": "https://www.geogebra.org"
+   },
+   {
+    "id": "desmos",
+    "name": "Desmos",
+    "line": "A graphing calculator in the browser",
+    "kind": "outside",
+    "url": "https://www.desmos.com"
+   },
+   {
+    "id": "sympy",
+    "name": "SymPy",
+    "line": "Symbolic maths in Python",
+    "kind": "outside",
+    "url": "https://www.sympy.org"
+   }
+  ]
+ },
+ {
+  "id": "language",
+  "name": "Text, language and stories",
+  "blurb": "Words, grammar, dialogue and narrative.",
+  "items": [
+   {
+    "id": "ink",
+    "name": "Ink",
+    "line": "A scripting language for interactive stories",
+    "kind": "wish",
+    "url": "https://www.inklestudios.com/ink/"
+   },
+   {
+    "id": "twine",
+    "name": "Twine",
+    "line": "A tool for telling interactive, nonlinear stories",
+    "kind": "outside",
+    "url": "https://twinery.org"
+   },
+   {
+    "id": "yarn-spinner",
+    "name": "Yarn Spinner",
+    "line": "Dialogue for games",
+    "kind": "outside",
+    "url": "https://www.yarnspinner.dev"
+   },
+   {
+    "id": "compromise",
+    "name": "compromise",
+    "line": "Modest natural language processing in the browser",
+    "kind": "wish",
+    "url": "https://compromise.cool"
+   },
+   {
+    "id": "wink-nlp",
+    "name": "wink-nlp",
+    "line": "Fast language processing in JavaScript",
+    "kind": "wish",
+    "url": "https://winkjs.org"
+   },
+   {
+    "id": "marked",
+    "name": "marked",
+    "line": "A markdown parser",
+    "kind": "wish",
+    "url": "https://marked.js.org"
+   },
+   {
+    "id": "fuse-js",
+    "name": "Fuse.js",
+    "line": "Fuzzy search",
+    "kind": "wish",
+    "url": "https://www.fusejs.io"
+   },
+   {
+    "id": "faker",
+    "name": "Faker",
+    "line": "Realistic fake data",
+    "kind": "wish",
+    "url": "https://fakerjs.dev"
+   },
+   {
+    "id": "spacy",
+    "name": "spaCy",
+    "line": "Industrial strength language processing in Python",
+    "kind": "outside",
+    "url": "https://spacy.io"
+   },
+   {
+    "id": "nltk",
+    "name": "NLTK",
+    "line": "A classic natural language toolkit in Python",
+    "kind": "outside",
+    "url": "https://www.nltk.org"
+   },
+   {
+    "id": "typst",
+    "name": "Typst",
+    "line": "A modern typesetting system",
+    "kind": "outside",
+    "url": "https://typst.app"
+   }
+  ]
+ },
+ {
+  "id": "interface",
+  "name": "Interaction, interface and state",
+  "blurb": "Making pages that respond.",
+  "items": [
+   {
+    "id": "xstate",
+    "name": "XState",
+    "line": "State machines and statecharts",
+    "kind": "wish",
+    "url": "https://stately.ai/docs/xstate"
+   },
+   {
+    "id": "alpine-js",
+    "name": "Alpine.js",
+    "line": "Light behaviour in markup",
+    "kind": "wish",
+    "url": "https://alpinejs.dev"
+   },
+   {
+    "id": "preact",
+    "name": "Preact",
+    "line": "A tiny React compatible library",
+    "kind": "wish",
+    "url": "https://preactjs.com"
+   },
+   {
+    "id": "svelte",
+    "name": "Svelte",
+    "line": "A compiler based UI framework",
+    "kind": "wish",
+    "url": "https://svelte.dev"
+   },
+   {
+    "id": "lit",
+    "name": "Lit",
+    "line": "Fast web components",
+    "kind": "wish",
+    "url": "https://lit.dev"
+   },
+   {
+    "id": "react",
+    "name": "React",
+    "line": "The most widely used UI library",
+    "kind": "wish",
+    "url": "https://react.dev"
+   },
+   {
+    "id": "vue",
+    "name": "Vue",
+    "line": "A progressive UI framework",
+    "kind": "wish",
+    "url": "https://vuejs.org"
+   },
+   {
+    "id": "solidjs",
+    "name": "SolidJS",
+    "line": "Fine grained reactivity",
+    "kind": "wish",
+    "url": "https://www.solidjs.com"
+   },
+   {
+    "id": "htmx",
+    "name": "htmx",
+    "line": "HTML over the wire",
+    "kind": "wish",
+    "url": "https://htmx.org"
+   },
+   {
+    "id": "interact-js",
+    "name": "interact.js",
+    "line": "Drag, drop, resize and gestures",
+    "kind": "wish",
+    "url": "https://interactjs.io"
+   },
+   {
+    "id": "sortablejs",
+    "name": "SortableJS",
+    "line": "Drag and drop lists",
+    "kind": "wish",
+    "url": "https://sortablejs.github.io/Sortable/"
+   },
+   {
+    "id": "tailwind-css",
+    "name": "Tailwind CSS",
+    "line": "Utility first styling",
+    "kind": "wish",
+    "url": "https://tailwindcss.com"
+   },
+   {
+    "id": "open-props",
+    "name": "Open Props",
+    "line": "CSS variables for design",
+    "kind": "wish",
+    "url": "https://open-props.style"
+   },
+   {
+    "id": "lucide",
+    "name": "Lucide",
+    "line": "A clean open icon set",
+    "kind": "wish",
+    "url": "https://lucide.dev"
+   }
+  ]
+ },
+ {
+  "id": "aibrowser",
+  "name": "AI that runs in the browser",
+  "blurb": "Models running on the visitor's own device.",
+  "items": [
+   {
+    "id": "transformers-js",
+    "name": "Transformers.js",
+    "line": "Hugging Face models in the browser",
+    "kind": "wish",
+    "url": "https://huggingface.co/docs/transformers.js"
+   },
+   {
+    "id": "onnx-runtime-web",
+    "name": "ONNX Runtime Web",
+    "line": "Run ONNX models in the browser",
+    "kind": "wish",
+    "url": "https://onnxruntime.ai"
+   },
+   {
+    "id": "tensorflow-js",
+    "name": "TensorFlow.js",
+    "line": "Machine learning in JavaScript",
+    "kind": "wish",
+    "url": "https://www.tensorflow.org/js"
+   },
+   {
+    "id": "mediapipe",
+    "name": "MediaPipe",
+    "line": "Hand, face and pose tracking",
+    "kind": "wish",
+    "url": "https://ai.google.dev/edge/mediapipe"
+   },
+   {
+    "id": "webllm",
+    "name": "WebLLM",
+    "line": "Language models running in the browser on WebGPU",
+    "kind": "wish",
+    "url": "https://webllm.mlc.ai"
+   },
+   {
+    "id": "ml5-js",
+    "name": "ml5.js",
+    "line": "Friendly machine learning for the web",
+    "kind": "wish",
+    "url": "https://ml5js.org"
+   },
+   {
+    "id": "brain-js",
+    "name": "Brain.js",
+    "line": "Neural networks in JavaScript",
+    "kind": "wish",
+    "url": "https://brain.js.org"
+   },
+   {
+    "id": "chrome-built-in-ai",
+    "name": "Chrome built-in AI",
+    "line": "On device model APIs in Chrome",
+    "kind": "wish",
+    "url": "https://developer.chrome.com/docs/ai/built-in"
+   }
+  ]
+ },
+ {
+  "id": "aimodels",
+  "name": "AI models and platforms",
+  "blurb": "Where models live and how to run them.",
+  "items": [
+   {
+    "id": "hugging-face",
+    "name": "Hugging Face",
+    "line": "The hub for open models, datasets and demos",
+    "kind": "outside",
+    "url": "https://huggingface.co"
+   },
+   {
+    "id": "open-weight-model-families",
+    "name": "Open weight model families",
+    "line": "Llama, Qwen, Mistral, Gemma, DeepSeek and others, found on the hub",
+    "kind": "outside",
+    "url": "https://huggingface.co/models"
+   },
+   {
+    "id": "ollama",
+    "name": "Ollama",
+    "line": "Run open models on your own machine",
+    "kind": "outside",
+    "url": "https://ollama.com"
+   },
+   {
+    "id": "llama-cpp",
+    "name": "llama.cpp",
+    "line": "Efficient local inference",
+    "kind": "outside",
+    "url": "https://github.com/ggml-org/llama.cpp"
+   },
+   {
+    "id": "lm-studio",
+    "name": "LM Studio",
+    "line": "A desktop app for local models",
+    "kind": "outside",
+    "url": "https://lmstudio.ai"
+   },
+   {
+    "id": "vllm",
+    "name": "vLLM",
+    "line": "High throughput model serving",
+    "kind": "outside",
+    "url": "https://docs.vllm.ai"
+   },
+   {
+    "id": "comfyui",
+    "name": "ComfyUI",
+    "line": "A node based image generation workflow",
+    "kind": "outside",
+    "url": "https://github.com/comfyanonymous/ComfyUI"
+   },
+   {
+    "id": "whisper",
+    "name": "Whisper",
+    "line": "Open speech recognition",
+    "kind": "outside",
+    "url": "https://github.com/openai/whisper"
+   },
+   {
+    "id": "replicate",
+    "name": "Replicate",
+    "line": "Run models through an API",
+    "kind": "outside",
+    "url": "https://replicate.com"
+   },
+   {
+    "id": "openrouter",
+    "name": "OpenRouter",
+    "line": "One API for many models",
+    "kind": "outside",
+    "url": "https://openrouter.ai"
+   },
+   {
+    "id": "modal",
+    "name": "Modal",
+    "line": "Run Python and GPUs in the cloud",
+    "kind": "outside",
+    "url": "https://modal.com"
+   },
+   {
+    "id": "claude-api",
+    "name": "Claude API",
+    "line": "Build with Claude",
+    "kind": "outside",
+    "url": "https://docs.claude.com"
+   },
+   {
+    "id": "unsloth",
+    "name": "Unsloth",
+    "line": "Faster fine tuning",
+    "kind": "outside",
+    "url": "https://unsloth.ai"
+   }
+  ]
+ },
+ {
+  "id": "agents",
+  "name": "AI agents and tooling",
+  "blurb": "Models that use tools and act.",
+  "items": [
+   {
+    "id": "claude-agent-sdk",
+    "name": "Claude Agent SDK",
+    "line": "Build agents on the same harness as Claude Code",
+    "kind": "outside",
+    "url": "https://docs.claude.com"
+   },
+   {
+    "id": "claude-code",
+    "name": "Claude Code",
+    "line": "An agentic coding tool for the terminal",
+    "kind": "outside",
+    "url": "https://claude.com/claude-code"
+   },
+   {
+    "id": "model-context-protocol",
+    "name": "Model Context Protocol",
+    "line": "An open standard for giving models tools and data",
+    "kind": "outside",
+    "url": "https://modelcontextprotocol.io"
+   },
+   {
+    "id": "langgraph",
+    "name": "LangGraph",
+    "line": "Stateful agent workflows as graphs",
+    "kind": "outside",
+    "url": "https://www.langchain.com/langgraph"
+   },
+   {
+    "id": "crewai",
+    "name": "CrewAI",
+    "line": "Teams of role playing agents",
+    "kind": "outside",
+    "url": "https://www.crewai.com"
+   },
+   {
+    "id": "openai-agents-sdk",
+    "name": "OpenAI Agents SDK",
+    "line": "A lightweight agent framework",
+    "kind": "outside",
+    "url": "https://openai.github.io/openai-agents-python/"
+   },
+   {
+    "id": "pydantic-ai",
+    "name": "Pydantic AI",
+    "line": "Typed agents in Python",
+    "kind": "outside",
+    "url": "https://ai.pydantic.dev"
+   },
+   {
+    "id": "dspy",
+    "name": "DSPy",
+    "line": "Programming, not prompting, language models",
+    "kind": "outside",
+    "url": "https://dspy.ai"
+   },
+   {
+    "id": "llamaindex",
+    "name": "LlamaIndex",
+    "line": "Data frameworks for language model apps",
+    "kind": "outside",
+    "url": "https://www.llamaindex.ai"
+   },
+   {
+    "id": "haystack",
+    "name": "Haystack",
+    "line": "Pipelines for search and agents",
+    "kind": "outside",
+    "url": "https://haystack.deepset.ai"
+   },
+   {
+    "id": "smolagents",
+    "name": "smolagents",
+    "line": "Small agents that write code",
+    "kind": "outside",
+    "url": "https://huggingface.co/docs/smolagents"
+   },
+   {
+    "id": "vercel-ai-sdk",
+    "name": "Vercel AI SDK",
+    "line": "A TypeScript toolkit for AI apps",
+    "kind": "outside",
+    "url": "https://ai-sdk.dev"
+   },
+   {
+    "id": "instructor",
+    "name": "Instructor",
+    "line": "Structured outputs from models",
+    "kind": "outside",
+    "url": "https://python.useinstructor.com"
+   },
+   {
+    "id": "letta",
+    "name": "Letta",
+    "line": "Agents with long term memory",
+    "kind": "outside",
+    "url": "https://www.letta.com"
+   }
+  ]
+ },
+ {
+  "id": "memory",
+  "name": "Memory, retrieval and vectors",
+  "blurb": "How agents remember and look things up.",
+  "items": [
+   {
+    "id": "chroma",
+    "name": "Chroma",
+    "line": "An open source vector database",
+    "kind": "outside",
+    "url": "https://www.trychroma.com"
+   },
+   {
+    "id": "lancedb",
+    "name": "LanceDB",
+    "line": "An embedded vector database",
+    "kind": "outside",
+    "url": "https://lancedb.com"
+   },
+   {
+    "id": "pgvector",
+    "name": "pgvector",
+    "line": "Vector search inside PostgreSQL",
+    "kind": "outside",
+    "url": "https://github.com/pgvector/pgvector"
+   },
+   {
+    "id": "qdrant",
+    "name": "Qdrant",
+    "line": "A vector search engine",
+    "kind": "outside",
+    "url": "https://qdrant.tech"
+   },
+   {
+    "id": "faiss",
+    "name": "FAISS",
+    "line": "Similarity search from Meta",
+    "kind": "outside",
+    "url": "https://github.com/facebookresearch/faiss"
+   },
+   {
+    "id": "sqlite-vec",
+    "name": "sqlite-vec",
+    "line": "Vector search inside SQLite",
+    "kind": "outside",
+    "url": "https://github.com/asg017/sqlite-vec"
+   },
+   {
+    "id": "weaviate",
+    "name": "Weaviate",
+    "line": "A vector database",
+    "kind": "outside",
+    "url": "https://weaviate.io"
+   },
+   {
+    "id": "milvus",
+    "name": "Milvus",
+    "line": "A scalable vector database",
+    "kind": "outside",
+    "url": "https://milvus.io"
+   },
+   {
+    "id": "sentence-transformers",
+    "name": "Sentence Transformers",
+    "line": "Turn text into embeddings",
+    "kind": "outside",
+    "url": "https://www.sbert.net"
+   }
+  ]
+ },
+ {
+  "id": "evals",
+  "name": "Evaluation and observability",
+  "blurb": "Knowing whether it works.",
+  "items": [
+   {
+    "id": "langfuse",
+    "name": "Langfuse",
+    "line": "Tracing and evaluation for language model apps",
+    "kind": "outside",
+    "url": "https://langfuse.com"
+   },
+   {
+    "id": "promptfoo",
+    "name": "Promptfoo",
+    "line": "Test prompts and models",
+    "kind": "outside",
+    "url": "https://www.promptfoo.dev"
+   },
+   {
+    "id": "inspect",
+    "name": "Inspect",
+    "line": "An evaluation framework from the UK AI Security Institute",
+    "kind": "outside",
+    "url": "https://inspect.aisi.org.uk"
+   },
+   {
+    "id": "langsmith",
+    "name": "LangSmith",
+    "line": "Tracing and testing for agents",
+    "kind": "outside",
+    "url": "https://www.langchain.com/langsmith"
+   },
+   {
+    "id": "arize-phoenix",
+    "name": "Arize Phoenix",
+    "line": "Open source AI observability",
+    "kind": "outside",
+    "url": "https://phoenix.arize.com"
+   },
+   {
+    "id": "weights-and-biases",
+    "name": "Weights and Biases",
+    "line": "Experiment tracking",
+    "kind": "outside",
+    "url": "https://wandb.ai"
+   },
+   {
+    "id": "mlflow",
+    "name": "MLflow",
+    "line": "The machine learning lifecycle",
+    "kind": "outside",
+    "url": "https://mlflow.org"
+   },
+   {
+    "id": "opentelemetry",
+    "name": "OpenTelemetry",
+    "line": "Open standard for traces and metrics",
+    "kind": "outside",
+    "url": "https://opentelemetry.io"
+   }
+  ]
+ },
+ {
+  "id": "pydata",
+  "name": "Python for data and science",
+  "blurb": "The scientific Python stack.",
+  "items": [
+   {
+    "id": "numpy",
+    "name": "NumPy",
+    "line": "Arrays and numerical computing",
+    "kind": "outside",
+    "url": "https://numpy.org"
+   },
+   {
+    "id": "pandas",
+    "name": "pandas",
+    "line": "Tables and data analysis",
+    "kind": "outside",
+    "url": "https://pandas.pydata.org"
+   },
+   {
+    "id": "polars",
+    "name": "Polars",
+    "line": "Fast dataframes",
+    "kind": "outside",
+    "url": "https://pola.rs"
+   },
+   {
+    "id": "scipy",
+    "name": "SciPy",
+    "line": "Scientific algorithms",
+    "kind": "outside",
+    "url": "https://scipy.org"
+   },
+   {
+    "id": "matplotlib",
+    "name": "Matplotlib",
+    "line": "The classic plotting library",
+    "kind": "outside",
+    "url": "https://matplotlib.org"
+   },
+   {
+    "id": "seaborn",
+    "name": "Seaborn",
+    "line": "Statistical plots",
+    "kind": "outside",
+    "url": "https://seaborn.pydata.org"
+   },
+   {
+    "id": "plotly",
+    "name": "Plotly",
+    "line": "Interactive charts in Python",
+    "kind": "outside",
+    "url": "https://plotly.com/python/"
+   },
+   {
+    "id": "altair",
+    "name": "Altair",
+    "line": "Declarative visualization",
+    "kind": "outside",
+    "url": "https://altair-viz.github.io"
+   },
+   {
+    "id": "bokeh",
+    "name": "Bokeh",
+    "line": "Interactive web plots from Python",
+    "kind": "outside",
+    "url": "https://bokeh.org"
+   },
+   {
+    "id": "jupyter",
+    "name": "Jupyter",
+    "line": "Notebooks for code and prose",
+    "kind": "outside",
+    "url": "https://jupyter.org"
+   },
+   {
+    "id": "marimo",
+    "name": "marimo",
+    "line": "Reactive Python notebooks",
+    "kind": "outside",
+    "url": "https://marimo.io"
+   },
+   {
+    "id": "duckdb",
+    "name": "DuckDB",
+    "line": "An in process analytical SQL database",
+    "kind": "outside",
+    "url": "https://duckdb.org"
+   },
+   {
+    "id": "statsmodels",
+    "name": "statsmodels",
+    "line": "Statistical models and tests",
+    "kind": "outside",
+    "url": "https://www.statsmodels.org"
+   },
+   {
+    "id": "networkx",
+    "name": "NetworkX",
+    "line": "Graphs and networks",
+    "kind": "outside",
+    "url": "https://networkx.org"
+   }
+  ]
+ },
+ {
+  "id": "ml",
+  "name": "Python for machine learning",
+  "blurb": "Training and using models.",
+  "items": [
+   {
+    "id": "pytorch",
+    "name": "PyTorch",
+    "line": "The dominant deep learning framework",
+    "kind": "outside",
+    "url": "https://pytorch.org"
+   },
+   {
+    "id": "jax",
+    "name": "JAX",
+    "line": "Fast numerical computing with autodiff",
+    "kind": "outside",
+    "url": "https://docs.jax.dev"
+   },
+   {
+    "id": "tensorflow",
+    "name": "TensorFlow",
+    "line": "Google's machine learning platform",
+    "kind": "outside",
+    "url": "https://www.tensorflow.org"
+   },
+   {
+    "id": "keras",
+    "name": "Keras",
+    "line": "A high level API for deep learning",
+    "kind": "outside",
+    "url": "https://keras.io"
+   },
+   {
+    "id": "scikit-learn",
+    "name": "scikit-learn",
+    "line": "Classic machine learning",
+    "kind": "outside",
+    "url": "https://scikit-learn.org"
+   },
+   {
+    "id": "xgboost",
+    "name": "XGBoost",
+    "line": "Gradient boosted trees",
+    "kind": "outside",
+    "url": "https://xgboost.readthedocs.io"
+   },
+   {
+    "id": "lightgbm",
+    "name": "LightGBM",
+    "line": "Fast gradient boosting",
+    "kind": "outside",
+    "url": "https://lightgbm.readthedocs.io"
+   },
+   {
+    "id": "optuna",
+    "name": "Optuna",
+    "line": "Hyperparameter search",
+    "kind": "outside",
+    "url": "https://optuna.org"
+   },
+   {
+    "id": "transformers-python",
+    "name": "Transformers (Python)",
+    "line": "The Hugging Face model library",
+    "kind": "outside",
+    "url": "https://huggingface.co/docs/transformers"
+   }
+  ]
+ },
+ {
+  "id": "pyapps",
+  "name": "Python apps and creative tools",
+  "blurb": "Building things people can use.",
+  "items": [
+   {
+    "id": "streamlit",
+    "name": "Streamlit",
+    "line": "Data apps in minutes",
+    "kind": "outside",
+    "url": "https://streamlit.io"
+   },
+   {
+    "id": "gradio",
+    "name": "Gradio",
+    "line": "Demo UIs for models",
+    "kind": "outside",
+    "url": "https://www.gradio.app"
+   },
+   {
+    "id": "fastapi",
+    "name": "FastAPI",
+    "line": "Modern web APIs",
+    "kind": "outside",
+    "url": "https://fastapi.tiangolo.com"
+   },
+   {
+    "id": "flask",
+    "name": "Flask",
+    "line": "A small web framework",
+    "kind": "outside",
+    "url": "https://flask.palletsprojects.com"
+   },
+   {
+    "id": "pygame",
+    "name": "Pygame",
+    "line": "Games in Python",
+    "kind": "outside",
+    "url": "https://www.pygame.org"
+   },
+   {
+    "id": "arcade",
+    "name": "Arcade",
+    "line": "A modern Python game library",
+    "kind": "outside",
+    "url": "https://api.arcade.academy"
+   },
+   {
+    "id": "pyxel",
+    "name": "Pyxel",
+    "line": "A retro game engine for Python",
+    "kind": "outside",
+    "url": "https://github.com/kitao/pyxel"
+   },
+   {
+    "id": "manim",
+    "name": "Manim",
+    "line": "Mathematical animations",
+    "kind": "outside",
+    "url": "https://www.manim.community"
+   },
+   {
+    "id": "pillow",
+    "name": "Pillow",
+    "line": "Image processing",
+    "kind": "outside",
+    "url": "https://pillow.readthedocs.io"
+   },
+   {
+    "id": "opencv",
+    "name": "OpenCV",
+    "line": "Computer vision",
+    "kind": "outside",
+    "url": "https://opencv.org"
+   },
+   {
+    "id": "textual",
+    "name": "Textual",
+    "line": "Rich terminal apps",
+    "kind": "outside",
+    "url": "https://textual.textualize.io"
+   },
+   {
+    "id": "rich",
+    "name": "Rich",
+    "line": "Beautiful terminal output",
+    "kind": "outside",
+    "url": "https://rich.readthedocs.io"
+   },
+   {
+    "id": "typer",
+    "name": "Typer",
+    "line": "Command line apps",
+    "kind": "outside",
+    "url": "https://typer.tiangolo.com"
+   }
+  ]
+ },
+ {
+  "id": "devtools",
+  "name": "Developer tooling",
+  "blurb": "The tools that make building faster.",
+  "items": [
+   {
+    "id": "node-js",
+    "name": "Node.js",
+    "line": "JavaScript outside the browser",
+    "kind": "outside",
+    "url": "https://nodejs.org"
+   },
+   {
+    "id": "deno",
+    "name": "Deno",
+    "line": "A secure JavaScript and TypeScript runtime",
+    "kind": "outside",
+    "url": "https://deno.com"
+   },
+   {
+    "id": "bun",
+    "name": "Bun",
+    "line": "A fast all in one JavaScript toolkit",
+    "kind": "outside",
+    "url": "https://bun.sh"
+   },
+   {
+    "id": "typescript",
+    "name": "TypeScript",
+    "line": "JavaScript with types",
+    "kind": "outside",
+    "url": "https://www.typescriptlang.org"
+   },
+   {
+    "id": "vite",
+    "name": "Vite",
+    "line": "Fast frontend builds",
+    "kind": "outside",
+    "url": "https://vite.dev"
+   },
+   {
+    "id": "esbuild",
+    "name": "esbuild",
+    "line": "An extremely fast bundler",
+    "kind": "outside",
+    "url": "https://esbuild.github.io"
+   },
+   {
+    "id": "playwright",
+    "name": "Playwright",
+    "line": "Browser automation and testing",
+    "kind": "outside",
+    "url": "https://playwright.dev"
+   },
+   {
+    "id": "puppeteer",
+    "name": "Puppeteer",
+    "line": "Control Chrome from code",
+    "kind": "outside",
+    "url": "https://pptr.dev"
+   },
+   {
+    "id": "vitest",
+    "name": "Vitest",
+    "line": "A fast test runner",
+    "kind": "outside",
+    "url": "https://vitest.dev"
+   },
+   {
+    "id": "eslint",
+    "name": "ESLint",
+    "line": "Find problems in JavaScript",
+    "kind": "outside",
+    "url": "https://eslint.org"
+   },
+   {
+    "id": "biome",
+    "name": "Biome",
+    "line": "Fast formatting and linting",
+    "kind": "outside",
+    "url": "https://biomejs.dev"
+   },
+   {
+    "id": "pnpm",
+    "name": "pnpm",
+    "line": "A fast package manager",
+    "kind": "outside",
+    "url": "https://pnpm.io"
+   },
+   {
+    "id": "uv",
+    "name": "uv",
+    "line": "A fast Python package manager",
+    "kind": "outside",
+    "url": "https://docs.astral.sh/uv/"
+   },
+   {
+    "id": "ruff",
+    "name": "Ruff",
+    "line": "A fast Python linter",
+    "kind": "outside",
+    "url": "https://docs.astral.sh/ruff/"
+   },
+   {
+    "id": "astro",
+    "name": "Astro",
+    "line": "A content focused site framework",
+    "kind": "outside",
+    "url": "https://astro.build"
+   },
+   {
+    "id": "eleventy",
+    "name": "Eleventy",
+    "line": "A simple static site generator",
+    "kind": "outside",
+    "url": "https://www.11ty.dev"
+   },
+   {
+    "id": "hono",
+    "name": "Hono",
+    "line": "A small fast web framework",
+    "kind": "outside",
+    "url": "https://hono.dev"
+   },
+   {
+    "id": "git",
+    "name": "Git",
+    "line": "Version control",
+    "kind": "outside",
+    "url": "https://git-scm.com"
+   },
+   {
+    "id": "github-cli",
+    "name": "GitHub CLI",
+    "line": "GitHub from the terminal",
+    "kind": "outside",
+    "url": "https://cli.github.com"
+   }
+  ]
+ },
+ {
+  "id": "hosting",
+  "name": "Backends, databases and hosting",
+  "blurb": "Where things live.",
+  "items": [
+   {
+    "id": "sqlite",
+    "name": "SQLite",
+    "line": "A database in one file",
+    "kind": "outside",
+    "url": "https://sqlite.org"
+   },
+   {
+    "id": "postgresql",
+    "name": "PostgreSQL",
+    "line": "The powerful open source database",
+    "kind": "outside",
+    "url": "https://www.postgresql.org"
+   },
+   {
+    "id": "supabase",
+    "name": "Supabase",
+    "line": "Postgres with auth and APIs",
+    "kind": "outside",
+    "url": "https://supabase.com"
+   },
+   {
+    "id": "pocketbase",
+    "name": "PocketBase",
+    "line": "A backend in one file",
+    "kind": "outside",
+    "url": "https://pocketbase.io"
+   },
+   {
+    "id": "firebase",
+    "name": "Firebase",
+    "line": "Google's app platform",
+    "kind": "outside",
+    "url": "https://firebase.google.com"
+   },
+   {
+    "id": "turso",
+    "name": "Turso",
+    "line": "SQLite at the edge",
+    "kind": "outside",
+    "url": "https://turso.tech"
+   },
+   {
+    "id": "neon",
+    "name": "Neon",
+    "line": "Serverless Postgres",
+    "kind": "outside",
+    "url": "https://neon.tech"
+   },
+   {
+    "id": "valkey",
+    "name": "Valkey",
+    "line": "An open source key value store",
+    "kind": "outside",
+    "url": "https://valkey.io"
+   },
+   {
+    "id": "github-pages",
+    "name": "GitHub Pages",
+    "line": "Free static hosting, where Tuck lives",
+    "kind": "outside",
+    "url": "https://pages.github.com"
+   },
+   {
+    "id": "cloudflare-workers",
+    "name": "Cloudflare Workers",
+    "line": "Code at the edge",
+    "kind": "outside",
+    "url": "https://workers.cloudflare.com"
+   },
+   {
+    "id": "vercel",
+    "name": "Vercel",
+    "line": "Frontend hosting",
+    "kind": "outside",
+    "url": "https://vercel.com"
+   },
+   {
+    "id": "netlify",
+    "name": "Netlify",
+    "line": "Static and serverless hosting",
+    "kind": "outside",
+    "url": "https://www.netlify.com"
+   },
+   {
+    "id": "fly-io",
+    "name": "Fly.io",
+    "line": "Run apps close to users",
+    "kind": "outside",
+    "url": "https://fly.io"
+   },
+   {
+    "id": "render",
+    "name": "Render",
+    "line": "Simple cloud hosting",
+    "kind": "outside",
+    "url": "https://render.com"
+   },
+   {
+    "id": "railway",
+    "name": "Railway",
+    "line": "Deploy from a repo",
+    "kind": "outside",
+    "url": "https://railway.com"
+   },
+   {
+    "id": "docker",
+    "name": "Docker",
+    "line": "Containers",
+    "kind": "outside",
+    "url": "https://www.docker.com"
+   }
+  ]
+ },
+ {
+  "id": "cli",
+  "name": "Command line and media tools",
+  "blurb": "Small programs that do one thing very well.",
+  "items": [
+   {
+    "id": "ffmpeg",
+    "name": "ffmpeg",
+    "line": "Convert and edit any audio or video",
+    "kind": "outside",
+    "url": "https://ffmpeg.org"
+   },
+   {
+    "id": "imagemagick",
+    "name": "ImageMagick",
+    "line": "Edit images from the command line",
+    "kind": "outside",
+    "url": "https://imagemagick.org"
+   },
+   {
+    "id": "pandoc",
+    "name": "Pandoc",
+    "line": "Convert between document formats",
+    "kind": "outside",
+    "url": "https://pandoc.org"
+   },
+   {
+    "id": "jq",
+    "name": "jq",
+    "line": "Query and reshape JSON",
+    "kind": "outside",
+    "url": "https://jqlang.org"
+   },
+   {
+    "id": "ripgrep",
+    "name": "ripgrep",
+    "line": "Very fast text search",
+    "kind": "outside",
+    "url": "https://github.com/BurntSushi/ripgrep"
+   },
+   {
+    "id": "fd",
+    "name": "fd",
+    "line": "A friendly find",
+    "kind": "outside",
+    "url": "https://github.com/sharkdp/fd"
+   },
+   {
+    "id": "fzf",
+    "name": "fzf",
+    "line": "Fuzzy finder",
+    "kind": "outside",
+    "url": "https://github.com/junegunn/fzf"
+   },
+   {
+    "id": "bat",
+    "name": "bat",
+    "line": "A cat with syntax highlighting",
+    "kind": "outside",
+    "url": "https://github.com/sharkdp/bat"
+   },
+   {
+    "id": "yt-dlp",
+    "name": "yt-dlp",
+    "line": "Download audio and video from many sites",
+    "kind": "outside",
+    "url": "https://github.com/yt-dlp/yt-dlp"
+   },
+   {
+    "id": "gnuplot",
+    "name": "gnuplot",
+    "line": "Plot from the command line",
+    "kind": "outside",
+    "url": "http://www.gnuplot.info"
+   },
+   {
+    "id": "tesseract",
+    "name": "Tesseract",
+    "line": "Read text out of images",
+    "kind": "outside",
+    "url": "https://github.com/tesseract-ocr/tesseract"
+   },
+   {
+    "id": "tmux",
+    "name": "tmux",
+    "line": "Terminal sessions that persist",
+    "kind": "outside",
+    "url": "https://github.com/tmux/tmux"
+   },
+   {
+    "id": "sox",
+    "name": "SoX",
+    "line": "The Swiss army knife of sound",
+    "kind": "outside",
+    "url": "http://sox.sourceforge.net"
+   },
+   {
+    "id": "latex",
+    "name": "LaTeX",
+    "line": "Typesetting for papers and books",
+    "kind": "outside",
+    "url": "https://www.latex-project.org"
+   }
+  ]
+ },
+ {
+  "id": "automation",
+  "name": "Automation and workflows",
+  "blurb": "Making things run on their own.",
+  "items": [
+   {
+    "id": "github-actions",
+    "name": "GitHub Actions",
+    "line": "Automation inside a repository, Tuck's heartbeat",
+    "kind": "outside",
+    "url": "https://github.com/features/actions"
+   },
+   {
+    "id": "cron-job-org",
+    "name": "cron-job.org",
+    "line": "A free scheduler for web hooks",
+    "kind": "outside",
+    "url": "https://cron-job.org"
+   },
+   {
+    "id": "n8n",
+    "name": "n8n",
+    "line": "Workflow automation",
+    "kind": "outside",
+    "url": "https://n8n.io"
+   },
+   {
+    "id": "node-red",
+    "name": "Node-RED",
+    "line": "Flow based programming",
+    "kind": "outside",
+    "url": "https://nodered.org"
+   },
+   {
+    "id": "home-assistant",
+    "name": "Home Assistant",
+    "line": "Open source home automation",
+    "kind": "outside",
+    "url": "https://www.home-assistant.io"
+   },
+   {
+    "id": "apache-airflow",
+    "name": "Apache Airflow",
+    "line": "Schedule and monitor data pipelines",
+    "kind": "outside",
+    "url": "https://airflow.apache.org"
+   },
+   {
+    "id": "prefect",
+    "name": "Prefect",
+    "line": "Python workflow orchestration",
+    "kind": "outside",
+    "url": "https://www.prefect.io"
+   },
+   {
+    "id": "dagster",
+    "name": "Dagster",
+    "line": "Data orchestration",
+    "kind": "outside",
+    "url": "https://dagster.io"
+   },
+   {
+    "id": "huginn",
+    "name": "Huginn",
+    "line": "Agents that watch and act on the web",
+    "kind": "outside",
+    "url": "https://github.com/huginn/huginn"
+   }
+  ]
+ },
+ {
+  "id": "systems",
+  "name": "Systems languages and WebAssembly",
+  "blurb": "Closer to the machine, or portable binaries.",
+  "items": [
+   {
+    "id": "rust",
+    "name": "Rust",
+    "line": "A safe, fast systems language",
+    "kind": "outside",
+    "url": "https://www.rust-lang.org"
+   },
+   {
+    "id": "go",
+    "name": "Go",
+    "line": "A simple language for servers and tools",
+    "kind": "outside",
+    "url": "https://go.dev"
+   },
+   {
+    "id": "zig",
+    "name": "Zig",
+    "line": "A systems language with simple tooling",
+    "kind": "outside",
+    "url": "https://ziglang.org"
+   },
+   {
+    "id": "webassembly-toolchains",
+    "name": "WebAssembly toolchains",
+    "line": "Compile other languages to run in the browser",
+    "kind": "outside",
+    "url": "https://webassembly.org"
+   },
+   {
+    "id": "wasm-bindgen",
+    "name": "wasm-bindgen",
+    "line": "Rust and JavaScript talking to each other",
+    "kind": "outside",
+    "url": "https://github.com/rustwasm/wasm-bindgen"
+   },
+   {
+    "id": "emscripten",
+    "name": "Emscripten",
+    "line": "Compile C and C++ to WebAssembly",
+    "kind": "outside",
+    "url": "https://emscripten.org"
+   },
+   {
+    "id": "assemblyscript",
+    "name": "AssemblyScript",
+    "line": "TypeScript like syntax for WebAssembly",
+    "kind": "outside",
+    "url": "https://www.assemblyscript.org"
+   },
+   {
+    "id": "pyodide",
+    "name": "Pyodide",
+    "line": "Python running in the browser",
+    "kind": "wish",
+    "url": "https://pyodide.org"
+   },
+   {
+    "id": "wasmtime",
+    "name": "Wasmtime",
+    "line": "A standalone WebAssembly runtime",
+    "kind": "outside",
+    "url": "https://wasmtime.dev"
+   },
+   {
+    "id": "lua",
+    "name": "Lua",
+    "line": "A tiny embeddable scripting language",
+    "kind": "outside",
+    "url": "https://www.lua.org"
+   },
+   {
+    "id": "julia",
+    "name": "Julia",
+    "line": "A fast language for scientific computing",
+    "kind": "outside",
+    "url": "https://julialang.org"
+   },
+   {
+    "id": "elixir",
+    "name": "Elixir",
+    "line": "A language for concurrent systems",
+    "kind": "outside",
+    "url": "https://elixir-lang.org"
+   }
+  ]
+ },
+ {
+  "id": "hardware",
+  "name": "Hardware and physical computing",
+  "blurb": "Making things you can touch.",
+  "items": [
+   {
+    "id": "arduino",
+    "name": "Arduino",
+    "line": "Open source microcontroller boards",
+    "kind": "outside",
+    "url": "https://www.arduino.cc"
+   },
+   {
+    "id": "raspberry-pi",
+    "name": "Raspberry Pi",
+    "line": "A tiny computer for projects",
+    "kind": "outside",
+    "url": "https://www.raspberrypi.com"
+   },
+   {
+    "id": "esp32",
+    "name": "ESP32",
+    "line": "A cheap wifi microcontroller",
+    "kind": "outside",
+    "url": "https://www.espressif.com"
+   },
+   {
+    "id": "micropython",
+    "name": "MicroPython",
+    "line": "Python on microcontrollers",
+    "kind": "outside",
+    "url": "https://micropython.org"
+   },
+   {
+    "id": "circuitpython",
+    "name": "CircuitPython",
+    "line": "Beginner friendly microcontroller Python",
+    "kind": "outside",
+    "url": "https://circuitpython.org"
+   },
+   {
+    "id": "platformio",
+    "name": "PlatformIO",
+    "line": "Embedded development tooling",
+    "kind": "outside",
+    "url": "https://platformio.org"
+   },
+   {
+    "id": "kicad",
+    "name": "KiCad",
+    "line": "Open source circuit board design",
+    "kind": "outside",
+    "url": "https://www.kicad.org"
+   },
+   {
+    "id": "wokwi",
+    "name": "Wokwi",
+    "line": "Simulate Arduino and ESP32 in the browser",
+    "kind": "outside",
+    "url": "https://wokwi.com"
+   }
+  ]
+ },
+ {
+  "id": "design",
+  "name": "Design, images and fonts",
+  "blurb": "Making things look good.",
+  "items": [
+   {
+    "id": "gimp",
+    "name": "GIMP",
+    "line": "A free image editor",
+    "kind": "outside",
+    "url": "https://www.gimp.org"
+   },
+   {
+    "id": "krita",
+    "name": "Krita",
+    "line": "A free digital painting program",
+    "kind": "outside",
+    "url": "https://krita.org"
+   },
+   {
+    "id": "excalidraw",
+    "name": "Excalidraw",
+    "line": "A virtual whiteboard with a hand drawn look",
+    "kind": "outside",
+    "url": "https://excalidraw.com"
+   },
+   {
+    "id": "tldraw",
+    "name": "tldraw",
+    "line": "An infinite canvas SDK",
+    "kind": "outside",
+    "url": "https://tldraw.dev"
+   },
+   {
+    "id": "penpot",
+    "name": "Penpot",
+    "line": "Open source design and prototyping",
+    "kind": "outside",
+    "url": "https://penpot.app"
+   },
+   {
+    "id": "figma",
+    "name": "Figma",
+    "line": "Collaborative interface design",
+    "kind": "outside",
+    "url": "https://www.figma.com"
+   },
+   {
+    "id": "google-fonts",
+    "name": "Google Fonts",
+    "line": "Free open licensed fonts",
+    "kind": "outside",
+    "url": "https://fonts.google.com"
+   },
+   {
+    "id": "coolors",
+    "name": "Coolors",
+    "line": "A colour palette generator",
+    "kind": "outside",
+    "url": "https://coolors.co"
+   },
+   {
+    "id": "phosphor-icons",
+    "name": "Phosphor Icons",
+    "line": "A flexible icon family",
+    "kind": "outside",
+    "url": "https://phosphoricons.com"
+   }
+  ]
+ },
+ {
+  "id": "opendata",
+  "name": "Open data and knowledge",
+  "blurb": "Sources of real facts, texts and images.",
+  "items": [
+   {
+    "id": "wikipedia-and-mediawiki-api",
+    "name": "Wikipedia and MediaWiki API",
+    "line": "The encyclopedia as data",
+    "kind": "outside",
+    "url": "https://www.mediawiki.org/wiki/API:Main_page"
+   },
+   {
+    "id": "wikidata",
+    "name": "Wikidata",
+    "line": "A free structured knowledge base",
+    "kind": "outside",
+    "url": "https://www.wikidata.org"
+   },
+   {
+    "id": "wikimedia-commons",
+    "name": "Wikimedia Commons",
+    "line": "Free images, sounds and media",
+    "kind": "outside",
+    "url": "https://commons.wikimedia.org"
+   },
+   {
+    "id": "openverse",
+    "name": "Openverse",
+    "line": "Search openly licensed media",
+    "kind": "outside",
+    "url": "https://openverse.org"
+   },
+   {
+    "id": "open-meteo",
+    "name": "Open-Meteo",
+    "line": "Free weather data and forecasts",
+    "kind": "outside",
+    "url": "https://open-meteo.com"
+   },
+   {
+    "id": "nasa-open-apis",
+    "name": "NASA Open APIs",
+    "line": "Space and Earth data",
+    "kind": "outside",
+    "url": "https://api.nasa.gov"
+   },
+   {
+    "id": "usgs-earthquake-feeds",
+    "name": "USGS earthquake feeds",
+    "line": "Live earthquake data",
+    "kind": "outside",
+    "url": "https://earthquake.usgs.gov"
+   },
+   {
+    "id": "internet-archive",
+    "name": "Internet Archive",
+    "line": "Books, websites and media preserved",
+    "kind": "outside",
+    "url": "https://archive.org"
+   },
+   {
+    "id": "project-gutenberg",
+    "name": "Project Gutenberg",
+    "line": "Tens of thousands of public domain books",
+    "kind": "outside",
+    "url": "https://www.gutenberg.org"
+   },
+   {
+    "id": "open-government-canada",
+    "name": "Open Government Canada",
+    "line": "Canadian government datasets",
+    "kind": "outside",
+    "url": "https://open.canada.ca"
+   },
+   {
+    "id": "statistics-canada",
+    "name": "Statistics Canada",
+    "line": "Canada's national statistics",
+    "kind": "outside",
+    "url": "https://www.statcan.gc.ca"
+   },
+   {
+    "id": "statistics-finland",
+    "name": "Statistics Finland",
+    "line": "Finnish official statistics",
+    "kind": "outside",
+    "url": "https://stat.fi"
+   },
+   {
+    "id": "our-world-in-data",
+    "name": "Our World in Data",
+    "line": "Charts and data on global problems",
+    "kind": "outside",
+    "url": "https://ourworldindata.org"
+   },
+   {
+    "id": "arxiv",
+    "name": "arXiv",
+    "line": "Free preprints of research papers",
+    "kind": "outside",
+    "url": "https://arxiv.org"
+   },
+   {
+    "id": "hugging-face-datasets",
+    "name": "Hugging Face Datasets",
+    "line": "Datasets for machine learning",
+    "kind": "outside",
+    "url": "https://huggingface.co/datasets"
+   },
+   {
+    "id": "kaggle",
+    "name": "Kaggle",
+    "line": "Datasets and notebooks",
+    "kind": "outside",
+    "url": "https://www.kaggle.com"
+   },
+   {
+    "id": "europeana",
+    "name": "Europeana",
+    "line": "Cultural heritage from European collections",
+    "kind": "outside",
+    "url": "https://www.europeana.eu"
+   },
+   {
+    "id": "smithsonian-open-access",
+    "name": "Smithsonian Open Access",
+    "line": "Millions of open images and records",
+    "kind": "outside",
+    "url": "https://www.si.edu/openaccess"
+   },
+   {
+    "id": "the-met-open-access",
+    "name": "The Met Open Access",
+    "line": "Public domain artworks",
+    "kind": "outside",
+    "url": "https://www.metmuseum.org/about-the-met/policies-and-documents/open-access"
+   },
+   {
+    "id": "gbif",
+    "name": "GBIF",
+    "line": "Biodiversity observations",
+    "kind": "outside",
+    "url": "https://www.gbif.org"
+   },
+   {
+    "id": "common-crawl",
+    "name": "Common Crawl",
+    "line": "An open archive of the web",
+    "kind": "outside",
+    "url": "https://commoncrawl.org"
+   }
+  ]
+ },
+ {
+  "id": "learning",
+  "name": "Places to learn and see",
+  "blurb": "Where people learn this craft.",
+  "items": [
+   {
+    "id": "mdn-web-docs",
+    "name": "MDN Web Docs",
+    "line": "The reference for the web platform",
+    "kind": "outside",
+    "url": "https://developer.mozilla.org"
+   },
+   {
+    "id": "javascript-info",
+    "name": "javascript.info",
+    "line": "A modern JavaScript tutorial",
+    "kind": "outside",
+    "url": "https://javascript.info"
+   },
+   {
+    "id": "the-book-of-shaders",
+    "name": "The Book of Shaders",
+    "line": "A gentle guide to fragment shaders",
+    "kind": "outside",
+    "url": "https://thebookofshaders.com"
+   },
+   {
+    "id": "the-nature-of-code",
+    "name": "The Nature of Code",
+    "line": "Simulating nature with code",
+    "kind": "outside",
+    "url": "https://natureofcode.com"
+   },
+   {
+    "id": "red-blob-games",
+    "name": "Red Blob Games",
+    "line": "Interactive guides to game algorithms",
+    "kind": "outside",
+    "url": "https://www.redblobgames.com"
+   },
+   {
+    "id": "computer-graphics-from-scratch",
+    "name": "Computer Graphics from Scratch",
+    "line": "Build a renderer from first principles",
+    "kind": "outside",
+    "url": "https://gabrielgambetta.com/computer-graphics-from-scratch/"
+   },
+   {
+    "id": "observable",
+    "name": "Observable",
+    "line": "A home for interactive notebooks",
+    "kind": "outside",
+    "url": "https://observablehq.com"
+   },
+   {
+    "id": "codepen",
+    "name": "CodePen",
+    "line": "Front end playground and showcase",
+    "kind": "outside",
+    "url": "https://codepen.io"
+   },
+   {
+    "id": "explorable-explanations",
+    "name": "Explorable Explanations",
+    "line": "Interactive essays that teach",
+    "kind": "outside",
+    "url": "https://explorabl.es"
+   },
+   {
+    "id": "bartosz-ciechanowski",
+    "name": "Bartosz Ciechanowski",
+    "line": "Beautiful interactive explainers",
+    "kind": "outside",
+    "url": "https://ciechanow.ski"
+   },
+   {
+    "id": "distill",
+    "name": "Distill",
+    "line": "A clear journal for machine learning",
+    "kind": "outside",
+    "url": "https://distill.pub"
+   },
+   {
+    "id": "3blue1brown",
+    "name": "3Blue1Brown",
+    "line": "Visual maths",
+    "kind": "outside",
+    "url": "https://www.3blue1brown.com"
+   },
+   {
+    "id": "karpathy-neural-networks-zero-to-hero",
+    "name": "Karpathy: Neural Networks, Zero to Hero",
+    "line": "Build language models from scratch",
+    "kind": "outside",
+    "url": "https://karpathy.ai/zero-to-hero.html"
+   },
+   {
+    "id": "fast-ai",
+    "name": "fast.ai",
+    "line": "Practical deep learning",
+    "kind": "outside",
+    "url": "https://www.fast.ai"
+   },
+   {
+    "id": "awesome-lists",
+    "name": "Awesome lists",
+    "line": "Curated lists of the best resources on any topic",
+    "kind": "outside",
+    "url": "https://github.com/sindresorhus/awesome"
+   },
+   {
+    "id": "hacker-news",
+    "name": "Hacker News",
+    "line": "What programmers are talking about",
+    "kind": "outside",
+    "url": "https://news.ycombinator.com"
+   }
+  ]
+ },
+ {
+  "id": "techniques",
+  "name": "Techniques and algorithms",
+  "blurb": "No library needed. Write them yourself, and say when you did.",
+  "items": [
+   {
+    "id": "cellular-automata",
+    "name": "Cellular automata",
+    "line": "Grids of cells that follow local rules, such as Conway's Life",
+    "kind": "technique"
+   },
+   {
+    "id": "l-systems",
+    "name": "L-systems",
+    "line": "Grow plants and fractals from rewriting rules",
+    "kind": "technique"
+   },
+   {
+    "id": "boids-and-flocking",
+    "name": "Boids and flocking",
+    "line": "Birds and fish from three simple rules",
+    "kind": "technique"
+   },
+   {
+    "id": "perlin-and-simplex-noise",
+    "name": "Perlin and simplex noise",
+    "line": "Smooth randomness for terrain, clouds and motion",
+    "kind": "technique"
+   },
+   {
+    "id": "voronoi-diagrams",
+    "name": "Voronoi diagrams",
+    "line": "Regions closest to each point",
+    "kind": "technique"
+   },
+   {
+    "id": "delaunay-triangulation",
+    "name": "Delaunay triangulation",
+    "line": "Connect points into well shaped triangles",
+    "kind": "technique"
+   },
+   {
+    "id": "reaction-diffusion",
+    "name": "Reaction diffusion",
+    "line": "Spots and stripes from two chemicals",
+    "kind": "technique"
+   },
+   {
+    "id": "markov-chains",
+    "name": "Markov chains",
+    "line": "Generate text or music from what tends to follow what",
+    "kind": "technique"
+   },
+   {
+    "id": "genetic-algorithms",
+    "name": "Genetic algorithms",
+    "line": "Evolve solutions by selection and mutation",
+    "kind": "technique"
+   },
+   {
+    "id": "a-pathfinding",
+    "name": "A* pathfinding",
+    "line": "Find the shortest path on a map",
+    "kind": "technique"
+   },
+   {
+    "id": "wave-function-collapse",
+    "name": "Wave function collapse",
+    "line": "Build tilings and levels from local constraints",
+    "kind": "technique"
+   },
+   {
+    "id": "marching-squares-and-cubes",
+    "name": "Marching squares and cubes",
+    "line": "Turn fields into contour lines and surfaces",
+    "kind": "technique"
+   },
+   {
+    "id": "ray-marching",
+    "name": "Ray marching",
+    "line": "Render shapes from distance functions",
+    "kind": "technique"
+   },
+   {
+    "id": "signed-distance-fields",
+    "name": "Signed distance fields",
+    "line": "Describe shapes by distance to their surface",
+    "kind": "technique"
+   },
+   {
+    "id": "fractals",
+    "name": "Fractals",
+    "line": "Mandelbrot, Julia sets, iterated function systems",
+    "kind": "technique"
+   },
+   {
+    "id": "flow-fields",
+    "name": "Flow fields",
+    "line": "Particles following a vector field",
+    "kind": "technique"
+   },
+   {
+    "id": "poisson-disc-sampling",
+    "name": "Poisson disc sampling",
+    "line": "Evenly spaced random points",
+    "kind": "technique"
+   },
+   {
+    "id": "verlet-integration",
+    "name": "Verlet integration",
+    "line": "Simple stable physics for cloth and ropes",
+    "kind": "technique"
+   },
+   {
+    "id": "spring-physics",
+    "name": "Spring physics",
+    "line": "Bouncy natural motion",
+    "kind": "technique"
+   },
+   {
+    "id": "particle-systems",
+    "name": "Particle systems",
+    "line": "Many small things with lifetimes",
+    "kind": "technique"
+   },
+   {
+    "id": "force-directed-layout",
+    "name": "Force directed layout",
+    "line": "Let a graph arrange itself",
+    "kind": "technique"
+   },
+   {
+    "id": "quadtrees",
+    "name": "Quadtrees",
+    "line": "Fast spatial lookup",
+    "kind": "technique"
+   },
+   {
+    "id": "bezier-and-spline-curves",
+    "name": "Bezier and spline curves",
+    "line": "Smooth curves through control points",
+    "kind": "technique"
+   },
+   {
+    "id": "fourier-transform",
+    "name": "Fourier transform",
+    "line": "Break signals into frequencies",
+    "kind": "technique"
+   },
+   {
+    "id": "easing-functions",
+    "name": "Easing functions",
+    "line": "The feel of motion over time",
+    "kind": "technique"
+   },
+   {
+    "id": "procedural-terrain",
+    "name": "Procedural terrain",
+    "line": "Build landscapes from noise",
+    "kind": "technique"
+   },
+   {
+    "id": "truchet-tiles",
+    "name": "Truchet tiles",
+    "line": "Patterns from rotating tiles",
+    "kind": "technique"
+   },
+   {
+    "id": "circle-packing",
+    "name": "Circle packing",
+    "line": "Fill space with circles",
+    "kind": "technique"
+   },
+   {
+    "id": "lissajous-curves",
+    "name": "Lissajous curves",
+    "line": "Looping curves from two sine waves",
+    "kind": "technique"
+   },
+   {
+    "id": "strange-attractors",
+    "name": "Strange attractors",
+    "line": "Lorenz and friends, chaos you can draw",
+    "kind": "technique"
+   },
+   {
+    "id": "monte-carlo-methods",
+    "name": "Monte Carlo methods",
+    "line": "Answer questions by random sampling",
+    "kind": "technique"
+   },
+   {
+    "id": "rule-based-dialogue",
+    "name": "Rule based dialogue",
+    "line": "ELIZA style conversation from patterns",
+    "kind": "technique"
+   },
+   {
+    "id": "sorting-and-algorithm-visualisation",
+    "name": "Sorting and algorithm visualisation",
+    "line": "Watch algorithms think",
+    "kind": "technique"
+   },
+   {
+    "id": "agent-based-simulation",
+    "name": "Agent based simulation",
+    "line": "Many simple agents, one emergent world",
+    "kind": "technique"
+   },
+   {
+    "id": "shader-style-pixel-loops",
+    "name": "Shader style pixel loops",
+    "line": "Compute every pixel from a formula on a canvas",
+    "kind": "technique"
+   },
+   {
+    "id": "dithering",
+    "name": "Dithering",
+    "line": "Turn gradients into patterns of dots",
+    "kind": "technique"
+   }
+  ]
+ }
+]

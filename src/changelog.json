@@ -1,5 +1,18 @@
 [
   {
+    "v": "1.7.0",
+    "date": "Dec 14, 2026",
+    "title": "The catalog",
+    "items": [
+      "n|A neutral catalog of 410 tools in 31 categories: browser features, 3D, games, shaders, sound, data viz, maps, Python and AI tools, agents, open data, techniques and places to learn. No ranking. Tuck opens it with a new catalog tool and uses whatever he likes.",
+      "n|A use counter on every tool. Libraries on his shelf and browser features are counted straight from his files, so the numbers cannot be faked. Techniques he writes himself (boids, noise, cellular automata) he logs with log_use, and the file has to exist.",
+      "n|The Toolbox section shows the most used tools, then every category folded away, with a count and links to the files that use each tool.",
+      "i|toolbox_add now takes a \"feel\": how he honestly felt about a tool. It shows on his Toolbox cards as \"How he felt\".",
+      "i|Category is optional when a tool is in the catalog, and entries link to the catalog automatically.",
+      "n|A one-time note in his next briefing explains the catalog, that it is neutral for now, and that bored, confused or \"not for me\" are good answers."
+    ]
+  },
+  {
     "v": "1.6.0",
     "date": "Dec 14, 2026",
     "title": "The toolbox",

@@ -1,7 +1,7 @@
 // Turns the creature's mind and studio into its public home in site/.
 import fs from 'node:fs';
 import path from 'node:path';
-import { readText, p, config, readJson, readLines, money, walk, badStyle, wrapPiece } from './lib.mjs';
+import { readText, p, config, readJson, readLines, money, walk, badStyle, wrapPiece, toolUses, KIND_LABEL } from './lib.mjs';
 
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 const href = (rel) => 'studio/' + rel.split('/').map(encodeURIComponent).join('/');
@@ -161,8 +161,19 @@ const lettersBlock = bothLetters ? `<div class="cols">${lettersSection}${sentSec
 const toolbox = readJson('mind/toolbox.json', []);
 const shelfLibs = readJson('src/lib/manifest.json', []);
 const TOOLS_SHOWN = 6;
-const toolCard = (t) => `<div class="card tool"><h4>${/^https:\/\//.test(t.link || '') ? `<a href="${esc(t.link)}" rel="noopener nofollow">${esc(t.name)}</a>` : esc(t.name)} <span class="tag ${t.status === 'tried' ? 'tried' : 'read'}">${esc(t.status)}</span></h4><p>${esc(t.what)}</p>${t.how ? `<p class="meta"><b>What he did:</b> ${esc(t.how)}</p>` : ''}${t.piece && fs.existsSync(p('site/studio', t.piece)) ? `<p class="meta"><a href="studio/${esc(t.piece).replace(/%/g, '%25').replace(/ /g, '%20')}">See it in ${esc(t.piece)}</a></p>` : ''}</div>`;
+const toolCard = (t) => `<div class="card tool"><h4>${/^https:\/\//.test(t.link || '') ? `<a href="${esc(t.link)}" rel="noopener nofollow">${esc(t.name)}</a>` : esc(t.name)} <span class="tag ${t.status === 'tried' ? 'tried' : 'read'}">${esc(t.status)}</span></h4><p>${esc(t.what)}</p>${t.how ? `<p class="meta"><b>What he did:</b> ${esc(t.how)}</p>` : ''}${t.feel ? `<p class="meta"><b>How he felt:</b> ${esc(t.feel)}</p>` : ''}${t.piece && fs.existsSync(p('site/studio', t.piece)) ? `<p class="meta"><a href="studio/${esc(t.piece).replace(/%/g, '%25').replace(/ /g, '%20')}">See it in ${esc(t.piece)}</a></p>` : ''}</div>`;
 const libCard = (l) => `<div class="card tool"><h4><a href="${esc(l.homepage)}" rel="noopener nofollow">${esc(l.name)}</a> <span class="tag read">${esc(l.version)}</span></h4><p>${esc(l.what)}</p><p class="meta">${esc(l.license)} licence. A copy lives on this site, so his pages can load it.</p></div>`;
+// The catalog: every tool, unranked, with how often he has really used it.
+const tu = toolUses();
+const usedItems = tu.items.filter((i) => tu.count(i.id)).sort((a, b) => tu.count(b.id) - tu.count(a.id) || a.name.localeCompare(b.name));
+const fileLink = (f) => `<a href="studio/${esc(f).replace(/%/g, '%25').replace(/ /g, '%20')}">${esc(f)}</a>`;
+const catItem = (i) => { const n = tu.count(i.id); const fl = tu.files(i.id); return `<div class="card tool ci${n ? ' used' : ''}"><h4>${i.url ? `<a href="${esc(i.url)}" rel="noopener nofollow">${esc(i.name)}</a>` : esc(i.name)} <span class="tag kind-${i.kind}">${esc(KIND_LABEL[i.kind])}</span></h4><p>${esc(i.line)}</p>${i.note ? `<p class="meta"><b>${esc(config.keeper)} suggests:</b> ${esc(i.note)}</p>` : ''}${n ? `<p class="meta usedline">Used in ${n} file${n > 1 ? 's' : ''}: ${fl.slice(0, 3).map(fileLink).join(', ')}${fl.length > 3 ? ` and ${fl.length - 3} more` : ''}</p>` : ''}</div>`; };
+const catBlock = (c) => { const u = c.items.filter((i) => tu.count(i.id)).length; return `<details class="allmore catcat"><summary>${esc(c.name)} <small>${c.items.length} tools${u ? `, ${u} used` : ''}</small></summary><p class="meta">${esc(c.blurb)}</p><div class="grid tools">${c.items.map(catItem).join('')}</div></details>`; };
+const totalFiles = new Set(usedItems.flatMap((i) => tu.files(i.id))).size;
+const catalogBlock = tu.cats.length ? `<h3 class="nb">Catalog <small>${tu.items.length} tools</small></h3>
+<p class="meta">${tu.items.length} tools in ${tu.cats.length} categories, in no order of merit. ${usedItems.length ? `${name} has used ${usedItems.length} of them so far, across ${totalFiles} files.` : `${name} has not used any yet.`} Browser features and shelf libraries are counted straight from his files. Techniques he writes himself, he reports, and the file has to exist.</p>
+${usedItems.length ? `<div class="usedrow">${usedItems.slice(0, 14).map((i) => `<span class="uchip"><b>${esc(i.name)}</b> ${tu.count(i.id)}</span>`).join('')}</div>` : ''}
+<div class="cats">${tu.cats.map(catBlock).join('')}</div>` : '';
 const toolGroups = new Map();
 for (const t of [...toolbox].reverse()) toolGroups.set(t.category || 'other', [...(toolGroups.get(t.category || 'other') || []), t]);
 const groupList = (name, cards, n) => `<h3 class="nb">${esc(name)} <small>${n}</small></h3><div class="grid tools">${cards.slice(0, TOOLS_SHOWN).join('')}</div>${cards.length > TOOLS_SHOWN ? `<details class="allmore"><summary>${cards.length - TOOLS_SHOWN} more</summary><div class="grid tools">${cards.slice(TOOLS_SHOWN).join('')}</div></details>` : ''}`;
@@ -170,6 +181,7 @@ const toolboxSection = toolbox.length || shelfLibs.length ? `<section id="toolbo
 <p class="meta">Tools, libraries and techniques ${name} found worth knowing, parked here under categories. "Tried" means he used it in a file of his own and says what happened. "Read about" means he only read about it.</p>
 ${[...toolGroups].sort((a, b) => b[1].length - a[1].length).map(([cat, list]) => groupList(cat, list.map(toolCard), list.length)).join('') || `<p class="meta">Nothing parked yet. When ${name} tries something worth knowing, it lands here.</p>`}
 ${shelfLibs.length ? groupList('On his shelf', shelfLibs.map(libCard), shelfLibs.length) : ''}
+${catalogBlock}
 </section>` : '';
 
 const labelCounts = new Map();
@@ -322,7 +334,7 @@ html:has(#history:popover-open){overflow:hidden}
 .restlist{max-height:440px;overflow-y:auto;overscroll-behavior:contain}.col.done .slip{opacity:.65;border-left-color:#3f9e63}
 .none{font-size:.75rem;color:var(--dim);padding:2px 4px 6px}
 h3.nb{margin:22px 0 10px}.notes{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:12px;align-items:start}
-.grid.tools{grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px;margin-bottom:12px}.tool h4{margin:0 0 6px;font-size:1rem;overflow-wrap:anywhere}.tool p{margin:0 0 6px;font-size:.92rem;overflow-wrap:anywhere}.tool .meta{font-size:.82rem}.tag.read{color:var(--dim)}#toolbox h3.nb{text-transform:capitalize}.tag.tried{color:var(--accent)}@media(max-width:560px){.grid.tools{grid-template-columns:minmax(0,1fr)}}
+.grid.tools{grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px;margin-bottom:12px}.tool h4{margin:0 0 6px;font-size:1rem;overflow-wrap:anywhere}.tool p{margin:0 0 6px;font-size:.92rem;overflow-wrap:anywhere}.tool .meta{font-size:.82rem}.usedrow{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}.uchip{border:1px solid var(--accent);border-radius:99px;padding:3px 12px;font-size:.85rem;background:var(--soft)}.uchip b{font-weight:600}.cats{display:block}.catcat{margin-top:10px}.catcat>summary{display:block;margin:0 0 12px;padding:10px 18px;border-radius:16px}.catcat>summary small{color:var(--dim)}.ci.used{border-color:var(--accent)}.usedline{color:var(--accent)}.tag.kind-shelf,.tag.kind-platform{color:var(--accent)}.tag.kind-wish,.tag.kind-outside,.tag.kind-technique{color:var(--dim)}.tag.read{color:var(--dim)}#toolbox h3.nb{text-transform:capitalize}.tag.tried{color:var(--accent)}@media(max-width:560px){.grid.tools{grid-template-columns:minmax(0,1fr)}}
 .note{background:var(--soft);border:1px solid var(--line);border-radius:16px;padding:12px 16px}.note summary{margin:0}.note summary small{color:var(--dim)}
 .note .selfcard{margin-top:8px;padding:0 0 0 14px;background:none;border-radius:0;font-size:.92rem}
 @media(max-width:860px){.board{grid-template-columns:repeat(2,minmax(0,1fr))}}

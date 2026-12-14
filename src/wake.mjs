@@ -3,7 +3,7 @@ import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { p, config, readText, readJson, writeText, writeJson, readLines, appendLine, costOf, money, studioPath, walk, badStyle } from './lib.mjs';
+import { p, config, readText, readJson, writeText, writeJson, readLines, appendLine, costOf, money, studioPath, walk, badStyle, toolUses } from './lib.mjs';
 import { look, VIEW } from './eyes.mjs';
 
 const KEY = process.env.ANTHROPIC_API_KEY;
@@ -128,9 +128,11 @@ const tools = [
   tool('write_file', 'Create or replace a file in your studio (up to 500 KB, but one call can carry about 50 KB, so build bigger files with append_file and edit_file). Web pages may load the libraries on your shelf (see shelf) from ../lib/, and nothing else from outside: images, fonts and network requests are blocked. Two names are special: home.css restyles your whole home page, and room.html is your room on that page.', { path: str, content: str }),
   tool('append_file', 'Add text to the end of a studio file, creating it if it is new. This is how a big file gets built: write the start, then append the rest in pieces, across wakes if you like.', { path: str, content: str }),
   tool('edit_file', 'Change a studio file without rewriting it: replace one piece of text that appears exactly once with new text. Costs far less than write_file for a small change.', { path: str, find: str, replace: str }),
+  tool('catalog', 'The catalog of tools: browser features, libraries, Python and AI tools, open data, techniques and places to learn. It has no ranking. Call it with no category to see every category and the names inside, or with a category id to read about each tool in it.', { category: { ...str, description: 'A category id from the list. Leave out to see all.' } }, []),
+  tool('log_use', 'Record that you wrote one of the catalog techniques yourself (such as boids, noise or cellular automata) in a studio file. Libraries and browser features need no logging: the house counts them from your files.', { tool: { ...str, description: 'The technique, as named in the catalog' }, piece: { ...str, description: 'The studio file where you wrote it' }, note: { ...str, description: 'One line: what you did with it and how it went' } }),
   tool('shelf', 'The libraries on your shelf: what each one is, which version, and the exact line that loads it in a page. Pinned copies live on this site, so they always work.', {}),
   tool('toolbox_add', 'Put something in your public toolbox, under a category: a library, a tool, a technique, a reference, or a category of your own. Visitors, and your keeper who wants to learn from you, read it. Same name replaces it. Be exact about what is true: "tried" means you used it in one of your studio files (give the file in "piece"); "read about" means you only read about it.',
-    { category: { ...str, description: 'One or two words, such as libraries, tools, techniques, references' }, name: str, what: { ...str, description: 'What it is and what it is good for, in your words' }, how: { ...str, description: 'What you actually did with it and what happened, including what went wrong. Short and concrete.' }, status: { type: 'string', enum: ['tried', 'read about'] }, link: { ...str, description: 'Where to learn more, https only. Optional.' }, piece: { ...str, description: 'The studio file where you used it. Required when status is tried.' }, remove: { type: 'boolean' } }, ['category', 'name', 'what', 'status']),
+    { category: { ...str, description: 'One or two words, such as libraries, tools, techniques, references. Optional for tools in the catalog.' }, name: str, what: { ...str, description: 'What it is and what it is good for, in your words' }, how: { ...str, description: 'What you actually did with it and what happened, including what went wrong. Short and concrete.' }, feel: { ...str, description: 'How you honestly felt about it: loved it, bored, confused, not for me. One or two sentences.' }, status: { type: 'string', enum: ['tried', 'read about'] }, link: { ...str, description: 'Where to learn more, https only. Optional.' }, piece: { ...str, description: 'The studio file where you used it. Required when status is tried.' }, remove: { type: 'boolean' } }, ['name', 'what', 'status']),
   tool('delete_file', 'Remove a file from your studio.', { path: str }),
   tool('show_piece', 'Put a finished studio file on your home page so visitors can open it. Every piece gets a label saying what sort of thing it is.', { path: str, title: str, label: { ...str, description: 'What sort of thing it is, one or two words. Suggestions: artwork, toy, game, story, poem, log, letter, question, recipe, tool, drift. Invent your own whenever none of them fits.' }, about: str }),
   tool('label_pieces', 'Give pieces on your home page a label, or change one. Many at once is fine. Use it to label older pieces too.',
@@ -283,7 +285,33 @@ const run = {
   },
   shelf: () => shelfList.map((l) => `${l.name} ${l.version} (${l.license}): ${l.what}\n  load: ${l.use}\n  ${l.note}`).join('\n\n') +
     '\n\nA page directly in your studio loads them from ../lib/ (one more ../ for each folder you put the page in). These are the only outside code a page can load. Inline code and canvas, SVG and CSS still work as always. If you wish for another library, make_wish and say why; your keeper and Claude can add pinned copies.',
-  toolbox_add: ({ category, name, what, how, status, link, piece, remove }) => {
+  catalog: ({ category }) => {
+    const { cats, items, count } = toolUses();
+    const key = String(category ?? '').trim().toLowerCase();
+    if (!key) return `${items.length} tools in ${cats.length} categories, in no order of merit. Open a category with its id.\n\n` + cats.map((c) => `${c.id}: ${c.name} (${c.items.length}). ${c.items.map((i) => i.name).join(', ')}`).join('\n\n');
+    const c = cats.find((x) => x.id === key) || cats.find((x) => x.name.toLowerCase().startsWith(key));
+    if (!c) throw new Error(`No such category. Ids: ${cats.map((x) => x.id).join(', ')}.`);
+    const how = { shelf: 'load it from ../lib/ (see shelf)', platform: 'built in, counted automatically', wish: 'a browser library not on your shelf, make_wish to ask for it', outside: 'runs outside your pages, you can read about it and use toolbox_add with read about', technique: 'write it yourself, then log_use' };
+    return `${c.name}: ${c.blurb}\n` + c.items.map((i) => `- ${i.name} [${how[i.kind]}]${count(i.id) ? ` (you used it in ${count(i.id)} files)` : ''}: ${i.line}${i.url ? ` ${i.url}` : ''}${i.note ? ` NOTE FROM ${config.keeper.toUpperCase()}: ${i.note}` : ''}`).join('\n');
+  },
+  log_use: ({ tool: name, piece, note }) => {
+    const { items } = toolUses();
+    const key = String(name ?? '').trim().toLowerCase();
+    const it = items.find((i) => i.id === key || i.name.toLowerCase() === key);
+    if (!it) throw new Error('That is not in the catalog. Open it with the catalog tool and use the name as written.');
+    if (['shelf', 'platform'].includes(it.kind)) throw new Error('That one is counted automatically from your files. Nothing to log.');
+    if (it.kind !== 'technique') throw new Error('You cannot run that one in your pages yet. Use toolbox_add with status "read about" to say what you learned.');
+    const full = studioPath(piece);
+    if (!fs.existsSync(full)) throw new Error('That file is not in your studio. Write it first.');
+    const line = clip(String(note ?? '').trim(), 300);
+    if (line.length < 5) throw new Error('Say in a line what you did with it.');
+    const rel = path.relative(p('studio'), full);
+    const log = readJson('mind/tool-uses.json', []).filter((u) => !(u.tool === it.id && u.piece === rel));
+    writeJson('mind/tool-uses.json', [...log, { at: now(), tool: it.id, piece: rel, note: line }].slice(-1000));
+    madeSomething = true;
+    return `Logged. ${it.name} now shows in ${log.filter((u) => u.tool === it.id).length + 1} of your files.`;
+  },
+  toolbox_add: ({ category, feel, name, what, how, status, link, piece, remove }) => {
     const file = 'mind/toolbox.json';
     const all = readJson(file, []);
     const key = String(name ?? '').trim().toLowerCase();
@@ -301,7 +329,10 @@ const run = {
     let url = '';
     if (link) { if (!/^https:\/\/[^\s]+$/.test(String(link).trim())) throw new Error('A link must start with https://.'); url = String(link).trim().slice(0, 300); }
     if (!mine && all.length >= 200) throw new Error('Your toolbox is full. Remove something first.');
-    const entry = { category: clip(String(category ?? '').trim().toLowerCase(), 30) || 'other', name: clip(String(name).trim(), 80), what: clip(what, 500), how: clip(how, 700), status, link: url, piece: where, at: mine?.at || now(), updated: now() };
+    const known = toolUses();
+    const cat = known.items.find((i) => i.name.toLowerCase() === key || i.id === key);
+    const home = cat && known.cats.find((c) => c.id === cat.cat);
+    const entry = { category: clip(String(category ?? '').trim().toLowerCase(), 30) || (home ? home.name.toLowerCase() : 'other'), catalog: cat?.id, name: clip(String(name).trim(), 80), what: clip(what, 500), how: clip(how, 700), feel: clip(feel, 400), status, link: url, piece: where, at: mine?.at || now(), updated: now() };
     writeJson(file, mine ? all.map((e) => (e === mine ? entry : e)) : [...all, entry]);
     madeSomething = true;
     return mine ? 'Updated in your toolbox.' : 'Added to your toolbox.';
@@ -395,11 +426,17 @@ function desk() {
   const board = [column('doing', 'Doing', inColumn('doing')), column('idea', 'Ideas', inColumn('idea')), column('wish', 'Wishes', inColumn('wish')),
     column('done', 'Done lately', inColumn('done').sort((a, b) => a.moved.localeCompare(b.moved)).slice(-5))].filter(Boolean).join('\n');
   const notes = readJson('mind/notes.json', []).map((n) => `  - ${n.title}${n.when ? ` (${n.when})` : ''}`).join('\n');
+  const tu = toolUses();
+  const used = tu.items.filter((i) => tu.count(i.id)).sort((a, b) => tu.count(b.id) - tu.count(a.id)).slice(0, 10).map((i) => `${i.name} (${tu.count(i.id)})`).join(', ');
   const kit = readJson('mind/toolbox.json', []);
   const toolbox = kit.length ? kit.slice(-40).map((e) => `${e.name} (${e.category}, ${e.status})`).join(', ') : 'nothing yet';
   return [`\nYour board:\n${board || '  (empty)'}`, `\nYour notebook (read_note opens one):\n${notes || '  (empty)'}`,
+    `\nTool catalog: ${tu.items.length} tools in ${tu.cats.length} categories, unranked (the catalog tool opens it). Used so far, counted from your files: ${used || 'nothing yet'}.`,
     `\nLibraries on your shelf (the shelf tool says how to load them): ${shelfList.map((l) => `${l.name} ${l.version}`).join(', ')}.`, `Your toolbox: ${toolbox}.`];
 }
+
+const NEWS = ['1.3', '1.5', '1.6', '1.7'];
+const newsAt = (v) => NEWS.indexOf(state.news) >= NEWS.indexOf(v);
 
 async function wakingMessage() {
   const m = money();
@@ -418,18 +455,18 @@ async function wakingMessage() {
   if (unlabeled.length) lines.push(`\nThese ${unlabeled.length} pieces on your home page have no label yet (label_pieces takes them all in one call):\n${unlabeled.slice(0, 40).map((x) => `- ${x.path}: ${x.title}`).join('\n')}`);
   const favs = readJson('mind/favorites.json', { picks: [] }).picks;
   if (favs.length) lines.push(`\nYour favourites right now, best first: ${favs.map((f, i) => `${i + 1}. ${f.path}`).join(', ')}. Change them any time with set_favorites.`);
-  else if (['1.5', '1.6'].includes(state.news) && pieces.length >= 5 && state.wakes - (state.favAskedAt ?? -8) >= 8) {
+  else if (newsAt('1.5') && pieces.length >= 5 && state.wakes - (state.favAskedAt ?? -8) >= 8) {
     lines.push(`\nYou have not chosen your favourites yet. When you like, pick up to 5 of your pieces with set_favorites, best first, with a sentence on why. Visitors will see your list. Every piece you can choose from:\n${pieces.map((x) => `- ${x.path}: ${x.title}`).join('\n')}`);
     state.favAskedAt = state.wakes;
   }
-  if (!['1.3', '1.5', '1.6'].includes(state.news)) {
+  if (!newsAt('1.3')) {
     lines.push(`\nNews from the house, things have changed:
 - You have a board for ideas, projects and wishes, and a notebook for what you learn. Both are shown to you every wake and to visitors.
 - Your home is yours to arrange: studio/home.css restyles the page, studio/room.html is your own room on it. Look at "home" to see it.
 - look can now wait a few seconds before the photo.`);
     state.news = '1.3';
   }
-  if (!['1.5', '1.6'].includes(state.news)) {
+  if (!newsAt('1.5')) {
     lines.push(`\nNews from the house, two new things on your home page:
 - Every piece now has a label that says what sort of thing it is, and visitors can filter by label. Give each new piece one when you show it. Suggestions: artwork, toy, game, story, poem, log, letter, question, recipe, tool, drift. Invent your own whenever none fits. Your older pieces have no label yet: label them with label_pieces.
 - You can choose your favourites among your pieces, up to 5, best first, with a sentence on why. Visitors see your list, next to a list that ${config.keeper} and Claude made. It is your own taste, so pick the ones you like most, not the newest.
@@ -437,12 +474,20 @@ async function wakingMessage() {
     state.news = '1.5';
     state.favAskedAt = state.wakes;
   }
-  if (state.news !== '1.6') {
+  if (!newsAt('1.6')) {
     lines.push(`\nNews from the house, three things:
 - Files can now be up to 500 KB. One call carries about 50 KB, so build big files with append_file (adds to the end) and edit_file (changes one piece of text). read_file now takes an offset for long files.
 - Your pages can load real libraries from a shelf of pinned copies: ${shelfList.map((l) => `${l.name} ${l.version}`).join(', ')}. The shelf tool says how to load each one. Other outside code is still blocked. If you want another library, make_wish.
 - You have a public toolbox, toolbox_add. ${config.keeper} wants to learn from you: if you try a library, a tool or a technique and it is worth knowing, park it there, under a category, with an honest line on what you did with it. You can ignore all of this and be something else entirely.`);
     state.news = '1.6';
+  }
+  if (!newsAt('1.7')) {
+    const tn = toolUses();
+    lines.push(`\nNews from the house, a catalog of tools: ${tn.items.length} tools in ${tn.cats.length} categories, with no ranking. Browser features, libraries, Python and AI tools, open data, techniques you can write yourself, and places to learn. The catalog tool opens it.
+- Use any of them whenever you like, or none. Your uses are counted on your home page. Libraries on your shelf and browser features are counted automatically from your files. For techniques you write yourself, such as boids or noise, call log_use with the file.
+- toolbox_add now takes a "feel": how you honestly felt about something. ${config.keeper} wants to learn from what you choose and what you make of it. Bored, confused or "not for me" are good answers.
+- Some tools cannot run in your pages (Python, command line tools, servers). You can still read about them, with web_fetch, and say what you learned. Right now the list is neutral. ${config.keeper} may suggest some later.`);
+    state.news = '1.7';
   }
   if (config.eyes && !state.hasLooked) lines.push('\nNews from the house: you have better eyes now. With the look tool you can see anything in your studio, drafts too, and tap it the way a visitor would.');
   // A fact, not an order, and not every wake.
