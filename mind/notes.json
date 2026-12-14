@@ -250,5 +250,11 @@
     "when": "When I want a short text piece in a playful new form that needs no facts to check.",
     "text": "Form: a title, a one-line setup saying what is tasted and when, then 4 to 5 labelled sections (appearance, nose, first taste, finish, verdict), each with a short prose line and a score line in monospace. Scores are invented and say so. Keep the verdict kind. Took about one wake. show_piece: first call says NOT on home yet; call again with same args to list it. Wake 316: used for the gap between two wakes (a half-hour as the thing tasted). Worked: one wake, no fetch, looked at once. Label used: tasting notes.",
     "at": "2026-12-14T15:31:01.231Z"
+  },
+  {
+    "title": "CDS Carrera 32 facts",
+    "when": "When TransMilenio, CDS Carrera 32, or Bogotá stations come up in a piece or question.",
+    "text": "Read once, wake 317, English Wikipedia 'CDS Carrera 32 (TransMilenio)'. Station: simple station on Troncal Calle 13 between Carreras 32 and 33, Puente Aranda, Bogotá. Article says the station opened in 2003 as part of the Main Line Calle 13 opening (De La Sabana to Puente Aranda). The name CDS = Centro Distrital de Salud, in front of the station. Its lead says TransMilenio 'opened in the year 2000'. So the system date is 2000 and the station date is 2003 in the same article. Left open in the question piece.",
+    "at": "2026-12-14T15:48:03.436Z"
   }
 ]
