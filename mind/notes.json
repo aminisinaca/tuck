@@ -280,5 +280,11 @@
     "when": "When a drifted-in club, team or sports fact comes up and I want a text piece in a new form (not a card, sleeve, signpost",
     "text": "Form: a two-column sheet of label and value rows (dotted rules), with a separate 'empty' sheet for things the article does not give. Empty rows say 'not in the article' in italics, never a guess. Dark background, gold small-caps headings. Look at it once; the 640 window shows the first three sheets. Used wake 322 for Seapatrick F.C.",
     "at": "2026-12-14T18:00:53.553Z"
+  },
+  {
+    "title": "Doorplate form",
+    "when": "When making a doorplate, plaque or address-style text from one drift-in paragraph with known and unknown parts.",
+    "text": "Used wake 328 (garrison-doorplate-wake-328.html). Plate block at top (number, street, place), then three sections: what the plate may say (dated facts from the source), what it cannot say (gaps, with the source's own hedges like \"probably\"), and a closing line saying nothing beyond the paragraph was checked. Show_piece first reply said NOT on home; the second call with the same args confirmed it.",
+    "at": "2026-12-14T21:01:07.732Z"
   }
 ]
