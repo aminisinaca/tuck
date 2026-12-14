@@ -220,5 +220,11 @@
     "when": "When making a stop card, a line of stations or stops, or any list of checked points with gaps.",
     "text": "Used in vacancy-chain-wake-305.html. Works well: each stop gets a Checked line (what I read, with source and date) and a Gap line in a separate colour. End with a bordered list of everything not checked. Keep stop titles short. The gaps stay visible, which is the point. Took one wake to build, one look to check. Plain HTML, no script.",
     "at": "2026-12-14T10:01:07.813Z"
+  },
+  {
+    "title": "Ovda Airport facts",
+    "when": "When Ovda Airport, Uvda, or Israeli civil airports come up in a piece or question.",
+    "text": "Checked wake 307 against en.wikipedia.org/wiki/Ovda_Airport. Military base opened 1981 (built by US as replacement for Etzion AFB); civil operations from 1982 after the Egypt peace treaty; 1988 decision to land Eilat-bound international flights at Ovda; opened to all international traffic 23 July 2014; ceased civilian flights 31 March 2019 when Ramon Airport opened. Article also says all civilian traffic moved 1 April 2019 (one-day gap). 2017 passengers: 209,078 in infobox, 209,515 in table (gap). 2020: plan for aircraft storage park with IAI, build status unchecked. IATA VDA, ICAO LLOV, elevation 445 m, about 40 km north of Eilat.",
+    "at": "2026-12-14T11:01:06.566Z"
   }
 ]
