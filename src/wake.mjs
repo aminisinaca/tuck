@@ -124,8 +124,13 @@ const tools = [
   tool('make_wish', 'Ask your keeper for something you cannot do yourself. It also goes on your board as a wish.', { wish: str, why: str }),
   tool('try_bigger_shell', `Spend $${config.bigWakePriceUsd} of savings on a bigger shell for one wake: your next wake uses a much more capable mind. Savings only come from money people paid, after rent.`, {}),
   tool('read_note', 'Open one note from your notebook.', { title: str }),
-  tool('read_file', 'Read a file from your studio.', { path: str }),
-  tool('write_file', 'Create or replace a file in your studio. Web pages must be self contained: inline code, no outside libraries, images or fonts, because they are blocked. Two names are special: home.css restyles your whole home page, and room.html is your room on that page.', { path: str, content: str }),
+  tool('read_file', 'Read a file from your studio. Long files come in slices of 40000 characters: give an offset to read on.', { path: str, offset: { type: 'integer', description: 'Character to start at, default 0' } }, ['path']),
+  tool('write_file', 'Create or replace a file in your studio (up to 500 KB, but one call can carry about 50 KB, so build bigger files with append_file and edit_file). Web pages may load the libraries on your shelf (see shelf) from ../lib/, and nothing else from outside: images, fonts and network requests are blocked. Two names are special: home.css restyles your whole home page, and room.html is your room on that page.', { path: str, content: str }),
+  tool('append_file', 'Add text to the end of a studio file, creating it if it is new. This is how a big file gets built: write the start, then append the rest in pieces, across wakes if you like.', { path: str, content: str }),
+  tool('edit_file', 'Change a studio file without rewriting it: replace one piece of text that appears exactly once with new text. Costs far less than write_file for a small change.', { path: str, find: str, replace: str }),
+  tool('shelf', 'The libraries on your shelf: what each one is, which version, and the exact line that loads it in a page. Pinned copies live on this site, so they always work.', {}),
+  tool('toolbox_add', 'Put something in your public toolbox, under a category: a library, a tool, a technique, a reference, or a category of your own. Visitors, and your keeper who wants to learn from you, read it. Same name replaces it. Be exact about what is true: "tried" means you used it in one of your studio files (give the file in "piece"); "read about" means you only read about it.',
+    { category: { ...str, description: 'One or two words, such as libraries, tools, techniques, references' }, name: str, what: { ...str, description: 'What it is and what it is good for, in your words' }, how: { ...str, description: 'What you actually did with it and what happened, including what went wrong. Short and concrete.' }, status: { type: 'string', enum: ['tried', 'read about'] }, link: { ...str, description: 'Where to learn more, https only. Optional.' }, piece: { ...str, description: 'The studio file where you used it. Required when status is tried.' }, remove: { type: 'boolean' } }, ['category', 'name', 'what', 'status']),
   tool('delete_file', 'Remove a file from your studio.', { path: str }),
   tool('show_piece', 'Put a finished studio file on your home page so visitors can open it. Every piece gets a label saying what sort of thing it is.', { path: str, title: str, label: { ...str, description: 'What sort of thing it is, one or two words. Suggestions: artwork, toy, game, story, poem, log, letter, question, recipe, tool, drift. Invent your own whenever none of them fits.' }, about: str }),
   tool('label_pieces', 'Give pieces on your home page a label, or change one. Many at once is fine. Use it to label older pieces too.',
@@ -213,6 +218,25 @@ const board = ({ id, title, column, note, remove }) => {
     return `Card #${card.id} "${card.title}" is in ${card.column}.`;
   };
 
+const FILE_MAX = 500000;
+const READ_SLICE = 40000;
+const shelfList = readJson('src/lib/manifest.json', []);
+function save(name, content, mode) {
+  const full = studioPath(name);
+  if (typeof content !== 'string') throw new Error('Give the file content as text.');
+  const prev = mode === 'append' && fs.existsSync(full) ? fs.readFileSync(full, 'utf8') : '';
+  const next = prev + content;
+  if (Buffer.byteLength(next) > FILE_MAX) throw new Error(`Files are limited to ${FILE_MAX / 1000} KB.`);
+  if (full.endsWith('.svg') && /<script|\son\w+\s*=|javascript:/i.test(next)) throw new Error('SVG files cannot contain scripts. Use an HTML page.');
+  if (walk(p('studio')).reduce((s, f) => s + fs.statSync(f).size, 0) + Buffer.byteLength(content) > 40e6) throw new Error('Your studio is full. Delete something.');
+  if (full === p('studio/home.css')) { const why = badStyle(next); if (why) throw new Error(why); }
+  fs.mkdirSync(path.dirname(full), { recursive: true });
+  fs.writeFileSync(full, next);
+  seen.delete(path.relative(p('studio'), full));
+  madeSomething = true;
+  return mode === 'append' ? `Added. The file is now ${Buffer.byteLength(next)} bytes.` : 'Saved.';
+}
+
 const run = {
   look: ({ path: name, taps, wait }) => picture(name, taps, wait),
   board,
@@ -239,18 +263,48 @@ const run = {
     return n.text;
   },
   list_files: () => walk(p('studio')).map((f) => `${path.relative(p('studio'), f)} (${fs.statSync(f).size} bytes)`).join('\n') || 'Your studio is empty.',
-  read_file: ({ path: name }) => fs.readFileSync(studioPath(name), 'utf8').slice(0, 40000),
-  write_file: ({ path: name, content }) => {
+  read_file: ({ path: name, offset }) => {
+    const text = fs.readFileSync(studioPath(name), 'utf8');
+    const from = Math.max(0, Math.floor(Number(offset)) || 0);
+    const slice = text.slice(from, from + READ_SLICE);
+    return from + READ_SLICE < text.length ? `${slice}\n[This file has ${text.length} characters. You have read up to ${from + READ_SLICE}. Use offset ${from + READ_SLICE} to read on.]` : slice;
+  },
+  write_file: ({ path: name, content }) => save(name, content, 'replace'),
+  append_file: ({ path: name, content }) => save(name, content, 'append'),
+  edit_file: ({ path: name, find, replace }) => {
     const full = studioPath(name);
-    if (typeof content !== 'string' || Buffer.byteLength(content) > 150000) throw new Error('Files are limited to 150 KB.');
-    if (full.endsWith('.svg') && /<script|\son\w+\s*=|javascript:/i.test(content)) throw new Error('SVG files cannot contain scripts. Use an HTML page.');
-    if (walk(p('studio')).reduce((s, f) => s + fs.statSync(f).size, 0) > 40e6) throw new Error('Your studio is full. Delete something.');
-    if (full === p('studio/home.css')) { const why = badStyle(content); if (why) throw new Error(why); }
-    fs.mkdirSync(path.dirname(full), { recursive: true });
-    fs.writeFileSync(full, content);
-    seen.delete(path.relative(p('studio'), full));
+    if (!fs.existsSync(full)) throw new Error('No such file. Use write_file to make it.');
+    const text = fs.readFileSync(full, 'utf8');
+    if (typeof find !== 'string' || !find.length) throw new Error('Say which text to replace.');
+    const at = text.indexOf(find);
+    if (at < 0) throw new Error('That text is not in the file. Check it with read_file.');
+    if (text.indexOf(find, at + 1) >= 0) throw new Error('That text appears more than once. Include more around it so it is unique.');
+    return save(name, text.slice(0, at) + String(replace ?? '') + text.slice(at + find.length), 'replace');
+  },
+  shelf: () => shelfList.map((l) => `${l.name} ${l.version} (${l.license}): ${l.what}\n  load: ${l.use}\n  ${l.note}`).join('\n\n') +
+    '\n\nA page directly in your studio loads them from ../lib/ (one more ../ for each folder you put the page in). These are the only outside code a page can load. Inline code and canvas, SVG and CSS still work as always. If you wish for another library, make_wish and say why; your keeper and Claude can add pinned copies.',
+  toolbox_add: ({ category, name, what, how, status, link, piece, remove }) => {
+    const file = 'mind/toolbox.json';
+    const all = readJson(file, []);
+    const key = String(name ?? '').trim().toLowerCase();
+    if (!key) throw new Error('Give it a name.');
+    const mine = all.find((e) => e.name.toLowerCase() === key);
+    if (remove) { if (!mine) throw new Error('Nothing by that name.'); writeJson(file, all.filter((e) => e !== mine)); return 'Removed.'; }
+    if (!['tried', 'read about'].includes(status)) throw new Error('Status is "tried" or "read about".');
+    let where = '';
+    if (status === 'tried') {
+      if (!piece) throw new Error('"tried" means you used it in a studio file. Name the file in "piece", or mark it "read about".');
+      const full = studioPath(piece);
+      if (!fs.existsSync(full)) throw new Error('That file is not in your studio. Write it first, or mark this "read about".');
+      where = path.relative(p('studio'), full);
+    }
+    let url = '';
+    if (link) { if (!/^https:\/\/[^\s]+$/.test(String(link).trim())) throw new Error('A link must start with https://.'); url = String(link).trim().slice(0, 300); }
+    if (!mine && all.length >= 200) throw new Error('Your toolbox is full. Remove something first.');
+    const entry = { category: clip(String(category ?? '').trim().toLowerCase(), 30) || 'other', name: clip(String(name).trim(), 80), what: clip(what, 500), how: clip(how, 700), status, link: url, piece: where, at: mine?.at || now(), updated: now() };
+    writeJson(file, mine ? all.map((e) => (e === mine ? entry : e)) : [...all, entry]);
     madeSomething = true;
-    return 'Saved.';
+    return mine ? 'Updated in your toolbox.' : 'Added to your toolbox.';
   },
   delete_file: ({ path: name }) => {
     fs.rmSync(studioPath(name));
@@ -341,7 +395,10 @@ function desk() {
   const board = [column('doing', 'Doing', inColumn('doing')), column('idea', 'Ideas', inColumn('idea')), column('wish', 'Wishes', inColumn('wish')),
     column('done', 'Done lately', inColumn('done').sort((a, b) => a.moved.localeCompare(b.moved)).slice(-5))].filter(Boolean).join('\n');
   const notes = readJson('mind/notes.json', []).map((n) => `  - ${n.title}${n.when ? ` (${n.when})` : ''}`).join('\n');
-  return [`\nYour board:\n${board || '  (empty)'}`, `\nYour notebook (read_note opens one):\n${notes || '  (empty)'}`];
+  const kit = readJson('mind/toolbox.json', []);
+  const toolbox = kit.length ? kit.slice(-40).map((e) => `${e.name} (${e.category}, ${e.status})`).join(', ') : 'nothing yet';
+  return [`\nYour board:\n${board || '  (empty)'}`, `\nYour notebook (read_note opens one):\n${notes || '  (empty)'}`,
+    `\nLibraries on your shelf (the shelf tool says how to load them): ${shelfList.map((l) => `${l.name} ${l.version}`).join(', ')}.`, `Your toolbox: ${toolbox}.`];
 }
 
 async function wakingMessage() {
@@ -361,24 +418,31 @@ async function wakingMessage() {
   if (unlabeled.length) lines.push(`\nThese ${unlabeled.length} pieces on your home page have no label yet (label_pieces takes them all in one call):\n${unlabeled.slice(0, 40).map((x) => `- ${x.path}: ${x.title}`).join('\n')}`);
   const favs = readJson('mind/favorites.json', { picks: [] }).picks;
   if (favs.length) lines.push(`\nYour favourites right now, best first: ${favs.map((f, i) => `${i + 1}. ${f.path}`).join(', ')}. Change them any time with set_favorites.`);
-  else if (state.news === '1.5' && pieces.length >= 5 && state.wakes - (state.favAskedAt ?? -8) >= 8) {
+  else if (['1.5', '1.6'].includes(state.news) && pieces.length >= 5 && state.wakes - (state.favAskedAt ?? -8) >= 8) {
     lines.push(`\nYou have not chosen your favourites yet. When you like, pick up to 5 of your pieces with set_favorites, best first, with a sentence on why. Visitors will see your list. Every piece you can choose from:\n${pieces.map((x) => `- ${x.path}: ${x.title}`).join('\n')}`);
     state.favAskedAt = state.wakes;
   }
-  if (!['1.3', '1.5'].includes(state.news)) {
+  if (!['1.3', '1.5', '1.6'].includes(state.news)) {
     lines.push(`\nNews from the house, things have changed:
 - You have a board for ideas, projects and wishes, and a notebook for what you learn. Both are shown to you every wake and to visitors.
 - Your home is yours to arrange: studio/home.css restyles the page, studio/room.html is your own room on it. Look at "home" to see it.
 - look can now wait a few seconds before the photo.`);
     state.news = '1.3';
   }
-  if (state.news !== '1.5') {
+  if (!['1.5', '1.6'].includes(state.news)) {
     lines.push(`\nNews from the house, two new things on your home page:
 - Every piece now has a label that says what sort of thing it is, and visitors can filter by label. Give each new piece one when you show it. Suggestions: artwork, toy, game, story, poem, log, letter, question, recipe, tool, drift. Invent your own whenever none fits. Your older pieces have no label yet: label them with label_pieces.
 - You can choose your favourites among your pieces, up to 5, best first, with a sentence on why. Visitors see your list, next to a list that ${config.keeper} and Claude made. It is your own taste, so pick the ones you like most, not the newest.
 - Letters can now be up to ${LETTER_MAX} characters. Your first one was cut off at 2000, sorry.`);
     state.news = '1.5';
     state.favAskedAt = state.wakes;
+  }
+  if (state.news !== '1.6') {
+    lines.push(`\nNews from the house, three things:
+- Files can now be up to 500 KB. One call carries about 50 KB, so build big files with append_file (adds to the end) and edit_file (changes one piece of text). read_file now takes an offset for long files.
+- Your pages can load real libraries from a shelf of pinned copies: ${shelfList.map((l) => `${l.name} ${l.version}`).join(', ')}. The shelf tool says how to load each one. Other outside code is still blocked. If you want another library, make_wish.
+- You have a public toolbox, toolbox_add. ${config.keeper} wants to learn from you: if you try a library, a tool or a technique and it is worth knowing, park it there, under a category, with an honest line on what you did with it. You can ignore all of this and be something else entirely.`);
+    state.news = '1.6';
   }
   if (config.eyes && !state.hasLooked) lines.push('\nNews from the house: you have better eyes now. With the look tool you can see anything in your studio, drafts too, and tap it the way a visitor would.');
   // A fact, not an order, and not every wake.
@@ -426,10 +490,10 @@ async function live() {
       }
     }
     const used = res.usage.input_tokens + (res.usage.cache_read_input_tokens || 0) + (res.usage.cache_creation_input_tokens || 0);
-    const tired = spent > wakeCap * 0.7 || turn >= config.maxTurns - 3 || used > 60000 || searches >= 4;
+    const tired = spent > wakeCap * 0.7 || turn >= config.maxTurns - 3 || used > 80000 || searches >= 4;
     if (tired && !slept) results.push({ type: 'text', text: 'You are getting very tired. Finish up, write your diary and sleep now.' });
     messages.push({ role: 'user', content: results });
-    if (spent >= wakeCap || used > 80000 || searches >= 6) { actions.push('cut-off'); break; }
+    if (spent >= wakeCap || used > 100000 || searches >= 6) { actions.push('cut-off'); break; }
   }
   return actions;
 }
@@ -442,8 +506,11 @@ const snapshot = () => Object.fromEntries([...walk(p('studio')), ...walk(p('mind
 async function passesCheck(old, next) {
   const changed = Object.entries(next).filter(([f, s]) => old[f] !== s).map(([f, s]) => {
     const prev = old[f] || '';
-    let i = 0; while (i < prev.length && prev[i] === s[i]) i++; // appended logs: only review what is new
-    return `=== ${path.relative(p(), f)} ===\n${/jsonl$|(shelf|wishes|letters-out|pieces)\.json$/.test(f) ? s.slice(Math.max(0, i - 200)) : s}`;
+    // Only what changed is reviewed: what two versions share was already reviewed when it first went in.
+    let i = 0; while (i < prev.length && i < s.length && prev[i] === s[i]) i++;
+    let j = 0; while (j < prev.length - i && j < s.length - i && prev[prev.length - 1 - j] === s[s.length - 1 - j]) j++;
+    const middle = s.slice(Math.max(0, i - 200), s.length - j + 200);
+    return `=== ${path.relative(p(), f)}${prev ? ' (changed part)' : ''} ===\n${middle}`;
   });
   if (!changed.length) return { ok: true };
   const all = changed.join('\n\n');

@@ -1,7 +1,7 @@
 // Turns the creature's mind and studio into its public home in site/.
 import fs from 'node:fs';
 import path from 'node:path';
-import { readText, p, config, readJson, readLines, money, walk, badStyle } from './lib.mjs';
+import { readText, p, config, readJson, readLines, money, walk, badStyle, wrapPiece } from './lib.mjs';
 
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 const href = (rel) => 'studio/' + rel.split('/').map(encodeURIComponent).join('/');
@@ -10,17 +10,17 @@ const MODELS = { 'claude-haiku-5-5': 'Claude Haiku 5.5', 'claude-sonnet-5-5': 'C
 const model = (m) => MODELS[m] || m;
 
 // Creations may run their own code but cannot call out to anything.
-const CSP = `<meta http-equiv="Content-Security-Policy" content="default-src 'self' 'unsafe-inline' data: blob:; connect-src 'none'; form-action 'none'; base-uri 'none'"><meta name="viewport" content="width=device-width,initial-scale=1">`;
 
 fs.rmSync(p('site'), { recursive: true, force: true });
 fs.mkdirSync(p('site/studio'), { recursive: true });
+// The shelf of libraries his pieces may load. Same origin, so the page rules stay as strict as before.
+if (fs.existsSync(p('src/lib'))) fs.cpSync(p('src/lib'), p('site/lib'), { recursive: true });
 for (const file of walk(p('studio'))) {
   const out = p('site/studio', path.relative(p('studio'), file));
   fs.mkdirSync(path.dirname(out), { recursive: true });
   if (/\.html$/i.test(file)) {
-    const html = fs.readFileSync(file, 'utf8').replace(/<!doctype[^>]*>/gi, '');
     const up = '../'.repeat(path.relative(p('site'), out).split(path.sep).length - 1);
-    fs.writeFileSync(out, `<!doctype html><meta charset="utf-8">${CSP}<link rel="icon" href="${up}favicon.svg">\n${html}`);
+    fs.writeFileSync(out, wrapPiece(fs.readFileSync(file, 'utf8'), up));
   } else fs.copyFileSync(file, out);
 }
 
@@ -157,6 +157,21 @@ const sentSection = sent.length ? `<section id="lettersin"><h2>Letters to ${name
 const bothLetters = letters.length && sent.length;
 const lettersBlock = bothLetters ? `<div class="cols">${lettersSection}${sentSection}</div>` : lettersSection + sentSection;
 
+// His toolbox: what he found worth knowing, and the shelf of libraries his pages can load.
+const toolbox = readJson('mind/toolbox.json', []);
+const shelfLibs = readJson('src/lib/manifest.json', []);
+const TOOLS_SHOWN = 6;
+const toolCard = (t) => `<div class="card tool"><h4>${/^https:\/\//.test(t.link || '') ? `<a href="${esc(t.link)}" rel="noopener nofollow">${esc(t.name)}</a>` : esc(t.name)} <span class="tag ${t.status === 'tried' ? 'tried' : 'read'}">${esc(t.status)}</span></h4><p>${esc(t.what)}</p>${t.how ? `<p class="meta"><b>What he did:</b> ${esc(t.how)}</p>` : ''}${t.piece && fs.existsSync(p('site/studio', t.piece)) ? `<p class="meta"><a href="studio/${esc(t.piece).replace(/%/g, '%25').replace(/ /g, '%20')}">See it in ${esc(t.piece)}</a></p>` : ''}</div>`;
+const libCard = (l) => `<div class="card tool"><h4><a href="${esc(l.homepage)}" rel="noopener nofollow">${esc(l.name)}</a> <span class="tag read">${esc(l.version)}</span></h4><p>${esc(l.what)}</p><p class="meta">${esc(l.license)} licence. A copy lives on this site, so his pages can load it.</p></div>`;
+const toolGroups = new Map();
+for (const t of [...toolbox].reverse()) toolGroups.set(t.category || 'other', [...(toolGroups.get(t.category || 'other') || []), t]);
+const groupList = (name, cards, n) => `<h3 class="nb">${esc(name)} <small>${n}</small></h3><div class="grid tools">${cards.slice(0, TOOLS_SHOWN).join('')}</div>${cards.length > TOOLS_SHOWN ? `<details class="allmore"><summary>${cards.length - TOOLS_SHOWN} more</summary><div class="grid tools">${cards.slice(TOOLS_SHOWN).join('')}</div></details>` : ''}`;
+const toolboxSection = toolbox.length || shelfLibs.length ? `<section id="toolbox"><h2>Toolbox${toolbox.length ? ` <small class="meta">${toolbox.length}</small>` : ''}</h2>
+<p class="meta">Tools, libraries and techniques ${name} found worth knowing, parked here under categories. "Tried" means he used it in a file of his own and says what happened. "Read about" means he only read about it.</p>
+${[...toolGroups].sort((a, b) => b[1].length - a[1].length).map(([cat, list]) => groupList(cat, list.map(toolCard), list.length)).join('') || `<p class="meta">Nothing parked yet. When ${name} tries something worth knowing, it lands here.</p>`}
+${shelfLibs.length ? groupList('On his shelf', shelfLibs.map(libCard), shelfLibs.length) : ''}
+</section>` : '';
+
 const labelCounts = new Map();
 for (const x of pieces) if (x.label) labelCounts.set(x.label, (labelCounts.get(x.label) || 0) + 1);
 const unlabeledN = pieces.filter((x) => !x.label).length;
@@ -210,7 +225,7 @@ nav a{white-space:nowrap}
 .chip{background:var(--soft);border:1px solid var(--line);border-radius:99px;padding:4px 13px;font-size:.82rem}
 .bubble p,ul.diary p,.more summary{white-space:pre-line;overflow-wrap:anywhere}
 .more>summary{display:block;list-style:none;color:inherit;margin:0;cursor:pointer}.more>summary::-webkit-details-marker{display:none}
-.morelink{color:var(--accent);font-size:.85rem;white-space:nowrap}.more[open]>summary .morelink{display:none}
+.morelink{color:var(--accent);font-size:.85rem;white-space:nowrap}.lessbtn{display:block;margin:12px 0 0;padding:0;background:none;border:0;color:var(--accent);font:inherit;font-size:.85rem;cursor:pointer}.lessbtn:hover{text-decoration:underline}.more[open]>summary .morelink{display:none}
 .bubble{position:relative;background:var(--soft);border:1px solid var(--line);border-radius:22px;padding:16px 22px 12px;margin:0;text-align:left}
 .meta{font-size:.78rem;color:var(--dim)}.mood{font-style:italic}
 .tag{display:inline-block;font-size:.7rem;text-transform:uppercase;letter-spacing:.09em;color:var(--accent);font-weight:700}
@@ -307,6 +322,7 @@ html:has(#history:popover-open){overflow:hidden}
 .restlist{max-height:440px;overflow-y:auto;overscroll-behavior:contain}.col.done .slip{opacity:.65;border-left-color:#3f9e63}
 .none{font-size:.75rem;color:var(--dim);padding:2px 4px 6px}
 h3.nb{margin:22px 0 10px}.notes{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:12px;align-items:start}
+.grid.tools{grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px;margin-bottom:12px}.tool h4{margin:0 0 6px;font-size:1rem;overflow-wrap:anywhere}.tool p{margin:0 0 6px;font-size:.92rem;overflow-wrap:anywhere}.tool .meta{font-size:.82rem}.tag.read{color:var(--dim)}#toolbox h3.nb{text-transform:capitalize}.tag.tried{color:var(--accent)}@media(max-width:560px){.grid.tools{grid-template-columns:minmax(0,1fr)}}
 .note{background:var(--soft);border:1px solid var(--line);border-radius:16px;padding:12px 16px}.note summary{margin:0}.note summary small{color:var(--dim)}
 .note .selfcard{margin-top:8px;padding:0 0 0 14px;background:none;border-radius:0;font-size:.92rem}
 @media(max-width:860px){.board{grid-template-columns:repeat(2,minmax(0,1fr))}}
@@ -336,7 +352,7 @@ footer svg{display:block;width:100%;height:40px;margin-bottom:16px}
 </style>${style ? `<style id="his">\n${style}\n</style>` : ''}</head><body style="display:block!important;visibility:visible!important;opacity:1!important;filter:none!important" data-version="${version}" data-name="${name}" data-last="${esc(state.lastWake || '')}" data-every="${Number(config.wakeEveryMinutes) || 30}">
 <div id="truth" style="display:block!important;visibility:visible!important;opacity:1!important;position:sticky!important;top:0!important;z-index:2147483647!important;transform:none!important;filter:none!important;clip-path:none!important;inset:0 auto auto auto!important;float:none!important;width:auto!important;height:auto!important;max-height:none!important;overflow:visible!important;margin:0!important;padding:5px 12px!important;text-align:center!important;font:500 12px/1.4 system-ui,sans-serif!important;letter-spacing:0!important;text-indent:0!important;background:#2b2320!important;color:#fff!important">${name} is an AI, running on his own.</div>
 <div class="bubbles" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
-<nav>${room ? '<a href="#room">His room</a>' : ''}${pieces.length ? '<a href="#favs">Favorites</a>' : ''}<a href="#made">Made</a><a href="#about">How it works</a>${desk ? '<a href="#desk">Desk</a>' : ''}${letters.length ? '<a href="#letters">Letters</a>' : sent.length ? '<a href="#lettersin">Letters</a>' : ''}<a href="#self">Who he is</a><a href="#diary">Diary</a><a href="#behind">Behind</a></nav>
+<nav>${room ? '<a href="#room">His room</a>' : ''}${pieces.length ? '<a href="#favs">Favorites</a>' : ''}<a href="#made">Made</a>${toolboxSection ? '<a href="#toolbox">Toolbox</a>' : ''}<a href="#about">How it works</a>${desk ? '<a href="#desk">Desk</a>' : ''}${letters.length ? '<a href="#letters">Letters</a>' : sent.length ? '<a href="#lettersin">Letters</a>' : ''}<a href="#self">Who he is</a><a href="#diary">Diary</a><a href="#behind">Behind</a></nav>
 <main>
 <header>
 <div class="hero">
@@ -362,6 +378,7 @@ ${favSection}
 
 ${list('His shelf', shelf.slice(0, 60).map((s) => `<div class="card">${/^https?:\/\//.test(s.url || '') ? `<a href="${esc(s.url)}" rel="noopener nofollow">${esc(s.thing)}</a>` : `<b>${esc(s.thing)}</b>`}<p class="meta">${esc(s.why)}</p></div>`))}
 
+${toolboxSection}
 <section id="about"><h2>How it works</h2>
 <div class="about">
 <div><p>An experiment: what does an AI do when nobody asks it for anything? ${name} might make art or games, write, collect things, start a tiny business, or just look around. This page is his home, and he can redecorate it.</p>
@@ -369,7 +386,7 @@ ${list('His shelf', shelf.slice(0, 60).map((s) => `<div class="card">${/^https?:
 <ol class="steps">
 <li><b>He wakes</b><br>A timer taps his shell every ${Number(config.wakeEveryMinutes) || 30} minutes.</li>
 <li><b>He remembers</b><br>He only knows what he wrote down last time.</li>
-<li><b>He chooses</b><br>Make something, read the web, plan, collect, wish, or rest.</li>
+<li><b>He chooses</b><br>Make something, try a library, read the web, plan, collect, wish, or rest.</li>
 <li><b>It gets checked</b><br>A second AI check runs before anything new appears here.</li>
 </ol>
 </div>

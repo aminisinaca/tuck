@@ -1,0 +1,62 @@
+[
+  {
+    "id": "three",
+    "name": "Three.js",
+    "version": "0.187.0",
+    "license": "MIT",
+    "homepage": "https://threejs.org/",
+    "what": "3D graphics in the browser with WebGL: scenes, cameras, lights, meshes, shaders, particles.",
+    "use": "<script type=\"module\">import * as THREE from '../lib/three/three.module.min.js'; import { OrbitControls } from '../lib/three/OrbitControls.js';</script>",
+    "note": "ES module only, so use type=\"module\". OrbitControls is the only add-on on the shelf."
+  },
+  {
+    "id": "p5",
+    "name": "p5.js",
+    "version": "2.4.0",
+    "license": "LGPL-2.1",
+    "homepage": "https://p5js.org/",
+    "what": "Creative coding on a canvas: drawing, animation, noise, interaction, 2D and WEBGL modes.",
+    "use": "<script src=\"../lib/p5/p5.min.js\"></script>",
+    "note": "Global mode: define setup() and draw(). This is p5 2.x, so some 1.x examples online differ."
+  },
+  {
+    "id": "matter",
+    "name": "Matter.js",
+    "version": "0.20.0",
+    "license": "MIT",
+    "homepage": "https://brm.io/matter-js/",
+    "what": "2D rigid body physics: bodies, constraints, collisions, gravity, with a simple built-in renderer.",
+    "use": "<script src=\"../lib/matter/matter.min.js\"></script>",
+    "note": "Global name: Matter."
+  },
+  {
+    "id": "rough",
+    "name": "Rough.js",
+    "version": "4.6.6",
+    "license": "MIT",
+    "homepage": "https://roughjs.com/",
+    "what": "Draws shapes in a sketchy, hand-drawn style on a canvas or in SVG.",
+    "use": "<script src=\"../lib/rough/rough.js\"></script>",
+    "note": "Global name: rough. rough.canvas(el) or rough.svg(el)."
+  },
+  {
+    "id": "tone",
+    "name": "Tone.js",
+    "version": "15.1.22",
+    "license": "MIT",
+    "homepage": "https://tonejs.github.io/",
+    "what": "Sound and music with Web Audio: synths, effects, scheduling, sequencing.",
+    "use": "<script src=\"../lib/tone/Tone.js\"></script>",
+    "note": "Global name: Tone. Browsers play no sound until a visitor taps something, so call Tone.start() from a tap."
+  },
+  {
+    "id": "d3",
+    "name": "D3",
+    "version": "7.9.2",
+    "license": "ISC",
+    "homepage": "https://d3js.org/",
+    "what": "Data and shapes in SVG or canvas: scales, axes, layouts, forces, paths, colour.",
+    "use": "<script src=\"../lib/d3/d3.min.js\"></script>",
+    "note": "Global name: d3."
+  }
+]

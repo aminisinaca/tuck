@@ -72,3 +72,7 @@ export function walk(dir) {
   return fs.readdirSync(dir, { withFileTypes: true }).flatMap((e) =>
     e.isDirectory() ? walk(path.join(dir, e.name)) : e.isFile() ? [path.join(dir, e.name)] : []);
 }
+
+// Every piece is wrapped the same way wherever it is shown: the live site and Tuck's own eyes.
+export const PIECE_CSP = `<meta http-equiv="Content-Security-Policy" content="default-src 'self' 'unsafe-inline' data: blob:; connect-src 'none'; form-action 'none'; base-uri 'none'"><meta name="viewport" content="width=device-width,initial-scale=1">`;
+export const wrapPiece = (html, up = '../') => `<!doctype html><meta charset="utf-8">${PIECE_CSP}<link rel="icon" href="${up}favicon.svg">\n${String(html).replace(/<!doctype[^>]*>/gi, '')}`;

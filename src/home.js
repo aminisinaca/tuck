@@ -176,3 +176,16 @@ if (truth) {
   window.addEventListener('resize', place);
   place();
 }
+
+// Every folded text gets a way back: a Show less button at the end of what it opened.
+document.querySelectorAll('details.more, details.allmore').forEach((d) => {
+  const b = document.createElement('button');
+  b.type = 'button';
+  b.className = 'lessbtn';
+  b.textContent = d.classList.contains('more') ? 'Show less' : 'Show fewer';
+  b.addEventListener('click', () => {
+    d.open = false;
+    if (d.getBoundingClientRect().top < 60) d.scrollIntoView({ block: 'center' });
+  });
+  d.appendChild(b);
+});

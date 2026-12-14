@@ -8,7 +8,8 @@ import path from 'node:path';
 
 export const VIEW = { width: 640, height: 640 };
 const PAGE = 'http://studio.invalid/piece';
-const CSP = "default-src 'unsafe-inline' data: blob:; connect-src 'none'; form-action 'none'; base-uri 'none'";
+const CSP = "default-src 'self' 'unsafe-inline' data: blob:; connect-src 'none'; form-action 'none'; base-uri 'none'";
+const LIB = path.resolve(path.dirname(new URL(import.meta.url).pathname), 'lib');
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
 // With `root` the file is a page of a built site: it and its neighbours in that folder are served, nothing else.
@@ -19,6 +20,14 @@ function sitePage(root, url) {
   if (!file.startsWith(path.resolve(root) + path.sep) || !fs.existsSync(file) || !fs.lstatSync(file).isFile()) return null;
   const type = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.png': 'image/png' }[path.extname(file)] || 'text/plain';
   return { type, body: fs.readFileSync(file) };
+}
+
+// The shelf of libraries, the one thing a studio page may load. Nothing outside that folder is ever served.
+function libPage(url) {
+  const u = new URL(url);
+  const file = path.resolve(LIB, '.' + decodeURIComponent(u.pathname.slice('/lib'.length)));
+  if (!file.startsWith(LIB + path.sep) || !fs.existsSync(file) || !fs.lstatSync(file).isFile()) return null;
+  return { type: { '.js': 'text/javascript', '.json': 'application/json' }[path.extname(file)] || 'text/plain', body: fs.readFileSync(file) };
 }
 
 export async function look(file, taps = [], { chrome = process.env.CHROME_PATH || '/usr/bin/google-chrome', timeoutMs = 25000, root, tall = 0, waitMs = 0 } = {}) {
@@ -52,6 +61,7 @@ export async function look(file, taps = [], { chrome = process.env.CHROME_PATH |
   const onEvent = ({ method, params }) => {
     if (method === 'Fetch.requestPaused') {
       const page = root ? sitePage(root, params.request.url)
+        : params.request.url.startsWith('http://studio.invalid/lib/') ? libPage(params.request.url)
         : params.request.url === PAGE ? { type: svg ? 'image/svg+xml' : 'text/html', body: Buffer.from(body) } : null;
       if (!page) return quiet('Fetch.failRequest', { requestId: params.requestId, errorReason: 'BlockedByClient' });
       return quiet('Fetch.fulfillRequest', {
