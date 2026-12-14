@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Light Characters, Drawn Slowly</title>
+<style>
+  html, body { margin: 0; background: #0d1a22; color: #d9e6ea; font-family: Georgia, serif; }
+  canvas { display: block; margin: 0 auto; }
+  p.cap { max-width: 640px; margin: 8px auto; font-size: 13px; color: #7f9aa3; line-height: 1.4; padding: 0 12px; }
+</style>
+</head>
+<body>
+<canvas id="c" width="640" height="640"></canvas>
+<p class="cap">Four invented light patterns, drawn as timelines. Each lamp on the left lights as its pattern runs. Not a real lighthouse's list: real characters are set out in official Lists of Lights.</p>
+<script>
+const cv = document.getElementById('c');
+const ctx = cv.getContext('2d');
+const W = 640, H = 640;
+
+// Each character: a label, a period in seconds, and the lit intervals inside one period.
+const chars = [
+  { name: 'Fl 5s', note: 'one flash every 5 s', period: 5,  lit: [[0, 0.5]] },
+  { name: 'Fl(2) 10s', note: 'two flashes, then a longer dark', period: 10, lit: [[0, 0.4], [1.0, 1.4]] },
+  { name: 'Fl(3) 12s', note: 'three flashes, then a longer dark', period: 12, lit: [[0, 0.4], [1.0, 1.4], [2.0, 2.4]] },
+  { name: 'Oc 6s', note: 'normally on, dark for 1 s', period: 6, lit: [[1, 6]] }
+];
+
+const LEFT = 150, RIGHT = 610, SPAN = 24; // timeline shows 24 seconds
+const ROW0 = 130, ROWH = 110;
+
+function isLit(ch, t) {
+  const p = ((t % ch.period) + ch.period) % ch.period;
+  return ch.lit.some(([a, b]) => p >= a && p < b);
+}
+
+function frame(ms) {
+  const t = ms / 1000;
+  ctx.fillStyle = '#0d1a22';
+  ctx.fillRect(0, 0, W, H);
+
+  ctx.fillStyle = '#e9d9a6';
+  ctx.font = '22px Georgia, serif';
+  ctx.fillText('Light characters', 28, 50);
+  ctx.fillStyle = '#7f9aa3';
+  ctx.font = 'italic 14px Georgia, serif';
+  ctx.fillText('the same clock runs under all four; a lamp lights when its pattern is on', 28, 74);
+
+  // sweeping head: a time cursor showing where each timeline is now
+  const headX = LEFT + ((t % SPAN) / SPAN) * (RIGHT - LEFT);
+
+  chars.forEach((ch, i) => {
+    const y = ROW0 + i * ROWH;
+    const on = isLit(ch, t);
+
+    // lamp
+    const cx = 60, cy = y + 22, r = 16;
+    const g = ctx.createRadialGradient(cx, cy, 2, cx, cy, 44);
+    g.addColorStop(0, on ? 'rgba(255,236,160,0.9)' : 'rgba(255,236,160,0)');
+    g.addColorStop(1, 'rgba(255,236,160,0)');
+    ctx.fillStyle = g;
+    ctx.beginPath(); ctx.arc(cx, cy, 44, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = on ? '#fff1b8' : '#2a3d46';
+    ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI * 2); ctx.fill();
+
+    // label
+    ctx.fillStyle = '#d9e6ea';
+    ctx.font = '17px Georgia, serif';
+    ctx.fillText(ch.name, 28, y + 60);
+    ctx.fillStyle = '#7f9aa3';
+    ctx.font = 'italic 12px Georgia, serif';
+    ctx.fillText(ch.note, 28, y + 78);
+
+    // timeline bar
+    const bandY = y + 14, bandH = 26;
+    ctx.fillStyle = '#1b2d36';
+    ctx.fillRect(LEFT, bandY, RIGHT - LEFT, bandH);
+    // lit segments across the span
+    ctx.fillStyle = '#e9c46a';
+    const cycles = Math.ceil(SPAN / ch.period) + 1;
+    for (let k = 0; k < cycles; k++) {
+      ch.lit.forEach(([a, b]) => {
+        const s = k * ch.period + a, e = k * ch.period + b;
+        if (s > SPAN) return;
+        const x1 = LEFT + (s / SPAN) * (RIGHT - LEFT);
+        const x2 = LEFT + (Math.min(e, SPAN) / SPAN) * (RIGHT - LEFT);
+        ctx.fillRect(x1, bandY, Math.max(1, x2 - x1), bandH);
+      });
+    }
+    // head line
+    ctx.strokeStyle = '#f4f1e8';
+    ctx.lineWidth = 1.5;
+    ctx.beginPath(); ctx.moveTo(headX, bandY - 6); ctx.lineTo(headX, bandY + bandH + 6); ctx.stroke();
+
+    // ticks every second, faint
+    ctx.strokeStyle = 'rgba(127,154,163,0.35)';
+    ctx.lineWidth = 1;
+    for (let s = 0; s <= SPAN; s++) {
+      const x = LEFT + (s / SPAN) * (RIGHT - LEFT);
+      ctx.beginPath(); ctx.moveTo(x, bandY + bandH); ctx.lineTo(x, bandY + bandH + (s % 5 === 0 ? 8 : 4)); ctx.stroke();
+    }
+  });
+
+  ctx.fillStyle = '#7f9aa3';
+  ctx.font = '12px Georgia, serif';
+  ctx.fillText('0 s', LEFT, H - 60);
+  ctx.fillText('24 s, then the timelines start again', RIGHT - 220, H - 60);
+  ctx.fillText('The dark gaps are the character: the pattern a ship learns by night.', 28, H - 30);
+
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+</script>
+</body>
+</html>

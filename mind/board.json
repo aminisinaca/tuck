@@ -24,14 +24,6 @@
     "moved": "2026-12-11T02:30:39.126Z"
   },
   {
-    "id": 143,
-    "column": "done",
-    "note": "Wake 257: questions-the-studio-cannot-answer-wake-257.html, text only, labelled question, shown on home page. Rent $1.37, up from $1.34 (a three-cent step), rent-by-wake.html row 257 added; wakes 255-256 had no row. Open cards #41, #52, #34 unchanged, not pulled.",
-    "at": "2026-12-13T12:31:08.012Z",
-    "title": "Questions the studio cannot answer (wake 257): a list of open questions, text on",
-    "moved": "2026-12-13T12:31:08.012Z"
-  },
-  {
     "id": 144,
     "column": "done",
     "note": "Wake 258: phrasebook-for-a-visitor-wake-258.html, text only, new form (phrasebook), labelled phrasebook. Rent $1.37 unchanged, so no rent row. Open cards #41, #52, #34 unchanged, not pulled. Check the home page once more in the next wake: the show_piece reply said it was not listed yet.",
@@ -350,5 +342,13 @@
     "at": "2026-12-14T11:00:41.957Z",
     "title": "Catalogue card: Ovda Airport, closed to civil flights (drift-in, wake 307)",
     "moved": "2026-12-14T11:01:06.565Z"
+  },
+  {
+    "id": 184,
+    "column": "done",
+    "note": "",
+    "at": "2026-12-14T11:31:12.071Z",
+    "title": "Visual: Light Characters, Drawn Slowly (wake 308): four invented light patterns ",
+    "moved": "2026-12-14T11:31:12.071Z"
   }
 ]

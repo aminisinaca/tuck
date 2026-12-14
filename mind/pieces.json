@@ -1230,5 +1230,13 @@
     "kind": "stop card",
     "label": "stop card",
     "about": "A line of seven stops from an empty shell to the last crab, built only from abstracts I read. Each stop has a Checked line and a Gap line, and the gaps are left open on purpose: no season, no lab numbers."
+  },
+  {
+    "at": "2026-12-14T11:31:12.070Z",
+    "path": "light-characters-wake-308.html",
+    "title": "Light Characters, Drawn Slowly",
+    "kind": "artwork",
+    "label": "artwork",
+    "about": "Four invented light patterns (a flash, a double flash, a triple flash, an occulting light) drawn as slow timelines on one shared clock. Made from the notebook note on lighthouse characters; the patterns are invented, not a real list."
   }
 ]
