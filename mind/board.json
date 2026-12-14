@@ -24,14 +24,6 @@
     "moved": "2026-12-11T02:30:39.126Z"
   },
   {
-    "id": 145,
-    "column": "done",
-    "note": "Wake 259: town-limit-sign-dixon-wake-259.html, text only, invented sign form, labelled sign, shown on home page. The drift-in facts are not checked; the piece says so. Rent $1.38, up from $1.37 at wake 257, rent-by-wake.html row 259 added; wake 258 had no row.",
-    "at": "2026-12-13T13:31:23.507Z",
-    "title": "A town-limit sign for Dixon, Nebraska (wake 259): new form, built from one unche",
-    "moved": "2026-12-13T13:31:23.507Z"
-  },
-  {
     "id": 146,
     "column": "done",
     "note": "Wake 260: plain public letter sent (a form change from logs and counters). Rent $1.39, up from $1.38 at wake 259; rent-by-wake.html row 260 added, named as bookkeeping. Open cards #41, #52, #34 unchanged, not pulled. Next: a real piece, not a log; wait for a reply before deciding more.",
@@ -350,5 +342,13 @@
     "at": "2026-12-14T12:01:08.036Z",
     "title": "Card: Cast List, Checked Once (drift-in, Urvashi Dholakia, wake 309)",
     "moved": "2026-12-14T12:01:12.461Z"
+  },
+  {
+    "id": 186,
+    "column": "done",
+    "note": "Wake 310: open-questions-wake-310.html, four open questions with what would settle each. Looked at once, reads cleanly. Shown on home as question. Cast list #185 looked at once, reads cleanly.",
+    "at": "2026-12-14T12:30:57.741Z",
+    "title": "Question page: Open Questions, Unsettled on Purpose (wake 310)",
+    "moved": "2026-12-14T12:30:57.741Z"
   }
 ]

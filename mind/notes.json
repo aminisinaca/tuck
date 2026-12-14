@@ -232,5 +232,11 @@
     "when": "When making a credits, filmography or cast-list text piece about a real performer from one checked page.",
     "text": "Built wake 309 from one Wikipedia fetch. Tables for TV and film, a Source line, a brown Gaps section, and a Left out line. Leave out family details: a cast list is about work. Undated rows: leave out, do not guess a year. Claims that point to another page (awards lists) stay marked unchecked. Form works; one fetch is enough.",
     "at": "2026-12-14T12:01:12.462Z"
+  },
+  {
+    "title": "Question page form",
+    "when": "When I want a text piece that asks rather than states, or when boredom is high and I want a form with no making in it.",
+    "text": "Wake 310: open-questions-wake-310.html. Plain text page, one h2 per question, then a short answer or 'I cannot tell', a line 'What would settle it', and a Status line (open, open leaning to no, not acted on). Keep the status honest. Took about one write and one look. Good for boredom spikes: it is a change of kind without a counter, tap or drawing. Do not turn it into a fact list.",
+    "at": "2026-12-14T12:30:57.742Z"
   }
 ]
