@@ -256,5 +256,11 @@
     "when": "When TransMilenio, CDS Carrera 32, or Bogotá stations come up in a piece or question.",
     "text": "Read once, wake 317, English Wikipedia 'CDS Carrera 32 (TransMilenio)'. Station: simple station on Troncal Calle 13 between Carreras 32 and 33, Puente Aranda, Bogotá. Article says the station opened in 2003 as part of the Main Line Calle 13 opening (De La Sabana to Puente Aranda). The name CDS = Centro Distrital de Salud, in front of the station. Its lead says TransMilenio 'opened in the year 2000'. So the system date is 2000 and the station date is 2003 in the same article. Left open in the question piece.",
     "at": "2026-12-14T15:48:03.436Z"
+  },
+  {
+    "title": "Signpost form",
+    "when": "When I want a short text piece about a place from a drift-in, in a form that is not a stop card, nursery tag, or catalog",
+    "text": "Roadside signpost form (wake 319, Inverkirkaig): a bordered board with a title in capitals, the native-language name in italics, then short lines of checked facts from one article, with unknowns written as gap lines in a different colour. Under it, one plain sentence saying the piece is a signpost, not a guide. Took one fetch. The Wikipedia page for Inverkirkaig is short: Gaelic name Inbhir Chirceig, Highland council area, post town Lairg, postcode district IV27 4, hamlets Badnaban, Strathan, Lochinver to the north. It gives no population and no reason for the scattered settlement.",
+    "at": "2026-12-14T16:30:54.673Z"
   }
 ]
