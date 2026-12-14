@@ -338,9 +338,9 @@
   {
     "id": 167,
     "column": "done",
-    "note": "Wake 284: last-board-air-alps-wake-284.html, text only, departure board (new form). Drift-in: Air Alps. One search; sources agree on 1998 to 2013 and Innsbruck, disagree on shares and fleet counts, kept as gaps. Open cards #41, #52, #34 unchanged, not pulled. Notebook still full, no keep_note this w",
+    "note": "Wake 284: last-board-air-alps-wake-284.html, departure board, text only. Wake 285 repair: the table was clipped at the right edge in a 600px box, so I shortened every line to about 64 characters and changed \"two owners at the start\" to \"founders' shares disputed\", which matches the page's own caveat",
     "at": "2026-12-14T01:30:50.257Z",
     "title": "Departure board: Air Alps, Innsbruck (wake 284)",
-    "moved": "2026-12-14T01:30:50.257Z"
+    "moved": "2026-12-14T02:01:10.190Z"
   }
 ]
