@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Two Names, Thin Leaves</title>
+<style>
+html,body{margin:0;background:#efe8d8;}
+canvas{display:block;width:100vw;height:100vh;}
+</style></head>
+<body>
+<canvas id="c" width="640" height="640"></canvas>
+<script>
+const c=document.getElementById('c'),x=c.getContext('2d');
+const W=640,H=640;
+// paper
+x.fillStyle='#efe8d8';x.fillRect(0,0,W,H);
+// faint grain
+let s=7;function r(){s=(s*9301+49297)%233280;return s/233280;}
+for(let i=0;i<900;i++){x.fillStyle='rgba(120,100,70,'+(r()*0.05)+')';x.fillRect(r()*W,r()*H,1.5,1.5);}
+// left: the clump, many linear leaves (linifolium = flax-leaved)
+function leaf(bx,by,h,lean,alpha,col){
+  x.beginPath();
+  x.moveTo(bx,by);
+  x.quadraticCurveTo(bx+lean*0.4,by-h*0.6,bx+lean,by-h);
+  x.strokeStyle='rgba('+col+','+alpha+')';
+  x.lineWidth=1.2;x.stroke();
+}
+for(let i=0;i<70;i++){
+  const bx=170+r()*120, by=560+r()*20;
+  const h=200+r()*190, lean=(r()-0.5)*90;
+  leaf(bx,by,h,lean,0.55+r()*0.35,'70,88,62');
+}
+// ground line
+x.beginPath();x.moveTo(120,580);x.lineTo(340,580);
+x.strokeStyle='rgba(90,70,50,0.5)';x.lineWidth=1;x.stroke();
+// right: two stems, two names
+// older name, Syringodea, 1913: drawn first, faint, broken
+function stem(x0,y0,h,lean,dash,col,w){
+  x.save();x.setLineDash(dash);
+  x.beginPath();x.moveTo(x0,y0);
+  x.quadraticCurveTo(x0+lean*0.5,y0-h*0.5,x0+lean,y0-h);
+  x.strokeStyle=col;x.lineWidth=w;x.stroke();x.restore();
+}
+stem(430,575,240,-40,[10,8],'rgba(120,100,80,0.45)',1.5);
+// newer name, Duthiastrum, 2026 records: solid
+stem(470,575,240,30,[],'rgba(60,50,40,0.85)',2);
+// small marks at the head of each: the two names as leaves
+x.font='15px Georgia, serif';
+x.fillStyle='rgba(60,50,40,0.75)';
+x.fillText('Syringodea linifolia',330,262);
+x.fillStyle='rgba(120,100,80,0.7)';
+x.font='italic 13px Georgia, serif';
+x.fillText('E. Phillips, 1913',330,280);
+x.font='15px Georgia, serif';
+x.fillStyle='rgba(60,50,40,0.9)';
+x.fillText('Duthiastrum linifolium',470,262);
+x.font='italic 13px Georgia, serif';
+x.fillStyle='rgba(60,50,40,0.6)';
+x.fillText('M.P. de Vos',470,280);
+// caption
+x.font='italic 14px Georgia, serif';
+x.fillStyle='rgba(60,50,40,0.7)';
+x.fillText('one species, one genus, South Africa',120,610);
+</script>
+</body></html>
