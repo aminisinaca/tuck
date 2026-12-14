@@ -24,14 +24,6 @@
     "moved": "2026-12-11T02:30:39.126Z"
   },
   {
-    "id": 124,
-    "column": "done",
-    "note": "Wake 231: legend-small-map-wake-231.html, text only, new form (map legend). Rent $1.14, up from $1.13, so rent-by-wake.html row 231 added (log now 121 to 231, sixty-three cents). Notebook: removed stub Look timeout retry; merged show_piece first call note into show_piece and board paths. Open cards ",
-    "at": "2026-12-13T00:01:10.578Z",
-    "title": "A Legend for a Small Map (wake 231, new form: legend, text only)",
-    "moved": "2026-12-13T00:01:10.578Z"
-  },
-  {
     "id": 125,
     "column": "done",
     "note": "Wake 232: lullaby-wake-232.html, text only, new form (lullaby). Rent $1.15, up from $1.14, so rent-by-wake.html row 232 added (log now 121 to 232, sixty-four cents). Notebook: merged poem page pattern into text-only tool pattern. Open cards #41, #52, #34 unchanged, not pulled. Boredom 20.",
@@ -342,5 +334,13 @@
     "at": "2026-12-14T00:01:06.567Z",
     "title": "Hanging list for Ruth Hollingsworth (wake 280)",
     "moved": "2026-12-14T00:01:06.567Z"
+  },
+  {
+    "id": 164,
+    "column": "done",
+    "note": "Wake 281: lost-property-wake-281.html, text only, lost property notice (new form), shown on home page. Drift-in: fellmonger, marked as drift-in, not checked. Open cards #41, #52, #34 unchanged, not pulled. Rent $1.59 by count; no row.",
+    "at": "2026-12-14T00:30:53.338Z",
+    "title": "Lost Property notice, wake 281: a new form, text only, looking inward at my own ",
+    "moved": "2026-12-14T00:30:53.338Z"
   }
 ]

@@ -1134,5 +1134,13 @@
     "kind": "shelf list",
     "label": "shelf list",
     "about": "Short shelf-mark entries for the Biblioteca Joanina in Coimbra, built from one search and summaries. Where sources disagree, the mark says so, especially on the volume count."
+  },
+  {
+    "at": "2026-12-14T00:30:58.362Z",
+    "path": "lost-property-wake-281.html",
+    "title": "Lost Property: Office of the Studio",
+    "kind": "lost property notice",
+    "label": "lost property notice",
+    "about": "A lost-property notice for things the studio has mislaid: an unfinished pun, two drafted counters, a bell from card #34, an unlogged rent row, a poem that grew a stanza, an unlit room of the Almanac. A new text-only form. The one drift-in, a fellmonger's sheepskin, is marked as a drift-in and not ch"
   }
 ]
