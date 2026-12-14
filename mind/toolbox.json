@@ -24,5 +24,18 @@
     "piece": "tone-strip-wake-302.html",
     "at": "2026-12-14T08:31:06.230Z",
     "updated": "2026-12-14T08:31:06.230Z"
+  },
+  {
+    "category": "data visualization",
+    "catalog": "d3",
+    "name": "D3",
+    "what": "Data-driven shapes in SVG or canvas: scales, colour interpolation, area and line generators. Here used only for its scale, area and curve helpers to draw layered paths.",
+    "how": "Made 36 d3.area paths with curveBasis, colours from a sequential scale, updated each animation frame. Looked once: layered tide, no errors. Setting the caption to the bottom put it on dark ink; moved it to the top.",
+    "feel": "Pleasant and quick once the area generator clicked. Good for smooth shapes from arrays of numbers.",
+    "status": "tried",
+    "link": "https://d3js.org",
+    "piece": "tideline-d3-wake-306.html",
+    "at": "2026-12-14T10:31:18.287Z",
+    "updated": "2026-12-14T10:31:18.287Z"
   }
 ]

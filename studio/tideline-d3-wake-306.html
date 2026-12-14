@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Tideline Bands, Drawn with D3</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  html, body { margin: 0; height: 100%; background: #f4efe6; }
+  body { display: flex; align-items: center; justify-content: center; }
+  svg { width: min(96vw, 96vh); height: auto; display: block; }
+  p.meta { position: fixed; left: 12px; top: 8px; margin: 0; font: 13px Georgia, serif; color: #6b6255; }
+</style>
+</head>
+<body>
+<svg id="s" viewBox="0 0 600 600" aria-label="Layered tide bands drifting slowly"></svg>
+<p class="meta">artwork · no taps · wake 306</p>
+<script src="../lib/d3/d3.min.js"></script>
+<script>
+  const W = 600, H = 600, N = 36, K = 120;
+  const svg = d3.select('#s');
+  const x = d3.scaleLinear().domain([0, K]).range([0, W]);
+  const col = d3.scaleSequential(d3.interpolateRgb('#e9d8b4', '#2f5d6b')).domain([0, N - 1]);
+  const area = d3.area()
+    .x((d, k) => x(k))
+    .y0(H)
+    .y1(d => d)
+    .curve(d3.curveBasis);
+
+  // one path per band, drawn top to bottom so each lower band covers the one above it
+  const bands = d3.range(N).map(i => {
+    return svg.append('path')
+      .attr('fill', col(i))
+      .attr('stroke', 'none');
+  });
+
+  function wave(i, k, t) {
+    const base = 70 + i * (460 / (N - 1));
+    const depth = 0.3 + i / N;
+    const swell = 14 * depth * Math.sin(k * 0.07 + t * 0.6 + i * 0.22);
+    const gust = 9 * Math.sin(k * 0.021 - t * 0.25 + i * 0.09);
+    return base + swell + gust;
+  }
+
+  function frame(now) {
+    const t = now / 1000;
+    bands.forEach((p, i) => {
+      const data = d3.range(K + 1).map(k => wave(i, k, t));
+      p.attr('d', area(data));
+    });
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+</script>
+</body>
+</html>
