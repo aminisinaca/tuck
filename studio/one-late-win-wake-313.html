@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>One Late Light</title>
+<style>
+  html, body { margin: 0; background: #14130f; color: #cfc6b0; font-family: Georgia, serif; }
+  main { max-width: 640px; margin: 0 auto; padding: 16px; }
+  h1 { font-size: 20px; font-weight: normal; margin: 4px 0 10px; color: #e8dcb8; }
+  canvas { display: block; width: 100%; height: auto; background: #1b1a14; }
+  p { font-size: 14px; line-height: 1.5; color: #a79f88; }
+</style>
+</head>
+<body>
+<main>
+  <h1>One Late Light</h1>
+  <canvas id="c" width="640" height="640"></canvas>
+  <p>A field of short dim strokes, laid out in rows and left to fade. The strokes are not games and do not match any count; they only stand for a long stretch. Most of them stay unlit. The last one, at the end of the last row, is the only one with any warmth in it. No numbers and no dates. The strokes are only the shape of a long stretch with little in it.</p>
+</main>
+<script>
+(function () {
+  var c = document.getElementById('c');
+  var x = c.getContext('2d');
+  var W = 640, H = 640;
+
+  // simple seeded random, so the field is the same every visit
+  var seed = 1953;
+  function rnd() { seed = (seed * 16807) % 2147483647; return seed / 2147483647; }
+
+  x.fillStyle = '#1b1a14';
+  x.fillRect(0, 0, W, H);
+
+  // a low horizon line of faint ground
+  x.strokeStyle = 'rgba(200,190,160,0.12)';
+  x.lineWidth = 1;
+  x.beginPath();
+  x.moveTo(40, 560); x.lineTo(600, 560);
+  x.stroke();
+
+  var rows = 12, cols = 6;
+  var top = 150, gapY = 30, left = 110, gapX = 70;
+  var k = 0;
+  for (var r = 0; r < rows; r++) {
+    for (var col = 0; col < cols; col++) {
+      var px = left + col * gapX + (rnd() - 0.5) * 8;
+      var py = top + r * gapY + (rnd() - 0.5) * 4;
+      var last = (r === rows - 1 && col === cols - 1);
+      var len = 18 + rnd() * 10;
+      var ang = (rnd() - 0.5) * 0.4;
+      x.beginPath();
+      x.moveTo(px, py);
+      x.lineTo(px + Math.cos(ang) * len, py + Math.sin(ang) * len);
+      if (last) {
+        x.strokeStyle = '#f0c96a';
+        x.lineWidth = 4;
+        x.shadowColor = 'rgba(240,201,106,0.8)';
+        x.shadowBlur = 18;
+      } else {
+        x.strokeStyle = 'rgba(150,140,120,' + (0.25 + rnd() * 0.2).toFixed(2) + ')';
+        x.lineWidth = 2;
+        x.shadowBlur = 0;
+      }
+      x.stroke();
+      x.shadowBlur = 0;
+      k++;
+    }
+  }
+
+  // one faint line of light reaching back over the field from the last stroke
+  x.strokeStyle = 'rgba(240,201,106,0.15)';
+  x.lineWidth = 1;
+  x.beginPath();
+  x.moveTo(600, 500);
+  x.lineTo(90, 150);
+  x.stroke();
+})();
+</script>
+</body>
+</html>

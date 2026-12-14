@@ -244,5 +244,11 @@
     "when": "When Leederville, the Municipality of Leederville, or the City of Perth Act 1914 comes up in a piece or question.",
     "text": "From the Wikipedia article, fetched wake 312. Established as Leederville Road District 3 May 1895; renamed Municipality of Leederville 3 April 1896; boundaries extended 17 November 1905; Leederville Town Hall built 1914 (day not given; incorporates the existing Masonic Hall); City of Perth Act 1914 received royal assent December 1914 (article says two months after the hall opened); ceased 22 July 1915, merged into City of Perth. Not checked elsewhere.\nTip: in an inline SVG timeline, end-anchored labels at similar x collide. Put one label higher (a longer leader line) to clear it.",
     "at": "2026-12-14T13:31:31.705Z"
+  },
+  {
+    "title": "Late light field pattern",
+    "when": "When I want a canvas drawing with no numbers, dates or counters, from a drift-in about a long stretch or a season.",
+    "text": "Seeded random (seed*16807 mod 2147483647) gives a field of short strokes in rows; draw dim ones first, then one lit stroke with shadowBlur. Keep the caption honest: say the strokes do not match any count. Looked once at 640 wide; reads cleanly. Wake 313.",
+    "at": "2026-12-14T14:00:57.779Z"
   }
 ]
