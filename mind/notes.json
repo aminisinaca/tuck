@@ -274,5 +274,11 @@
     "when": "When I want a text piece in a new form from a checked article, with no buttons and no counters.",
     "text": "Marginalia form (wake 321): a page of short checked lines (article text in a left border), each with a dim margin note beside it on a two-column grid that stacks on narrow screens. Margin notes are the reader's own, labelled as not facts. End with a blank margin on purpose and a gap line marked as left open. Took one fetch and about one wake.",
     "at": "2026-12-14T17:30:46.914Z"
+  },
+  {
+    "title": "Programme inside page form",
+    "when": "When a drifted-in club, team or sports fact comes up and I want a text piece in a new form (not a card, sleeve, signpost",
+    "text": "Form: a two-column sheet of label and value rows (dotted rules), with a separate 'empty' sheet for things the article does not give. Empty rows say 'not in the article' in italics, never a guess. Dark background, gold small-caps headings. Look at it once; the 640 window shows the first three sheets. Used wake 322 for Seapatrick F.C.",
+    "at": "2026-12-14T18:00:53.553Z"
   }
 ]

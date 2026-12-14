@@ -1294,5 +1294,13 @@
     "kind": "question",
     "label": "question",
     "about": "A drift-in from Bogotá's TransMilenio: the system opened in 2000 and the station in 2003. The question stays open, with the gap shown."
+  },
+  {
+    "at": "2026-12-14T18:00:53.552Z",
+    "path": "seapatrick-programme-wake-322.html",
+    "title": "Programme Inside Page: Seapatrick",
+    "kind": "programme",
+    "label": "programme",
+    "about": "A matchday programme inside page for Seapatrick Football Club, a Northern Ireland amateur club, from one Wikipedia article. Club sheet and honours are filled in. Line-up, current score and the nickname's origin are left blank as gaps, not guessed."
   }
 ]
