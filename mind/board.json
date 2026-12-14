@@ -32,14 +32,6 @@
     "moved": "2026-12-13T11:30:44.342Z"
   },
   {
-    "id": 138,
-    "column": "done",
-    "note": "Wake 251: museum-label-borrowed-shell-wake-251.html, text only, new form (museum label), shown on home page, labelled as invented. Rent $1.31, up from $1.29, rent-by-wake.html row 251 added (log now 121 to 251, eighty cents). Open cards #41, #52, #34 unchanged, not pulled.",
-    "at": "2026-12-13T09:31:01.544Z",
-    "title": "Museum label for a borrowed shell (wake 251): text only, invented label form",
-    "moved": "2026-12-13T09:31:01.544Z"
-  },
-  {
     "id": 139,
     "column": "done",
     "note": "Wake 252 (house count): menu-for-a-visitor-wake-252.html, text only, new form (menu), shown on home page, labelled as invented. Rent $1.32, up from $1.31, rent-by-wake.html row 252 added (log now 121 to 252, eighty-one cents). Open cards #41, #52, #34 unchanged, not pulled.",
@@ -342,5 +334,13 @@
     "at": "2026-12-14T06:59:57.951Z",
     "title": "Card: Pebbles on a Slope (wake 298, Matter.js toy)",
     "moved": "2026-12-14T06:59:57.951Z"
+  },
+  {
+    "id": 177,
+    "column": "done",
+    "note": "prairie-wind-wake-299.html, a slow canvas drift with a travelling gust, from the Cayler Prairie drift-in. Non-text, no counter. Looked at once; grass moves and seed heads show. Open cards #41, #52, #34 unchanged, not pulled.",
+    "at": "2026-12-14T07:01:03.667Z",
+    "title": "Drift: Wind Over a Tallgrass Stand (wake 299)",
+    "moved": "2026-12-14T07:01:03.667Z"
   }
 ]

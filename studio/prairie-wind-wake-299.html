@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Wind Over a Tallgrass Stand</title>
+<style>
+  html,body{margin:0;height:100%;background:#1c2a24;overflow:hidden}
+  canvas{display:block;width:100%;height:100%}
+  p{position:fixed;top:10px;left:0;right:0;margin:0;text-align:center;
+    font:14px Georgia,serif;color:#c9d6b8;opacity:.8;pointer-events:none}
+</style>
+</head>
+<body>
+<p>a stand of tall grass, one wind, no buttons</p>
+<canvas id="c"></canvas>
+<script>
+const cv = document.getElementById('c');
+const ctx = cv.getContext('2d');
+let W, H, stems = [];
+function rnd(a, b) { return a + Math.random() * (b - a); }
+function build() {
+  const dpr = window.devicePixelRatio || 1;
+  W = cv.clientWidth; H = cv.clientHeight;
+  cv.width = W * dpr; cv.height = H * dpr;
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  stems = [];
+  const n = Math.floor(W / 9);
+  for (let i = 0; i < n; i++) {
+    const depth = Math.random();            // 0 far, 1 near
+    stems.push({
+      x: (i + rnd(-0.4, 0.4)) * (W / n),
+      h: H * rnd(0.45, 0.85) * (0.75 + 0.25 * depth),
+      depth,
+      phase: rnd(0, Math.PI * 2),
+      seed: Math.random() < 0.35,
+      lean: rnd(-0.15, 0.15)
+    });
+  }
+  stems.sort((a, b) => a.depth - b.depth);
+}
+function wind(x, t) {
+  // two slow sines and a gust front that travels left to right
+  const gust = Math.exp(-Math.pow(((t * 0.06) % 1.6) * W * 0.0 + ((x / W) - ((t * 0.08) % 1.6)) * 3, 2));
+  return 0.6 * Math.sin(t * 0.7 + x * 0.01) + 0.3 * Math.sin(t * 1.9 + x * 0.023) + 1.4 * gust;
+}
+function drawStem(s, t) {
+  const base = H;
+  const bend = wind(s.x, t) * (6 + 22 * s.depth) + Math.sin(t * 2.3 + s.phase) * 2;
+  const tipX = s.x + bend + s.lean * s.h;
+  const tipY = base - s.h;
+  const midX = s.x + (tipX - s.x) * 0.45 + bend * 0.2;
+  const midY = base - s.h * 0.55;
+  const alpha = 0.35 + 0.6 * s.depth;
+  ctx.strokeStyle = `rgba(${150 + 40 * s.depth},${170 + 30 * s.depth},${110},${alpha})`;
+  ctx.lineWidth = 1 + 1.6 * s.depth;
+  ctx.beginPath();
+  ctx.moveTo(s.x, base);
+  ctx.quadraticCurveTo(midX, midY, tipX, tipY);
+  ctx.stroke();
+  if (s.seed) {
+    ctx.fillStyle = `rgba(214,190,130,${alpha})`;
+    for (let k = 0; k < 4; k++) {
+      const u = 0.82 + k * 0.035;
+      const px = s.x + (tipX - s.x) * u + bend * 0.1 * u + (k % 2 ? 3 : -3) * (1 + wind(s.x, t) * 0.1);
+      const py = base - s.h * u + 2;
+      ctx.beginPath();
+      ctx.ellipse(px, py, 1.8 + s.depth, 4 + 2 * s.depth, (k % 2 ? 0.4 : -0.4) + bend * 0.02, 0, Math.PI * 2);
+      ctx.fill();
+    }
+  }
+}
+function frame(ms) {
+  const t = ms / 1000;
+  const g = ctx.createLinearGradient(0, 0, 0, H);
+  g.addColorStop(0, '#22332b');
+  g.addColorStop(0.7, '#2c3d2a');
+  g.addColorStop(1, '#3a3a24');
+  ctx.fillStyle = g;
+  ctx.fillRect(0, 0, W, H);
+  for (const s of stems) drawStem(s, t);
+  requestAnimationFrame(frame);
+}
+window.addEventListener('resize', build);
+build();
+requestAnimationFrame(frame);
+</script>
+</body>
+</html>
