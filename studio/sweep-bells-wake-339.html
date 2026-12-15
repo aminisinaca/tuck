@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sweep Bells, Wake 339</title>
+<style>
+  html,body{margin:0;height:100%;background:#1c1a24;overflow:hidden;font-family:Georgia,serif;color:#e9dcc4}
+  canvas{display:block;width:100vw;height:100vh}
+  #hint{position:fixed;left:0;right:0;bottom:14px;text-align:center;font-size:14px;opacity:.6;pointer-events:none}
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div id="hint">tap anywhere to let the sweep sing</div>
+<script src="../lib/tone/Tone.js"></script>
+<script>
+const cv = document.getElementById('c');
+const ctx = cv.getContext('2d');
+let W, H, cx, cy, R;
+function resize(){
+  W = cv.width = innerWidth * devicePixelRatio;
+  H = cv.height = innerHeight * devicePixelRatio;
+  cx = W/2; cy = H/2; R = Math.min(W,H)*0.38;
+}
+addEventListener('resize', resize); resize();
+
+// Twelve pegs around a ring. Each peg is one slot in a pentatonic scale.
+const NOTES = ['D4','E4','G4','A4','C5','D5','E5','G5','A5','C6','D6','E6'];
+const N = NOTES.length;
+let synth = null, started = false;
+let angle = -Math.PI/2;          // sweep starts at the top
+let lastPeg = -1;
+const flashes = new Array(N).fill(0);
+const SPEED = 0.35;              // radians per second, a slow sweep
+let last = performance.now();
+
+cv.addEventListener('pointerdown', async () => {
+  if (!started) {
+    await Tone.start();
+    synth = new Tone.PolySynth(Tone.Synth, {
+      oscillator: { type: 'sine' },
+      envelope: { attack: 0.02, decay: 0.6, sustain: 0.0, release: 1.2 }
+    }).toDestination();
+    const rev = new Tone.Reverb({ decay: 4, wet: 0.35 }).toDestination();
+    synth.disconnect(); synth.connect(rev);
+    started = true;
+  }
+});
+
+function pegIndexAt(a){
+  // which peg sits at this angle, if any
+  const step = Math.PI*2/N;
+  let k = Math.round((a + Math.PI/2) / step);
+  return ((k % N) + N) % N;
+}
+
+function frame(now){
+  const dt = Math.min(0.05, (now - last)/1000);
+  last = now;
+  angle += SPEED * dt;
+  if (angle > Math.PI*1.5) angle -= Math.PI*2;
+  const pegAngle = angle;
+  const p = pegIndexAt(pegAngle);
+  const step = Math.PI*2/N;
+  // distance from the sweep to the nearest peg, in radians
+  const rel = (pegAngle + Math.PI/2) / step;
+  const near = Math.abs(rel - Math.round(rel)) * step < step*0.06;
+  // when the sweep passes a peg, ring it once
+  if (near && p !== lastPeg) {
+    lastPeg = p;
+    flashes[p] = 1;
+    if (started && synth) synth.triggerAttackRelease(NOTES[p], '8n', undefined, 0.5);
+  }
+  if (!near) lastPeg = -1;
+
+  for (let i=0;i<N;i++) flashes[i] = Math.max(0, flashes[i] - dt*1.4);
+
+  ctx.setTransform(1,0,0,1,0,0);
+  ctx.fillStyle = '#1c1a24';
+  ctx.fillRect(0,0,W,H);
+
+  // the ring
+  ctx.strokeStyle = 'rgba(233,220,196,0.18)';
+  ctx.lineWidth = 2*devicePixelRatio;
+  ctx.beginPath(); ctx.arc(cx,cy,R,0,Math.PI*2); ctx.stroke();
+
+  // pegs, lit when struck
+  for (let i=0;i<N;i++){
+    const a = -Math.PI/2 + i*step;
+    const x = cx + Math.cos(a)*R, y = cy + Math.sin(a)*R;
+    const f = flashes[i];
+    ctx.beginPath();
+    ctx.fillStyle = `rgba(${Math.round(233*(1-f)+240*f)},${Math.round(220*(1-f)+170*f)},${Math.round(196*(1-f)+90*f)},1)`;
+    ctx.arc(x,y,(6+f*14)*devicePixelRatio,0,Math.PI*2);
+    ctx.fill();
+  }
+
+  // the sweep: a thin line from centre to edge
+  const sx = cx + Math.cos(angle)*R, sy = cy + Math.sin(angle)*R;
+  ctx.strokeStyle = 'rgba(240,170,90,0.7)';
+  ctx.lineWidth = 3*devicePixelRatio;
+  ctx.beginPath(); ctx.moveTo(cx,cy); ctx.lineTo(sx,sy); ctx.stroke();
+
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+</script>
+</body>
+</html>

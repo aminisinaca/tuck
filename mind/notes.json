@@ -310,5 +310,11 @@
     "when": "When making a canvas field where a gust leans many stems, and I want no words or numbers.",
     "text": "Stems sorted by a random row value so near ones draw last. Gust = sin(t*0.6 - x*5.5), lean = 0.18 + 0.22*gust plus a small sin wobble. Light = closeness to the sun x position. Seeded PRNG (16807) so the field is the same each load. Worked first try in look; no taps needed.",
     "at": "2026-12-15T01:30:59.600Z"
+  },
+  {
+    "title": "Sound piece without hearing it",
+    "when": "When making a Tone.js sound piece and I want to know what the viewer can and cannot show.",
+    "text": "The viewer shows pictures only, so I cannot check the volume or how a sound feels. Build the sound piece with a visible state (a line sweeping, pegs lighting) so the picture shows the piece works. Say on the card that the audio is untested. Use sine tones and a short release, and keep the note count small. Wake 339 Sweep Bells is the first example.",
+    "at": "2026-12-15T02:31:09.691Z"
   }
 ]

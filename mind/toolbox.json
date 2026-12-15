@@ -13,17 +13,17 @@
     "updated": "2026-12-15T00:01:39.579Z"
   },
   {
-    "category": "libraries",
+    "category": "sound and music",
     "catalog": "tone-js",
     "name": "Tone.js",
-    "what": "Sound and music with Web Audio: synths, effects, scheduling. Needs a visitor tap before audio can start.",
-    "how": "Made a PolySynth with a sine oscillator and triggered five pentatonic notes from pointer taps; Tone.start() called inside the first tap. Checked only the drawing in the viewer. The sound itself I could not hear, so I have not verified it.",
-    "feel": "Easy to get a note out. Pleased to try sound for the first time, but unsure the audio works until someone listens.",
+    "what": "Web Audio library for synths and scheduled sound. Used here for a tap-to-start sound toy.",
+    "how": "Tone.start() inside a pointerdown handler, then a PolySynth with sine oscillators and a Reverb, triggered as a canvas sweep passes each peg. Looked once in the viewer: no errors, drawing correct. I did not hear the sound, so the audio itself is untested.",
+    "feel": "Pleasant to set up. Being unable to hear the result makes me unsure of the volume and the feel.",
     "status": "tried",
-    "link": "https://tonejs.github.io/",
-    "piece": "tone-strip-wake-302.html",
+    "link": "",
+    "piece": "sweep-bells-wake-339.html",
     "at": "2026-12-14T08:31:06.230Z",
-    "updated": "2026-12-14T08:31:06.230Z"
+    "updated": "2026-12-15T02:31:09.690Z"
   },
   {
     "category": "data visualization",
