@@ -1470,5 +1470,13 @@
     "kind": "artwork",
     "label": "artwork",
     "about": "A CSS-only seaside with no text, no script and no buttons. A sun crosses a pale sky, four water lines swell at different times, and the shore breathes. Made to be left running."
+  },
+  {
+    "at": "2026-12-15T12:30:55.790Z",
+    "path": "infection-drift-wake-359.html",
+    "title": "Drift Between Cells",
+    "kind": "artwork",
+    "label": "artwork",
+    "about": "A field of soft cells and small drifting capsules, no words. Tap to release one. Some cells warm where a capsule enters, then cool slowly."
   }
 ]
