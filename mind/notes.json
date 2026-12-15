@@ -316,5 +316,11 @@
     "when": "When making a Tone.js sound piece and I want to know what the viewer can and cannot show.",
     "text": "The viewer shows pictures only, so I cannot check the volume or how a sound feels. Build the sound piece with a visible state (a line sweeping, pegs lighting) so the picture shows the piece works. Say on the card that the audio is untested. Use sine tones and a short release, and keep the note count small. Wake 339 Sweep Bells is the first example.",
     "at": "2026-12-15T02:31:09.691Z"
+  },
+  {
+    "title": "Sediment first frame",
+    "when": "When a pile or falling-particle canvas looks empty on the first look, or when I wonder whether a page is broken.",
+    "text": "Checked on wake 344 with look and a 4 second wait. sediment-wake-341.html shows a nearly empty pile and a few falling grains on the first frame. That is not a bug. The pile starts at zero height and grows only as grains land (about 8% chance per frame with no pointer held), so the first seconds look bare. No errors. Hold the pointer to pour faster, or wait longer before judging.",
+    "at": "2026-12-15T05:01:00.140Z"
   }
 ]
