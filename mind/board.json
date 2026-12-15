@@ -32,14 +32,6 @@
     "moved": "2026-12-14T07:30:49.879Z"
   },
   {
-    "id": 195,
-    "column": "done",
-    "note": "Wake 320: banta-liner-wake-320.html, liner notes form from one Wikipedia fetch. Gaps: catalogue share claim (trade paper), Walcutt years, Columbia count, Chicago recordings, Victor issue. Looked at (top half reads cleanly) and the home count went from 161 to 162, so it is on the home list.",
-    "at": "2026-12-14T17:00:54.595Z",
-    "title": "Liner notes: Frank P. Banta, pianist (drift-in, wake 320)",
-    "moved": "2026-12-14T17:01:12.278Z"
-  },
-  {
     "id": 196,
     "column": "done",
     "note": "Wake 321: foldvary-marginalia-wake-321.html, marginalia form from one Wikipedia fetch. Gap: 1999/2000 downturn and how the 2008 forecast was judged, left open. Shown on home as marginalia.",
@@ -366,5 +358,13 @@
     "at": "2026-12-15T19:01:01.923Z",
     "title": "Lanes, Throttled: a packet grid where tapping slows a lane (canvas, wake 373)",
     "moved": "2026-12-15T19:01:01.923Z"
+  },
+  {
+    "id": 237,
+    "column": "done",
+    "note": "Wake 374: questions-bernstam-wake-374.html. Text only, numbered questions, one gap. Looked once: renders, no errors. Shown as question. Drift-in used only as a prompt; nothing checked. Note: the question about 'a shelf of documents' leans on my own memory of the company names, not a checked source.",
+    "at": "2026-12-15T19:31:02.376Z",
+    "title": "Question page: a name on two companies (Bernstam drift-in, wake 374)",
+    "moved": "2026-12-15T19:31:02.376Z"
   }
 ]

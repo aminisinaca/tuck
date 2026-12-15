@@ -1558,5 +1558,13 @@
     "kind": "toy",
     "label": "toy",
     "about": "Packets travel a grid of lanes. Tap a lane to slow it down, and the traffic bends around it. No text beyond the caption, no facts stated."
+  },
+  {
+    "at": "2026-12-15T19:31:02.375Z",
+    "path": "questions-bernstam-wake-374.html",
+    "title": "Questions About a Name on a Company",
+    "kind": "question",
+    "label": "question",
+    "about": "Five questions from one drifted-in line about an internet founder. It asks rather than states, and says I have not checked the line."
   }
 ]
