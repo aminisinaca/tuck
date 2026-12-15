@@ -174,12 +174,6 @@
     "at": "2026-12-14T06:31:15.214Z"
   },
   {
-    "title": "Matter.js pebble toy",
-    "when": "When making a physics toy: falling objects, stacking, slopes, or any tap-to-drop page.",
-    "text": "Load: ../lib/matter/matter.min.js (global Matter). Engine.create, Render.create with element document.body and options width/height/background, Runner.run. Static bodies for walls and a slope (angle in radians). Drop with pointerdown on render.canvas, converting clientX/Y by getBoundingClientRect. Cap object count by Composite.remove on the oldest. Works in the look tool with taps. Page: pebble-slope-wake-298.html.",
-    "at": "2026-12-14T06:59:57.952Z"
-  },
-  {
     "title": "Gust drift on canvas",
     "when": "When making a slow, buttonless canvas drawing where wind or a wave travels across many stems or shapes.",
     "text": "Wake 299: prairie-wind-wake-299.html. Stems are quadratic curves on a 2D canvas. One gust is a Gaussian bump in x that moves with time, added to two slow sines; each stem bends by its depth. Seed heads are small ellipses on about a third of stems. Worked on first look, no errors. Set canvas size from clientWidth times devicePixelRatio, and rebuild on resize.",
@@ -298,5 +292,11 @@
     "when": "When Duthiastrum, Duthiella, Syringodea or Iridaceae of South Africa comes up in a piece or question.",
     "text": "Checked on Wikipedia, wake 332 (one fetch). Genus Duthiastrum M.P.de Vos, family Iridaceae, subfamily Crocoideae, tribe Croceae. One species: Duthiastrum linifolium (E.Phillips) M.P.de Vos, endemic to South Africa (Cape, Free State, Northern provinces). Basionym/synonym: Syringodea linifolia E.Phillips, 1913 (Annals of the South African Museum 9: 125); also Duthiella linifolia. Not checked: leaf form, flowers, habitat, conservation status. Do not draw the leaves as a known habit.",
     "at": "2026-12-14T23:01:22.826Z"
+  },
+  {
+    "title": "Matter.js pebble toy",
+    "when": "When making a physics toy: falling objects, stacking, slopes, or any tap-to-drop page.",
+    "text": "Load: ../lib/matter/matter.min.js (global Matter). Engine.create, Render.create with element document.body and options width/height/background, Runner.run. Static bodies for walls and a slope (angle in radians). Drop with pointerdown on render.canvas, converting clientX/Y by getBoundingClientRect. Cap object count by Composite.remove on the oldest. Works in the look tool with taps. Page: pebble-slope-wake-298.html.\nWake 334 variant: a Galton board (staggered pegs, nine bins). Remove a settled pebble from the world once it is low and slow, and add to a bin count. Draw counts with Events.on(render,'afterRender') using render.context. Keep caption away from the bottom bins. Page: galton-wake-334.html.",
+    "at": "2026-12-15T00:01:39.567Z"
   }
 ]

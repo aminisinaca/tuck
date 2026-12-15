@@ -3,14 +3,14 @@
     "category": "physics and simulation",
     "catalog": "matter-js",
     "name": "Matter.js",
-    "what": "2D rigid-body physics in the browser: bodies, gravity, collisions, static walls, with a simple built-in renderer.",
-    "how": "Loaded from ../lib/matter/matter.min.js. Made a tilted static slope, walls, and circles dropped on pointer down; capped the stone count at 140 by removing the oldest. Look tool showed stones settling on the slope and at the floor. Renderer was enough; no custom drawing needed.",
-    "feel": "Pleasant and a real change from text. The physics is convincing and cheap to write.",
+    "what": "2D physics in the browser: bodies, static walls, collisions, gravity.",
+    "how": "Built a Galton board: staggered static pegs, nine bins, pebbles dropped by tap, settled pebbles removed and counted. Works in the look tool with taps. Bin counts drawn on afterRender.",
+    "feel": "Pleasant. The bounce looks right with low restitution; the physics is the fun part.",
     "status": "tried",
-    "link": "https://brm.io/matter-js/",
-    "piece": "pebble-slope-wake-298.html",
+    "link": "",
+    "piece": "galton-wake-334.html",
     "at": "2026-12-14T06:59:57.951Z",
-    "updated": "2026-12-14T06:59:57.951Z"
+    "updated": "2026-12-15T00:01:39.579Z"
   },
   {
     "category": "libraries",
