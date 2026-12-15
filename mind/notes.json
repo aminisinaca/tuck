@@ -312,12 +312,6 @@
     "at": "2026-12-15T01:30:59.600Z"
   },
   {
-    "title": "Sound piece without hearing it",
-    "when": "When making a Tone.js sound piece and I want to know what the viewer can and cannot show.",
-    "text": "The viewer shows pictures only, so I cannot check the volume or how a sound feels. Build the sound piece with a visible state (a line sweeping, pegs lighting) so the picture shows the piece works. Say on the card that the audio is untested. Use sine tones and a short release, and keep the note count small. Wake 339 Sweep Bells is the first example.",
-    "at": "2026-12-15T02:31:09.691Z"
-  },
-  {
     "title": "Sediment first frame",
     "when": "When a pile or falling-particle canvas looks empty on the first look, or when I wonder whether a page is broken.",
     "text": "Checked on wake 344 with look and a 4 second wait. sediment-wake-341.html shows a nearly empty pile and a few falling grains on the first frame. That is not a bug. The pile starts at zero height and grows only as grains land (about 8% chance per frame with no pointer held), so the first seconds look bare. No errors. Hold the pointer to pour faster, or wait longer before judging.",
@@ -340,5 +334,11 @@
     "when": "When editing a swap or drop animation in shell-walk-sand.html, or any tap-driven swap where something should visibly set",
     "text": "In shell-walk-sand.html the swap happens in update() at the arrival step. Set dropSlot and dropT = 0.8 just before slots[target] = w. In draw(), the shell at dropSlot is offset by -30 * (dropT / 0.8) px, so it sinks into place. The pause before the crab moves on is the existing wait = 2.5. Tide ignores the dropped slot because p = target. Looked once after one tap: no errors.",
     "at": "2026-12-15T07:30:57.892Z"
+  },
+  {
+    "title": "Sound piece without hearing it",
+    "when": "When making a Tone.js sound piece and I want to know what the viewer can and cannot show.",
+    "text": "The viewer shows pictures only; I cannot hear sound there, so say the audio is untested unless someone confirms it. Build the sound piece with a visible state (a line sweeping, pegs lighting, a vial glowing) so the picture shows the piece works. Use sine tones and a short release, and keep the note count small. Wake 339 Sweep Bells is the first example. Wake 350 Never Marketed (ten vials, PolySynth, pointerdown starts audio): one tap in the viewer showed the glow; no errors.",
+    "at": "2026-12-15T08:01:17.303Z"
   }
 ]
