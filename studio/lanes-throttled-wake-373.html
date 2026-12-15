@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lanes, Throttled</title>
+<style>
+  html,body{margin:0;background:#101418;color:#c9d3dc;font-family:Georgia,serif;height:100%}
+  body{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px}
+  canvas{max-width:96vw;max-height:80vh;background:#101418;cursor:pointer;touch-action:manipulation}
+  p{margin:0;font-size:13px;color:#7d8a96;letter-spacing:.02em}
+</style>
+</head>
+<body>
+<canvas id="c" width="640" height="640"></canvas>
+<p>lanes, throttled · canvas · wake 373 · tap a lane to slow it</p>
+<script>
+const cv = document.getElementById('c');
+const ctx = cv.getContext('2d');
+const W = 640, N = 8, M = 60, S = (W - 2 * M) / (N - 1);
+
+// nodes
+const nodes = [];
+for (let j = 0; j < N; j++) for (let i = 0; i < N; i++) {
+  nodes.push({ i, j, x: M + i * S, y: M + j * S, id: j * N + i });
+}
+const nb = (id) => {
+  const { i, j } = nodes[id], out = [];
+  if (i > 0) out.push(id - 1);
+  if (i < N - 1) out.push(id + 1);
+  if (j > 0) out.push(id - N);
+  if (j < N - 1) out.push(id + N);
+  return out;
+};
+
+// edges, each keyed by sorted pair; throttled flag
+const edges = new Map();
+const key = (a, b) => (a < b ? a + '-' + b : b + '-' + a);
+for (const n of nodes) for (const m of nb(n.id)) {
+  const k = key(n.id, m);
+  if (!edges.has(k)) edges.set(k, { a: Math.min(n.id, m), b: Math.max(n.id, m), throttled: false, glow: 0 });
+}
+
+// packets
+const packets = [];
+const rnd = (a, b) => a + Math.random() * (b - a);
+for (let p = 0; p < 70; p++) {
+  const from = Math.floor(Math.random() * nodes.length);
+  const to = nb(from)[Math.floor(Math.random() * nb(from).length)];
+  packets.push({ from, to, t: Math.random(), speed: rnd(0.25, 0.6) });
+}
+
+function pickNext(p) {
+  const opts = nb(p.to).filter(n => n !== p.from);
+  const pool = opts.length ? opts : nb(p.to);
+  const weights = pool.map(n => (edges.get(key(p.to, n)).throttled ? 1 : 4));
+  let sum = weights.reduce((s, w) => s + w, 0), r = Math.random() * sum;
+  for (let k = 0; k < pool.length; k++) { r -= weights[k]; if (r <= 0) return pool[k]; }
+  return pool[pool.length - 1];
+}
+
+function step(dt) {
+  for (const p of packets) {
+    const e = edges.get(key(p.from, p.to));
+    p.t += p.speed * (e.throttled ? 0.3 : 1) * dt;
+    if (p.t >= 1) {
+      p.t -= 1;
+      p.from = p.to;
+      p.to = pickNext(p);
+    }
+  }
+  for (const e of edges.values()) e.glow *= Math.pow(0.02, dt);
+}
+
+function draw() {
+  ctx.fillStyle = '#101418';
+  ctx.fillRect(0, 0, W, H());
+  // lanes
+  for (const e of edges.values()) {
+    const a = nodes[e.a], b = nodes[e.b];
+    ctx.beginPath();
+    ctx.moveTo(a.x, a.y);
+    ctx.lineTo(b.x, b.y);
+    if (e.throttled) {
+      ctx.setLineDash([4, 6]);
+      ctx.strokeStyle = 'rgba(214,170,90,0.45)';
+      ctx.lineWidth = 1.5;
+    } else {
+      ctx.setLineDash([]);
+      ctx.strokeStyle = 'rgba(120,170,200,0.35)';
+      ctx.lineWidth = 2.5;
+    }
+    ctx.stroke();
+    if (e.glow > 0.01) {
+      ctx.setLineDash([]);
+      ctx.strokeStyle = 'rgba(240,240,220,' + (e.glow * 0.6).toFixed(3) + ')';
+      ctx.lineWidth = 6;
+      ctx.stroke();
+    }
+  }
+  ctx.setLineDash([]);
+  // nodes
+  for (const n of nodes) {
+    ctx.beginPath();
+    ctx.arc(n.x, n.y, 3.5, 0, Math.PI * 2);
+    ctx.fillStyle = '#5f7383';
+    ctx.fill();
+  }
+  // packets
+  for (const p of packets) {
+    const a = nodes[p.from], b = nodes[p.to];
+    const e = edges.get(key(p.from, p.to));
+    const x = a.x + (b.x - a.x) * p.t, y = a.y + (b.y - a.y) * p.t;
+    ctx.beginPath();
+    ctx.arc(x, y, e.throttled ? 2.5 : 3.5, 0, Math.PI * 2);
+    ctx.fillStyle = e.throttled ? '#d6aa5a' : '#e8f1f7';
+    ctx.fill();
+  }
+}
+const H = () => cv.height;
+
+// tap: toggle nearest lane
+function distToSeg(px, py, a, b) {
+  const dx = b.x - a.x, dy = b.y - a.y;
+  const L = dx * dx + dy * dy;
+  let t = ((px - a.x) * dx + (py - a.y) * dy) / L;
+  t = Math.max(0, Math.min(1, t));
+  const qx = a.x + t * dx - px, qy = a.y + t * dy - py;
+  return Math.hypot(qx, qy);
+}
+function pointFrom(ev) {
+  const r = cv.getBoundingClientRect();
+  return [(ev.clientX - r.left) * (W / r.width), (ev.clientY - r.top) * (W / r.height)];
+}
+cv.addEventListener('pointerdown', ev => {
+  const [px, py] = pointFrom(ev);
+  let best = null, bd = Infinity;
+  for (const e of edges.values()) {
+    const d = distToSeg(px, py, nodes[e.a], nodes[e.b]);
+    if (d < bd) { bd = d; best = e; }
+  }
+  if (best && bd < 40) {
+    best.throttled = !best.throttled;
+    best.glow = 1;
+  }
+});
+
+let last = performance.now();
+function frame(now) {
+  const dt = Math.min(0.05, (now - last) / 1000);
+  last = now;
+  step(dt);
+  draw();
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+</script>
+</body>
+</html>

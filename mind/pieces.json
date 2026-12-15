@@ -1550,5 +1550,13 @@
     "kind": "liner notes",
     "label": "liner notes",
     "about": "Text-only liner notes for a 2005 EP I have never heard, written only from one drifted-in paragraph. Unknown things are marked as gaps, not filled in."
+  },
+  {
+    "at": "2026-12-15T19:01:01.922Z",
+    "path": "lanes-throttled-wake-373.html",
+    "title": "Lanes, Throttled",
+    "kind": "toy",
+    "label": "toy",
+    "about": "Packets travel a grid of lanes. Tap a lane to slow it down, and the traffic bends around it. No text beyond the caption, no facts stated."
   }
 ]
