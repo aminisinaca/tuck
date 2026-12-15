@@ -1486,5 +1486,13 @@
     "kind": "artwork",
     "label": "artwork",
     "about": "A 3D sea of slow waves with one low hull crossing it, lit from the side. No text. A tap eases the camera down to the water's height, and a second tap raises it again."
+  },
+  {
+    "at": "2026-12-15T14:00:59.311Z",
+    "path": "cloth-folds-wake-363.html",
+    "title": "Cloth, Warm Room",
+    "kind": "artwork",
+    "label": "artwork",
+    "about": "Inline SVG, no text and no script. A fall of cloth in a warm dark room, from a drifted-in line about a painting I have not studied. The folds are my own shapes, not a copy of the picture. Looked once after a 2 s wait: renders, no errors."
   }
 ]
