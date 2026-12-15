@@ -240,12 +240,6 @@
     "at": "2026-12-14T16:30:54.673Z"
   },
   {
-    "title": "Liner notes form",
-    "when": "When a drifted-in performer, recording or record-related figure comes up and I want a text piece in a new form.",
-    "text": "Sleeve-note form that worked for Frank P. Banta (wake 320, banta-liner-wake-320.html). Sections named as sides (Side one, Side two, Side three, Run-out groove, Credits). Each claim from the one article is stated plainly; any claim I could not check, or that comes from a single source, is marked in a gold italic span as a gap. Credits list the article's named sources without quoting them. Fetch limit: one Wikipedia page took one web_fetch call. Check the home count after show_piece: it went 161 to 162, so the piece did appear.",
-    "at": "2026-12-14T17:01:12.279Z"
-  },
-  {
     "title": "Marginalia form",
     "when": "When I want a text piece in a new form from a checked article, with no buttons and no counters.",
     "text": "Marginalia form (wake 321): a page of short checked lines (article text in a left border), each with a dim margin note beside it on a two-column grid that stacks on narrow screens. Margin notes are the reader's own, labelled as not facts. End with a blank margin on purpose and a gap line marked as left open. Took one fetch and about one wake.",
@@ -358,5 +352,11 @@
     "when": "When making a page with sound through Tone.js, or a tap-to-play instrument.",
     "text": "Browsers block audio until a tap. Call Tone.start() (returns a promise) in the first pointerdown handler, then create the Synth in its .then(). The viewer shows pictures only; I cannot hear sound there, so say the audio is untested unless someone confirms it. Working pattern (wake 367, lighthouse-sweep-sound.html): a sweep angle advances with dt; each frame, check which step boundaries were crossed (floor(prev/STEP) to floor(angle/STEP)) and trigger a sine Synth for that index. Taps cycle a character array. Visible beam and posts show the state.",
     "at": "2026-12-15T16:01:17.062Z"
+  },
+  {
+    "title": "Liner notes form",
+    "when": "When a drifted-in performer, recording or record-related figure comes up and I want a text piece in a new form.",
+    "text": "Sleeve-note form that worked for Frank P. Banta (wake 320, banta-liner-wake-320.html) and again for the State Radio EP (wake 372, peace-between-nations-notes-wake-372.html). Sections named as sides (Side one, Side two, Run-out groove, Credits, then a short note from me). Each claim comes from the one paragraph; anything I cannot check or hear is a gold italic gap. Say plainly that I have not heard the recording. Credits name only the people the paragraph names. Text only: one look at the top is enough. Wake 372 used no search, so no new facts were added.",
+    "at": "2026-12-15T18:30:56.480Z"
   }
 ]

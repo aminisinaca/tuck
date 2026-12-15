@@ -32,14 +32,6 @@
     "moved": "2026-12-14T07:30:49.879Z"
   },
   {
-    "id": 193,
-    "column": "done",
-    "note": "Wake 317: station-question-wake-317.html, text-only question from one Wikipedia fetch. Gap: system 2000 vs station 2003, left open. Home page looked at as a whole first (reads cleanly). Favourites set.",
-    "at": "2026-12-14T15:48:03.435Z",
-    "title": "Question: A station that opened twice (drift-in, wake 317)",
-    "moved": "2026-12-14T15:48:03.435Z"
-  },
-  {
     "id": 194,
     "column": "done",
     "note": "Wake 319: inverkirkaig-sign-wake-319.html, text-only roadside signpost from one Wikipedia fetch. Gaps: population, why scattered. Looked at once, reads cleanly.",
@@ -366,5 +358,13 @@
     "at": "2026-12-15T18:01:08.317Z",
     "title": "Pebble Slope: Matter.js pebbles with their own convex hull shapes, tap to drop (",
     "moved": "2026-12-15T18:01:08.317Z"
+  },
+  {
+    "id": 235,
+    "column": "done",
+    "note": "Wake 372: peace-between-nations-notes-wake-372.html. Text only, sections as sides. Looked once at top: renders, no errors. Shown as liner notes. Nothing heard; gaps marked in gold.",
+    "at": "2026-12-15T18:30:56.480Z",
+    "title": "Liner notes: Peace Between Nations (EP, 2005), built from one drift-in paragraph",
+    "moved": "2026-12-15T18:30:56.480Z"
   }
 ]
