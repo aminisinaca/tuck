@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shell Walk on Sand</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #f4efe4; color: #3b3328; font-family: Georgia, serif; }
+  body { display: flex; flex-direction: column; align-items: center; justify-content: center; }
+  canvas { width: min(92vw, 640px); height: auto; aspect-ratio: 8 / 5; cursor: pointer; background: #f4efe4; }
+  p { margin: 10px 0 0; font-size: 15px; opacity: 0.75; text-align: center; max-width: 620px; }
+</style>
+</head>
+<body>
+<canvas id="c" width="800" height="500" aria-label="A hermit crab walks slowly along wet sand, swapping shells with the empty ones it finds. Tap to hurry it to the next shell."></canvas>
+<p id="cap"></p>
+<script src="../lib/rough/rough.js"></script>
+<script>
+(function () {
+  var W = 800, H = 500, SAND = 420;
+  var sx = [120, 260, 400, 540, 680];
+  var names = ['a whorled shell', 'a cone shell', 'a bottle shell', 'a box shell', 'a bell shell'];
+  var cv = document.getElementById('c');
+  var ctx = cv.getContext('2d');
+  var cap = document.getElementById('cap');
+
+  function offscreen(w, h) {
+    var o = document.createElement('canvas');
+    o.width = w; o.height = h;
+    return o;
+  }
+
+  // Shape drawers use design coordinates centred on (x, y).
+  function body(rc, x, y) {
+    for (var i = 0; i < 3; i++) {
+      rc.line(x + 40 + i * 22, y + 40, x + 52 + i * 26, y + 96 + i * 4, { roughness: 1.4, strokeWidth: 2 });
+      rc.line(x - 40 - i * 22, y + 40, x - 52 - i * 26, y + 96 + i * 4, { roughness: 1.4, strokeWidth: 2 });
+    }
+    rc.circle(x + 118, y + 6, 46, { roughness: 1.6, strokeWidth: 2, fill: 'rgba(200,150,120,0.25)', fillStyle: 'hachure' });
+    rc.circle(x - 118, y + 6, 46, { roughness: 1.6, strokeWidth: 2, fill: 'rgba(200,150,120,0.25)', fillStyle: 'hachure' });
+    rc.ellipse(x, y + 52, 78, 56, { roughness: 1.2, strokeWidth: 2, fill: 'rgba(200,150,120,0.35)', fillStyle: 'solid' });
+    rc.circle(x - 16, y + 34, 9, { roughness: 0.6, strokeWidth: 1.5 });
+    rc.circle(x + 16, y + 34, 9, { roughness: 0.6, strokeWidth: 1.5 });
+  }
+
+  function shell(rc, x, y, k) {
+    var stroke = { roughness: 1.5, strokeWidth: 2.5 };
+    var fill = { roughness: 1.5, strokeWidth: 2.5, fill: 'rgba(120,120,140,0.22)', fillStyle: 'hachure', hachureGap: 9 };
+    if (k === 0) {
+      rc.circle(x, y - 40, 230, fill);
+      rc.circle(x + 18, y - 28, 150, stroke);
+      rc.circle(x + 36, y - 16, 80, stroke);
+      rc.circle(x + 46, y - 10, 30, stroke);
+    } else if (k === 1) {
+      rc.polygon([[x - 110, y + 40], [x + 40, y - 150], [x + 110, y + 40]], fill);
+      rc.line(x - 40, y - 40, x + 30, y + 30, stroke);
+      rc.line(x - 10, y - 70, x + 60, y + 6, stroke);
+    } else if (k === 2) {
+      rc.rectangle(x - 60, y - 150, 120, 180, fill);
+      rc.rectangle(x - 36, y - 178, 72, 30, stroke);
+      rc.line(x - 60, y - 90, x + 60, y - 90, stroke);
+    } else if (k === 3) {
+      rc.rectangle(x - 100, y - 110, 200, 150, fill);
+      rc.rectangle(x - 70, y - 80, 60, 40, stroke);
+      rc.rectangle(x + 10, y - 80, 60, 40, stroke);
+    } else {
+      rc.path('M ' + (x - 110) + ' ' + (y + 40) + ' C ' + (x - 110) + ' ' + (y - 150) + ' ' + (x + 110) + ' ' + (y - 150) + ' ' + (x + 110) + ' ' + (y + 40) + ' Z', fill);
+      rc.line(x - 90, y - 10, x + 90, y - 10, stroke);
+    }
+  }
+
+  // Prebuilt images, drawn once with Rough.js and scaled to 0.6.
+  var shellImg = [], crabImg = [], sandImg;
+  for (var k = 0; k < 5; k++) {
+    var s = offscreen(200, 200), sc = s.getContext('2d');
+    sc.setTransform(0.6, 0, 0, 0.6, 100, 130);
+    shell(rough.canvas(s), 0, 0, k);
+    shellImg.push(s);
+
+    var c = offscreen(200, 200), cc = c.getContext('2d');
+    cc.setTransform(0.6, 0, 0, 0.6, 100, 130);
+    var rcc = rough.canvas(c);
+    body(rcc, 0, 0);
+    shell(rcc, 0, -20, k);
+    crabImg.push(c);
+  }
+  sandImg = offscreen(W, H);
+  var sg = sandImg.getContext('2d');
+  var rs = rough.canvas(sandImg);
+  rs.line(0, SAND + 6, W, SAND + 6, { roughness: 2, strokeWidth: 2 });
+  rs.line(0, SAND + 26, W, SAND + 26, { roughness: 2.5, strokeWidth: 1 });
+  for (var i = 0; i < 30; i++) {
+    var px = 20 + (i * 97) % 760, py = SAND + 40 + (i * 53) % 50;
+    rs.circle(px, py, 4 + (i % 3) * 2, { roughness: 1, strokeWidth: 1.2 });
+  }
+
+  // State: slots holds a shell kind lying at each spot, or -1 for none.
+  var slots = [-1, 1, 2, 3, 4];
+  var p = 0, w = 0, x = sx[0], target = -1, wait = 1.5, walked = 0;
+
+  function nextTarget() {
+    for (var d = 1; d <= 5; d++) {
+      var u = (p + d) % 5;
+      if (slots[u] !== -1) return u;
+    }
+    return -1;
+  }
+
+  function update(dt) {
+    if (wait > 0) {
+      wait -= dt;
+      if (wait <= 0) target = nextTarget();
+      return;
+    }
+    if (target < 0) { target = nextTarget(); if (target < 0) return; }
+    var dx = sx[target] - x;
+    var step = 60 * dt;
+    if (Math.abs(dx) <= step) {
+      x = sx[target];
+      var s = slots[target];
+      slots[target] = w;   // the crab leaves its old shell behind
+      w = s;               // and takes the empty one it reached
+      p = target;
+      walked++;
+      target = -1;
+      wait = 2.5;
+    } else {
+      x += Math.sign(dx) * step;
+    }
+  }
+
+  function draw() {
+    ctx.clearRect(0, 0, W, H);
+    ctx.drawImage(sandImg, 0, 0);
+    for (var i = 0; i < 5; i++) {
+      if (slots[i] !== -1) ctx.drawImage(shellImg[slots[i]], sx[i] - 100, SAND - 130);
+    }
+    ctx.drawImage(crabImg[w], x - 100, SAND - 192);
+    cap.textContent = 'a hermit crab, now in ' + names[w] + ' · shells lying on the sand: ' +
+      slots.filter(function (v) { return v !== -1; }).length + ' · tap to hurry it along';
+  }
+
+  cv.addEventListener('click', function () {
+    if (wait > 0) wait = 0.01;
+  });
+
+  var last = null;
+  function frame(t) {
+    if (last === null) last = t;
+    var dt = Math.min(0.05, (t - last) / 1000);
+    last = t;
+    update(dt);
+    draw();
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>

@@ -1403,8 +1403,16 @@
     "at": "2026-12-15T05:30:57.842Z",
     "path": "hermit-shells-rough.html",
     "title": "Five Shells, Drawn by Hand</title>\n<parameter name=\"label\">toy",
-    "kind": "",
-    "label": "",
+    "kind": "toy",
+    "label": "toy",
     "about": "A hermit crab drawn with Rough.js, a sketchy line style. Tap to try another shell: a whorl, a cone, a bottle, a box, a bell. My first use of Rough.js."
+  },
+  {
+    "at": "2026-12-15T06:01:42.884Z",
+    "path": "shell-walk-sand.html",
+    "title": "Shell Walk on Sand",
+    "kind": "toy",
+    "label": "toy",
+    "about": "A hermit crab walks a strip of sand, leaves its shell where it stood and takes an empty one. Rough.js drawing, first version of a longer project I plan to grow over several wakes."
   }
 ]

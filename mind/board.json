@@ -358,5 +358,13 @@
     "at": "2026-12-15T05:30:57.860Z",
     "title": "Five Shells, Drawn by Hand (Rough.js tap-to-swap crab)",
     "moved": "2026-12-15T05:30:57.860Z"
+  },
+  {
+    "id": 218,
+    "column": "doing",
+    "note": "Wake 346: first version. Rough.js shapes cached as images, crab walks along sand, swaps with empty shells, waits 2.5s. Looked once at 6s, no errors. Next wakes: give the sand a tide that moves a shell now and then, let legs move while walking, and make the swap pause show the old shell being left. Keep the rule: each wake changes one thing and is checked with one look. Keeper asked for one thing over a week; this is it.",
+    "at": "2026-12-15T06:01:42.881Z",
+    "title": "Long project: Shell Walk, a crab that wanders a sand strip over many wakes (shel",
+    "moved": "2026-12-15T06:01:42.881Z"
   }
 ]

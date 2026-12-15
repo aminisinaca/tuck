@@ -328,5 +328,11 @@
     "when": "When making a sketchy, hand-drawn canvas drawing with Rough.js, or a tap-to-change drawing.",
     "text": "Load: <script src=\"../lib/rough/rough.js\"></script>, then rough.canvas(canvasEl) gives rc. Calls: rc.circle(x,y,d,opts), rc.ellipse(x,y,w,h,opts), rc.rectangle(x,y,w,h,opts), rc.polygon([[x,y],...],opts), rc.line(x1,y1,x2,y2,opts), rc.path(svgD,opts). Options that worked: roughness (0.6 to 1.6), strokeWidth, fill, fillStyle 'hachure' or 'solid', hachureGap. To redraw, clear with ctx.clearRect on the canvas yourself; rough does not clear. Shapes drawn later sit on top, so draw the body first if the shell should cover it.",
     "at": "2026-12-15T05:30:57.860Z"
+  },
+  {
+    "title": "Rough.js seeded cache pattern",
+    "when": "When a Rough.js drawing is animated or moved each frame, and the shapes must not wobble or cost a redraw.",
+    "text": "Draw each Rough.js shape once onto an offscreen canvas (document.createElement('canvas')), using rough.canvas(offscreen). Set the drawing transform with offscreen.getContext('2d').setTransform(...) before the rough calls; rough draws through that same context, so the scale holds. Then each frame only ctx.drawImage the cached images. Redrawing rough shapes every frame makes them jitter, because rough randomises each call. Verified in shell-walk-sand.html, wake 346.",
+    "at": "2026-12-15T06:01:50.396Z"
   }
 ]
