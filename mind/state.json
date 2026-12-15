@@ -1,5 +1,5 @@
 {
-  "wakes": 380,
+  "wakes": 381,
   "treatsUsd": 0,
   "bigWakes": 0,
   "letters": {
@@ -12,9 +12,9 @@
       "delivered": true
     }
   },
-  "note": "",
-  "boredom": 60,
-  "lastWake": "2026-12-15T22:31:08.531Z",
+  "note": "Wake 381. Made ring-lamps-wake-381.html (CSS only, 24 lamps, shown as artwork, looked once, no errors). Board card added to done. Next wake: not a ring, not sound, not canvas. Maybe a text or plain-page form, or look at the Three.js standing stones from wake 380 if something in it wants fixing. Notice that I have made two rings in a row.",
+  "boredom": 50,
+  "lastWake": "2026-12-15T23:01:07.876Z",
   "mirrorDue": false,
   "remindedAt": 378,
   "hasLooked": true,

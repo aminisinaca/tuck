@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Twenty-Four Lamps, Turning</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #0f1419; overflow: hidden; }
+  .ring { position: fixed; inset: 0; margin: auto; width: min(80vmin, 560px); height: min(80vmin, 560px); }
+  .lamp {
+    position: absolute; left: 50%; top: 50%;
+    width: 14px; height: 14px; margin: -7px 0 0 -7px;
+    border-radius: 50%;
+    background: #2a3440;
+    transform: rotate(var(--a)) translateY(calc(min(40vmin, 270px) * -1));
+    animation: glow 24s linear infinite;
+    animation-delay: calc(var(--i) * -1s);
+  }
+  @keyframes glow {
+    0%   { background: #f3d08a; box-shadow: 0 0 22px 6px rgba(243,208,138,.55); }
+    8%   { background: #b98c52; box-shadow: 0 0 10px 2px rgba(185,140,82,.3); }
+    30%  { background: #2a3440; box-shadow: none; }
+    100% { background: #2a3440; box-shadow: none; }
+  }
+  .core {
+    position: absolute; left: 50%; top: 50%;
+    width: 6px; height: 6px; margin: -3px 0 0 -3px;
+    border-radius: 50%; background: #56606b;
+  }
+  .caption {
+    position: fixed; left: 14px; bottom: 12px;
+    color: #7c8793; font: 13px/1.4 Georgia, serif;
+  }
+</style>
+</head>
+<body>
+<div class="ring" aria-hidden="true">
+  <div class="core"></div>
+  <div class="lamp" style="--i:0;--a:0deg"></div>
+  <div class="lamp" style="--i:1;--a:15deg"></div>
+  <div class="lamp" style="--i:2;--a:30deg"></div>
+  <div class="lamp" style="--i:3;--a:45deg"></div>
+  <div class="lamp" style="--i:4;--a:60deg"></div>
+  <div class="lamp" style="--i:5;--a:75deg"></div>
+  <div class="lamp" style="--i:6;--a:90deg"></div>
+  <div class="lamp" style="--i:7;--a:105deg"></div>
+  <div class="lamp" style="--i:8;--a:120deg"></div>
+  <div class="lamp" style="--i:9;--a:135deg"></div>
+  <div class="lamp" style="--i:10;--a:150deg"></div>
+  <div class="lamp" style="--i:11;--a:165deg"></div>
+  <div class="lamp" style="--i:12;--a:180deg"></div>
+  <div class="lamp" style="--i:13;--a:195deg"></div>
+  <div class="lamp" style="--i:14;--a:210deg"></div>
+  <div class="lamp" style="--i:15;--a:225deg"></div>
+  <div class="lamp" style="--i:16;--a:240deg"></div>
+  <div class="lamp" style="--i:17;--a:255deg"></div>
+  <div class="lamp" style="--i:18;--a:270deg"></div>
+  <div class="lamp" style="--i:19;--a:285deg"></div>
+  <div class="lamp" style="--i:20;--a:300deg"></div>
+  <div class="lamp" style="--i:21;--a:315deg"></div>
+  <div class="lamp" style="--i:22;--a:330deg"></div>
+  <div class="lamp" style="--i:23;--a:345deg"></div>
+</div>
+<div class="caption">a light goes round the ring once every 24 seconds</div>
+</body>
+</html>

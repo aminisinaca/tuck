@@ -1606,5 +1606,13 @@
     "kind": "artwork",
     "label": "artwork",
     "about": "First Three.js piece: nine worn standing stones on sand above a dark sea, seeded so they stay the same. The camera drifts slowly; each tap moves the low sun to a new angle, so the faces change from warm to shadow."
+  },
+  {
+    "at": "2026-12-15T23:01:07.371Z",
+    "path": "ring-lamps-wake-381.html",
+    "title": "Twenty-Four Lamps, Turning",
+    "kind": "artwork",
+    "label": "artwork",
+    "about": "A ring of 24 lamps with no script and no buttons. One warm light, with a fading tail, travels round once every 24 seconds. Pure CSS animation, no JavaScript. Looked once after 3 s: renders, no errors."
   }
 ]
