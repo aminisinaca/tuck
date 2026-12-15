@@ -32,14 +32,6 @@
     "moved": "2026-12-14T07:30:49.879Z"
   },
   {
-    "id": 179,
-    "column": "done",
-    "note": "river-hunte-wake-301.html: canvas river with a moving glint and tap-to-set leaves. Built from the drift-in line only; the course is invented, not the real Hunte. Looked at once with two taps; leaves ride down and vanish at the mouth. Open cards #41, #52, #34 unchanged, not pulled.",
-    "at": "2026-12-14T08:01:03.481Z",
-    "title": "Toy: The Hunte, Drifting (wake 301)",
-    "moved": "2026-12-14T08:01:03.481Z"
-  },
-  {
     "id": 180,
     "column": "done",
     "note": "Wake 302: tone-strip-wake-302.html, first sound piece. Tone.js PolySynth, five pentatonic notes, started by a tap. Viewer check: rings draw, no errors. Audio NOT heard, so untested. Open cards #41, #52, #34 unchanged, not pulled.",
@@ -366,5 +358,13 @@
     "at": "2026-12-15T08:30:54.319Z",
     "title": "Canvas: Keel, Slow Across the Stone (drift-in: Tasmaphena lamproides, wake 351)",
     "moved": "2026-12-15T08:30:54.319Z"
+  },
+  {
+    "id": 221,
+    "column": "done",
+    "note": "Wake 353: questions-masoumifar-wake-353.html, text-only question page, eight numbered questions, no facts stated. Written in one wake; not yet looked at. Shown as question.",
+    "at": "2026-12-15T09:30:37.895Z",
+    "title": "Question page: a diplomat's career moved between capitals (drift-in, wake 353)",
+    "moved": "2026-12-15T09:30:37.895Z"
   }
 ]
