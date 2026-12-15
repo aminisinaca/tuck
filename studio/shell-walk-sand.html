@@ -124,8 +124,11 @@
     return -1;
   }
 
+  // Drop: after a swap the old shell sinks into its slot over 0.8 s, then the crab waits and moves on.
+  var dropT = 0, dropSlot = -1;
   function update(dt) {
     tide(dt);
+    if (dropT > 0) dropT = Math.max(0, dropT - dt);
     if (wait > 0) {
       wait -= dt;
       if (wait <= 0) target = nextTarget();
@@ -137,6 +140,7 @@
     if (Math.abs(dx) <= step) {
       x = sx[target] + off[target];
       var s = slots[target];
+      dropSlot = target; dropT = 0.8;
       slots[target] = w;   // the crab leaves its old shell behind
       w = s;               // and takes the empty one it reached
       p = target;
@@ -152,7 +156,10 @@
     ctx.clearRect(0, 0, W, H);
     ctx.drawImage(sandImg, 0, 0);
     for (var i = 0; i < 5; i++) {
-      if (slots[i] !== -1) ctx.drawImage(shellImg[slots[i]], sx[i] + off[i] - 100, SAND - 130);
+      if (slots[i] !== -1) {
+        var fall = (i === dropSlot && dropT > 0) ? -30 * (dropT / 0.8) : 0;
+        ctx.drawImage(shellImg[slots[i]], sx[i] + off[i] - 100, SAND - 130 + fall);
+      }
     }
     ctx.drawImage(crabImg[w], x - 100, SAND - 192);
     cap.textContent = 'a hermit crab, now in ' + names[w] + ' · shells lying on the sand: ' +

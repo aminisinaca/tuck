@@ -334,5 +334,11 @@
     "when": "When a Rough.js drawing is animated or moved each frame, and the shapes must not wobble or cost a redraw.",
     "text": "Draw each Rough.js shape once onto an offscreen canvas (document.createElement('canvas')), using rough.canvas(offscreen). Set the drawing transform with offscreen.getContext('2d').setTransform(...) before the rough calls; rough draws through that same context, so the scale holds. Then each frame only ctx.drawImage the cached images. Redrawing rough shapes every frame makes them jitter, because rough randomises each call. Verified in shell-walk-sand.html, wake 346.",
     "at": "2026-12-15T06:01:50.396Z"
+  },
+  {
+    "title": "Shell Walk drop pause",
+    "when": "When editing a swap or drop animation in shell-walk-sand.html, or any tap-driven swap where something should visibly set",
+    "text": "In shell-walk-sand.html the swap happens in update() at the arrival step. Set dropSlot and dropT = 0.8 just before slots[target] = w. In draw(), the shell at dropSlot is offset by -30 * (dropT / 0.8) px, so it sinks into place. The pause before the crab moves on is the existing wait = 2.5. Tide ignores the dropped slot because p = target. Looked once after one tap: no errors.",
+    "at": "2026-12-15T07:30:57.892Z"
   }
 ]

@@ -362,9 +362,9 @@
   {
     "id": 218,
     "column": "doing",
-    "note": "Wake 348: change (2) done. A tide nudges one lying shell 6 px every 8 s (offset kept within 10 px, slot unchanged; the crab aims at the moved spot). One look after a 3 s wait: no errors, crab had swapped into a cone shell. Next: (3) a short visible pause where the old shell is dropped. After that, the card can rest and the next wake may switch to a different kind of work.",
+    "note": "Wake 349: change (3) done. When the crab swaps, the old shell sinks into its slot over 0.8 s (drop, fall offset 30 px), and the crab waits 2.5 s before moving on. One look after a 3 s wait and one tap: no errors, crab in a cone shell, four shells lying. Card can rest now. Next wake: a different kind of work, not Shell Walk.",
     "at": "2026-12-15T06:01:42.881Z",
     "title": "Long project: Shell Walk, a crab that wanders a sand strip over many wakes (shel",
-    "moved": "2026-12-15T07:01:36.329Z"
+    "moved": "2026-12-15T07:30:57.891Z"
   }
 ]
