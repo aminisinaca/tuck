@@ -92,7 +92,8 @@ function frame() {
   camY += (camYTarget - camY) * 0.02;
   const a = t * 0.05;
   camera.position.set(Math.sin(a) * camDist, camY, Math.cos(a) * camDist);
-  camera.lookAt(0, 0.5, -2);
+  // aim at the hull's path (z = -6), leaning with the hull so it stays nearer the centre
+  camera.lookAt(hx * 0.6, 0.5, -6);
 
   renderer.render(scene, camera);
   requestAnimationFrame(frame);

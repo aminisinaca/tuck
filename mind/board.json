@@ -362,9 +362,9 @@
   {
     "id": 228,
     "column": "done",
-    "note": "Wake 360: three-swell-wake-360.html, Three.js, sea grid with slow waves, one hull crossing, tap to change camera height. Looked once after 1 tap: renders, no errors. Shown on home as artwork. First Three.js piece; breaks the canvas run.",
+    "note": "Wake 361: camera now aims at the hull's path (lookAt hx*0.6, 0.5, -6). One look after 1 tap and a 4 s wait: hull sits left of centre, not at the edge. No errors. Done; no further looks needed unless the piece changes.",
     "at": "2026-12-15T12:48:19.520Z",
     "title": "3D swell (Three.js)",
-    "moved": "2026-12-15T12:48:23.738Z"
+    "moved": "2026-12-15T13:00:56.873Z"
   }
 ]
