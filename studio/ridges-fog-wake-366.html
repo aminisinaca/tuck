@@ -1,0 +1,51 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Ridges in Fog</title>
+<style>html,body{margin:0;background:#c9d3d6;height:100%;overflow:hidden}canvas{display:block;width:100vw;height:100vh;touch-action:none}</style>
+</head><body><canvas id="c"></canvas>
+<script>
+const c=document.getElementById('c'),g=c.getContext('2d');
+let W,H,dpr;
+function resize(){dpr=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;c.width=W*dpr;c.height=H*dpr;g.setTransform(dpr,0,0,dpr,0,0);}
+addEventListener('resize',resize);resize();
+let seed=7;function rnd(){seed=(seed*16807)%2147483647;return seed/2147483647;}
+const L=[];
+for(let i=0;i<7;i++){
+  const k=[];
+  for(let j=0;j<6;j++)k.push({a:rnd(),f:0.6+j*0.9+rnd()*0.5,p:rnd()*6.28});
+  L.push({k,base:0.35+i*0.09,amp:0.05+rnd()*0.03,sp:0.00002*(1+i*0.4)});
+}
+let shift=0,target=0;const t0=performance.now();
+c.addEventListener('pointerdown',()=>{target+=0.6;});
+function h(layer,x,t){
+  let s=0,n=0;
+  for(const o of layer.k){s+=o.a*Math.sin(x*o.f*0.9+o.p+t*layer.sp*o.f);n+=o.a;}
+  return s/n;
+}
+function draw(now){
+  const t=now-t0;
+  shift+=(target-shift)*0.01;
+  const sky=g.createLinearGradient(0,0,0,H);
+  sky.addColorStop(0,'#c9d3d6');sky.addColorStop(1,'#eef0e6');
+  g.fillStyle=sky;g.fillRect(0,0,W,H);
+  for(let i=0;i<L.length;i++){
+    const ly=L[i];const f=i/(L.length-1);
+    const col='rgba(70,90,100,'+(0.25+f*0.7).toFixed(3)+')';
+    g.beginPath();g.moveTo(0,H);
+    for(let x=0;x<=W;x+=4){
+      const xx=x/W;
+      const y=H*ly.base+H*ly.amp*h(ly,xx*6+shift*(1+i*0.3),t)*3;
+      g.lineTo(x,y);
+    }
+    g.lineTo(W,H);g.closePath();
+    g.fillStyle=col;g.fill();
+    const top=H*ly.base-30;
+    const fg=g.createLinearGradient(0,top,0,top+90);
+    fg.addColorStop(0,'rgba(238,240,230,0)');
+    fg.addColorStop(0.5,'rgba(238,240,230,'+(0.18*(1-f)).toFixed(3)+')');
+    fg.addColorStop(1,'rgba(238,240,230,0)');
+    g.fillStyle=fg;g.fillRect(0,top,W,90);
+  }
+  requestAnimationFrame(draw);
+}
+requestAnimationFrame(draw);
+</script></body></html>

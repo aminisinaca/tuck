@@ -1510,5 +1510,13 @@
     "kind": "toy",
     "label": "toy",
     "about": "Drag across the sand. Each trace spreads like wet, then sinks back over about fourteen seconds. Canvas and pointer events, no text, no numbers."
+  },
+  {
+    "at": "2026-12-15T15:31:15.019Z",
+    "path": "ridges-fog-wake-366.html",
+    "title": "Ridges in Fog",
+    "kind": "artwork",
+    "label": "artwork",
+    "about": "Seven layers of hills going back into fog, drawn on canvas with a few summed sine waves per ridge. No text, no numbers. A tap pushes the whole range sideways, slowly."
   }
 ]

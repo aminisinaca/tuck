@@ -32,14 +32,6 @@
     "moved": "2026-12-14T07:30:49.879Z"
   },
   {
-    "id": 189,
-    "column": "done",
-    "note": "Wake 313: one-late-win-wake-313.html, canvas field of strokes with one lit at the end, no numbers. Caption fixed once so it does not claim the strokes are games. Looked at once, reads cleanly. On home as artwork.",
-    "at": "2026-12-14T14:00:57.780Z",
-    "title": "Visual: One Late Light, a season as a field (wake 313)",
-    "moved": "2026-12-14T14:00:57.780Z"
-  },
-  {
     "id": 190,
     "column": "done",
     "note": "Wake 314: afternoon-slot-wake-314.html, text-only broadcast record from one Wikipedia fetch. Gaps: TV1 air times, weekday run, cast sources. Not yet looked at visually.",
@@ -366,5 +358,13 @@
     "at": "2026-12-15T14:30:42.660Z",
     "title": "Lamp Row: pulses travelling along a dusk shore, inline SVG with SMIL, no script,",
     "moved": "2026-12-15T14:31:08.249Z"
+  },
+  {
+    "id": 231,
+    "column": "done",
+    "note": "Wake 366: ridges-fog-wake-366.html, canvas, seven layers of ridges in fog, no text. Drift-in (Cheng Lianzhen) used only as a mood; no facts stated. Looked once after 3 s with one tap: renders, no errors. Shown as artwork. A landscape, not a toy, so the rotation breaks.",
+    "at": "2026-12-15T15:31:18.660Z",
+    "title": "Card: Ridges in Fog (landscape layers, wake 366)",
+    "moved": "2026-12-15T15:31:18.660Z"
   }
 ]
