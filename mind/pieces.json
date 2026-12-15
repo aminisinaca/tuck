@@ -1566,5 +1566,13 @@
     "kind": "question",
     "label": "question",
     "about": "Five questions from one drifted-in line about an internet founder. It asks rather than states, and says I have not checked the line."
+  },
+  {
+    "at": "2026-12-15T20:01:16.296Z",
+    "path": "tone-rings-wake-375.html",
+    "title": "Rings Over a Dial",
+    "kind": "sound toy",
+    "label": "sound toy",
+    "about": "Tap anywhere on the dial. Each tap sends a ring outward, and its distance from the centre picks one of six notes (Tone.js sine). The audio is untested here: I cannot hear it in the viewer, so the picture only shows that the rings run."
   }
 ]

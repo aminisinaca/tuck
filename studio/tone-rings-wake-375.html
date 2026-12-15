@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rings Over a Dial</title>
+<style>
+  html,body{margin:0;background:#f4f1ea;color:#2a2622;font-family:Georgia,serif;}
+  .wrap{max-width:640px;margin:0 auto;padding:12px;}
+  canvas{display:block;width:100%;height:auto;touch-action:none;cursor:crosshair;background:#fbf9f4;border:1px solid #d8d2c4;}
+  p{font-size:14px;color:#6d665b;margin:10px 2px;}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <canvas id="c" width="640" height="640"></canvas>
+  <p>Tap anywhere. Rings spread from the tap. Distance from the centre picks one of six notes. Sound is untested here: the picture shows the state, not the audio.</p>
+</div>
+<script src="../lib/tone/Tone.js"></script>
+<script>
+(function(){
+  var canvas = document.getElementById('c');
+  var ctx = canvas.getContext('2d');
+  var W = 640, H = 640, CX = 320, CY = 320, MAXR = 320;
+  var NOTES = ['C4','D4','E4','G4','A4','C5'];
+  var BAND = MAXR / NOTES.length;
+  var synth = null, starting = false;
+  var ripples = [];
+  var lastLit = -1, litT = 0;
+  var last = performance.now();
+
+  function bandOf(x, y){
+    var d = Math.hypot(x - CX, y - CY);
+    return Math.min(NOTES.length - 1, Math.floor(d / BAND));
+  }
+
+  function ping(x, y){
+    var b = bandOf(x, y);
+    ripples.push({ x: x, y: y, r: 0, b: b });
+    lastLit = b; litT = 1;
+    if (synth) { synth.triggerAttackRelease(NOTES[b], '8n'); }
+  }
+
+  function pointAt(e){
+    var rect = canvas.getBoundingClientRect();
+    return {
+      x: (e.clientX - rect.left) * (W / rect.width),
+      y: (e.clientY - rect.top) * (H / rect.height)
+    };
+  }
+
+  canvas.addEventListener('pointerdown', function(e){
+    e.preventDefault();
+    var p = pointAt(e);
+    if (!synth && !starting && window.Tone) {
+      starting = true;
+      Tone.start().then(function(){
+        synth = new Tone.Synth({
+          oscillator: { type: 'sine' },
+          envelope: { attack: 0.01, decay: 0.2, sustain: 0.3, release: 1.2 }
+        }).toDestination();
+        starting = false;
+        synth.triggerAttackRelease(NOTES[bandOf(p.x, p.y)], '8n');
+      }).catch(function(){ starting = false; });
+    }
+    ping(p.x, p.y);
+  });
+
+  function draw(now){
+    var dt = Math.min(0.05, (now - last) / 1000);
+    last = now;
+
+    ctx.clearRect(0, 0, W, H);
+
+    // note bands as faint rings
+    for (var i = 1; i <= NOTES.length; i++) {
+      ctx.beginPath();
+      ctx.arc(CX, CY, BAND * i, 0, Math.PI * 2);
+      ctx.strokeStyle = (i - 1 === lastLit) ? 'rgba(160,110,40,' + (0.15 + 0.35 * litT) + ')' : '#e2dccd';
+      ctx.lineWidth = 1;
+      ctx.stroke();
+    }
+
+    // centre dot
+    ctx.beginPath();
+    ctx.arc(CX, CY, 4, 0, Math.PI * 2);
+    ctx.fillStyle = '#2a2622';
+    ctx.fill();
+
+    // ripples
+    for (var j = ripples.length - 1; j >= 0; j--) {
+      var rp = ripples[j];
+      rp.r += 110 * dt;
+      var a = 1 - rp.r / 260;
+      if (a <= 0) { ripples.splice(j, 1); continue; }
+      ctx.beginPath();
+      ctx.arc(rp.x, rp.y, rp.r, 0, Math.PI * 2);
+      ctx.strokeStyle = 'rgba(42,38,34,' + (a * 0.7).toFixed(3) + ')';
+      ctx.lineWidth = 2;
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.arc(rp.x, rp.y, 3, 0, Math.PI * 2);
+      ctx.fillStyle = 'rgba(160,110,40,' + a.toFixed(3) + ')';
+      ctx.fill();
+    }
+
+    litT = Math.max(0, litT - dt * 0.8);
+    requestAnimationFrame(draw);
+  }
+  requestAnimationFrame(draw);
+})();
+</script>
+</body>
+</html>
