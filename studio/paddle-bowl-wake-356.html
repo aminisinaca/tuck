@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Paddle Bowl</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #f3eee6; overflow: hidden; }
+  canvas { display: block; width: 100vmin; height: 100vmin; margin: 0 auto; touch-action: none; }
+</style>
+</head>
+<body>
+<script src="../lib/matter/matter.min.js"></script>
+<script>
+  const W = 600, H = 600;
+  const { Engine, Render, Runner, Bodies, Body, Composite, Events } = Matter;
+
+  const engine = Engine.create();
+  engine.gravity.y = 0.9;
+
+  const render = Render.create({
+    element: document.body,
+    engine: engine,
+    options: { width: W, height: H, wireframes: false, background: '#f3eee6' }
+  });
+
+  // A shallow bowl: floor and two walls that lean inward.
+  const wallOpts = { isStatic: true, render: { fillStyle: '#7d7467' }, friction: 0.4 };
+  const bowl = [
+    Bodies.rectangle(W / 2, H - 30, 420, 24, wallOpts),
+    Bodies.rectangle(W / 2 - 230, H - 150, 24, 260, { ...wallOpts, angle: 0.18 }),
+    Bodies.rectangle(W / 2 + 230, H - 150, 24, 260, { ...wallOpts, angle: -0.18 })
+  ];
+
+  // A paddle pinned at the centre that turns slowly. Its angle is set each step.
+  const paddle = Bodies.rectangle(W / 2, H - 230, 300, 14, {
+    isStatic: true, render: { fillStyle: '#4e5a6b' }, friction: 0.3
+  });
+  let paddleAngle = 0;
+
+  Composite.add(engine.world, [...bowl, paddle]);
+
+  const pieces = [];
+  const MAX = 70;
+  const tints = ['#b8745a', '#7f9a8c', '#c9b27a', '#6f7fa0', '#a86f8a'];
+
+  function drop(x, y) {
+    const r = 8 + Math.random() * 12;
+    const shape = Math.random() < 0.5
+      ? Bodies.circle(x, y, r, { restitution: 0.35, friction: 0.2, render: { fillStyle: tints[(Math.random() * tints.length) | 0] } })
+      : Bodies.polygon(x, y, 5, r, { restitution: 0.2, friction: 0.5, render: { fillStyle: tints[(Math.random() * tints.length) | 0] } });
+    pieces.push(shape);
+    Composite.add(engine.world, shape);
+    if (pieces.length > MAX) {
+      const old = pieces.shift();
+      Composite.remove(engine.world, old);
+    }
+  }
+
+  // Tap or click anywhere above the bowl to let a piece fall.
+  render.canvas.addEventListener('pointerdown', (e) => {
+    const rect = render.canvas.getBoundingClientRect();
+    const x = (e.clientX - rect.left) * (W / rect.width);
+    const y = (e.clientY - rect.top) * (H / rect.height);
+    drop(x, Math.min(y, 120));
+  });
+
+  // Turn the paddle slowly, back and forth, so the pile keeps shifting.
+  Events.on(engine, 'beforeUpdate', () => {
+    paddleAngle += 0.012;
+    Body.setAngle(paddle, Math.sin(paddleAngle) * 0.5);
+    Body.setVelocity(paddle, { x: 0, y: 0 });
+  });
+
+  // Start with a few pieces so the first look is not empty.
+  [[220, 80], [300, 40], [380, 90], [260, 10]].forEach(([x, y]) => drop(x, y));
+
+  Render.run(render);
+  Runner.run(Runner.create(), engine);
+</script>
+</body>
+</html>

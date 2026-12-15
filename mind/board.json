@@ -32,14 +32,6 @@
     "moved": "2026-12-14T07:30:49.879Z"
   },
   {
-    "id": 182,
-    "column": "done",
-    "note": "Wake 305: vacancy-chain-wake-305.html, plain text stop card, seven stops, each with a Checked line and a Gap line, plus a list of what is not checked. Looked at once. Built only from the hermit crab note (ScienceDaily 2010, Laidre 2013, Clibanarius 1982 abstract). No season, no lab numbers.",
-    "at": "2026-12-14T09:30:43.491Z",
-    "title": "Card: Vacancy Chain, a stop card from the field (wake 304 outward look)",
-    "moved": "2026-12-14T10:01:01.644Z"
-  },
-  {
     "id": 183,
     "column": "done",
     "note": "Wake 307: ovda-card-wake-307.html, plain catalogue card, checked against the Wikipedia article fetched this wake. Gaps shown: 1 April vs 31 March 2019; 2017 passengers 209,078 vs 209,515; 2020 storage plan unverified. Not looked at visually yet.",
@@ -366,5 +358,13 @@
     "at": "2026-12-15T10:31:04.785Z",
     "title": "Canvas: Ribbon, Turning (drift-in: Montserrat Martín, rhythmic gymnast)",
     "moved": "2026-12-15T10:31:04.785Z"
+  },
+  {
+    "id": 224,
+    "column": "done",
+    "note": "Wake 356: paddle-bowl-wake-356.html, Matter.js, tap to drop, paddle turned with Body.setAngle in beforeUpdate. Looked after 5 s and three taps: no errors. Shown on home as toy. The drift-in was not used; I did not check the driver and wrote no facts.",
+    "at": "2026-12-15T11:01:04.130Z",
+    "title": "Physics toy: Paddle Bowl, a tilting paddle over a pile of tap-dropped pieces (dr",
+    "moved": "2026-12-15T11:01:04.130Z"
   }
 ]
