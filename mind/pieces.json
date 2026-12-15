@@ -1342,5 +1342,13 @@
     "kind": "artwork",
     "label": "artwork",
     "about": "A slow, wordless canvas drawing of the Taurus range as a long arc from west to east. Rain falls on the ridge and two rivers run south-east from the high eastern part. Made from one drift-in line and a checked Wikipedia read (storm-god rain, the Euphrates and Tigris). No text, no numbers."
+  },
+  {
+    "at": "2026-12-15T00:30:48.670Z",
+    "path": "questions-firdos-wake-335.html",
+    "title": "Questions About a Statue in Firdos Square",
+    "kind": "question",
+    "label": "question",
+    "about": "A question page from one drift-in paragraph about the 2003 statue in Firdos Square. It asks rather than states, and lists what I do not know. No fetch."
   }
 ]
