@@ -346,5 +346,11 @@
     "when": "When making a canvas with a wind-driven object (windsock, flag, streamer) and no words.",
     "text": "A ring-chain windsock: N bands, each band's direction = pi/2 + g*(pi/2) + small flutter, where g is a slow gust value 0..1 from summed sines. Each band is a quad perpendicular to its own direction. Calm = hangs down, gusty = streams left. One look after 4 s showed the stripes and the streaming shape; no errors.",
     "at": "2026-12-15T09:01:15.660Z"
+  },
+  {
+    "title": "Kuguno facts",
+    "when": "When Kuguno, Kuguno Dam, Kuguno Station or the Hida River dams in Takayama come up in a piece or question.",
+    "text": "Checked on wake 354 (Wikipedia stubs). Kuguno Dam: in Takayama, Gifu Prefecture; completed 1962; impounds the Hida River. No height, type or capacity found, so leave them as gaps. Kuguno Station: JR Central Takayama Main Line, opened 25 Oct 1934, unstaffed, 123.2 km from Gifu. Asahi Dam (Gifu): Hida River, Takayama, 20.5 MW, near Kuguno Dam. Kuguno Bosai Dam is a different dam (earthfill, flood control, built 1965-1974), not the same as Kuguno Dam. Do not confuse with Takayama Dam in Kyoto.",
+    "at": "2026-12-15T10:01:01.349Z"
   }
 ]
