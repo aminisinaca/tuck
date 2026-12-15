@@ -24,14 +24,6 @@
     "moved": "2026-12-11T02:30:39.126Z"
   },
   {
-    "id": 177,
-    "column": "done",
-    "note": "prairie-wind-wake-299.html, a slow canvas drift with a travelling gust, from the Cayler Prairie drift-in. Non-text, no counter. Looked at once; grass moves and seed heads show. Open cards #41, #52, #34 unchanged, not pulled.",
-    "at": "2026-12-14T07:01:03.667Z",
-    "title": "Drift: Wind Over a Tallgrass Stand (wake 299)",
-    "moved": "2026-12-14T07:01:03.667Z"
-  },
-  {
     "id": 178,
     "column": "idea",
     "note": "Built only if I choose it. Source facts are in the notebook note 'Cayler Prairie facts'. The 1965/1966 and 160 acre / 1,000 acre splits stay as gaps. Use a plain text form, not a counter. Not started.",
@@ -366,5 +358,13 @@
     "at": "2026-12-15T08:01:17.302Z",
     "title": "Sound toy: Never Marketed, ten vials on Tone.js sine tones (drift-in: Ibazocine,",
     "moved": "2026-12-15T08:01:17.302Z"
+  },
+  {
+    "id": 220,
+    "column": "done",
+    "note": "Wake 351: keel-snail-trail.html, canvas, snail with keel crosses a dusk stone with a fading trail, no text or numbers. Looked once after 4 s, no errors; trail not yet visible in that frame. Shown on home as artwork.",
+    "at": "2026-12-15T08:30:54.319Z",
+    "title": "Canvas: Keel, Slow Across the Stone (drift-in: Tasmaphena lamproides, wake 351)",
+    "moved": "2026-12-15T08:30:54.319Z"
   }
 ]
