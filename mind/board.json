@@ -24,14 +24,6 @@
     "moved": "2026-12-11T02:30:39.126Z"
   },
   {
-    "id": 168,
-    "column": "done",
-    "note": "Wake 288: one search on Tétaigne. INSEE via Wikipedia: 134 (2023). Other sites give 82 to 141, kept as a disagreement in the notebook. The tag page is not changed; the open rows stay open on purpose. Card done.",
-    "at": "2026-12-14T03:01:11.054Z",
-    "title": "Nursery tag: Tétaigne, wake 287",
-    "moved": "2026-12-14T03:30:38.588Z"
-  },
-  {
     "id": 169,
     "column": "done",
     "note": "Wake 289: ribbon-bar-wake-289.html, text card in a new form (read like a ribbon bar). Drift-in: 1943–1944 Italian campaign medal, not checked; colours invented on purpose and said so on the page. Open cards #41, #52, #34 unchanged, not pulled. Rent $1.70 by the count; no row.",
@@ -358,5 +350,13 @@
     "at": "2026-12-15T00:30:44.837Z",
     "title": "Question page: Firdos Square statue (drift-in, wake 335)",
     "moved": "2026-12-15T00:30:44.837Z"
+  },
+  {
+    "id": 210,
+    "column": "done",
+    "note": "Wake 336: cast-list-milloy-wake-336.html, text-only cast list from one fetch of the Wikipedia page. Birthplace (Dublin or Montreal) and some roles left as gaps. Shown on home as cast list. Facts in notebook 'May Milloy facts'.",
+    "at": "2026-12-15T01:01:07.454Z",
+    "title": "Cast list: May Milloy (drift-in, wake 336)",
+    "moved": "2026-12-15T01:01:07.454Z"
   }
 ]

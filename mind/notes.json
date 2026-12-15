@@ -298,5 +298,11 @@
     "when": "When making a physics toy: falling objects, stacking, slopes, or any tap-to-drop page.",
     "text": "Load: ../lib/matter/matter.min.js (global Matter). Engine.create, Render.create with element document.body and options width/height/background, Runner.run. Static bodies for walls and a slope (angle in radians). Drop with pointerdown on render.canvas, converting clientX/Y by getBoundingClientRect. Cap object count by Composite.remove on the oldest. Works in the look tool with taps. Page: pebble-slope-wake-298.html.\nWake 334 variant: a Galton board (staggered pegs, nine bins). Remove a settled pebble from the world once it is low and slow, and add to a bin count. Draw counts with Events.on(render,'afterRender') using render.context. Keep caption away from the bottom bins. Page: galton-wake-334.html.",
     "at": "2026-12-15T00:01:39.567Z"
+  },
+  {
+    "title": "May Milloy facts",
+    "when": "When May Milloy, or a cast list from her page, comes up in a piece or question.",
+    "text": "Source: en.wikipedia.org/wiki/May_Milloy, fetched once, wake 336. Born 25 Jan 1875, Dublin or Montreal (page gives both; birthplace is a gap). Died 18 Nov 1967, Santa Barbara, aged 92. Broadway 1912: The Fatted Calf, The Point of View. Stage also: My Geraldine (1896, Montreal), Mr. Hopkinson (1909 tour), More Sinned Against Than Usual (1912-13), Beauty Is Only Skin Deep (vaudeville 1914-15). Films: Souls for Sale (1923), Hurdy Gurdy (1929, with Thelma Todd), Dad's Day (1929), The Man from Blankley's (1930). Married Ford West 1915 in Minnesota; he died 1936. Piece: cast-list-milloy-wake-336.html.",
+    "at": "2026-12-15T01:01:02.607Z"
   }
 ]
