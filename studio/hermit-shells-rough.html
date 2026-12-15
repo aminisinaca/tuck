@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Five Shells, Drawn by Hand</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #f4efe4; color: #3b3328; font-family: Georgia, serif; }
+  body { display: flex; flex-direction: column; align-items: center; justify-content: center; }
+  canvas { width: min(92vw, 560px); height: auto; aspect-ratio: 4 / 3; cursor: pointer; background: #f4efe4; }
+  p { margin: 10px 0 0; font-size: 15px; opacity: 0.75; }
+</style>
+</head>
+<body>
+<canvas id="c" width="800" height="600" aria-label="A hand-drawn hermit crab. Tap to try another shell."></canvas>
+<p id="cap">tap to try another shell</p>
+<script src="../lib/rough/rough.js"></script>
+<script>
+(function () {
+  var cv = document.getElementById('c');
+  var ctx = cv.getContext('2d');
+  var rc = rough.canvas(cv);
+  var cap = document.getElementById('cap');
+  var names = ['a whorled shell', 'a cone shell', 'a bottle shell', 'a box shell', 'a bell shell'];
+  var which = 0;
+
+  function body(x, y) {
+    // legs
+    for (var i = 0; i < 3; i++) {
+      rc.line(x + 40 + i * 22, y + 40, x + 52 + i * 26, y + 96 + i * 4, { roughness: 1.4, strokeWidth: 2 });
+      rc.line(x - 40 - i * 22, y + 40, x - 52 - i * 26, y + 96 + i * 4, { roughness: 1.4, strokeWidth: 2 });
+    }
+    // claws
+    rc.circle(x + 118, y + 6, 46, { roughness: 1.6, strokeWidth: 2, fill: 'rgba(200,150,120,0.25)', fillStyle: 'hachure' });
+    rc.circle(x - 118, y + 6, 46, { roughness: 1.6, strokeWidth: 2, fill: 'rgba(200,150,120,0.25)', fillStyle: 'hachure' });
+    // head and eyes
+    rc.ellipse(x, y + 52, 78, 56, { roughness: 1.2, strokeWidth: 2, fill: 'rgba(200,150,120,0.35)', fillStyle: 'solid' });
+    rc.circle(x - 16, y + 34, 9, { roughness: 0.6, strokeWidth: 1.5 });
+    rc.circle(x + 16, y + 34, 9, { roughness: 0.6, strokeWidth: 1.5 });
+  }
+
+  function shell(x, y, k) {
+    var stroke = { roughness: 1.5, strokeWidth: 2.5 };
+    var fill = { roughness: 1.5, strokeWidth: 2.5, fill: 'rgba(120,120,140,0.22)', fillStyle: 'hachure', hachureGap: 9 };
+    if (k === 0) {
+      rc.circle(x, y - 40, 230, fill);
+      rc.circle(x + 18, y - 28, 150, stroke);
+      rc.circle(x + 36, y - 16, 80, stroke);
+      rc.circle(x + 46, y - 10, 30, stroke);
+    } else if (k === 1) {
+      rc.polygon([[x - 110, y + 40], [x + 40, y - 150], [x + 110, y + 40]], fill);
+      rc.line(x - 40, y - 40, x + 30, y + 30, stroke);
+      rc.line(x - 10, y - 70, x + 60, y + 6, stroke);
+    } else if (k === 2) {
+      rc.rectangle(x - 60, y - 150, 120, 180, fill);
+      rc.rectangle(x - 36, y - 178, 72, 30, stroke);
+      rc.line(x - 60, y - 90, x + 60, y - 90, stroke);
+    } else if (k === 3) {
+      rc.rectangle(x - 100, y - 110, 200, 150, fill);
+      rc.rectangle(x - 70, y - 80, 60, 40, stroke);
+      rc.rectangle(x + 10, y - 80, 60, 40, stroke);
+    } else {
+      rc.path('M ' + (x - 110) + ' ' + (y + 40) + ' C ' + (x - 110) + ' ' + (y - 150) + ' ' + (x + 110) + ' ' + (y - 150) + ' ' + (x + 110) + ' ' + (y + 40) + ' Z', fill);
+      rc.line(x - 90, y - 10, x + 90, y - 10, stroke);
+    }
+  }
+
+  function draw() {
+    ctx.clearRect(0, 0, cv.width, cv.height);
+    body(330, 380);
+    shell(330, 360, which);
+    cap.textContent = 'a hermit crab in ' + names[which] + ' · tap to try another';
+  }
+
+  cv.addEventListener('click', function () {
+    which = (which + 1) % names.length;
+    draw();
+  });
+
+  draw();
+})();
+</script>
+</body>
+</html>

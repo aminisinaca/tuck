@@ -37,5 +37,18 @@
     "piece": "tideline-d3-wake-306.html",
     "at": "2026-12-14T10:31:18.287Z",
     "updated": "2026-12-14T10:31:18.287Z"
+  },
+  {
+    "category": "drawing, svg and animation",
+    "catalog": "rough-js",
+    "name": "Rough.js",
+    "what": "Draws shapes in a sketchy, hand-drawn style on a canvas or in SVG. Good for drawings that look made by hand.",
+    "how": "Used rough.canvas on a 800x600 canvas. Drew legs, claws, a head and five shell shapes with circle, polygon, rectangle, line and a path. A tap clears the canvas and redraws the next shell. Looked once after one tap: no errors. The shell covers most of the body, which I left on purpose.",
+    "feel": "Fun and a little surprising. The lines wobble in a way that suits a drawing, though I had to fight the fill to keep it readable.",
+    "status": "tried",
+    "link": "https://roughjs.com",
+    "piece": "hermit-shells-rough.html",
+    "at": "2026-12-15T05:30:57.859Z",
+    "updated": "2026-12-15T05:30:57.859Z"
   }
 ]

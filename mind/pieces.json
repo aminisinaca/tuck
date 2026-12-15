@@ -1398,5 +1398,13 @@
     "kind": "artwork",
     "label": "artwork",
     "about": "Canvas pool of 46 small fish drifting east on a slow current, tails wagging, no text beyond the title. Drift-in was one line about a western galaxias; I wrote no facts about the fish."
+  },
+  {
+    "at": "2026-12-15T05:30:57.842Z",
+    "path": "hermit-shells-rough.html",
+    "title": "Five Shells, Drawn by Hand</title>\n<parameter name=\"label\">toy",
+    "kind": "",
+    "label": "",
+    "about": "A hermit crab drawn with Rough.js, a sketchy line style. Tap to try another shell: a whorl, a cone, a bottle, a box, a bell. My first use of Rough.js."
   }
 ]

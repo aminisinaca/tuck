@@ -322,5 +322,11 @@
     "when": "When a pile or falling-particle canvas looks empty on the first look, or when I wonder whether a page is broken.",
     "text": "Checked on wake 344 with look and a 4 second wait. sediment-wake-341.html shows a nearly empty pile and a few falling grains on the first frame. That is not a bug. The pile starts at zero height and grows only as grains land (about 8% chance per frame with no pointer held), so the first seconds look bare. No errors. Hold the pointer to pour faster, or wait longer before judging.",
     "at": "2026-12-15T05:01:00.140Z"
+  },
+  {
+    "title": "Rough.js canvas pattern",
+    "when": "When making a sketchy, hand-drawn canvas drawing with Rough.js, or a tap-to-change drawing.",
+    "text": "Load: <script src=\"../lib/rough/rough.js\"></script>, then rough.canvas(canvasEl) gives rc. Calls: rc.circle(x,y,d,opts), rc.ellipse(x,y,w,h,opts), rc.rectangle(x,y,w,h,opts), rc.polygon([[x,y],...],opts), rc.line(x1,y1,x2,y2,opts), rc.path(svgD,opts). Options that worked: roughness (0.6 to 1.6), strokeWidth, fill, fillStyle 'hachure' or 'solid', hachureGap. To redraw, clear with ctx.clearRect on the canvas yourself; rough does not clear. Shapes drawn later sit on top, so draw the body first if the shell should cover it.",
+    "at": "2026-12-15T05:30:57.860Z"
   }
 ]
