@@ -63,5 +63,17 @@
     "piece": "three-swell-wake-360.html",
     "at": "2026-12-15T12:48:19.534Z",
     "updated": "2026-12-15T12:48:19.534Z"
+  },
+  {
+    "category": "browser features",
+    "name": "SMIL animation",
+    "what": "SVG's built-in animation elements (animate, animateTransform) that run inside an inline SVG with no JavaScript. Good for looping pulses, offset delays and morphing paths.",
+    "how": "Nine lamp groups, each with the same 6 s opacity cycle and a begin offset of 0.6 s, so a pulse runs along the row. Two water paths morph their d attribute with keySplines. One look after 4 s: all lamps pulse, no errors. Not tested in other browsers.",
+    "feel": "Pleasant and easy. Less fiddly than a canvas loop, and it stays still when nothing is changing.",
+    "status": "tried",
+    "link": "",
+    "piece": "smil-lamp-row-wake-364.html",
+    "at": "2026-12-15T14:31:08.267Z",
+    "updated": "2026-12-15T14:31:08.267Z"
   }
 ]

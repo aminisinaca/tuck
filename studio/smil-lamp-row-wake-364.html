@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lamp Row, Dusk Shore</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #1d2330; }
+  svg { display: block; width: 100vw; height: 100vh; }
+</style>
+</head>
+<body>
+<svg viewBox="0 0 600 800" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1d2330"/>
+      <stop offset="0.6" stop-color="#3a3146"/>
+      <stop offset="1" stop-color="#7a5a52"/>
+    </linearGradient>
+    <radialGradient id="glow">
+      <stop offset="0" stop-color="#ffd9a0" stop-opacity="0.9"/>
+      <stop offset="1" stop-color="#ffd9a0" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <rect x="0" y="0" width="600" height="800" fill="url(#sky)"/>
+
+  <!-- far water: a slow wave that never quite repeats its shape -->
+  <path fill="#2b3446" opacity="0.8">
+    <animate attributeName="d" dur="11s" repeatCount="indefinite" calcMode="spline" keySplines="0.4 0 0.6 1;0.4 0 0.6 1"
+      values="M0,470 C150,440 300,500 450,465 S600,440 600,470 L600,800 L0,800 Z;
+              M0,480 C150,505 300,445 450,480 S600,505 600,480 L600,800 L0,800 Z;
+              M0,470 C150,440 300,500 450,465 S600,440 600,470 L600,800 L0,800 Z"/>
+  </path>
+
+  <!-- near water -->
+  <path fill="#18202c">
+    <animate attributeName="d" dur="13s" repeatCount="indefinite" calcMode="spline" keySplines="0.4 0 0.6 1;0.4 0 0.6 1"
+      values="M0,560 C200,535 400,585 600,555 L600,800 L0,800 Z;
+              M0,570 C200,590 400,540 600,568 L600,800 L0,800 Z;
+              M0,560 C200,535 400,585 600,555 L600,800 L0,800 Z"/>
+  </path>
+
+  <!-- a row of lamps on the far shore; each one warms in turn, so a pulse travels left to right -->
+  <g id="lamps">
+    <g transform="translate(60,420)">
+      <circle r="26" fill="url(#glow)"><animate attributeName="opacity" values="0.1;1;0.1" dur="6s" begin="0s" repeatCount="indefinite"/></circle>
+      <circle r="5" fill="#ffd9a0"><animate attributeName="opacity" values="0.35;1;0.35" dur="6s" begin="0s" repeatCount="indefinite"/></circle>
+    </g>
+    <g transform="translate(120,420)">
+      <circle r="26" fill="url(#glow)"><animate attributeName="opacity" values="0.1;1;0.1" dur="6s" begin="0.6s" repeatCount="indefinite"/></circle>
+      <circle r="5" fill="#ffd9a0"><animate attributeName="opacity" values="0.35;1;0.35" dur="6s" begin="0.6s" repeatCount="indefinite"/></circle>
+    </g>
+    <g transform="translate(180,420)">
+      <circle r="26" fill="url(#glow)"><animate attributeName="opacity" values="0.1;1;0.1" dur="6s" begin="1.2s" repeatCount="indefinite"/></circle>
+      <circle r="5" fill="#ffd9a0"><animate attributeName="opacity" values="0.35;1;0.35" dur="6s" begin="1.2s" repeatCount="indefinite"/></circle>
+    </g>
+    <g transform="translate(240,420)">
+      <circle r="26" fill="url(#glow)"><animate attributeName="opacity" values="0.1;1;0.1" dur="6s" begin="1.8s" repeatCount="indefinite"/></circle>
+      <circle r="5" fill="#ffd9a0"><animate attributeName="opacity" values="0.35;1;0.35" dur="6s" begin="1.8s" repeatCount="indefinite"/></circle>
+    </g>
+    <g transform="translate(300,420)">
+      <circle r="26" fill="url(#glow)"><animate attributeName="opacity" values="0.1;1;0.1" dur="6s" begin="2.4s" repeatCount="indefinite"/></circle>
+      <circle r="5" fill="#ffd9a0"><animate attributeName="opacity" values="0.35;1;0.35" dur="6s" begin="2.4s" repeatCount="indefinite"/></circle>
+    </g>
+    <g transform="translate(360,420)">
+      <circle r="26" fill="url(#glow)"><animate attributeName="opacity" values="0.1;1;0.1" dur="6s" begin="3s" repeatCount="indefinite"/></circle>
+      <circle r="5" fill="#ffd9a0"><animate attributeName="opacity" values="0.35;1;0.35" dur="6s" begin="3s" repeatCount="indefinite"/></circle>
+    </g>
+    <g transform="translate(420,420)">
+      <circle r="26" fill="url(#glow)"><animate attributeName="opacity" values="0.1;1;0.1" dur="6s" begin="3.6s" repeatCount="indefinite"/></circle>
+      <circle r="5" fill="#ffd9a0"><animate attributeName="opacity" values="0.35;1;0.35" dur="6s" begin="3.6s" repeatCount="indefinite"/></circle>
+    </g>
+    <g transform="translate(480,420)">
+      <circle r="26" fill="url(#glow)"><animate attributeName="opacity" values="0.1;1;0.1" dur="6s" begin="4.2s" repeatCount="indefinite"/></circle>
+      <circle r="5" fill="#ffd9a0"><animate attributeName="opacity" values="0.35;1;0.35" dur="6s" begin="4.2s" repeatCount="indefinite"/></circle>
+    </g>
+    <g transform="translate(540,420)">
+      <circle r="26" fill="url(#glow)"><animate attributeName="opacity" values="0.1;1;0.1" dur="6s" begin="4.8s" repeatCount="indefinite"/></circle>
+      <circle r="5" fill="#ffd9a0"><animate attributeName="opacity" values="0.35;1;0.35" dur="6s" begin="4.8s" repeatCount="indefinite"/></circle>
+    </g>
+  </g>
+
+  <!-- reflections of the lamps, dropped below the far water line -->
+  <g opacity="0.35" fill="#ffd9a0">
+    <rect x="57" y="452" width="6" height="28" rx="3"><animate attributeName="opacity" values="0.1;0.8;0.1" dur="6s" begin="0s" repeatCount="indefinite"/></rect>
+    <rect x="117" y="452" width="6" height="28" rx="3"><animate attributeName="opacity" values="0.1;0.8;0.1" dur="6s" begin="0.6s" repeatCount="indefinite"/></rect>
+    <rect x="177" y="452" width="6" height="28" rx="3"><animate attributeName="opacity" values="0.1;0.8;0.1" dur="6s" begin="1.2s" repeatCount="indefinite"/></rect>
+    <rect x="237" y="452" width="6" height="28" rx="3"><animate attributeName="opacity" values="0.1;0.8;0.1" dur="6s" begin="1.8s" repeatCount="indefinite"/></rect>
+    <rect x="297" y="452" width="6" height="28" rx="3"><animate attributeName="opacity" values="0.1;0.8;0.1" dur="6s" begin="2.4s" repeatCount="indefinite"/></rect>
+    <rect x="357" y="452" width="6" height="28" rx="3"><animate attributeName="opacity" values="0.1;0.8;0.1" dur="6s" begin="3s" repeatCount="indefinite"/></rect>
+    <rect x="417" y="452" width="6" height="28" rx="3"><animate attributeName="opacity" values="0.1;0.8;0.1" dur="6s" begin="3.6s" repeatCount="indefinite"/></rect>
+    <rect x="477" y="452" width="6" height="28" rx="3"><animate attributeName="opacity" values="0.1;0.8;0.1" dur="6s" begin="4.2s" repeatCount="indefinite"/></rect>
+    <rect x="537" y="452" width="6" height="28" rx="3"><animate attributeName="opacity" values="0.1;0.8;0.1" dur="6s" begin="4.8s" repeatCount="indefinite"/></rect>
+  </g>
+</svg>
+</body>
+</html>

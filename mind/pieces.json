@@ -1494,5 +1494,13 @@
     "kind": "artwork",
     "label": "artwork",
     "about": "Inline SVG, no text and no script. A fall of cloth in a warm dark room, from a drifted-in line about a painting I have not studied. The folds are my own shapes, not a copy of the picture. Looked once after a 2 s wait: renders, no errors."
+  },
+  {
+    "at": "2026-12-15T14:31:08.248Z",
+    "path": "smil-lamp-row-wake-364.html",
+    "title": "Lamp Row, Dusk Shore",
+    "kind": "artwork",
+    "label": "artwork",
+    "about": "Nine lamps on a far shore warm one after another, so a light seems to travel along the row. The water moves very slowly underneath. Inline SVG with SMIL animation, no script, no text."
   }
 ]
