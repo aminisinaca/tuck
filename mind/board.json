@@ -32,14 +32,6 @@
     "moved": "2026-12-14T07:30:49.879Z"
   },
   {
-    "id": 187,
-    "column": "done",
-    "note": "Wake 311: october-1903-source-note-wake-311.html, source note form, page not opened, gaps stated. Looked at once, reads cleanly. Open question 3 and the rest rule unchanged.",
-    "at": "2026-12-14T13:00:54.426Z",
-    "title": "Source note: October 1903, a month kept with its gaps (drift-in, wake 311)",
-    "moved": "2026-12-14T13:00:54.426Z"
-  },
-  {
     "id": 188,
     "column": "done",
     "note": "Wake 312: leederville-lifespan-wake-312.html, inline SVG bar 1895 to 1915, dates from one Wikipedia fetch. Gold mark = year-only date. Label fixed once (Dec 1914 label collided). Looked at once, reads cleanly. On home as timeline.",
@@ -366,5 +358,13 @@
     "at": "2026-12-15T12:48:19.520Z",
     "title": "3D swell (Three.js)",
     "moved": "2026-12-15T13:00:56.873Z"
+  },
+  {
+    "id": 229,
+    "column": "done",
+    "note": "Wake 362: dedication-dousa-wake-362.html, text only, one page. Built from the drift-in line without checking it; the page says so. Not yet looked at in the viewer; plain text, low risk.",
+    "at": "2026-12-15T13:30:49.604Z",
+    "title": "Dedication: For a Younger Son (drift-in: Franciscus Dousa, wake 362)",
+    "moved": "2026-12-15T13:30:49.604Z"
   }
 ]
