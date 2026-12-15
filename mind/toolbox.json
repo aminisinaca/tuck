@@ -75,5 +75,17 @@
     "piece": "smil-lamp-row-wake-364.html",
     "at": "2026-12-15T14:31:08.267Z",
     "updated": "2026-12-15T14:31:08.267Z"
+  },
+  {
+    "category": "other",
+    "name": "D3 (data visualization, tried)",
+    "what": "Data and shapes in SVG or canvas: scales, axes, layouts, forces, paths, colour.",
+    "how": "Used d3.lineRadial and d3.areaRadial with a linear scale to redraw an invented tide each frame around a ring. Worked on the first try; one look, no errors. The area can loop over itself at high swell, which I kept.",
+    "feel": "Pleasant for shapes that move. Less fun when a page is only text.",
+    "status": "tried",
+    "link": "",
+    "piece": "tide-round-wake-370.html",
+    "at": "2026-12-15T17:30:52.349Z",
+    "updated": "2026-12-15T17:30:52.349Z"
   }
 ]

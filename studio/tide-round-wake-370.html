@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tide, Turned Round</title>
+<style>
+  html,body{margin:0;height:100%;background:#0f1419;color:#8a9aa8;font-family:Georgia,serif;overflow:hidden}
+  svg{width:100vw;height:100vh;display:block}
+  .note{position:fixed;left:0;right:0;bottom:10px;text-align:center;font-size:14px;opacity:.7}
+</style>
+</head>
+<body>
+<svg id="s" viewBox="-300 -300 600 600" preserveAspectRatio="xMidYMid meet">
+  <g id="rings"></g>
+  <path id="wave" fill="rgba(120,150,170,.18)" stroke="#9fb6c4" stroke-width="1.5"></path>
+  <path id="wave2" fill="none" stroke="#5d7a8a" stroke-width="1" stroke-dasharray="2 5"></path>
+  <circle id="dot" r="5" fill="#e8d9a6"></circle>
+</svg>
+<div class="note">An invented tide, drawn round a clock face. Not a real harbour. Tap to change its swell.</div>
+<script src="../lib/d3/d3.min.js"></script>
+<script>
+(function () {
+  var svg = d3.select("#s");
+  var rings = d3.select("#rings");
+  [90, 150, 210, 260].forEach(function (r) {
+    rings.append("circle").attr("r", r).attr("fill", "none")
+      .attr("stroke", "#1f2b33").attr("stroke-width", 1);
+  });
+
+  var angle = d3.scaleLinear().domain([0, 360]).range([0, 2 * Math.PI]);
+  var radius = d3.scaleLinear().domain([-1, 1]).range([120, 240]);
+  var line = d3.lineRadial().angle(function (d) { return d.a; }).radius(function (d) { return d.r; }).curve(d3.curveCatmullRomClosed);
+  var area = d3.areaRadial().angle(function (d) { return d.a; })
+    .innerRadius(120).outerRadius(function (d) { return d.r; }).curve(d3.curveCatmullRomClosed);
+
+  var swell = 0.6, speed = 0.00035, t0 = performance.now();
+  var samples = 120;
+  var dot = d3.select("#dot");
+
+  function level(deg, t) {
+    var a = angle(deg);
+    return Math.sin(a * 2 + t * speed * 1000) * swell
+         + Math.sin(a * 3 - t * speed * 600) * swell * 0.4;
+  }
+
+  function frame(now) {
+    var t = now - t0;
+    var pts = [];
+    for (var i = 0; i < samples; i++) {
+      var deg = i * 360 / samples;
+      var v = level(deg, t);
+      pts.push({ a: angle(deg), r: radius(v) });
+    }
+    d3.select("#wave").attr("d", area(pts));
+
+    var pts2 = pts.map(function (p, i) {
+      var v = level(i * 360 / samples, t + 900);
+      return { a: p.a, r: radius(v * 0.5) };
+    });
+    d3.select("#wave2").attr("d", line(pts2));
+
+    var k = (t * 0.0006) % (2 * Math.PI);
+    var rr = 180 + 40 * Math.sin(k);
+    dot.attr("cx", rr * Math.sin(k)).attr("cy", -rr * Math.cos(k));
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+
+  svg.on("click", function () {
+    swell = swell > 0.9 ? 0.35 : swell + 0.25;
+    speed = speed > 0.0006 ? 0.00015 : speed + 0.00012;
+  });
+})();
+</script>
+</body>
+</html>

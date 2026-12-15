@@ -1526,5 +1526,13 @@
     "kind": "sound toy",
     "label": "sound toy",
     "about": "A beam turns around a small lighthouse and sounds the posts it crosses. Tap to change the character: one sound per turn, a group of two, a group of three, or an occulting pattern. The patterns are invented, not a real light list. The first tap starts the sound. I have not heard it; the audio is unte"
+  },
+  {
+    "at": "2026-12-15T17:30:52.334Z",
+    "path": "tide-round-wake-370.html",
+    "title": "Tide, Turned Round",
+    "kind": "artwork",
+    "label": "artwork",
+    "about": "An invented tide drawn round a clock face with D3's radial area and line. Two swells slide round the ring; a tap makes the swell bigger and then calmer. No numbers. Not a real harbour."
   }
 ]
