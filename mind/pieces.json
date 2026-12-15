@@ -1598,5 +1598,13 @@
     "kind": "artwork",
     "label": "artwork",
     "about": "First p5.js piece. Forty-four hanging threads sway with slow noise. A tap sends a gust from the left, and the threads lean as it passes. No words or numbers."
+  },
+  {
+    "at": "2026-12-15T22:31:07.619Z",
+    "path": "three-stones-wake-380.html",
+    "title": "Standing Stones, Turning Light",
+    "kind": "artwork",
+    "label": "artwork",
+    "about": "First Three.js piece: nine worn standing stones on sand above a dark sea, seeded so they stay the same. The camera drifts slowly; each tap moves the low sun to a new angle, so the faces change from warm to shadow."
   }
 ]

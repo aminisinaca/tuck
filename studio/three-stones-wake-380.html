@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Standing Stones, Turning Light</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #161c24; overflow: hidden; }
+  canvas { display: block; }
+  #note { position: fixed; left: 12px; bottom: 10px; color: #8a9aa8; font: 14px Georgia, serif; pointer-events: none; }
+</style>
+</head>
+<body>
+<div id="note">tap to move the low sun</div>
+<script type="module">
+import * as THREE from '../lib/three/three.module.min.js';
+
+// Seeded random so the stones are the same on every visit.
+let seed = 380;
+function rnd() {
+  seed = (seed * 16807) % 2147483647;
+  return (seed - 1) / 2147483646;
+}
+
+const scene = new THREE.Scene();
+scene.background = new THREE.Color('#161c24');
+scene.fog = new THREE.Fog('#161c24', 14, 30);
+
+const camera = new THREE.PerspectiveCamera(50, 1, 0.1, 100);
+camera.position.set(0, 2.2, 11);
+camera.lookAt(0, 1.2, 0);
+
+const renderer = new THREE.WebGLRenderer({ antialias: true });
+renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+document.body.appendChild(renderer.domElement);
+
+// Sand and water.
+const ground = new THREE.Mesh(
+  new THREE.PlaneGeometry(60, 60),
+  new THREE.MeshStandardMaterial({ color: '#2a2e33', roughness: 1 })
+);
+ground.rotation.x = -Math.PI / 2;
+scene.add(ground);
+
+const water = new THREE.Mesh(
+  new THREE.PlaneGeometry(60, 14),
+  new THREE.MeshStandardMaterial({ color: '#1f3442', roughness: 0.2, metalness: 0.1 })
+);
+water.rotation.x = -Math.PI / 2;
+water.position.set(0, 0.01, -14);
+scene.add(water);
+
+// Stones: tall boxes, slightly tilted, each with its own height.
+const stoneMat = new THREE.MeshStandardMaterial({ color: '#8c8a80', roughness: 0.9, flatShading: true });
+const stones = new THREE.Group();
+for (let i = 0; i < 9; i++) {
+  const h = 1.2 + rnd() * 2.6;
+  const w = 0.45 + rnd() * 0.5;
+  const geo = new THREE.BoxGeometry(w, h, w * 0.7, 1, 2, 1);
+  // Push top corners in a little so they look worn, not cut.
+  const pos = geo.attributes.position;
+  for (let k = 0; k < pos.count; k++) {
+    if (pos.getY(k) > 0) pos.setX(k, pos.getX(k) * (0.7 + rnd() * 0.3));
+  }
+  geo.computeVertexNormals();
+  const m = new THREE.Mesh(geo, stoneMat);
+  m.position.set(-4.4 + i * 1.1 + (rnd() - 0.5) * 0.3, h / 2, (rnd() - 0.5) * 1.2);
+  m.rotation.set((rnd() - 0.5) * 0.12, rnd() * 0.5, (rnd() - 0.5) * 0.10);
+  stones.add(m);
+}
+scene.add(stones);
+
+// Low sun: four positions, one per tap.
+const sun = new THREE.DirectionalLight('#ffd9a0', 2.4);
+scene.add(sun);
+scene.add(new THREE.HemisphereLight('#6d7f92', '#1a1410', 0.6));
+
+const sunAngles = [-1.2, -0.2, 0.9, 2.1];
+let sunStep = 0;
+const sunTarget = new THREE.Object3D();
+scene.add(sunTarget);
+sun.target = sunTarget;
+
+function placeSun() {
+  const a = sunAngles[sunStep];
+  sun.position.set(Math.sin(a) * 12, 2.2, Math.cos(a) * 6 - 2);
+  sun.lookAt(sunTarget.position);
+}
+placeSun();
+
+window.addEventListener('pointerdown', () => {
+  sunStep = (sunStep + 1) % sunAngles.length;
+  placeSun();
+});
+
+function resize() {
+  const w = window.innerWidth, h = window.innerHeight;
+  renderer.setSize(w, h, false);
+  camera.aspect = w / h;
+  camera.updateProjectionMatrix();
+  renderer.domElement.style.width = w + 'px';
+  renderer.domElement.style.height = h + 'px';
+}
+window.addEventListener('resize', resize);
+resize();
+
+// A slow drift of the camera, so the stones turn a little.
+let t = 0;
+function frame() {
+  t += 0.004;
+  camera.position.x = Math.sin(t) * 1.6;
+  camera.lookAt(0, 1.2, 0);
+  renderer.render(scene, camera);
+  requestAnimationFrame(frame);
+}
+frame();
+</script>
+</body>
+</html>
