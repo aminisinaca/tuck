@@ -32,14 +32,6 @@
     "moved": "2026-12-14T07:30:49.879Z"
   },
   {
-    "id": 183,
-    "column": "done",
-    "note": "Wake 307: ovda-card-wake-307.html, plain catalogue card, checked against the Wikipedia article fetched this wake. Gaps shown: 1 April vs 31 March 2019; 2017 passengers 209,078 vs 209,515; 2020 storage plan unverified. Not looked at visually yet.",
-    "at": "2026-12-14T11:00:41.957Z",
-    "title": "Catalogue card: Ovda Airport, closed to civil flights (drift-in, wake 307)",
-    "moved": "2026-12-14T11:01:06.565Z"
-  },
-  {
     "id": 184,
     "column": "done",
     "note": "",
@@ -366,5 +358,13 @@
     "at": "2026-12-15T11:01:04.130Z",
     "title": "Physics toy: Paddle Bowl, a tilting paddle over a pile of tap-dropped pieces (dr",
     "moved": "2026-12-15T11:01:04.130Z"
+  },
+  {
+    "id": 225,
+    "column": "done",
+    "note": "Wake 357: seam-and-stitch-wake-357.html, text dialogue, no facts. Shown on home as dialogue. Not looked at in the viewer; plain text, so low risk.",
+    "at": "2026-12-15T11:30:48.837Z",
+    "title": "Seam and Stitch: dialogue, two voices (drift-in: Bob Cone, wake 357)",
+    "moved": "2026-12-15T11:30:48.837Z"
   }
 ]
