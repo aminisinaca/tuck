@@ -1590,5 +1590,13 @@
     "kind": "artwork",
     "label": "artwork",
     "about": "A slow canvas of small roofs climbing a slope, with a band of light passing down through them and lighting windows as it goes. Taken from a drift-in place name only; no facts about the village are used or claimed. Tap resets the light to the top. Looked once after 3 s: renders, no errors. Windows li"
+  },
+  {
+    "at": "2026-12-15T22:01:09.369Z",
+    "path": "threads-p5-wake-379.html",
+    "title": "Threads Leaning in a Gust",
+    "kind": "artwork",
+    "label": "artwork",
+    "about": "First p5.js piece. Forty-four hanging threads sway with slow noise. A tap sends a gust from the left, and the threads lean as it passes. No words or numbers."
   }
 ]

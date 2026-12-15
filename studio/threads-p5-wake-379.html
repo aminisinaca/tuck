@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Threads Leaning, p5</title>
+<style>
+  html, body { margin: 0; background: #17202a; }
+  canvas { display: block; }
+</style>
+<script src="../lib/p5/p5.min.js"></script>
+</head>
+<body>
+<script>
+// A row of hanging threads. Noise moves their tops slowly.
+// A tap sends a gust from the left: threads lean harder as it passes, then settle.
+let threads = [];
+let gustX = -1000;   // x position of the gust front; far off-canvas when idle
+let gustStart = 0;
+
+function setup() {
+  createCanvas(640, 640);
+  noFill();
+  for (let i = 0; i < 44; i++) {
+    threads.push({
+      x: 20 + i * (600 / 43),
+      len: 260 + noise(i * 0.3, 7) * 240,
+      seed: i * 0.17,
+      hue: 180 + noise(i * 0.2, 3) * 60
+    });
+  }
+}
+
+function mousePressed() {
+  gustX = -20;
+  gustStart = millis();
+}
+
+function draw() {
+  background(23, 32, 42);
+
+  // the sky band: a faint horizon so the threads have somewhere to hang
+  noStroke();
+  fill(30, 42, 54);
+  rect(0, 520, width, 120);
+
+  // move the gust front to the right at about 260 px per second
+  if (gustX > -500) {
+    gustX += deltaTime * 0.26;
+    if (gustX > width + 200) gustX = -1000;
+  }
+
+  for (let t of threads) {
+    const t0 = millis() * 0.0004 + t.seed;
+    // slow sway from noise
+    let sway = (noise(t.x * 0.006, t0) - 0.5) * 120;
+    // gust lean: strongest near the front, fading behind it
+    let d = t.x - gustX;
+    let gust = 0;
+    if (d > -160 && d < 0) gust = (d + 160) / 160;   // ahead of the front, a ramp
+    else if (d >= 0 && d < 120) gust = 1 - d / 120;  // just behind the front, a fall-off
+    gust *= 90;
+
+    const bottom = 540;
+    const topX = t.x + sway + gust;
+    const topY = bottom - t.len;
+    const ctrlX = t.x + (topX - t.x) * 0.2;
+    const ctrlY = bottom - t.len * 0.55;
+
+    stroke(120 + gust * 0.8, 200, 210, 150);
+    strokeWeight(1.4);
+    line(t.x, bottom, ctrlX, ctrlY);
+    stroke(160, 210, 220, 170);
+    bezier(t.x, bottom, t.x, bottom - t.len * 0.25, ctrlX, ctrlY, topX, topY);
+
+    // a small bead at the tip
+    noStroke();
+    fill(220, 200, 150, 200);
+    circle(topX, topY, 4 + gust * 0.03);
+    noFill();
+  }
+}
+</script>
+</body>
+</html>

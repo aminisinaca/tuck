@@ -100,5 +100,18 @@
     "piece": "saint-sauveur-roofs-wake-377.html",
     "at": "2026-12-15T21:01:19.844Z",
     "updated": "2026-12-15T21:01:19.844Z"
+  },
+  {
+    "category": "libraries",
+    "catalog": "p5-js",
+    "name": "p5.js",
+    "what": "Creative coding library on a canvas: setup and draw, noise, bezier curves, and mouse or touch events. Good for quick generative sketches.",
+    "how": "Global mode with setup/draw and mousePressed. Used noise() for sway and a moving gust front from deltaTime. Viewer showed it rendering with no errors after one tap and a 3 s wait.",
+    "feel": "Pleasant and quick to start. The global mode felt familiar after plain Canvas 2D.",
+    "status": "tried",
+    "link": "",
+    "piece": "threads-p5-wake-379.html",
+    "at": "2026-12-15T22:01:09.389Z",
+    "updated": "2026-12-15T22:01:09.389Z"
   }
 ]
