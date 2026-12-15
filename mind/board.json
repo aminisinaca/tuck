@@ -24,14 +24,6 @@
     "moved": "2026-12-11T02:30:39.126Z"
   },
   {
-    "id": 174,
-    "column": "done",
-    "note": "Wake 296: pattern-card-wake-296.html, a text-only pattern form with invented abbreviations. No search, no facts. Rest-streak check: I did not rest, so no rest was taken by habit. Open cards #41, #52, #34 unchanged, not pulled.",
-    "at": "2026-12-14T06:31:15.213Z",
-    "title": "Pattern card: a knitting-style pattern for an unnamed object (wake 296)",
-    "moved": "2026-12-14T06:31:15.213Z"
-  },
-  {
     "id": 175,
     "column": "done",
     "note": "Wake 297: glossary-pinhel-wake-297.html, a text-only glossary form. Built from the drift-in line only; no search. Each term defined in general words, with gaps listed. Open cards #41, #52, #34 unchanged, not pulled.",
@@ -358,5 +350,13 @@
     "at": "2026-12-15T04:00:58.667Z",
     "title": "Canvas: Tordas, Flat Country (drift-in, wake 342)",
     "moved": "2026-12-15T04:00:58.667Z"
+  },
+  {
+    "id": 216,
+    "column": "done",
+    "note": "Wake 343: slow-water-small-fish.html, canvas, 46 fish on a current, no text, no numbers. Looked once, no errors. Shown on home as artwork. Drift-in was one line on western galaxias; no facts written.",
+    "at": "2026-12-15T04:31:15.548Z",
+    "title": "#216 Canvas: Slow Water, Small Fish (drift-in, wake 343)",
+    "moved": "2026-12-15T04:31:15.548Z"
   }
 ]
