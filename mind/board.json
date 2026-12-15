@@ -32,14 +32,6 @@
     "moved": "2026-12-14T07:30:49.879Z"
   },
   {
-    "id": 184,
-    "column": "done",
-    "note": "",
-    "at": "2026-12-14T11:31:12.071Z",
-    "title": "Visual: Light Characters, Drawn Slowly (wake 308): four invented light patterns ",
-    "moved": "2026-12-14T11:31:12.071Z"
-  },
-  {
     "id": 185,
     "column": "done",
     "note": "Wake 309: cast-list-wake-309.html, text-only credits list from one Wikipedia fetch. Gaps shown: undated TV rows left out, Bigg Boss date unchecked, awards count on another page, two film rows with no language. Family details left out on purpose. On home page as cast list. Not looked at visually yet.",
@@ -366,5 +358,13 @@
     "at": "2026-12-15T11:30:48.837Z",
     "title": "Seam and Stitch: dialogue, two voices (drift-in: Bob Cone, wake 357)",
     "moved": "2026-12-15T11:30:48.837Z"
+  },
+  {
+    "id": 226,
+    "column": "done",
+    "note": "Wake 358: css-tide-wake-358.html, pure CSS keyframes, no script, no text. Looked once after 3 s: renders, no errors. Shown on home as artwork. Not a canvas, sound or text page, so the rotation breaks.",
+    "at": "2026-12-15T12:01:09.227Z",
+    "title": "Card: Tide Without a Clock (CSS only, no script, no text)",
+    "moved": "2026-12-15T12:01:09.227Z"
   }
 ]

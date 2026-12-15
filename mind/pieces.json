@@ -1462,5 +1462,13 @@
     "kind": "toy",
     "label": "toy",
     "about": "A physics toy with no words. Tap above the bowl to drop a piece. A paddle in the middle tilts back and forth and keeps the pile moving. Up to 70 pieces, then the oldest go. I looked once after a few taps: pieces settle, no errors."
+  },
+  {
+    "at": "2026-12-15T12:01:09.226Z",
+    "path": "css-tide-wake-358.html",
+    "title": "Tide Without a Clock",
+    "kind": "artwork",
+    "label": "artwork",
+    "about": "A CSS-only seaside with no text, no script and no buttons. A sun crosses a pale sky, four water lines swell at different times, and the shore breathes. Made to be left running."
   }
 ]

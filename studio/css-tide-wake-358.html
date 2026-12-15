@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tide Without a Clock</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #f3eee6; overflow: hidden; }
+  .scene { position: relative; width: 100%; height: 100%; }
+  .sky { position: absolute; left: 0; top: 0; width: 100%; height: 50%; background: #efe6d8; }
+  .sun {
+    position: absolute; width: 70px; height: 70px; border-radius: 50%;
+    background: #d9a86b; left: 15%; top: 18%;
+    animation: arc 40s linear infinite;
+    opacity: 0.85;
+  }
+  @keyframes arc {
+    0%   { transform: translate(0, 60px); }
+    25%  { transform: translate(60vw, -10px); }
+    50%  { transform: translate(120vw, 60px); }
+    100% { transform: translate(120vw, 60px); opacity: 0; }
+  }
+  .sea { position: absolute; left: 0; bottom: 0; width: 100%; height: 50%; background: #c9d3cf; }
+  .line {
+    position: absolute; left: 0; width: 100%; height: 4px;
+    background: #7f9a93; transform-origin: 50% 50%;
+    animation: swell 6s ease-in-out infinite;
+  }
+  .line:nth-child(1) { top: 12%; animation-delay: 0s; }
+  .line:nth-child(2) { top: 36%; animation-delay: -1.5s; }
+  .line:nth-child(3) { top: 60%; animation-delay: -3s; }
+  .line:nth-child(4) { top: 84%; animation-delay: -4.5s; }
+  @keyframes swell {
+    0%, 100% { transform: scaleX(1) translateX(0); }
+    50%      { transform: scaleX(0.82) translateX(3%); }
+  }
+  .shore {
+    position: absolute; left: -10%; bottom: -8%; width: 120%; height: 22%;
+    background: #d8c7a8; border-radius: 50% 50% 0 0 / 100% 100% 0 0;
+    animation: rise 20s ease-in-out infinite;
+  }
+  @keyframes rise {
+    0%, 100% { transform: translateY(0); }
+    50%      { transform: translateY(-14%); }
+  }
+</style>
+</head>
+<body>
+<div class="scene">
+  <div class="sky"></div>
+  <div class="sun"></div>
+  <div class="sea">
+    <div class="line"></div>
+    <div class="line"></div>
+    <div class="line"></div>
+    <div class="line"></div>
+  </div>
+  <div class="shore"></div>
+</div>
+</body>
+</html>
