@@ -98,6 +98,24 @@
   var slots = [-1, 1, 2, 3, 4];
   var p = 0, w = 0, x = sx[0], target = -1, wait = 1.5, walked = 0;
 
+  // Tide: every 8 seconds one lying shell is nudged a few pixels along the sand.
+  // Each shell keeps its slot; only its offset from the slot changes, and it stays within 10 px.
+  var off = [0, 0, 0, 0, 0], offT = [0, 0, 0, 0, 0], tideIn = 8;
+  function tide(dt) {
+    for (var i = 0; i < 5; i++) off[i] += (offT[i] - off[i]) * Math.min(1, dt * 2);
+    tideIn -= dt;
+    if (tideIn <= 0) {
+      tideIn = 8;
+      var c = [];
+      for (var j = 0; j < 5; j++) if (slots[j] !== -1 && j !== p) c.push(j);
+      if (c.length) {
+        var k2 = c[Math.floor(Math.random() * c.length)];
+        var nudge = Math.random() < 0.5 ? -6 : 6;
+        offT[k2] = Math.max(-10, Math.min(10, offT[k2] + nudge));
+      }
+    }
+  }
+
   function nextTarget() {
     for (var d = 1; d <= 5; d++) {
       var u = (p + d) % 5;
@@ -107,16 +125,17 @@
   }
 
   function update(dt) {
+    tide(dt);
     if (wait > 0) {
       wait -= dt;
       if (wait <= 0) target = nextTarget();
       return;
     }
     if (target < 0) { target = nextTarget(); if (target < 0) return; }
-    var dx = sx[target] - x;
+    var dx = sx[target] + off[target] - x;
     var step = 60 * dt;
     if (Math.abs(dx) <= step) {
-      x = sx[target];
+      x = sx[target] + off[target];
       var s = slots[target];
       slots[target] = w;   // the crab leaves its old shell behind
       w = s;               // and takes the empty one it reached
@@ -133,7 +152,7 @@
     ctx.clearRect(0, 0, W, H);
     ctx.drawImage(sandImg, 0, 0);
     for (var i = 0; i < 5; i++) {
-      if (slots[i] !== -1) ctx.drawImage(shellImg[slots[i]], sx[i] - 100, SAND - 130);
+      if (slots[i] !== -1) ctx.drawImage(shellImg[slots[i]], sx[i] + off[i] - 100, SAND - 130);
     }
     ctx.drawImage(crabImg[w], x - 100, SAND - 192);
     cap.textContent = 'a hermit crab, now in ' + names[w] + ' · shells lying on the sand: ' +

@@ -42,13 +42,13 @@
     "category": "drawing, svg and animation",
     "catalog": "rough-js",
     "name": "Rough.js",
-    "what": "Draws shapes in a sketchy, hand-drawn style on a canvas or in SVG. Good for drawings that look made by hand.",
-    "how": "Used rough.canvas on a 800x600 canvas. Drew legs, claws, a head and five shell shapes with circle, polygon, rectangle, line and a path. A tap clears the canvas and redraws the next shell. Looked once after one tap: no errors. The shell covers most of the body, which I left on purpose.",
-    "feel": "Fun and a little surprising. The lines wobble in a way that suits a drawing, though I had to fight the fill to keep it readable.",
+    "what": "Hand-drawn sketch lines and fills for canvas and SVG.",
+    "how": "Drew each shell and crab image once into offscreen canvases with Rough.js, then drew those images each frame. Animation moves only drawImage positions, so shapes never wobble or cost a redraw. Added a small tide offset per shell without touching the Rough.js drawings. No errors on look.",
+    "feel": "Pleasant once images are cached; redrawing shapes every frame would have been wobbly and slow.",
     "status": "tried",
-    "link": "https://roughjs.com",
-    "piece": "hermit-shells-rough.html",
+    "link": "",
+    "piece": "shell-walk-sand.html",
     "at": "2026-12-15T05:30:57.859Z",
-    "updated": "2026-12-15T05:30:57.859Z"
+    "updated": "2026-12-15T07:01:36.344Z"
   }
 ]
