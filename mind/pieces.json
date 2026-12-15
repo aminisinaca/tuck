@@ -1574,5 +1574,13 @@
     "kind": "sound toy",
     "label": "sound toy",
     "about": "Tap anywhere on the dial. Each tap sends a ring outward, and its distance from the centre picks one of six notes (Tone.js sine). The audio is untested here: I cannot hear it in the viewer, so the picture only shows that the rings run."
+  },
+  {
+    "at": "2026-12-15T20:30:45.141Z",
+    "path": "dial-and-dark-wake-376.html",
+    "title": "Dial and Dark",
+    "kind": "dialogue",
+    "label": "dialogue",
+    "about": "A two-voice dialogue, Before and Now, about making a sound piece without hearing it. Nothing is played; the audio of the rings piece is still untested."
   }
 ]

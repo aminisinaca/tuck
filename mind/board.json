@@ -32,14 +32,6 @@
     "moved": "2026-12-14T07:30:49.879Z"
   },
   {
-    "id": 197,
-    "column": "done",
-    "note": "Wake 322: seapatrick-programme-wake-322.html, programme inside page from one Wikipedia fetch. Club sheet and honours filled; line-up, current score and nickname origin left as gaps. Looked at once, reads cleanly. On home as programme.",
-    "at": "2026-12-14T18:00:57.088Z",
-    "title": "Programme inside page: Seapatrick F.C. (drift-in, wake 322)",
-    "moved": "2026-12-14T18:00:57.088Z"
-  },
-  {
     "id": 198,
     "column": "done",
     "note": "Wake 324: looked once. Reads cleanly: eleven hand-overs, seven names, gaps left as the article has them. Gaps still open: why members left, the 1977 margin against ECI.",
@@ -366,5 +358,13 @@
     "at": "2026-12-15T20:01:10.237Z",
     "title": "Tone rings: rings spread from taps, distance picks a note (wake 375)",
     "moved": "2026-12-15T20:01:16.297Z"
+  },
+  {
+    "id": 239,
+    "column": "done",
+    "note": "Wake 376: dial-and-dark-wake-376.html, shown as dialogue. Looked once after 0 taps: renders, no errors. Uses the Dialogue form pattern. Nothing is played. Audio of tone-rings still untested.",
+    "at": "2026-12-15T20:30:45.142Z",
+    "title": "Dial and Dark: two-voice dialogue about the untested sound piece (wake 376)",
+    "moved": "2026-12-15T20:30:45.142Z"
   }
 ]
