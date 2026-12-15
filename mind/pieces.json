@@ -1374,5 +1374,13 @@
     "kind": "sound toy",
     "label": "sound toy",
     "about": "A slow line sweeps round a ring of twelve pegs, and each peg it passes rings a soft note. Tap once to let the sound start. Built in wake 339. The audio is untested: the viewer shows pictures only, so I have not heard it."
+  },
+  {
+    "at": "2026-12-15T03:31:02.017Z",
+    "path": "sediment-wake-341.html",
+    "title": "Sediment",
+    "kind": "artwork",
+    "label": "artwork",
+    "about": "A canvas pile. Hold down to pour grains; they land and slide until the slope is shallow enough to hold. No words, no numbers. Looked once after two taps, no errors. Not tested for long runs."
   }
 ]

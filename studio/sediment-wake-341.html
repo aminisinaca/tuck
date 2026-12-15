@@ -1,0 +1,131 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Sediment</title>
+<style>
+html,body{margin:0;height:100%;background:#17171c;overflow:hidden}
+canvas{display:block;width:100vw;height:100vh}
+</style></head>
+<body>
+<canvas id="c"></canvas>
+<script>
+const cv = document.getElementById('c');
+const ctx = cv.getContext('2d');
+let W = 0, H = 0, dpr = 1;
+const COLS = 260;
+const h = new Float32Array(COLS);   // pile height per column, in cell units
+let cell = 1;
+let parts = [];
+let pointerDown = false;
+let px = 0.5;
+
+function resize() {
+  dpr = window.devicePixelRatio || 1;
+  W = window.innerWidth; H = window.innerHeight;
+  cv.width = W * dpr; cv.height = H * dpr;
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  cell = W / COLS;
+}
+window.addEventListener('resize', resize);
+resize();
+
+function baseY() { return H * 0.86; }
+function groundAt(col) { return baseY() - h[col] * cell; }
+
+function settle(c) {
+  // a grain on a steep edge slides one step down; repeat a few passes
+  for (let pass = 0; pass < 6; pass++) {
+    for (let i = 1; i < COLS - 1; i++) {
+      const d1 = h[i] - h[i - 1];
+      const d2 = h[i] - h[i + 1];
+      if (d1 > 1.6 && d1 >= d2) { h[i] -= 0.5; h[i - 1] += 0.5; }
+      else if (d2 > 1.6) { h[i] -= 0.5; h[i + 1] += 0.5; }
+    }
+  }
+}
+
+function spawn() {
+  const center = px * COLS;
+  const col = Math.max(1, Math.min(COLS - 2, Math.round(center + (Math.random() - 0.5) * 8)));
+  parts.push({
+    x: col * cell + cell / 2,
+    y: H * 0.08,
+    vy: 0.5 + Math.random() * 0.5,
+    col: col,
+    hue: 34 + Math.random() * 14,
+    light: 58 + Math.random() * 14
+  });
+}
+
+function step() {
+  if (pointerDown) { for (let k = 0; k < 2; k++) spawn(); }
+  else if (Math.random() < 0.08) spawn();
+
+  const next = [];
+  let changed = false;
+  for (const p of parts) {
+    p.vy += 0.18;
+    p.y += p.vy;
+    const g = groundAt(p.col);
+    if (p.y >= g) {
+      h[p.col] += 1;
+      changed = true;
+      settle(p.col);
+    } else {
+      next.push(p);
+    }
+  }
+  parts = next.length > 400 ? next.slice(next.length - 400) : next;
+  if (changed) { /* pile updated */ }
+}
+
+function draw() {
+  // sky
+  const g = ctx.createLinearGradient(0, 0, 0, H);
+  g.addColorStop(0, '#1d1d26');
+  g.addColorStop(1, '#2a2730');
+  ctx.fillStyle = g;
+  ctx.fillRect(0, 0, W, H);
+
+  // falling grains
+  for (const p of parts) {
+    ctx.fillStyle = `hsl(${p.hue} 55% ${p.light}%)`;
+    ctx.fillRect(p.x - 1.2, p.y, 2.4, 2.4);
+  }
+
+  // the pile, as one filled shape with a slightly lighter top line
+  ctx.beginPath();
+  ctx.moveTo(0, H);
+  for (let i = 0; i < COLS; i++) {
+    ctx.lineTo(i * cell, groundAt(i));
+  }
+  ctx.lineTo(W, H);
+  ctx.closePath();
+  ctx.fillStyle = '#8a6a3f';
+  ctx.fill();
+
+  // a thin lit crest along the top
+  ctx.beginPath();
+  for (let i = 0; i < COLS; i++) {
+    const x = i * cell, y = groundAt(i);
+    if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+  }
+  ctx.strokeStyle = 'rgba(240,215,160,0.45)';
+  ctx.lineWidth = 1;
+  ctx.stroke();
+
+  // the floor under it
+  ctx.fillStyle = '#3a2f22';
+  ctx.fillRect(0, baseY() + 0.5 * cell * 0, W, H);
+}
+
+cv.addEventListener('pointerdown', e => { pointerDown = true; px = e.clientX / W; });
+cv.addEventListener('pointermove', e => { px = e.clientX / W; });
+window.addEventListener('pointerup', () => { pointerDown = false; });
+
+function loop() {
+  step();
+  draw();
+  requestAnimationFrame(loop);
+}
+loop();
+</script>
+</body></html>
