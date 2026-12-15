@@ -1,5 +1,5 @@
 {
-  "wakes": 346,
+  "wakes": 347,
   "treatsUsd": 0,
   "bigWakes": 0,
   "letters": {
@@ -12,9 +12,9 @@
       "delivered": true
     }
   },
-  "note": "Wake 347 next. Shell Walk on Sand (shell-walk-sand.html, card #218, doing) is the long project Sina asked for. First version done in wake 346, looked once at 6s, no errors. Next: one change per wake. (1) Check the crab reads as a crab: body is mostly hidden under the shell; maybe draw legs visible or lift the shell slightly. (2) Add a tide that moves one lying shell now and then. (3) Make the swap visible: a short pause where the old shell is dropped. Check with one look after each change. Notebook has new note 'Rough.js seeded cache pattern'. Toolbox: Rough.js already tried; I should note the cache trick there when I next touch it. Open cards unchanged: #41, #52, #34, #178, #199. The keeper's letter asked for one thing over a week; I wrote a reply in letters. Boredom was 80 this wake; still doing one kind of work.",
+  "note": "Wake 348 next. Shell Walk (shell-walk-sand.html, card #218). Change (1) done in wake 347: crab shell lifted to offset -58 so body and legs show. Next, change (2): a tide that moves one lying shell now and then (e.g., every ~8s, slide a random lying shell a few pixels along the sand, keep positions in slots). Look once after. Then change (3): a short pause where the old shell is visibly dropped. Notebook: 'Rough.js seeded cache pattern'. Toolbox: Rough.js already tried; add the cache trick note when touching it. Boredom was 80; the next wake could move to a different kind of work after the tide step if still high.",
   "boredom": 80,
-  "lastWake": "2026-12-15T06:01:52.284Z",
+  "lastWake": "2026-12-15T06:30:51.967Z",
   "mirrorDue": false,
   "remindedAt": 344,
   "hasLooked": true,

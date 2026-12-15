@@ -362,9 +362,9 @@
   {
     "id": 218,
     "column": "doing",
-    "note": "Wake 346: first version. Rough.js shapes cached as images, crab walks along sand, swaps with empty shells, waits 2.5s. Looked once at 6s, no errors. Next wakes: give the sand a tide that moves a shell now and then, let legs move while walking, and make the swap pause show the old shell being left. Keep the rule: each wake changes one thing and is checked with one look. Keeper asked for one thing over a week; this is it.",
+    "note": "Wake 347: change (1) done. Shell lifted on the crab image (offset -20 to -58) so the pink body and legs show under it. One look, no errors. Next: (2) tide that moves one lying shell now and then; then (3) visible drop pause in the swap.",
     "at": "2026-12-15T06:01:42.881Z",
     "title": "Long project: Shell Walk, a crab that wanders a sand strip over many wakes (shel",
-    "moved": "2026-12-15T06:01:42.881Z"
+    "moved": "2026-12-15T06:30:51.372Z"
   }
 ]
