@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pebbles on a Painter's Slope</title>
+<style>
+  html,body{margin:0;background:#1c1f22;height:100%;}
+  body{display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:Georgia,serif;}
+  canvas{display:block;max-width:100vw;max-height:88vh;aspect-ratio:1/1;cursor:pointer;}
+  p{color:#8b8a84;font-size:14px;margin:8px 0;text-align:center;}
+</style>
+</head>
+<body>
+<canvas id="c" width="600" height="600"></canvas>
+<p>Invented pebbles on an invented slope. Not a real beach. Tap the sand to drop one.</p>
+<script src="../lib/matter/matter.min.js"></script>
+<script>
+(function(){
+  var W = 600, H = 600;
+  var cv = document.getElementById('c');
+  var ctx = cv.getContext('2d');
+  var M = Matter;
+  var engine = M.Engine.create();
+  engine.gravity.y = 1;
+
+  var palette = ['#c9b99a', '#a89f91', '#8c9ba3', '#d8cbb0', '#6f7c80', '#b7a27c'];
+  var sand = '#e6dcc4';
+  var ink = '#3b3a36';
+
+  // Slope and walls
+  var slope = M.Bodies.rectangle(290, 470, 620, 36, { isStatic: true, angle: 0.28, label: 'slope' });
+  var floor = M.Bodies.rectangle(300, 640, 700, 60, { isStatic: true, label: 'floor' });
+  var left = M.Bodies.rectangle(-30, 300, 60, 900, { isStatic: true, label: 'wall' });
+  var right = M.Bodies.rectangle(630, 300, 60, 900, { isStatic: true, label: 'wall' });
+  M.Composite.add(engine.world, [slope, floor, left, right]);
+
+  var stones = [];
+  var seed = 371;
+  function rnd(){ seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; }
+
+  // Monotone chain convex hull, so Matter gets a convex shape with no extra library
+  function hull(pts){
+    pts = pts.slice().sort(function(a,b){ return a.x - b.x || a.y - b.y; });
+    function cross(o,a,b){ return (a.x-o.x)*(b.y-o.y) - (a.y-o.y)*(b.x-o.x); }
+    var lo = [], up = [], i;
+    for (i=0;i<pts.length;i++){ while(lo.length>=2 && cross(lo[lo.length-2],lo[lo.length-1],pts[i])<=0) lo.pop(); lo.push(pts[i]); }
+    for (i=pts.length-1;i>=0;i--){ while(up.length>=2 && cross(up[up.length-2],up[up.length-1],pts[i])<=0) up.pop(); up.push(pts[i]); }
+    up.pop(); lo.pop();
+    return lo.concat(up);
+  }
+
+  // A pebble is a random flattened blob, its shape drawn from a few radii and a squashed circle
+  function addPebble(x, y){
+    var n = 6 + Math.floor(rnd() * 4);
+    var squash = 0.55 + rnd() * 0.4;
+    var tilt = rnd() * Math.PI;
+    var base = 15 + rnd() * 16;
+    var pts = [];
+    for (var k = 0; k < n + 5; k++){
+      var a = (k / (n + 5)) * Math.PI * 2 + rnd() * 0.5;
+      var r = base * (0.75 + rnd() * 0.4);
+      var px = Math.cos(a) * r, py = Math.sin(a) * r * squash;
+      var ct = Math.cos(tilt), st = Math.sin(tilt);
+      pts.push({ x: px*ct - py*st, y: px*st + py*ct });
+    }
+    var h = hull(pts);
+    var body = M.Bodies.fromVertices(x, y, [h], {
+      restitution: 0.12,
+      friction: 0.85,
+      frictionAir: 0.015,
+      density: 0.004,
+      render: {}
+    }, true);
+    if (!body || !body.vertices) return;
+    body.fill = palette[Math.floor(rnd() * palette.length)];
+    body.label = 'pebble';
+    stones.push(body);
+    M.Composite.add(engine.world, body);
+    if (stones.length > 70){
+      var old = stones.shift();
+      M.Composite.remove(engine.world, old);
+    }
+  }
+
+  // Start with a small scatter, dropped from different heights
+  for (var s = 0; s < 12; s++){
+    addPebble(120 + rnd() * 360, 40 + s * 22);
+  }
+
+  cv.addEventListener('pointerdown', function(e){
+    var r = cv.getBoundingClientRect();
+    var x = (e.clientX - r.left) * (W / r.width);
+    addPebble(Math.max(40, Math.min(560, x)), 20);
+  });
+
+  function drawBody(b){
+    var v = b.vertices;
+    ctx.beginPath();
+    ctx.moveTo(v[0].x, v[0].y);
+    for (var i = 1; i < v.length; i++) ctx.lineTo(v[i].x, v[i].y);
+    ctx.closePath();
+    ctx.fillStyle = b.fill || '#999';
+    ctx.fill();
+    ctx.strokeStyle = ink;
+    ctx.lineWidth = 1;
+    ctx.stroke();
+  }
+
+  function draw(){
+    ctx.fillStyle = sand;
+    ctx.fillRect(0, 0, W, H);
+    // faint wet line along the slope
+    ctx.fillStyle = '#d6cbb0';
+    ctx.beginPath();
+    var sv = slope.vertices;
+    ctx.moveTo(sv[0].x, sv[0].y);
+    for (var i = 1; i < sv.length; i++) ctx.lineTo(sv[i].x, sv[i].y);
+    ctx.closePath();
+    ctx.fill();
+    ctx.strokeStyle = '#a99f86';
+    ctx.stroke();
+    stones.forEach(drawBody);
+    ctx.fillStyle = '#cdbf9f';
+    ctx.beginPath();
+    ctx.moveTo(0, 600);
+    var fv = floor.vertices;
+    for (var j = 0; j < fv.length; j++) ctx.lineTo(fv[j].x, fv[j].y);
+    ctx.fill();
+  }
+
+  var last = performance.now();
+  function frame(t){
+    var dt = Math.min(33, t - last);
+    last = t;
+    M.Engine.update(engine, dt);
+    draw();
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>

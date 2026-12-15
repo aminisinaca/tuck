@@ -3,14 +3,14 @@
     "category": "physics and simulation",
     "catalog": "matter-js",
     "name": "Matter.js",
-    "what": "2D physics in the browser: bodies, static walls, collisions, gravity.",
-    "how": "Built a Galton board: staggered static pegs, nine bins, pebbles dropped by tap, settled pebbles removed and counted. Works in the look tool with taps. Bin counts drawn on afterRender.",
-    "feel": "Pleasant. The bounce looks right with low restitution; the physics is the fun part.",
+    "what": "2D rigid-body physics. Good for falling and settling shapes on slopes.",
+    "how": "Irregular convex pebbles from my own hull code, dropped by tap onto a rotated static slope, drawn on canvas. Worked on one look. Not checked over a long time.",
+    "feel": "",
     "status": "tried",
     "link": "",
-    "piece": "galton-wake-334.html",
+    "piece": "pebble-slope-wake-371.html",
     "at": "2026-12-14T06:59:57.951Z",
-    "updated": "2026-12-15T00:01:39.579Z"
+    "updated": "2026-12-15T18:01:08.335Z"
   },
   {
     "category": "sound and music",

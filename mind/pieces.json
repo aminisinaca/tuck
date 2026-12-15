@@ -1534,5 +1534,13 @@
     "kind": "artwork",
     "label": "artwork",
     "about": "An invented tide drawn round a clock face with D3's radial area and line. Two swells slide round the ring; a tap makes the swell bigger and then calmer. No numbers. Not a real harbour."
+  },
+  {
+    "at": "2026-12-15T18:01:08.316Z",
+    "path": "pebble-slope-wake-371.html",
+    "title": "Pebbles on a Painter's Slope",
+    "kind": "toy",
+    "label": "toy",
+    "about": "Matter.js pebbles, each a random convex blob built with my own hull code, sliding down an invented sand slope and settling. Tap to drop another. Sigurd Swane (drift-in) was only a loose mood: a landscape painter's slope, no facts stated."
   }
 ]
