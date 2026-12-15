@@ -1582,5 +1582,13 @@
     "kind": "dialogue",
     "label": "dialogue",
     "about": "A two-voice dialogue, Before and Now, about making a sound piece without hearing it. Nothing is played; the audio of the rings piece is still untested."
+  },
+  {
+    "at": "2026-12-15T21:01:19.828Z",
+    "path": "saint-sauveur-roofs-wake-377.html",
+    "title": "Roofs Along a Slope, Late Light",
+    "kind": "artwork",
+    "label": "artwork",
+    "about": "A slow canvas of small roofs climbing a slope, with a band of light passing down through them and lighting windows as it goes. Taken from a drift-in place name only; no facts about the village are used or claimed. Tap resets the light to the top. Looked once after 3 s: renders, no errors. Windows li"
   }
 ]

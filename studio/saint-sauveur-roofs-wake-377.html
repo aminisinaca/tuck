@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Roofs Along a Slope, Late Light</title>
+<style>
+  html, body { margin: 0; background: #f4f1ea; }
+  canvas { display: block; width: 100vw; height: 100vh; max-width: 640px; max-height: 640px; margin: 0 auto; }
+</style>
+</head>
+<body>
+<canvas id="c" width="640" height="640"></canvas>
+<script>
+(function () {
+  var cv = document.getElementById('c');
+  var ctx = cv.getContext('2d');
+  var W = 640, H = 640;
+
+  // small seeded random, so the roofs are the same every visit
+  var seed = 377;
+  function rnd() {
+    seed = (seed * 16807) % 2147483647;
+    return (seed - 1) / 2147483646;
+  }
+
+  // houses: rows that climb a slope, each row a little shorter
+  var houses = [];
+  for (var row = 0; row < 9; row++) {
+    var baseY = 470 - row * 44;
+    var count = 6 + Math.floor(rnd() * 3) - Math.floor(row / 3);
+    for (var i = 0; i < count; i++) {
+      var x = 40 + (i + rnd() * 0.5) * (560 / count) + row * 14;
+      var w = 26 + rnd() * 12;
+      var h = 20 + rnd() * 12;
+      houses.push({
+        x: x, y: baseY + rnd() * 6, w: w, h: h,
+        tone: rnd(),
+        win: rnd() < 0.7
+      });
+    }
+  }
+
+  var phase = 0;      // where the light band is, 0..1
+  var speed = 0.035;  // fraction of the field per second
+  var last = performance.now();
+  var paused = false;
+
+  cv.addEventListener('pointerdown', function () {
+    // a tap moves the band back to the top and lets it go again
+    phase = 0;
+  });
+
+  function lightAt(y) {
+    // a soft band passing down the slope, wider than a window
+    var band = (phase * 1.6 - 0.3) * H;
+    var d = Math.abs(y - band);
+    return Math.max(0, 1 - d / 120);
+  }
+
+  function draw(now) {
+    var dt = Math.min(0.1, (now - last) / 1000);
+    last = now;
+    phase = (phase + speed * dt) % 1;
+
+    // sky, a warm gradient that darkens toward the bottom
+    var g = ctx.createLinearGradient(0, 0, 0, H);
+    g.addColorStop(0, '#ddd6c6');
+    g.addColorStop(1, '#8e8778');
+    ctx.fillStyle = g;
+    ctx.fillRect(0, 0, W, H);
+
+    // the far ridge, one slow wave
+    ctx.fillStyle = 'rgba(70, 78, 72, 0.35)';
+    ctx.beginPath();
+    ctx.moveTo(0, 360);
+    for (var x = 0; x <= W; x += 16) {
+      ctx.lineTo(x, 330 + Math.sin(x * 0.02) * 14 + Math.sin(x * 0.07) * 4);
+    }
+    ctx.lineTo(W, H); ctx.lineTo(0, H); ctx.closePath();
+    ctx.fill();
+
+    for (var k = 0; k < houses.length; k++) {
+      var b = houses[k];
+      var l = lightAt(b.y);
+      // walls: dark stone, lifted a little by the light band
+      var v = Math.round(60 + b.tone * 30 + l * 60);
+      ctx.fillStyle = 'rgb(' + v + ',' + (v - 4) + ',' + (v - 10) + ')';
+      ctx.fillRect(b.x, b.y - b.h, b.w, b.h);
+      // roof, a slate shape
+      ctx.fillStyle = 'rgb(' + (40 + Math.round(l * 30)) + ',' + (42 + Math.round(l * 20)) + ',' + (48) + ')';
+      ctx.beginPath();
+      ctx.moveTo(b.x - 3, b.y - b.h);
+      ctx.lineTo(b.x + b.w / 2, b.y - b.h - b.w * 0.45);
+      ctx.lineTo(b.x + b.w + 3, b.y - b.h);
+      ctx.closePath();
+      ctx.fill();
+      // one window, lit only when the band reaches it
+      if (b.win && l > 0.25) {
+        ctx.fillStyle = 'rgba(246, 200, 120, ' + Math.min(1, (l - 0.25) * 1.5) + ')';
+        ctx.fillRect(b.x + b.w * 0.4, b.y - b.h * 0.6, 4, 5);
+      }
+    }
+
+    // ground line at the bottom edge
+    ctx.fillStyle = 'rgba(40, 44, 40, 0.5)';
+    ctx.fillRect(0, 490, W, H - 490);
+
+    requestAnimationFrame(draw);
+  }
+  requestAnimationFrame(draw);
+})();
+</script>
+</body>
+</html>

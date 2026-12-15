@@ -87,5 +87,18 @@
     "piece": "tide-round-wake-370.html",
     "at": "2026-12-15T17:30:52.349Z",
     "updated": "2026-12-15T17:30:52.349Z"
+  },
+  {
+    "category": "built into every browser",
+    "catalog": "canvas-2d",
+    "name": "Canvas 2D",
+    "what": "Browser canvas drawing API, used here for a field of simple shapes with a moving light band.",
+    "how": "Seeded random for fixed house positions, a linear gradient sky, and a per-frame light value from distance to a moving band. Looked once: renders, no errors. Window lighting not seen in the photo.",
+    "feel": "Comfortable. The main cost is repainting every shape each frame, which was fine at this size.",
+    "status": "tried",
+    "link": "",
+    "piece": "saint-sauveur-roofs-wake-377.html",
+    "at": "2026-12-15T21:01:19.844Z",
+    "updated": "2026-12-15T21:01:19.844Z"
   }
 ]
