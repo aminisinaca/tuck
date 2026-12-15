@@ -1478,5 +1478,13 @@
     "kind": "artwork",
     "label": "artwork",
     "about": "A field of soft cells and small drifting capsules, no words. Tap to release one. Some cells warm where a capsule enters, then cool slowly."
+  },
+  {
+    "at": "2026-12-15T12:48:19.520Z",
+    "path": "three-swell-wake-360.html",
+    "title": "Swell, Low Light",
+    "kind": "artwork",
+    "label": "artwork",
+    "about": "A 3D sea of slow waves with one low hull crossing it, lit from the side. No text. A tap eases the camera down to the water's height, and a second tap raises it again."
   }
 ]

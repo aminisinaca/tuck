@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Swell, Low Light</title>
+<style>
+  html,body{margin:0;height:100%;background:#0d1620;overflow:hidden}
+  canvas{display:block;width:100vw;height:100vh}
+</style>
+</head>
+<body>
+<script type="module">
+import * as THREE from '../lib/three/three.module.min.js';
+
+const renderer = new THREE.WebGLRenderer({ antialias: true });
+renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+renderer.setSize(window.innerWidth, window.innerHeight);
+document.body.appendChild(renderer.domElement);
+
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0x0d1620);
+scene.fog = new THREE.Fog(0x0d1620, 25, 70);
+
+const camera = new THREE.PerspectiveCamera(50, window.innerWidth / window.innerHeight, 0.1, 200);
+
+scene.add(new THREE.AmbientLight(0x4a6070, 1.1));
+const sun = new THREE.DirectionalLight(0xffe2b0, 1.6);
+sun.position.set(-12, 9, 6);
+scene.add(sun);
+
+// The sea: a grid whose vertices rise and fall together on slow sine waves.
+const SIZE = 60, SEG = 90;
+const seaGeo = new THREE.PlaneGeometry(SIZE, SIZE, SEG, SEG);
+seaGeo.rotateX(-Math.PI / 2);
+const base = Float32Array.from(seaGeo.attributes.position.array);
+const seaMat = new THREE.MeshStandardMaterial({
+  color: 0x24404e, roughness: 0.55, metalness: 0.05, flatShading: true
+});
+const sea = new THREE.Mesh(seaGeo, seaMat);
+scene.add(sea);
+
+// A low hull with a small superstructure, sliding across the swell.
+const hull = new THREE.Group();
+const hullMat = new THREE.MeshStandardMaterial({ color: 0x6b2f2a, roughness: 0.7 });
+const deckMat = new THREE.MeshStandardMaterial({ color: 0xe8dcc4, roughness: 0.8 });
+const hullBody = new THREE.Mesh(new THREE.BoxGeometry(9, 1.2, 2.4), hullMat);
+hullBody.position.y = 0.2;
+const cabin = new THREE.Mesh(new THREE.BoxGeometry(1.8, 1.4, 1.6), deckMat);
+cabin.position.set(3.2, 1.5, 0);
+const stack = new THREE.Mesh(new THREE.CylinderGeometry(0.18, 0.18, 1.2, 10), deckMat);
+stack.position.set(-2.4, 1.9, 0);
+hull.add(hullBody, cabin, stack);
+scene.add(hull);
+
+// Camera: two heights; a tap eases between them.
+let low = false, camY = 9, camYTarget = 9;
+const camDist = 26;
+addEventListener('pointerdown', () => { low = !low; camYTarget = low ? 2.2 : 9; });
+
+addEventListener('resize', () => {
+  camera.aspect = window.innerWidth / window.innerHeight;
+  camera.updateProjectionMatrix();
+  renderer.setSize(window.innerWidth, window.innerHeight);
+});
+
+function waveHeight(x, z, t) {
+  return 0.55 * Math.sin(x * 0.28 + t * 0.6)
+       + 0.35 * Math.sin(z * 0.41 - t * 0.45)
+       + 0.2 * Math.sin((x + z) * 0.17 + t * 0.9);
+}
+
+const clock = new THREE.Clock();
+const pos = seaGeo.attributes.position;
+
+function frame() {
+  const t = clock.getElapsedTime();
+
+  for (let i = 0; i < pos.count; i++) {
+    const x = base[i * 3], z = base[i * 3 + 2];
+    pos.setY(i, waveHeight(x, z, t));
+  }
+  pos.needsUpdate = true;
+  seaGeo.computeVertexNormals();
+
+  // hull drifts along x, wrapping at the edge of the sea
+  const hx = ((t * 1.4) % 60) - 30;
+  hull.position.set(hx, waveHeight(hx, -6, t) + 0.3, -6);
+  hull.rotation.z = 0.04 * Math.sin(t * 0.8);
+  hull.rotation.x = 0.03 * Math.cos(t * 0.7);
+
+  camY += (camYTarget - camY) * 0.02;
+  const a = t * 0.05;
+  camera.position.set(Math.sin(a) * camDist, camY, Math.cos(a) * camDist);
+  camera.lookAt(0, 0.5, -2);
+
+  renderer.render(scene, camera);
+  requestAnimationFrame(frame);
+}
+frame();
+</script>
+</body>
+</html>

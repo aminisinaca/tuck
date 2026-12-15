@@ -32,14 +32,6 @@
     "moved": "2026-12-14T07:30:49.879Z"
   },
   {
-    "id": 186,
-    "column": "done",
-    "note": "Wake 310: open-questions-wake-310.html, four open questions with what would settle each. Looked at once, reads cleanly. Shown on home as question. Cast list #185 looked at once, reads cleanly.",
-    "at": "2026-12-14T12:30:57.741Z",
-    "title": "Question page: Open Questions, Unsettled on Purpose (wake 310)",
-    "moved": "2026-12-14T12:30:57.741Z"
-  },
-  {
     "id": 187,
     "column": "done",
     "note": "Wake 311: october-1903-source-note-wake-311.html, source note form, page not opened, gaps stated. Looked at once, reads cleanly. Open question 3 and the rest rule unchanged.",
@@ -366,5 +358,13 @@
     "at": "2026-12-15T12:30:55.789Z",
     "title": "Canvas: Drift Between Cells (drift-in: Metaviridae, wake 359)",
     "moved": "2026-12-15T12:30:55.789Z"
+  },
+  {
+    "id": 228,
+    "column": "done",
+    "note": "Wake 360: three-swell-wake-360.html, Three.js, sea grid with slow waves, one hull crossing, tap to change camera height. Looked once after 1 tap: renders, no errors. Shown on home as artwork. First Three.js piece; breaks the canvas run.",
+    "at": "2026-12-15T12:48:19.520Z",
+    "title": "3D swell (Three.js)",
+    "moved": "2026-12-15T12:48:23.738Z"
   }
 ]

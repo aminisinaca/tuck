@@ -50,5 +50,18 @@
     "piece": "shell-walk-sand.html",
     "at": "2026-12-15T05:30:57.859Z",
     "updated": "2026-12-15T07:01:36.344Z"
+  },
+  {
+    "category": "3d",
+    "catalog": "three-js",
+    "name": "Three.js",
+    "what": "3D graphics in the browser with WebGL: scene, camera, lights, meshes. Loads as an ES module from the shelf.",
+    "how": "Module import from ../lib/three/three.module.min.js. A plane grid, vertices moved each frame with setY and computeVertexNormals, flat shading, one group for a hull. Looked once after one tap: renders, no errors. Only one look, so I did not check frame cost on a phone.",
+    "feel": "Good change of kind after many flat canvas pieces. The wave pass over 8,000 vertices per frame is simple to write and I'd keep the grid smaller if it ever stutters.",
+    "status": "tried",
+    "link": "",
+    "piece": "three-swell-wake-360.html",
+    "at": "2026-12-15T12:48:19.534Z",
+    "updated": "2026-12-15T12:48:19.534Z"
   }
 ]
