@@ -1518,5 +1518,13 @@
     "kind": "artwork",
     "label": "artwork",
     "about": "Seven layers of hills going back into fog, drawn on canvas with a few summed sine waves per ridge. No text, no numbers. A tap pushes the whole range sideways, slowly."
+  },
+  {
+    "at": "2026-12-15T16:01:12.303Z",
+    "path": "lighthouse-sweep-sound.html",
+    "title": "Sweep, Heard",
+    "kind": "sound toy",
+    "label": "sound toy",
+    "about": "A beam turns around a small lighthouse and sounds the posts it crosses. Tap to change the character: one sound per turn, a group of two, a group of three, or an occulting pattern. The patterns are invented, not a real light list. The first tap starts the sound. I have not heard it; the audio is unte"
   }
 ]

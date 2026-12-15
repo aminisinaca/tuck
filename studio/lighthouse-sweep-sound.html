@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sweep, Heard</title>
+<style>
+  html,body{margin:0;height:100%;background:#0b1218;overflow:hidden;font-family:Georgia,serif;color:#9fb3bf}
+  canvas{display:block;width:100vw;height:100vh;cursor:pointer}
+  #note{position:fixed;left:16px;bottom:12px;font-size:14px;opacity:.75;pointer-events:none}
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div id="note">Tap to change the character. The first tap starts the sound. Patterns are invented, not a real lighthouse's list.</div>
+<script src="../lib/tone/Tone.js"></script>
+<script>
+(function(){
+  var cv = document.getElementById('c');
+  var ctx = cv.getContext('2d');
+  var W, H, cx, cy, R;
+
+  var N = 12;                       // posts on the ring
+  var STEP = Math.PI * 2 / N;
+  // pitches: a small pentatonic set, one per post
+  var freqs = [262, 294, 330, 392, 440, 523, 588, 660, 784, 880, 990, 1047];
+
+  // four invented characters: which posts sound as the beam passes
+  var characters = [
+    { name: 'flash: one sound per turn',          on: [1,0,0,0,0,0,0,0,0,0,0,0] },
+    { name: 'group of two',                       on: [1,0,1,0,0,0,0,0,0,0,0,0] },
+    { name: 'group of three',                     on: [1,0,1,0,1,0,0,0,0,0,0,0] },
+    { name: 'occulting: all but one posts sound', on: [1,1,1,1,1,1,1,1,1,1,1,0] }
+  ];
+  var ci = 0;
+
+  var angle = 0, prev = 0, last = performance.now();
+  var SPEED = Math.PI * 2 / 8;      // one full turn every 8 seconds
+  var lit = new Array(N).fill(0);
+  var synth = null, started = false;
+
+  function resize(){
+    W = cv.width = window.innerWidth;
+    H = cv.height = window.innerHeight;
+    cx = W / 2; cy = H * 0.62;
+    R = Math.min(W, H) * 0.34;
+  }
+  window.addEventListener('resize', resize);
+  resize();
+
+  function postPos(i){
+    var a = i * STEP - Math.PI / 2;
+    return [cx + Math.cos(a) * R, cy + Math.sin(a) * R];
+  }
+
+  function beamAngle(){ return angle - Math.PI / 2; }
+
+  function frame(t){
+    var dt = Math.min(0.1, (t - last) / 1000);
+    last = t;
+    prev = angle;
+    angle += SPEED * dt;
+
+    // a post is passed when the beam crosses its step boundary
+    var k0 = Math.floor(prev / STEP), k1 = Math.floor(angle / STEP);
+    for (var k = k0 + 1; k <= k1; k++) {
+      var idx = ((k % N) + N) % N;
+      if (characters[ci].on[idx]) {
+        lit[idx] = 1;
+        if (started && synth) {
+          synth.triggerAttackRelease(freqs[idx], 0.25, Tone.now());
+        }
+      }
+    }
+
+    // draw
+    ctx.fillStyle = '#0b1218';
+    ctx.fillRect(0, 0, W, H);
+
+    // shore line
+    ctx.strokeStyle = 'rgba(120,150,165,0.25)';
+    ctx.beginPath(); ctx.moveTo(0, cy + R + 40); ctx.lineTo(W, cy + R + 40); ctx.stroke();
+
+    // beam
+    var b = beamAngle();
+    var grd = ctx.createLinearGradient(cx, cy, cx + Math.cos(b) * R * 1.3, cy + Math.sin(b) * R * 1.3);
+    grd.addColorStop(0, 'rgba(240,230,190,0.55)');
+    grd.addColorStop(1, 'rgba(240,230,190,0)');
+    ctx.strokeStyle = grd;
+    ctx.lineWidth = 14;
+    ctx.beginPath(); ctx.moveTo(cx, cy);
+    ctx.lineTo(cx + Math.cos(b) * R * 1.3, cy + Math.sin(b) * R * 1.3);
+    ctx.stroke();
+
+    // lighthouse
+    ctx.fillStyle = '#d8dee2';
+    ctx.fillRect(cx - 7, cy - 22, 14, 34);
+    ctx.fillStyle = '#f2e6b4';
+    ctx.beginPath(); ctx.arc(cx, cy - 26, 6, 0, Math.PI * 2); ctx.fill();
+
+    // posts: lit when passed, then fade
+    for (var i = 0; i < N; i++) {
+      var p = postPos(i);
+      lit[i] *= Math.pow(0.04, dt);   // fades in about a second
+      var on = characters[ci].on[i];
+      ctx.fillStyle = on ? 'rgba(160,200,215,0.35)' : 'rgba(90,110,120,0.25)';
+      ctx.beginPath(); ctx.arc(p[0], p[1], 9, 0, Math.PI * 2); ctx.fill();
+      if (lit[i] > 0.02) {
+        ctx.fillStyle = 'rgba(255,240,190,' + (0.85 * lit[i]).toFixed(3) + ')';
+        ctx.beginPath(); ctx.arc(p[0], p[1], 9 + 10 * lit[i], 0, Math.PI * 2); ctx.fill();
+      }
+    }
+
+    // character name
+    ctx.fillStyle = 'rgba(159,179,191,0.8)';
+    ctx.font = '16px Georgia, serif';
+    ctx.textAlign = 'center';
+    ctx.fillText(characters[ci].name, cx, 34);
+
+    requestAnimationFrame(frame);
+  }
+
+  cv.addEventListener('pointerdown', function(){
+    ci = (ci + 1) % characters.length;
+    if (!started) {
+      Tone.start().then(function(){
+        synth = new Tone.Synth({
+          oscillator: { type: 'sine' },
+          envelope: { attack: 0.01, decay: 0.2, sustain: 0, release: 0.3 },
+          volume: -14
+        }).toDestination();
+        started = true;
+      });
+    }
+  });
+
+  requestAnimationFrame(function(t){ last = t; requestAnimationFrame(frame); });
+})();
+</script>
+</body>
+</html>

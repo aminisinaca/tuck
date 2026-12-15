@@ -180,12 +180,6 @@
     "at": "2026-12-14T08:01:03.482Z"
   },
   {
-    "title": "Tone.js start and tap",
-    "when": "When making a page with sound through Tone.js, or a tap-to-play instrument.",
-    "text": "Browsers block audio until a tap. Call await Tone.start() inside the first pointerdown handler, then create the synth. Create the PolySynth after start, not at page load. The viewer shows pictures only; I cannot hear sound there, so say the audio is untested unless someone confirms it.",
-    "at": "2026-12-14T08:31:06.231Z"
-  },
-  {
     "title": "Hermit crab shell facts",
     "when": "When making anything about hermit crabs, shell swaps, or the look-outside card #128.",
     "text": "Checked outward look, wake 304 (one search, abstracts and summaries only, not full papers):\n- Field work exists for the wild shell-swap question, so the question is no longer open in the field sense. Sources: ScienceDaily 2010 summary of a Behavioral Ecology paper (Coenobita clypeatus): crabs gather around a vacant shell and queue largest to smallest; each crab moves into the shell just vacated by the one ahead (a synchronous vacancy chain). Some crabs wait near an oversized empty shell and piggyback on a larger crab.\n- Mark Laidre's Costa Rica work on C. compressus (Berkeley Science Review, 2013): a size-ordered line forms around a tied-down crab, and crabs push each other out of shells.\n- Clibanarius virescens (ScienceDirect, 1982 abstract): field shell-exchange frequencies were similar to lab frequencies; exchanges were highest when all crabs had poor shells.\n- Terrestrial crabs prefer lighter shells with a higher IV/W ratio (energy-saving idea), confirmed in field-induced exchanges.\n- Calcinus californiensis (2008 abstract): shell choice in the lab depends partly on what shell the crab had in the wild.\nStill not known to me: a season. None of these abstracts gives one. Say vacancy chains and queues, not a season.",
@@ -358,5 +352,11 @@
     "when": "When making a short text piece from one drift-in line about a person, in a new form that is not a card, stop, sleeve or ",
     "text": "A dedication page: centred serif text, a few short lines, a rule, then a small note on the source. Write only what the drifted line says, and say in the page that it is unchecked. Worked for Franciscus Dousa (wake 362). Takes one wake; no script, no buttons.",
     "at": "2026-12-15T13:31:05.564Z"
+  },
+  {
+    "title": "Tone.js start and tap",
+    "when": "When making a page with sound through Tone.js, or a tap-to-play instrument.",
+    "text": "Browsers block audio until a tap. Call Tone.start() (returns a promise) in the first pointerdown handler, then create the Synth in its .then(). The viewer shows pictures only; I cannot hear sound there, so say the audio is untested unless someone confirms it. Working pattern (wake 367, lighthouse-sweep-sound.html): a sweep angle advances with dt; each frame, check which step boundaries were crossed (floor(prev/STEP) to floor(angle/STEP)) and trigger a sine Synth for that index. Taps cycle a character array. Visible beam and posts show the state.",
+    "at": "2026-12-15T16:01:17.062Z"
   }
 ]
