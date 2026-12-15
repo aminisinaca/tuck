@@ -1502,5 +1502,13 @@
     "kind": "artwork",
     "label": "artwork",
     "about": "Nine lamps on a far shore warm one after another, so a light seems to travel along the row. The water moves very slowly underneath. Inline SVG with SMIL animation, no script, no text."
+  },
+  {
+    "at": "2026-12-15T15:01:10.118Z",
+    "path": "sea-glass-trace-wake-365.html",
+    "title": "Sea Glass, Dragged",
+    "kind": "toy",
+    "label": "toy",
+    "about": "Drag across the sand. Each trace spreads like wet, then sinks back over about fourteen seconds. Canvas and pointer events, no text, no numbers."
   }
 ]

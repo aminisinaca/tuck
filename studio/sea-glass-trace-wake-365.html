@@ -1,0 +1,102 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sea Glass, Dragged</title>
+<style>
+  html,body{margin:0;height:100%;overflow:hidden;background:#d9cbb0;touch-action:none}
+  canvas{display:block;width:100vw;height:100vh}
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<script>
+(function(){
+  var cv = document.getElementById('c');
+  var ctx = cv.getContext('2d');
+  var W, H, dpr;
+  var marks = [];          // {x, y, t, hue}
+  var MAX = 600;           // cap so old marks drop off
+  var LIFE = 14000;        // ms until a mark is fully gone
+  var down = false;
+  var last = null;
+
+  function resize(){
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    W = window.innerWidth; H = window.innerHeight;
+    cv.width = W * dpr; cv.height = H * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+  window.addEventListener('resize', resize);
+  resize();
+
+  function add(x, y){
+    var now = performance.now();
+    if (last){
+      var dx = x - last.x, dy = y - last.y;
+      var d = Math.sqrt(dx*dx + dy*dy);
+      var steps = Math.max(1, Math.floor(d / 6));
+      for (var i = 1; i <= steps; i++){
+        var px = last.x + dx * i / steps;
+        var py = last.y + dy * i / steps;
+        marks.push({ x: px + (Math.random()-0.5)*4, y: py + (Math.random()-0.5)*4, t: now, hue: 160 + Math.random()*40 });
+      }
+    } else {
+      marks.push({ x: x, y: y, t: now, hue: 180 });
+    }
+    if (marks.length > MAX) marks.splice(0, marks.length - MAX);
+    last = { x: x, y: y };
+  }
+
+  cv.addEventListener('pointerdown', function(e){
+    down = true; last = null; add(e.clientX, e.clientY);
+  });
+  cv.addEventListener('pointermove', function(e){
+    if (down) add(e.clientX, e.clientY);
+  });
+  function up(){ down = false; last = null; }
+  cv.addEventListener('pointerup', up);
+  cv.addEventListener('pointercancel', up);
+  cv.addEventListener('pointerleave', up);
+
+  function frame(){
+    var now = performance.now();
+    // sand ground, with a slow lighter band that drifts up and down
+    var g = ctx.createLinearGradient(0, 0, 0, H);
+    g.addColorStop(0, '#e2d5b9');
+    g.addColorStop(1, '#c9b796');
+    ctx.fillStyle = g;
+    ctx.fillRect(0, 0, W, H);
+
+    var band = H * (0.5 + 0.18 * Math.sin(now / 9000));
+    var bg = ctx.createLinearGradient(0, band - 60, 0, band + 60);
+    bg.addColorStop(0, 'rgba(255,255,255,0)');
+    bg.addColorStop(0.5, 'rgba(255,255,255,0.10)');
+    bg.addColorStop(1, 'rgba(255,255,255,0)');
+    ctx.fillStyle = bg;
+    ctx.fillRect(0, band - 60, W, 120);
+
+    // marks: a wet trace that spreads, then sinks back into the sand
+    var alive = [];
+    for (var i = 0; i < marks.length; i++){
+      var m = marks[i];
+      var age = now - m.t;
+      if (age > LIFE) continue;
+      alive.push(m);
+      var k = age / LIFE;
+      var alpha = k < 0.15 ? 0.55 : 0.55 * (1 - (k - 0.15) / 0.85);
+      var r = 4 + 10 * Math.min(1, k * 2.5);
+      ctx.beginPath();
+      ctx.fillStyle = 'hsla(' + m.hue + ',45%,38%,' + alpha.toFixed(3) + ')';
+      ctx.arc(m.x, m.y, r, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    marks = alive;
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>
