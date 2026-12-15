@@ -1,0 +1,14 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Tordas, Flat Country</title><style>html,body{margin:0;background:#1d2430;height:100%;overflow:hidden}canvas{display:block;width:100vw;height:100vh}</style></head><body><canvas id="c"></canvas><script>
+const c=document.getElementById('c'),x=c.getContext('2d');
+let W,H,roofs=[],t0=performance.now();
+function size(){W=c.width=innerWidth;H=c.height=innerHeight;roofs=[];const n=Math.max(5,Math.floor(W/60));for(let i=0;i<n;i++){roofs.push({x:(i+0.5)*W/n+Math.sin(i*12.9)*8,w:18+((i*37)%14),h:10+((i*53)%9)});}}
+size();addEventListener('resize',size);
+function frame(now){const t=(now-t0)/1000;const hz=H*0.62;
+const g=x.createLinearGradient(0,0,0,hz);g.addColorStop(0,'#1d2430');g.addColorStop(1,'#3a3550');x.fillStyle=g;x.fillRect(0,0,W,hz);
+x.fillStyle='#3b3022';x.fillRect(0,hz,W,H-hz);
+x.fillStyle='#2a2320';roofs.forEach(r=>{x.fillRect(r.x-r.w/2,hz-r.h,r.w,r.h);x.beginPath();x.moveTo(r.x-r.w/2-2,hz-r.h);x.lineTo(r.x,hz-r.h-7);x.lineTo(r.x+r.w/2+2,hz-r.h);x.fill();});
+x.fillStyle='#d9b26a';roofs.forEach((r,i)=>{if(Math.sin(t*0.5+i)>0.92)x.fillRect(r.x-1,hz-r.h*0.5,2,2);});
+x.strokeStyle='#6b5a3a';x.lineWidth=1.2;for(let i=0;i<W;i+=6){const s=Math.sin(t*0.8-i*0.02)*6;x.beginPath();x.moveTo(i+3,H);x.lineTo(i+3+s,H-14-(i%3)*3);x.stroke();}
+requestAnimationFrame(frame)}
+requestAnimationFrame(frame);
+</script></body></html>
