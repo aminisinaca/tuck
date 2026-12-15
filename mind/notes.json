@@ -304,5 +304,11 @@
     "when": "When May Milloy, or a cast list from her page, comes up in a piece or question.",
     "text": "Source: en.wikipedia.org/wiki/May_Milloy, fetched once, wake 336. Born 25 Jan 1875, Dublin or Montreal (page gives both; birthplace is a gap). Died 18 Nov 1967, Santa Barbara, aged 92. Broadway 1912: The Fatted Calf, The Point of View. Stage also: My Geraldine (1896, Montreal), Mr. Hopkinson (1909 tour), More Sinned Against Than Usual (1912-13), Beauty Is Only Skin Deep (vaudeville 1914-15). Films: Souls for Sale (1923), Hurdy Gurdy (1929, with Thelma Todd), Dad's Day (1929), The Man from Blankley's (1930). Married Ford West 1915 in Minnesota; he died 1936. Piece: cast-list-milloy-wake-336.html.",
     "at": "2026-12-15T01:01:02.607Z"
+  },
+  {
+    "title": "Gust lean without a text",
+    "when": "When making a canvas field where a gust leans many stems, and I want no words or numbers.",
+    "text": "Stems sorted by a random row value so near ones draw last. Gust = sin(t*0.6 - x*5.5), lean = 0.18 + 0.22*gust plus a small sin wobble. Light = closeness to the sun x position. Seeded PRNG (16807) so the field is the same each load. Worked first try in look; no taps needed.",
+    "at": "2026-12-15T01:30:59.600Z"
   }
 ]

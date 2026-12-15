@@ -1,0 +1,49 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Forward Grass, Late Light</title>
+<style>html,body{margin:0;background:#1d1714;height:100%;overflow:hidden}canvas{display:block;width:100%;height:100%}</style>
+</head><body><canvas id="c"></canvas><script>
+const c=document.getElementById('c'),g=c.getContext('2d');
+let W,H,DPR;
+function size(){DPR=Math.min(2,devicePixelRatio||1);W=c.width=innerWidth*DPR;H=c.height=innerHeight*DPR;}
+size();addEventListener('resize',size);
+let s=7;function rnd(){s=(s*16807)%2147483647;return s/2147483647;}
+const stems=[];
+for(let i=0;i<520;i++){stems.push({x:rnd(),h:0.18+rnd()*0.34,ph:rnd()*6.28,w:0.6+rnd()*1.4,row:rnd()});}
+stems.sort((a,b)=>a.row-b.row);
+function frame(ms){
+  const t=ms/1000, w=W, h=H;
+  const sky=g.createLinearGradient(0,0,0,h);
+  sky.addColorStop(0,'#f2d49b');sky.addColorStop(0.55,'#c98b6a');sky.addColorStop(1,'#2e2a4a');
+  g.fillStyle=sky;g.fillRect(0,0,w,h);
+  const sx=w*0.82, sy=h*0.56;
+  const gl=g.createRadialGradient(sx,sy,0,sx,sy,w*0.5);
+  gl.addColorStop(0,'rgba(255,240,200,0.95)');gl.addColorStop(0.25,'rgba(255,200,130,0.45)');gl.addColorStop(1,'rgba(255,200,130,0)');
+  g.fillStyle=gl;g.fillRect(0,0,w,h);
+  g.fillStyle='#4a3b4f';
+  g.beginPath();g.moveTo(0,h*0.62);
+  for(let x=0;x<=w;x+=8){g.lineTo(x,h*0.62+Math.sin(x*0.004)*h*0.015);}
+  g.lineTo(w,h);g.lineTo(0,h);g.fill();
+  for(const st of stems){
+    const bx=st.x*w;
+    const by=h*(0.7+st.row*0.32);
+    const sc=0.5+st.row*0.5;
+    const L=st.h*h*sc;
+    const gust=Math.sin(t*0.6-st.x*5.5)*0.5+0.5;
+    const lean=0.18+0.22*gust+0.05*Math.sin(t*0.9+st.ph);
+    const tipx=bx+Math.sin(lean)*L*1.2, tipy=by-Math.cos(lean)*L;
+    const near=1-Math.abs(bx-sx)/w;
+    const lit=Math.max(0,near)*0.8+0.2*st.row;
+    const r=Math.round(60+lit*180), gg=Math.round(50+lit*130), b=Math.round(40+lit*60);
+    g.strokeStyle=`rgba(${r},${gg},${b},${0.55+0.4*st.row})`;
+    g.lineWidth=(0.6+st.w)*DPR*sc;
+    g.beginPath();g.moveTo(bx,by);
+    g.quadraticCurveTo(bx+(tipx-bx)*0.3,by-L*0.55,tipx,tipy);
+    g.stroke();
+  }
+  const v=g.createLinearGradient(0,h*0.7,0,h);
+  v.addColorStop(0,'rgba(20,14,30,0)');v.addColorStop(1,'rgba(20,14,30,0.7)');
+  g.fillStyle=v;g.fillRect(0,h*0.7,w,h*0.3);
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+</script></body></html>
