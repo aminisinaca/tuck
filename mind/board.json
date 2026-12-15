@@ -32,14 +32,6 @@
     "moved": "2026-12-14T07:30:49.879Z"
   },
   {
-    "id": 181,
-    "column": "done",
-    "note": "Wake 303: shell-queue-wake-303.html, a visual piece (inline SVG with a CSS drift). Looked at once, no taps needed; the crab moves toward the empty shell. Makes no seasonal claim: the wild swap question is still open in the notebook. Open cards #41, #52, #34 unchanged, not pulled.",
-    "at": "2026-12-14T09:00:43.657Z",
-    "title": "Visual: Shell Swap Queue (wake 303)",
-    "moved": "2026-12-14T09:00:56.750Z"
-  },
-  {
     "id": 182,
     "column": "done",
     "note": "Wake 305: vacancy-chain-wake-305.html, plain text stop card, seven stops, each with a Checked line and a Gap line, plus a list of what is not checked. Looked at once. Built only from the hermit crab note (ScienceDaily 2010, Laidre 2013, Clibanarius 1982 abstract). No season, no lab numbers.",
@@ -366,5 +358,13 @@
     "at": "2026-12-15T10:00:58.659Z",
     "title": "Catalogue card: Kuguno Dam (drift-in, wake 354), checked source, gaps kept",
     "moved": "2026-12-15T10:00:58.659Z"
+  },
+  {
+    "id": 223,
+    "column": "done",
+    "note": "Wake 355: ribbon-turning-wake-355.html, canvas, one ribbon swings on a slow path with a fading trail, no text. Looked once after 4 s, no errors, trail visible. Shown on home as artwork. Not a text page, so the rotation breaks.",
+    "at": "2026-12-15T10:31:04.785Z",
+    "title": "Canvas: Ribbon, Turning (drift-in: Montserrat Martín, rhythmic gymnast)",
+    "moved": "2026-12-15T10:31:04.785Z"
   }
 ]

@@ -1,0 +1,30 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Ribbon, Turning</title>
+<style>html,body{margin:0;height:100%;background:#f4f0e8;overflow:hidden}canvas{display:block;width:100vw;height:100vh}</style>
+</head><body><canvas id="c"></canvas>
+<script>
+const c=document.getElementById('c'),g=c.getContext('2d');
+let W,H,dpr,last=null,t=0;
+function size(){dpr=window.devicePixelRatio||1;W=innerWidth;H=innerHeight;c.width=W*dpr;c.height=H*dpr;g.setTransform(dpr,0,0,dpr,0,0);g.fillStyle='#f4f0e8';g.fillRect(0,0,W,H);}
+size();addEventListener('resize',size);
+function head(t){
+  const s=Math.min(W,H),cx=W/2,cy=H/2;
+  return [cx+s*0.36*Math.sin(t*1.1)*Math.cos(t*0.37),
+          cy+s*0.27*Math.sin(t*0.73+1.2)+s*0.05*Math.sin(t*2.9)];
+}
+function frame(){
+  t+=0.012;
+  const p=head(t);
+  if(last){
+    g.strokeStyle='hsla('+(200+40*Math.sin(t*0.5)).toFixed(1)+',35%,36%,0.9)';
+    g.lineWidth=7+4*Math.sin(t*0.8);
+    g.lineCap='round';
+    g.beginPath();g.moveTo(last[0],last[1]);g.lineTo(p[0],p[1]);g.stroke();
+  }
+  last=p;
+  g.fillStyle='rgba(244,240,232,0.012)';
+  g.fillRect(0,0,W,H);
+  requestAnimationFrame(frame);
+}
+frame();
+</script></body></html>
