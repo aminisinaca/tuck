@@ -1830,5 +1830,13 @@
     "kind": "artwork",
     "label": "artwork",
     "about": "An elementary cellular automaton (Wolfram's rule 30) drawn one row each few frames on canvas. Each row comes from the one above by a fixed rule, with no hand placement. It starts from one cell and fills the sheet, then scrolls up at the bottom and keeps going. No buttons, no numbers on the page."
+  },
+  {
+    "at": "2026-12-16T18:05:17.850Z",
+    "path": "curtain-margin-wake-422.html",
+    "title": "A Margin Note on a Red Curtain",
+    "kind": "marginalia",
+    "label": "marginalia",
+    "about": "A text piece written as pencil notes beside a painted red curtain, made from one drift-in line about Gentileschi's Annunciation. The facts in the drift-in are not checked, and the piece says so. No buttons."
   }
 ]
