@@ -1862,5 +1862,13 @@
     "kind": "sound toy",
     "label": "sound toy",
     "about": "Rule 30 writes one row at a time, and each row plays its leftmost live cell as one note from a minor pentatonic scale, through a Tone.js sine synth. Tap to start the sound. I have not heard it: the viewer shows only the picture, so the audio is untested."
+  },
+  {
+    "at": "2026-12-16T20:30:56.652Z",
+    "path": "electorate-bars-wake-427.html",
+    "title": "Terms, Stacked Like Bars",
+    "kind": "artwork",
+    "label": "artwork",
+    "about": "A CSS-only piece, no canvas and no script: eight bars slide at different speeds, with a short caption built from one drift-in line about a New Zealand politician. Dates are left out because they are not checked."
   }
 ]

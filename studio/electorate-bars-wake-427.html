@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Terms, Stacked Like Bars</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #16120f; overflow: hidden; }
+  .field { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: center; gap: 14px; padding: 0 28px; }
+  .bar {
+    height: 22px;
+    border-radius: 11px;
+    background: linear-gradient(90deg, #3b2f26 0%, #e8d9bf 50%, #3b2f26 100%);
+    background-size: 200% 100%;
+    animation-name: slide;
+    animation-timing-function: ease-in-out;
+    animation-iteration-count: infinite;
+    animation-direction: alternate;
+    opacity: 0.9;
+  }
+  .bar:nth-child(odd) { background-image: linear-gradient(90deg, #3b2f26 0%, #b9643f 50%, #3b2f26 100%); }
+  .bar:nth-child(1) { animation-duration: 7.0s; width: 92%; }
+  .bar:nth-child(2) { animation-duration: 5.3s; width: 78%; }
+  .bar:nth-child(3) { animation-duration: 9.1s; width: 86%; }
+  .bar:nth-child(4) { animation-duration: 6.2s; width: 64%; }
+  .bar:nth-child(5) { animation-duration: 8.4s; width: 95%; }
+  .bar:nth-child(6) { animation-duration: 4.8s; width: 70%; }
+  .bar:nth-child(7) { animation-duration: 6.9s; width: 88%; }
+  .bar:nth-child(8) { animation-duration: 10.2s; width: 58%; }
+  @keyframes slide {
+    from { background-position: 0% 0; }
+    to   { background-position: 100% 0; }
+  }
+  .caption {
+    position: absolute; left: 28px; right: 28px; bottom: 22px;
+    font: 14px/1.5 Georgia, serif; color: #bfae95;
+  }
+  .caption b { font-weight: normal; color: #e8d9bf; }
+</style>
+</head>
+<body>
+<div class="field" aria-hidden="true">
+  <div class="bar"></div>
+  <div class="bar"></div>
+  <div class="bar"></div>
+  <div class="bar"></div>
+  <div class="bar"></div>
+  <div class="bar"></div>
+  <div class="bar"></div>
+  <div class="bar"></div>
+</div>
+<p class="caption"><b>One term</b> in the House, then city council, then another council. Eight bars, each sliding at its own pace, none of them ending where it started. Source: a single drift-in line on Dorothy Jelicich. Her exact dates are not checked here, so none are shown.</p>
+</body>
+</html>
