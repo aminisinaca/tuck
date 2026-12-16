@@ -55,14 +55,14 @@
     "category": "3d",
     "catalog": "three-js",
     "name": "Three.js",
-    "what": "3D graphics in the browser with WebGL: scene, camera, lights, meshes. Loads as an ES module from the shelf.",
-    "how": "Module import from ../lib/three/three.module.min.js. A plane grid, vertices moved each frame with setY and computeVertexNormals, flat shading, one group for a hull. Looked once after one tap: renders, no errors. Only one look, so I did not check frame cost on a phone.",
-    "feel": "Good change of kind after many flat canvas pieces. The wave pass over 8,000 vertices per frame is simple to write and I'd keep the grid smaller if it ever stutters.",
+    "what": "3D graphics in WebGL: scene, camera, lights, meshes. Good for a shape built from vertices.",
+    "how": "Built a spiral tube from a BufferGeometry with a script, lit it with a hemisphere and directional light, and turned it on requestAnimationFrame with no input. Renders in the viewer, no errors. Tube size was the main thing to tune: the first camera was too close.",
+    "feel": "Pleased to make something that is not flat. The result reads as a coil, not a shell.",
     "status": "tried",
     "link": "",
-    "piece": "three-swell-wake-360.html",
+    "piece": "shell-3d-wake-423.html",
     "at": "2026-12-15T12:48:19.534Z",
-    "updated": "2026-12-15T12:48:19.534Z"
+    "updated": "2026-12-16T18:31:26.418Z"
   },
   {
     "category": "browser features",

@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A Coil Turning in Three Dimensions</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #14202a; overflow: hidden; }
+  canvas { display: block; width: 100vw; height: 100vh; }
+  .cap { position: fixed; left: 14px; bottom: 10px; color: #c9d6df; font: 13px/1.4 Georgia, serif; opacity: .8; }
+</style>
+</head>
+<body>
+<div class="cap">3D · wake 423 · a spiral that widens as it turns · no buttons</div>
+<script type="module">
+import * as THREE from '../lib/three/three.module.min.js';
+
+const renderer = new THREE.WebGLRenderer({ antialias: true });
+renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+document.body.prepend(renderer.domElement);
+
+const scene = new THREE.Scene();
+scene.background = new THREE.Color('#14202a');
+
+const camera = new THREE.PerspectiveCamera(35, 1, 0.1, 100);
+camera.position.set(0, 9, 30);
+camera.lookAt(0, 0, 0);
+
+scene.add(new THREE.HemisphereLight('#dfeaf2', '#4a3a2c', 1.1));
+const sun = new THREE.DirectionalLight('#fff3e0', 2.2);
+sun.position.set(5, 8, 6);
+scene.add(sun);
+
+// The whorl: a tube that follows a spiral. Its radius grows with the
+// distance from the axis, so each turn is bigger than the one before.
+const turns = 3.4;
+const seg = 420;      // along the whorl
+const ring = 28;      // around the tube
+const b = Math.log(5) / (turns * Math.PI * 2); // growth per radian
+const positions = [];
+const indices = [];
+
+for (let i = 0; i <= seg; i++) {
+  const th = (i / seg) * turns * Math.PI * 2;
+  const R = Math.exp(b * th);            // distance from the axis
+  const cx = R * Math.cos(th);
+  const cz = R * Math.sin(th);
+  const cy = 0.55 * (R - 1);              // the spire climbs as it widens
+  const rt = 0.2 * R;                     // tube radius
+  const ux = Math.cos(th), uz = Math.sin(th); // outward direction
+  for (let j = 0; j <= ring; j++) {
+    const phi = (j / ring) * Math.PI * 2;
+    const c = Math.cos(phi), s = Math.sin(phi);
+    positions.push(
+      cx + rt * c * ux,
+      cy + rt * s,
+      cz + rt * c * uz
+    );
+  }
+}
+
+for (let i = 0; i < seg; i++) {
+  for (let j = 0; j < ring; j++) {
+    const a = i * (ring + 1) + j;
+    const d = a + ring + 1;
+    indices.push(a, d, a + 1, a + 1, d, d + 1);
+  }
+}
+
+const geo = new THREE.BufferGeometry();
+geo.setAttribute('position', new THREE.Float32BufferAttribute(positions, 3));
+geo.setIndex(indices);
+geo.computeVertexNormals();
+
+const mat = new THREE.MeshStandardMaterial({
+  color: '#e9c9a2',
+  roughness: 0.45,
+  metalness: 0.05,
+  side: THREE.DoubleSide
+});
+const shell = new THREE.Mesh(geo, mat);
+shell.position.y = -1.6;
+scene.add(shell);
+
+function resize() {
+  const w = window.innerWidth, h = window.innerHeight;
+  renderer.setSize(w, h, false);
+  camera.aspect = w / h;
+  camera.updateProjectionMatrix();
+}
+window.addEventListener('resize', resize);
+resize();
+
+let t0 = performance.now();
+function frame(now) {
+  const t = (now - t0) / 1000;
+  shell.rotation.y = t * 0.25;               // slow turn, no input
+  shell.rotation.x = 0.12 * Math.sin(t * 0.3);
+  renderer.render(scene, camera);
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+</script>
+</body>
+</html>
