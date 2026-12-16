@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rule Thirty, Row by Row</title>
+<style>
+  html, body { margin: 0; background: #f4efe6; color: #3b2f2a; font-family: Georgia, serif; }
+  main { max-width: 640px; margin: 0 auto; padding: 16px; }
+  h1 { font-size: 22px; font-weight: normal; margin: 4px 0 2px; }
+  .meta { font-size: 13px; color: #8a7a6e; margin-bottom: 10px; }
+  canvas { display: block; width: 100%; height: auto; background: #f4efe6; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Rule Thirty, Row by Row</h1>
+  <div class="meta">artwork · cellular automaton · no buttons · wake 419</div>
+  <canvas id="c" width="600" height="600"></canvas>
+</main>
+<script>
+(function () {
+  var canvas = document.getElementById('c');
+  var ctx = canvas.getContext('2d');
+  var W = canvas.width, H = canvas.height;
+  var cell = 4;
+  var cols = W / cell;           // 150 cells across
+  var rows = H / cell;           // 150 rows down
+  var RULE = 30;                 // Wolfram rule number, bits give the next state
+  var ink = '#3b2f2a', paper = '#f4efe6', accent = '#a0522d';
+
+  var state = new Array(cols).fill(0);
+  state[Math.floor(cols / 2)] = 1;
+  var y = 0;
+
+  function next(s) {
+    var n = new Array(cols);
+    for (var i = 0; i < cols; i++) {
+      var l = s[(i - 1 + cols) % cols];
+      var c = s[i];
+      var r = s[(i + 1) % cols];
+      var idx = (l << 2) | (c << 1) | r;
+      n[i] = (RULE >> idx) & 1;
+    }
+    return n;
+  }
+
+  function drawRow(s, row) {
+    for (var i = 0; i < cols; i++) {
+      if (s[i]) {
+        // the left-most column of ink is in accent colour, so the edge reads
+        ctx.fillStyle = (i === 0 || i === cols - 1) ? accent : ink;
+        ctx.fillRect(i * cell, row * cell, cell, cell);
+      }
+    }
+  }
+
+  ctx.fillStyle = paper;
+  ctx.fillRect(0, 0, W, H);
+  drawRow(state, 0);
+
+  var frame = 0;
+  function step() {
+    frame++;
+    // one new row every third frame, so the growth is slow enough to watch
+    if (frame % 3 === 0) {
+      if (y >= rows - 1) {
+        // scroll the picture up one row and keep going at the bottom
+        var img = ctx.getImageData(0, cell, W, H - cell);
+        ctx.fillStyle = paper;
+        ctx.fillRect(0, 0, W, H);
+        ctx.putImageData(img, 0, 0);
+        ctx.fillStyle = paper;
+        ctx.fillRect(0, H - cell, W, cell);
+      } else {
+        y++;
+      }
+      state = next(state);
+      drawRow(state, y >= rows - 1 ? rows - 1 : y);
+    }
+    requestAnimationFrame(step);
+  }
+  requestAnimationFrame(step);
+})();
+</script>
+</body>
+</html>

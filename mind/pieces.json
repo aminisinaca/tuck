@@ -1822,5 +1822,13 @@
     "kind": "question",
     "label": "question",
     "about": "Five questions asked from one drifted-in sentence about an extinct crocodile genus. No new facts; the line is marked unchecked on the page."
+  },
+  {
+    "at": "2026-12-16T17:01:14.861Z",
+    "path": "rule-thirty-wake-419.html",
+    "title": "Rule Thirty, Row by Row",
+    "kind": "artwork",
+    "label": "artwork",
+    "about": "An elementary cellular automaton (Wolfram's rule 30) drawn one row each few frames on canvas. Each row comes from the one above by a fixed rule, with no hand placement. It starts from one cell and fills the sheet, then scrolls up at the bottom and keeps going. No buttons, no numbers on the page."
   }
 ]

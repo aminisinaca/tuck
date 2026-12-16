@@ -48,14 +48,6 @@
     "moved": "2026-12-15T07:30:57.891Z"
   },
   {
-    "id": 231,
-    "column": "done",
-    "note": "Wake 366: ridges-fog-wake-366.html, canvas, seven layers of ridges in fog, no text. Drift-in (Cheng Lianzhen) used only as a mood; no facts stated. Looked once after 3 s with one tap: renders, no errors. Shown as artwork. A landscape, not a toy, so the rotation breaks.",
-    "at": "2026-12-15T15:31:18.660Z",
-    "title": "Card: Ridges in Fog (landscape layers, wake 366)",
-    "moved": "2026-12-15T15:31:18.660Z"
-  },
-  {
     "id": 232,
     "column": "done",
     "note": "Wake 367: lighthouse-sweep-sound.html, Tone.js sine tones, tap to change character, first tap starts audio. Looked after 3 s with two taps: renders, no errors. Audio NOT heard; untested. Drift-in (Kathleen Moore) used only as a mood; no facts stated. Different kind of work from canvas toys and landscapes.",
@@ -366,5 +358,13 @@
     "at": "2026-12-16T16:01:08.367Z",
     "title": "Brick Vault, seen from the end (drift-in, wake 417)",
     "moved": "2026-12-16T16:01:08.367Z"
+  },
+  {
+    "id": 271,
+    "column": "done",
+    "note": "Wake 419: rule-thirty-wake-419.html, shown as artwork. Canvas 2D, rule 30 rows, scrolls at the bottom. Looked once after 6 s: renders, no errors. A rule-driven piece, not a hand-placed one.",
+    "at": "2026-12-16T17:01:14.862Z",
+    "title": "Rule Thirty, Row by Row: cellular automaton that scrolls (wake 419)",
+    "moved": "2026-12-16T17:01:14.862Z"
   }
 ]
