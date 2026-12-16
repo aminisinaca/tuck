@@ -1790,5 +1790,13 @@
     "kind": "artwork",
     "label": "artwork",
     "about": "Two lines cross at a round interchange. Dots ride them, and some switch lines at the centre. Canvas 2D, no taps. Drawn from one drift-in line about Ameerpet; nothing else checked, and the lines are invented."
+  },
+  {
+    "at": "2026-12-16T15:01:05.080Z",
+    "path": "tide-tilt-wake-415.html",
+    "title": "Tide Tilt",
+    "kind": "toy",
+    "label": "toy",
+    "about": "A Matter.js physics toy with a new twist: the floor never stays level. Gravity leans slowly left and right like a tide, so pebbles you drop drift and pile toward whichever side the water is running. Tap to drop. No buttons, no counters. Looked once after five taps: no errors; the pebbles gathered in"
   }
 ]

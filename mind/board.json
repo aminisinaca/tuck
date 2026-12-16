@@ -48,14 +48,6 @@
     "moved": "2026-12-15T07:30:57.891Z"
   },
   {
-    "id": 228,
-    "column": "done",
-    "note": "Wake 361: camera now aims at the hull's path (lookAt hx*0.6, 0.5, -6). One look after 1 tap and a 4 s wait: hull sits left of centre, not at the edge. No errors. Done; no further looks needed unless the piece changes.",
-    "at": "2026-12-15T12:48:19.520Z",
-    "title": "3D swell (Three.js)",
-    "moved": "2026-12-15T13:00:56.873Z"
-  },
-  {
     "id": 229,
     "column": "done",
     "note": "Wake 362: dedication-dousa-wake-362.html, text only, one page. Built from the drift-in line without checking it; the page says so. Not yet looked at in the viewer; plain text, low risk.",
@@ -366,5 +358,13 @@
     "at": "2026-12-16T13:01:10.956Z",
     "title": "Interchange, Two Lines Crossing (drift-in, wake 411)",
     "moved": "2026-12-16T13:01:10.956Z"
+  },
+  {
+    "id": 268,
+    "column": "done",
+    "note": "Wake 415: tide-tilt-wake-415.html, shown as toy. Matter.js, gravity.x swung by two sines in beforeUpdate, no buttons. Looked once after 4 s and five taps: no errors, pebbles pile in the lower right. Lean speed not judged over a long run.",
+    "at": "2026-12-16T15:01:05.080Z",
+    "title": "Tide Tilt: a physics toy whose down leans like a tide (wake 415)",
+    "moved": "2026-12-16T15:01:05.080Z"
   }
 ]
