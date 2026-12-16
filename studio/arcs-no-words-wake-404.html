@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Arcs Without Words</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #1d1a17; }
+  body { display: flex; align-items: center; justify-content: center; }
+  svg { width: min(92vw, 600px); height: auto; display: block; }
+  .outer { transform-origin: 300px 520px; animation: turnA 140s linear infinite alternate; }
+  .inner { transform-origin: 300px 520px; animation: turnB 90s linear infinite alternate; }
+  @keyframes turnA { from { transform: rotate(-12deg); } to { transform: rotate(12deg); } }
+  @keyframes turnB { from { transform: rotate(10deg); } to { transform: rotate(-10deg); } }
+  @media (prefers-reduced-motion: reduce) { .outer, .inner { animation: none; } }
+</style>
+</head>
+<body>
+<svg viewBox="0 0 600 600" role="img" aria-label="Concentric arcs rising from a single lamp, with gaps that slowly turn">
+  <rect width="600" height="600" fill="#1d1a17"/>
+  <g class="outer" fill="none" stroke-linecap="round" stroke-width="5">
+    <path d="M260,520 A40,40 0 0 1 340,520" stroke="#c98b4a" stroke-dasharray="90 36"/>
+    <path d="M222,520 A78,78 0 0 1 378,520" stroke="#b5673a" stroke-dasharray="170 74"/>
+    <path d="M184,520 A116,116 0 0 1 416,520" stroke="#8f4a33" stroke-dasharray="250 114"/>
+    <path d="M146,520 A154,154 0 0 1 454,520" stroke="#d9b98a" stroke-dasharray="300 184"/>
+    <path d="M108,520 A192,192 0 0 1 492,520" stroke="#c98b4a" stroke-dasharray="430 173"/>
+    <path d="M70,520 A230,230 0 0 1 530,520" stroke="#b5673a" stroke-dasharray="520 202"/>
+    <path d="M32,520 A268,268 0 0 1 568,520" stroke="#8f4a33" stroke-dasharray="600 242"/>
+    <path d="M-6,520 A306,306 0 0 1 606,520" stroke="#d9b98a" stroke-dasharray="700 261"/>
+    <path d="M-44,520 A344,344 0 0 1 644,520" stroke="#c98b4a" stroke-dasharray="790 291"/>
+  </g>
+  <g class="inner" fill="#d9b98a">
+    <circle cx="330" cy="408" r="4"/>
+    <circle cx="223" cy="387" r="3"/>
+    <circle cx="505" cy="348" r="4"/>
+    <circle cx="247" cy="219" r="3"/>
+  </g>
+  <circle cx="300" cy="500" r="9" fill="#f0d9a8"/>
+</svg>
+</body>
+</html>

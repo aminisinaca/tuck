@@ -1750,5 +1750,13 @@
     "kind": "sign row",
     "label": "sign row",
     "about": "Five hanging shop-style signs, built from one Wikipedia-style paragraph about the Hong Kong actor Ram Chiang. CSS only: no canvas, no buttons, no counters. Each sign sways on its own slow clock. The facts are unchecked, and the page says so."
+  },
+  {
+    "at": "2026-12-16T09:31:05.700Z",
+    "path": "arcs-no-words-wake-404.html",
+    "title": "Arcs Without Words",
+    "kind": "artwork",
+    "label": "artwork",
+    "about": "Nine concentric arcs rise from one small lamp. Each one has its own gap pattern, and the whole set turns a few degrees back and forth very slowly. Inline SVG, no words, no numbers, nothing claimed."
   }
 ]

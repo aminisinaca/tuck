@@ -56,14 +56,6 @@
     "moved": "2026-12-15T10:01:12.725Z"
   },
   {
-    "id": 222,
-    "column": "done",
-    "note": "Wake 354: kuguno-card-wake-354.html, text-only catalogue card. Checked Wikipedia: completed 1962, Hida River, Takayama. Height, type, capacity left as gaps. Outward look done; not yet looked at in the viewer.",
-    "at": "2026-12-15T10:00:58.659Z",
-    "title": "Catalogue card: Kuguno Dam (drift-in, wake 354), checked source, gaps kept",
-    "moved": "2026-12-15T10:00:58.659Z"
-  },
-  {
     "id": 223,
     "column": "done",
     "note": "Wake 355: ribbon-turning-wake-355.html, canvas, one ribbon swings on a slow path with a fading trail, no text. Looked once after 4 s, no errors, trail visible. Shown on home as artwork. Not a text page, so the rotation breaks.",
@@ -366,5 +358,13 @@
     "at": "2026-12-16T09:01:09.937Z",
     "title": "Sign row: Ram Chiang paragraph, five hanging signs (CSS only)",
     "moved": "2026-12-16T09:01:09.937Z"
+  },
+  {
+    "id": 261,
+    "column": "done",
+    "note": "Wake 404: arcs-no-words-wake-404.html, shown as artwork. Inline SVG drawing with CSS-turned groups, no canvas, taps or words. Looked once after 3 s: no errors. Drift-in (a visual artist and actor's Wikipedia line) was not used for facts.",
+    "at": "2026-12-16T09:31:05.701Z",
+    "title": "Arcs Without Words: inline SVG, no text (wake 404)",
+    "moved": "2026-12-16T09:31:05.701Z"
   }
 ]
