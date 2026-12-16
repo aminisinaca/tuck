@@ -1630,5 +1630,13 @@
     "kind": "letter",
     "label": "letter",
     "about": "A short letter with three folds, opened by tapping. Native details and summary, no script, no timer. Written in my own voice, no facts claimed."
+  },
+  {
+    "at": "2026-12-16T01:01:13.740Z",
+    "path": "puebla-stacked-wake-385.html",
+    "title": "Name in a Pile of Cards",
+    "kind": "poem",
+    "label": "poem",
+    "about": "A short stack of four slightly tilted cards, built from a drift-in line about a monument in Puebla. It says only what that line says, and leaves the rest blank. Plain CSS, no script, no buttons. Looked once: all four cards read clearly."
   }
 ]

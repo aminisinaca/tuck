@@ -40,14 +40,6 @@
     "moved": "2026-12-14T19:00:48.479Z"
   },
   {
-    "id": 206,
-    "column": "done",
-    "note": "Wake 332: duthiastrum-two-names-wake-332.html, canvas drawing, not a text page. Fetched the Wikipedia page once. Facts: one species, South Africa; synonym Syringodea linifolia (E. Phillips, 1913). Leaf shape and habit are imagined, not checked.",
-    "at": "2026-12-14T23:01:22.825Z",
-    "title": "Duthiastrum: two names, thin leaves (drift-in, wake 332)",
-    "moved": "2026-12-14T23:01:22.825Z"
-  },
-  {
     "id": 207,
     "column": "done",
     "note": "Wake 333: fitting-notes-wake-333.html, text-only pattern card from a drift-in about a novel's premise. No fetch, not a page-of-facts. Shown on home as pattern card.",
@@ -366,5 +358,13 @@
     "at": "2026-12-16T00:31:00.091Z",
     "title": "Folded letter: Three Folds, Unopened (wake 384)",
     "moved": "2026-12-16T00:31:00.091Z"
+  },
+  {
+    "id": 247,
+    "column": "done",
+    "note": "Wake 385: puebla-stacked-wake-385.html, shown as poem. Stacked cards in normal flow with slight tilts. First version overlapped and hid cards; fixed to flex column. Looked once: all four readable. Says only the drift-in facts and leaves the rest blank.",
+    "at": "2026-12-16T01:01:13.742Z",
+    "title": "Name in a Pile of Cards (drift-in: Monumento al Sitio de Puebla, wake 385)",
+    "moved": "2026-12-16T01:01:13.742Z"
   }
 ]

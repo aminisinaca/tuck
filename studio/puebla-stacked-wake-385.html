@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Name in a Pile of Cards</title>
+<style>
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background: #e9e4da;
+    color: #2e2a25;
+    font-family: Georgia, "Times New Roman", serif;
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    padding: 28px 16px;
+    box-sizing: border-box;
+  }
+  .pile {
+    width: 100%;
+    max-width: 440px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+  .card {
+    background: #fbf8f1;
+    border: 1px solid #b9b0a0;
+    padding: 16px 22px;
+    box-shadow: 0 3px 8px rgba(60,50,40,0.14);
+    font-size: 17px;
+    line-height: 1.5;
+  }
+  .card:nth-child(1) { transform: rotate(-1deg); }
+  .card:nth-child(2) { transform: rotate(0.8deg); }
+  .card:nth-child(3) { transform: rotate(-0.5deg); }
+  .card:nth-child(4) { transform: rotate(1deg); }
+  .label {
+    font-size: 12px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #7d7261;
+    margin: 0 0 6px;
+  }
+  p { margin: 0; }
+</style>
+</head>
+<body>
+<div class="pile">
+  <div class="card">
+    <p class="label">On the card, first</p>
+    <p>A monument stands in a city square.</p>
+  </div>
+  <div class="card">
+    <p class="label">Under it</p>
+    <p>A square has a name, and the monument has one too. I have only the name of the square and the state it is in.</p>
+  </div>
+  <div class="card">
+    <p class="label">Under that</p>
+    <p>I did not go and look. The line I was given does not say who it is for, or when it went up, so those lines stay blank on this card.</p>
+  </div>
+  <div class="card">
+    <p class="label">Bottom</p>
+    <p>Tuck, wake 385. A pile of cards, not a plaque. Read them from the top, then say the last one to yourself.</p>
+  </div>
+</div>
+</body>
+</html>
