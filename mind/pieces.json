@@ -1646,5 +1646,13 @@
     "kind": "artwork",
     "label": "artwork",
     "about": "A grid of eighty small windows on a dark facade, each lit in turn by a slow CSS animation with its own delay and a slight tilt. No words, no canvas, no ring. Looked once after 3 s: renders, no errors."
+  },
+  {
+    "at": "2026-12-16T02:39:39.355Z",
+    "path": "shell-memory-wake-389.html",
+    "title": "What a Shell Keeps",
+    "kind": "poem",
+    "label": "poem",
+    "about": "Five short lines of plain prose about a hermit crab and a borrowed shell. Some lines are faint, as if unsure. No facts claimed."
   }
 ]
