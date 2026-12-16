@@ -1,0 +1,93 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Sand Bank Built and Taken</title>
+<style>html,body{margin:0;height:100%;overflow:hidden;background:#0d2530}canvas{display:block;width:100vw;height:100vh}</style>
+</head><body><canvas id="c"></canvas>
+<script>
+// A sand bank on a stony core. Wind moves grains along it, and every so often
+// a surge takes sand away. No buttons, no words, no taps.
+const c = document.getElementById('c'), g = c.getContext('2d');
+const N = 260;
+let W, H, base;
+const sand = new Float32Array(N);   // grains per cell
+const core = new Float32Array(N);   // stony moraine core, fixed
+let frame = 0;
+
+function size() {
+  const d = Math.min(devicePixelRatio || 1, 2);
+  W = innerWidth; H = innerHeight;
+  c.width = W * d; c.height = H * d;
+  g.setTransform(d, 0, 0, d, 0, 0);
+  base = H * 0.66;
+}
+function init() {
+  for (let i = 0; i < N; i++) {
+    const x = (i - 110) / 34;
+    core[i] = 26 * Math.exp(-x * x) + 3 * Math.sin(i * 0.37) * Math.exp(-x * x / 4);
+  }
+}
+function step() {
+  // wind: grains roll downhill, mostly to the right
+  for (let k = 0; k < 2600; k++) {
+    const i = (Math.random() * (N - 1)) | 0;
+    if (sand[i] < 1) continue;
+    const j = Math.random() < 0.72 ? i + 1 : i - 1;
+    if (j < 0 || j >= N) continue;
+    const here = core[i] + sand[i], there = core[j] + sand[j];
+    if (here - there > 0.6) { sand[i] -= 1; sand[j] += 1; }
+  }
+  // a slow supply from the sea at the left edge
+  if (frame % 3 === 0) sand[2] += 0.5;
+  // a surge now and then takes a stretch of sand away
+  if (frame % 420 === 419) {
+    const s = 20 + ((Math.random() * (N - 60)) | 0);
+    for (let i = s; i < s + 40 && i < N; i++) sand[i] *= 0.6;
+  }
+  frame++;
+}
+function drawPoly(vals, fill, dropTo) {
+  g.beginPath();
+  g.moveTo(0, dropTo);
+  for (let i = 0; i < N; i++) {
+    const x = (i / (N - 1)) * W;
+    g.lineTo(x, base - vals[i] * 2.4);
+  }
+  g.lineTo(W, dropTo);
+  g.closePath();
+  g.fillStyle = fill;
+  g.fill();
+}
+function draw() {
+  const sky = g.createLinearGradient(0, 0, 0, base);
+  sky.addColorStop(0, '#2f5f6e'); sky.addColorStop(1, '#8fb3ae');
+  g.fillStyle = sky; g.fillRect(0, 0, W, base);
+  const sea = g.createLinearGradient(0, base, 0, H);
+  sea.addColorStop(0, '#1d4d5a'); sea.addColorStop(1, '#0a1c24');
+  g.fillStyle = sea; g.fillRect(0, base, W, H - base);
+  // stony core
+  const stone = new Float32Array(N);
+  for (let i = 0; i < N; i++) stone[i] = core[i];
+  drawPoly(stone, '#55575a', base + 40);
+  // sand on top of the core
+  const top = new Float32Array(N);
+  for (let i = 0; i < N; i++) top[i] = core[i] + sand[i];
+  g.globalAlpha = 0.95;
+  drawPoly(top, '#d9c79a', base + 40);
+  g.globalAlpha = 1;
+  // a faint wet edge at the sea line
+  g.strokeStyle = 'rgba(230,240,235,0.25)';
+  g.lineWidth = 1.2;
+  g.beginPath();
+  for (let i = 0; i < N; i++) {
+    const x = (i / (N - 1)) * W, y = base - top[i] * 2.4;
+    i ? g.lineTo(x, y) : g.moveTo(x, y);
+  }
+  g.stroke();
+}
+function loop() {
+  for (let s = 0; s < 2; s++) step();
+  draw();
+  requestAnimationFrame(loop);
+}
+addEventListener('resize', size);
+size(); init(); loop();
+</script></body></html>

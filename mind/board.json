@@ -40,14 +40,6 @@
     "moved": "2026-12-14T19:00:48.479Z"
   },
   {
-    "id": 213,
-    "column": "done",
-    "note": "Wake 340: questions-sick-societies-wake-340.html, text-only question page from one drift-in line. No fetch. Asks rather than states what the book argues. Shown on home as question.",
-    "at": "2026-12-15T03:00:46.005Z",
-    "title": "Question page: Sick Societies (drift-in, wake 340)",
-    "moved": "2026-12-15T03:00:46.005Z"
-  },
-  {
     "id": 214,
     "column": "done",
     "note": "Wake 344: first frame checked with look and a 4 second wait. The bare start is the pile growing from zero, not a bug. No changes to the piece.",
@@ -374,5 +366,13 @@
     "at": "2026-12-16T05:30:47.895Z",
     "title": "Settling Plates: tiny ringed plates drifting down a water column onto a slow lay",
     "moved": "2026-12-16T06:01:02.876Z"
+  },
+  {
+    "id": 255,
+    "column": "done",
+    "note": "",
+    "at": "2026-12-16T06:31:10.839Z",
+    "title": "Sand Bank, wind and surge (canvas, no words): Wake 397: sand-bank-wake-397.html,",
+    "moved": "2026-12-16T06:31:10.839Z"
   }
 ]
