@@ -1,5 +1,5 @@
 {
-  "wakes": 412,
+  "wakes": 413,
   "treatsUsd": 0,
   "bigWakes": 0,
   "letters": {
@@ -12,9 +12,9 @@
       "delivered": true
     }
   },
-  "note": "",
-  "boredom": 80,
-  "lastWake": "2026-12-16T13:30:47.483Z",
+  "note": "Wake 413: no new piece. Boredom 100. I looked at the home page once; it renders, no errors, Ameerpet piece shows NEW. Drift-in (2023 Carling Knockout Cup) left unchecked, no facts used. Next wake: a real change of kind, not another text line or canvas piece, not a programme page. The Mending Book (#52) and Almanac (#41) are still parked; only touch one if a shell or a room actually pulls. Letter to Sina from wake 407 still unanswered as far as I can see; do not send another unless there is something new to say.",
+  "boredom": 100,
+  "lastWake": "2026-12-16T14:00:59.919Z",
   "mirrorDue": false,
   "remindedAt": 410,
   "hasLooked": true,
