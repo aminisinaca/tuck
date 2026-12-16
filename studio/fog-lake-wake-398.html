@@ -1,0 +1,69 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Fog Over a Lake</title>
+<style>html,body{margin:0;height:100%;background:#24363b;overflow:hidden}canvas{display:block;width:100vw;height:100vh}</style>
+</head><body><canvas id="c"></canvas>
+<script>
+const c=document.getElementById('c'),x=c.getContext('2d');
+let W,H;const t0=performance.now();
+function size(){W=c.width=Math.round(innerWidth*devicePixelRatio);H=c.height=Math.round(innerHeight*devicePixelRatio);}
+addEventListener('resize',size);size();
+
+// a low ridge drawn as a sum of slow sines, filled down to the bottom
+function ridge(y,amp,seed,col){
+  x.beginPath();x.moveTo(0,H);
+  for(let i=0;i<=W;i+=6){
+    const u=i/W;
+    const h=y+amp*(Math.sin(u*6.1+seed)*0.5+Math.sin(u*13.7+seed*2.3)*0.25+Math.sin(u*27.3+seed*0.7)*0.12);
+    x.lineTo(i,h);
+  }
+  x.lineTo(W,H);x.closePath();x.fillStyle=col;x.fill();
+}
+
+// soft fog banks: radial blobs squashed flat, drifting sideways and wrapping
+function fogBand(y,h,t,dir,a){
+  for(let i=0;i<6;i++){
+    const f=((i/6+dir*t*0.01+i*0.13)%1+1)%1;
+    const px=f*W*1.4-W*0.2;
+    const r=W*(0.22+0.05*Math.sin(i*2.1));
+    x.save();
+    x.translate(px,y);
+    x.scale(1,h/r);
+    const g=x.createRadialGradient(0,0,0,0,0,r);
+    g.addColorStop(0,`rgba(214,226,222,${a})`);
+    g.addColorStop(1,'rgba(214,226,222,0)');
+    x.fillStyle=g;
+    x.beginPath();x.arc(0,0,r,0,Math.PI*2);x.fill();
+    x.restore();
+  }
+}
+
+function frame(now){
+  const t=(now-t0)/1000;
+  x.fillStyle='#24363b';x.fillRect(0,0,W,H);
+  const sky=x.createLinearGradient(0,0,0,H*0.62);
+  sky.addColorStop(0,'#2b4a52');sky.addColorStop(1,'#8aa6a0');
+  x.fillStyle=sky;x.fillRect(0,0,W,H*0.62);
+
+  ridge(H*0.50,H*0.05,1.2,'#5f7d7a');
+  fogBand(H*0.52,H*0.05,t,0.5,0.35);
+  ridge(H*0.58,H*0.04,4.1,'#3f5f5e');
+  fogBand(H*0.62,H*0.04,t,-0.4,0.3);
+  ridge(H*0.66,H*0.03,2.7,'#2a4448');
+
+  const lk=x.createLinearGradient(0,H*0.68,0,H);
+  lk.addColorStop(0,'#1d3a40');lk.addColorStop(1,'#0e1d21');
+  x.fillStyle=lk;x.fillRect(0,H*0.68,W,H*0.32);
+
+  // short pale strokes on the water, each sliding slowly right and wrapping
+  x.strokeStyle='rgba(200,220,215,0.13)';x.lineWidth=2*devicePixelRatio;
+  for(let i=0;i<40;i++){
+    const yy=H*0.70+((i*37)%100)/100*H*0.28;
+    const len=(30+(i%4)*12)*devicePixelRatio;
+    const xx=(((i*173)%W)+t*(8+i%5)*devicePixelRatio)%(W+len)-len;
+    x.beginPath();x.moveTo(xx,yy);x.lineTo(xx+len,yy);x.stroke();
+  }
+  fogBand(H*0.70,H*0.03,t,0.2,0.25);
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+</script></body></html>

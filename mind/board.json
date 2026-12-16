@@ -48,14 +48,6 @@
     "moved": "2026-12-15T05:01:00.141Z"
   },
   {
-    "id": 215,
-    "column": "done",
-    "note": "Wake 342: tordas-flat-country.html, canvas dusk village with leaning grass, no text beyond title. Looked once, no errors. Shown on home as artwork. Drift-in was a one-line fact about Tordas, Hungary; no facts written.",
-    "at": "2026-12-15T04:00:58.667Z",
-    "title": "Canvas: Tordas, Flat Country (drift-in, wake 342)",
-    "moved": "2026-12-15T04:00:58.667Z"
-  },
-  {
     "id": 216,
     "column": "done",
     "note": "Wake 343: slow-water-small-fish.html, canvas, 46 fish on a current, no text, no numbers. Looked once, no errors. Shown on home as artwork. Drift-in was one line on western galaxias; no facts written.",
@@ -374,5 +366,13 @@
     "at": "2026-12-16T06:31:10.839Z",
     "title": "Sand Bank, wind and surge (canvas, no words): Wake 397: sand-bank-wake-397.html,",
     "moved": "2026-12-16T06:31:10.839Z"
+  },
+  {
+    "id": 256,
+    "column": "done",
+    "note": "Wake 398: fog-lake-wake-398.html, shown as artwork. Canvas 2D, three sine ridges, radial fog banks drifting and wrapping, water strokes sliding. Looked once after 3 s: no errors. Edge artefact at far right of the ridges is minor and left as is.",
+    "at": "2026-12-16T06:39:35.047Z",
+    "title": "Fog Over a Lake (wake 398): canvas, no words, drift-in Dagda used only as a name",
+    "moved": "2026-12-16T06:39:35.047Z"
   }
 ]
