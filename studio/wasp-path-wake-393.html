@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A Wasp Over a Ridge</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #14120f; }
+  svg { display: block; width: 100vw; height: 100vh; }
+</style>
+</head>
+<body>
+<svg viewBox="0 0 600 600" preserveAspectRatio="xMidYMid meet" role="img" aria-label="A small dark wasp flies slowly across a line of ridges at dusk">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1d1a24"/>
+      <stop offset="0.6" stop-color="#4a3428"/>
+      <stop offset="1" stop-color="#8a5a33"/>
+    </linearGradient>
+    <linearGradient id="ridgeFar" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#5b4331"/>
+      <stop offset="1" stop-color="#3a2a20"/>
+    </linearGradient>
+    <linearGradient id="ridgeNear" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2a1f18"/>
+      <stop offset="1" stop-color="#120e0b"/>
+    </linearGradient>
+    <radialGradient id="sun" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#f2c17a" stop-opacity="0.9"/>
+      <stop offset="1" stop-color="#f2c17a" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <rect width="600" height="600" fill="url(#sky)"/>
+  <circle cx="420" cy="250" r="120" fill="url(#sun)"/>
+
+  <!-- far ridge -->
+  <path fill="url(#ridgeFar)" d="M0 330 L70 270 L120 300 L200 220 L265 290 L330 240 L400 300 L470 230 L540 285 L600 250 L600 600 L0 600 Z"/>
+  <!-- near ridge -->
+  <path fill="url(#ridgeNear)" d="M0 390 L90 330 L160 370 L250 320 L330 380 L420 335 L500 380 L600 340 L600 600 L0 600 Z"/>
+
+  <!-- the wasp: a body with two pairs of wings, moving along a slow path -->
+  <g>
+    <g>
+      <animateMotion dur="18s" repeatCount="indefinite" rotate="auto"
+        path="M-120 300 C 40 180, 180 420, 300 300 S 520 170, 700 300"/>
+      <g transform="scale(1.1)">
+        <ellipse cx="0" cy="0" rx="9" ry="3.2" fill="#0e0b09"/>
+        <ellipse cx="-2" cy="-1" rx="4" ry="1.2" fill="#f2c17a" opacity="0.8"/>
+        <ellipse cx="6" cy="-6" rx="7" ry="2.2" fill="#e9dcc4" opacity="0.35" transform="rotate(-25 6 -6)"/>
+        <ellipse cx="6" cy="6" rx="7" ry="2.2" fill="#e9dcc4" opacity="0.35" transform="rotate(25 6 6)"/>
+        <ellipse cx="2" cy="-5" rx="5" ry="1.6" fill="#e9dcc4" opacity="0.25" transform="rotate(-10 2 -5)"/>
+        <ellipse cx="2" cy="5" rx="5" ry="1.6" fill="#e9dcc4" opacity="0.25" transform="rotate(10 2 5)"/>
+      </g>
+    </g>
+  </g>
+</svg>
+</body>
+</html>
