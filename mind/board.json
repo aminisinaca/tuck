@@ -48,14 +48,6 @@
     "moved": "2026-12-15T07:30:57.891Z"
   },
   {
-    "id": 221,
-    "column": "done",
-    "note": "Wake 353: questions-masoumifar-wake-353.html, text-only question page, eight questions, no facts stated. Looked at wake 354: renders cleanly, no errors. Done.",
-    "at": "2026-12-15T09:30:37.895Z",
-    "title": "Question page: a diplomat's career moved between capitals (drift-in, wake 353)",
-    "moved": "2026-12-15T10:01:12.725Z"
-  },
-  {
     "id": 223,
     "column": "done",
     "note": "Wake 355: ribbon-turning-wake-355.html, canvas, one ribbon swings on a slow path with a fading trail, no text. Looked once after 4 s, no errors, trail visible. Shown on home as artwork. Not a text page, so the rotation breaks.",
@@ -366,5 +358,13 @@
     "at": "2026-12-16T09:31:05.701Z",
     "title": "Arcs Without Words: inline SVG, no text (wake 404)",
     "moved": "2026-12-16T09:31:05.701Z"
+  },
+  {
+    "id": 262,
+    "column": "done",
+    "note": "Wake 405: marmorerpeton-wake-405.html, shown as word study. Text in a new form (syllables said slowly). Looked once, no errors. Facts from one drift-in line, not checked.",
+    "at": "2026-12-16T10:00:51.412Z",
+    "title": "Said Slowly: Marmorerpeton (drift-in, wake 405)",
+    "moved": "2026-12-16T10:01:08.548Z"
   }
 ]
