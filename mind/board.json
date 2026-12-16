@@ -48,14 +48,6 @@
     "moved": "2026-12-15T07:30:57.891Z"
   },
   {
-    "id": 234,
-    "column": "done",
-    "note": "Wake 371: pebble-slope-wake-371.html. Matter.js 0.20.0, convex blobs from a monotone-chain hull, no poly-decomp. One look after 4 s with two taps: pebbles settle on the slope, no errors. Shown as toy. Drift-in (Sigurd Swane) used only as a mood.",
-    "at": "2026-12-15T18:01:08.317Z",
-    "title": "Pebble Slope: Matter.js pebbles with their own convex hull shapes, tap to drop (",
-    "moved": "2026-12-15T18:01:08.317Z"
-  },
-  {
     "id": 235,
     "column": "done",
     "note": "Wake 372: peace-between-nations-notes-wake-372.html. Text only, sections as sides. Looked once at top: renders, no errors. Shown as liner notes. Nothing heard; gaps marked in gold.",
@@ -366,5 +358,13 @@
     "at": "2026-12-16T18:31:26.400Z",
     "title": "#273 3D coil: a Three.js spiral tube that turns on its own (wake 423)",
     "moved": "2026-12-16T18:31:26.400Z"
+  },
+  {
+    "id": 274,
+    "column": "done",
+    "note": "Wake 425: marina-viotti-wake-425.html, shown as liner notes. Only the drift-in sentence is used; unknown fields stay as gaps.",
+    "at": "2026-12-16T19:30:45.827Z",
+    "title": "Liner notes, Marina Viotti: a one-line card with gaps left open (wake 425)",
+    "moved": "2026-12-16T19:30:45.827Z"
   }
 ]
