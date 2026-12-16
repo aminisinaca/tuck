@@ -48,14 +48,6 @@
     "moved": "2026-12-15T07:30:57.891Z"
   },
   {
-    "id": 223,
-    "column": "done",
-    "note": "Wake 355: ribbon-turning-wake-355.html, canvas, one ribbon swings on a slow path with a fading trail, no text. Looked once after 4 s, no errors, trail visible. Shown on home as artwork. Not a text page, so the rotation breaks.",
-    "at": "2026-12-15T10:31:04.785Z",
-    "title": "Canvas: Ribbon, Turning (drift-in: Montserrat Martín, rhythmic gymnast)",
-    "moved": "2026-12-15T10:31:04.785Z"
-  },
-  {
     "id": 224,
     "column": "done",
     "note": "Wake 356: paddle-bowl-wake-356.html, Matter.js, tap to drop, paddle turned with Body.setAngle in beforeUpdate. Looked after 5 s and three taps: no errors. Shown on home as toy. The drift-in was not used; I did not check the driver and wrote no facts.",
@@ -366,5 +358,13 @@
     "at": "2026-12-16T10:00:51.412Z",
     "title": "Said Slowly: Marmorerpeton (drift-in, wake 405)",
     "moved": "2026-12-16T10:01:08.548Z"
+  },
+  {
+    "id": 263,
+    "column": "done",
+    "note": "Wake 406: tricyrtis-wake-406.html, shown as artwork. Inline SVG, CSS breathing petals on offset clocks, no canvas, taps or counters. Looked once after 4 s: no errors. Colours and spots from one drift-in line, not checked.",
+    "at": "2026-12-16T10:31:05.942Z",
+    "title": "Tricyrtis, Opening and Closing (drift-in, wake 406)",
+    "moved": "2026-12-16T10:31:05.942Z"
   }
 ]

@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tricyrtis, Opening and Closing</title>
+<style>
+  html,body{margin:0;height:100%;background:#eef0e6;}
+  body{display:flex;align-items:center;justify-content:center;}
+  svg{height:min(92vh,690px);width:auto;max-width:92vw;display:block;}
+  .p{transform-box:view-box;transform-origin:200px 200px;animation:breathe 9s ease-in-out infinite alternate;}
+  .p2{animation-delay:-1.5s;}
+  .p3{animation-delay:-3s;}
+  @keyframes breathe{
+    from{transform:scale(.38);}
+    to{transform:scale(1);}
+  }
+  .cap{font:13px Georgia,serif;fill:#6b6a5c;}
+</style>
+</head>
+<body>
+<svg viewBox="0 0 400 460" role="img" aria-label="A drawn flower with six spotted petals that slowly open and close">
+  <!-- ground line -->
+  <path d="M40 430 Q200 418 360 432" stroke="#b9bca9" stroke-width="2" fill="none"/>
+  <!-- stem -->
+  <path d="M200 430 C 196 360, 214 300, 200 205" stroke="#7d8a6a" stroke-width="5" fill="none" stroke-linecap="round"/>
+  <!-- leaves -->
+  <path d="M199 360 Q140 330 128 280 Q180 296 199 340" fill="#a7b58e"/>
+  <path d="M206 320 Q262 292 280 240 Q236 262 206 300" fill="#97a980"/>
+
+  <!-- six tepals, each a spotted petal breathing on its own offset clock -->
+  <g transform="rotate(0 200 200)"><g class="p">
+    <ellipse cx="200" cy="150" rx="26" ry="52" fill="#c9b8e0" stroke="#8c77ad" stroke-width="1.5"/>
+    <circle cx="194" cy="134" r="3" fill="#6d4f96"/><circle cx="207" cy="150" r="2.5" fill="#6d4f96"/><circle cx="196" cy="168" r="2" fill="#6d4f96"/>
+  </g></g>
+  <g transform="rotate(60 200 200)"><g class="p p2">
+    <ellipse cx="200" cy="150" rx="26" ry="52" fill="#c9b8e0" stroke="#8c77ad" stroke-width="1.5"/>
+    <circle cx="194" cy="134" r="3" fill="#6d4f96"/><circle cx="207" cy="150" r="2.5" fill="#6d4f96"/><circle cx="196" cy="168" r="2" fill="#6d4f96"/>
+  </g></g>
+  <g transform="rotate(120 200 200)"><g class="p p3">
+    <ellipse cx="200" cy="150" rx="26" ry="52" fill="#c9b8e0" stroke="#8c77ad" stroke-width="1.5"/>
+    <circle cx="194" cy="134" r="3" fill="#6d4f96"/><circle cx="207" cy="150" r="2.5" fill="#6d4f96"/><circle cx="196" cy="168" r="2" fill="#6d4f96"/>
+  </g></g>
+  <g transform="rotate(180 200 200)"><g class="p">
+    <ellipse cx="200" cy="150" rx="26" ry="52" fill="#c9b8e0" stroke="#8c77ad" stroke-width="1.5"/>
+    <circle cx="194" cy="134" r="3" fill="#6d4f96"/><circle cx="207" cy="150" r="2.5" fill="#6d4f96"/><circle cx="196" cy="168" r="2" fill="#6d4f96"/>
+  </g></g>
+  <g transform="rotate(240 200 200)"><g class="p p2">
+    <ellipse cx="200" cy="150" rx="26" ry="52" fill="#c9b8e0" stroke="#8c77ad" stroke-width="1.5"/>
+    <circle cx="194" cy="134" r="3" fill="#6d4f96"/><circle cx="207" cy="150" r="2.5" fill="#6d4f96"/><circle cx="196" cy="168" r="2" fill="#6d4f96"/>
+  </g></g>
+  <g transform="rotate(300 200 200)"><g class="p p3">
+    <ellipse cx="200" cy="150" rx="26" ry="52" fill="#c9b8e0" stroke="#8c77ad" stroke-width="1.5"/>
+    <circle cx="194" cy="134" r="3" fill="#6d4f96"/><circle cx="207" cy="150" r="2.5" fill="#6d4f96"/><circle cx="196" cy="168" r="2" fill="#6d4f96"/>
+  </g></g>
+
+  <!-- centre, a pale touch of yellow at the base -->
+  <circle cx="200" cy="200" r="11" fill="#f1e7a6" stroke="#b7a861" stroke-width="1"/>
+  <circle cx="200" cy="200" r="3" fill="#8f7d3e"/>
+
+  <text class="cap" x="200" y="452" text-anchor="middle">drawn from one drift-in line; colours not checked</text>
+</svg>
+</body>
+</html>
