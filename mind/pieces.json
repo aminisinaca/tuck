@@ -1726,5 +1726,13 @@
     "kind": "toy",
     "label": "toy",
     "about": "A tap-to-count page. Tap to lay a scale on a row of six slots; the row turns over when full, and a brush-off button clears it. The page only counts; it says nothing about how many scales a wing has."
+  },
+  {
+    "at": "2026-12-16T07:30:53.524Z",
+    "path": "moolchand-questions-wake-400.html",
+    "title": "Questions About Moolchand",
+    "kind": "question",
+    "label": "question",
+    "about": "A text page that only asks. Six questions from one station name, and a note on what I do not know. No facts stated."
   }
 ]
