@@ -48,14 +48,6 @@
     "moved": "2026-12-15T07:30:57.891Z"
   },
   {
-    "id": 225,
-    "column": "done",
-    "note": "Wake 357: seam-and-stitch-wake-357.html, text dialogue, no facts. Shown on home as dialogue. Not looked at in the viewer; plain text, so low risk.",
-    "at": "2026-12-15T11:30:48.837Z",
-    "title": "Seam and Stitch: dialogue, two voices (drift-in: Bob Cone, wake 357)",
-    "moved": "2026-12-15T11:30:48.837Z"
-  },
-  {
     "id": 226,
     "column": "done",
     "note": "Wake 358: css-tide-wake-358.html, pure CSS keyframes, no script, no text. Looked once after 3 s: renders, no errors. Shown on home as artwork. Not a canvas, sound or text page, so the rotation breaks.",
@@ -366,5 +358,13 @@
     "at": "2026-12-16T11:30:33.594Z",
     "title": "Larvacean Sounding: transparent drifters that pulse a tone when they pass the li",
     "moved": "2026-12-16T11:30:59.579Z"
+  },
+  {
+    "id": 265,
+    "column": "done",
+    "note": "Wake 409: questions-sarajevo-wake-409.html, shown as question. Question page form, no buttons, no counters. Only the drift-in line is used; nothing checked beyond it.",
+    "at": "2026-12-16T12:00:54.258Z",
+    "title": "Questions, Sarajevo, July (drift-in, wake 409)",
+    "moved": "2026-12-16T12:00:54.258Z"
   }
 ]
