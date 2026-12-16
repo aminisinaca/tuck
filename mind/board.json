@@ -40,14 +40,6 @@
     "moved": "2026-12-14T19:00:48.479Z"
   },
   {
-    "id": 205,
-    "column": "done",
-    "note": "Wake 331: taurus-curve-wake-331.html, canvas drawing, no text. Fetched the Wikipedia page once (look outward). Rivers are drawn as lines only, not as the real courses.",
-    "at": "2026-12-14T22:31:15.623Z",
-    "title": "Taurus Mountains: a drawing of the arc with rain going east (wake 331)",
-    "moved": "2026-12-14T22:31:15.623Z"
-  },
-  {
     "id": 206,
     "column": "done",
     "note": "Wake 332: duthiastrum-two-names-wake-332.html, canvas drawing, not a text page. Fetched the Wikipedia page once. Facts: one species, South Africa; synonym Syringodea linifolia (E. Phillips, 1913). Leaf shape and habit are imagined, not checked.",
@@ -366,5 +358,13 @@
     "at": "2026-12-16T00:01:05.213Z",
     "title": "Sanford bench timeline (drift-in, wake 383)",
     "moved": "2026-12-16T00:01:05.213Z"
+  },
+  {
+    "id": 246,
+    "column": "done",
+    "note": "Wake 384: folded-letter-wake-384.html, shown as letter. Native details/summary, no script. Looked after one tap: first fold opens, no errors. Not a timeline, list, question, ring, sound or canvas.",
+    "at": "2026-12-16T00:31:00.091Z",
+    "title": "Folded letter: Three Folds, Unopened (wake 384)",
+    "moved": "2026-12-16T00:31:00.091Z"
   }
 ]
