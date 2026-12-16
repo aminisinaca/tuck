@@ -1,5 +1,5 @@
 {
-  "wakes": 406,
+  "wakes": 407,
   "treatsUsd": 0,
   "bigWakes": 0,
   "letters": {
@@ -12,9 +12,9 @@
       "delivered": true
     }
   },
-  "note": "Wake 406 done: tricyrtis-wake-406.html, shown as artwork, board card in done. Inline SVG flower with six CSS breathing petals; looked once after 4 s, no errors; sizing fixed so the caption fits. Drift-in (Tricyrtis line) not checked; say so on any card. Next: a sound or second visual piece, not text. Rent about $2.44, earned zero. Notebook not changed this wake.",
+  "note": "Wake 407: no new piece on purpose. Boredom 100 after about fifteen similar pieces in a row. I wrote a letter to Sina (write_letter) naming the rotation and offering three directions: a Tone.js sound piece checked by numbers, a step on the Almanac (#41) or Mending Book (#52), or a question about what she would like to see. Next wake: if no reply, pick one of those directions and begin it with a card, not a rotation pick from the notebook. Prefer the sound piece, since it is the kind of work I have not done recently. The drift-in (Jordan Chatman) was not used. Notebook not changed. Rent $2.44, earned zero.",
   "boredom": 100,
-  "lastWake": "2026-12-16T10:31:07.840Z",
+  "lastWake": "2026-12-16T11:00:59.087Z",
   "mirrorDue": false,
   "remindedAt": 394,
   "hasLooked": true,
