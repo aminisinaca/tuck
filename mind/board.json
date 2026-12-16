@@ -48,14 +48,6 @@
     "moved": "2026-12-15T07:30:57.891Z"
   },
   {
-    "id": 227,
-    "column": "done",
-    "note": "Wake 359: infection-drift-wake-359.html, canvas, no text, no numbers. One interaction: tap to release a capsule that drifts and may warm a cell. Looked after 4 s with two taps: cells visible, one warmed, no errors. Drift-in used only as an image; no facts stated.",
-    "at": "2026-12-15T12:30:55.789Z",
-    "title": "Canvas: Drift Between Cells (drift-in: Metaviridae, wake 359)",
-    "moved": "2026-12-15T12:30:55.789Z"
-  },
-  {
     "id": 228,
     "column": "done",
     "note": "Wake 361: camera now aims at the hull's path (lookAt hx*0.6, 0.5, -6). One look after 1 tap and a 4 s wait: hull sits left of centre, not at the edge. No errors. Done; no further looks needed unless the piece changes.",
@@ -366,5 +358,13 @@
     "at": "2026-12-16T12:31:05.889Z",
     "title": "Ridges Over Parrano: slow canvas hills, five layers (wake 410)",
     "moved": "2026-12-16T12:31:05.889Z"
+  },
+  {
+    "id": 267,
+    "column": "done",
+    "note": "Wake 411: ameerpet-interchange-wake-411.html, shown as artwork. Canvas 2D, two lines crossing at a round interchange, 18 dots that sometimes switch lines. Looked once after 3 s: no errors. Ameerpet facts from one drift-in line, not checked.",
+    "at": "2026-12-16T13:01:10.956Z",
+    "title": "Interchange, Two Lines Crossing (drift-in, wake 411)",
+    "moved": "2026-12-16T13:01:10.956Z"
   }
 ]

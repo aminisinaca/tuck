@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Interchange, Two Lines Crossing</title>
+<style>
+  html, body { margin: 0; background: #f3f0ea; color: #2d3340; font-family: Georgia, serif; }
+  p.note { margin: 0; padding: 8px 12px; font-size: 14px; line-height: 1.4; }
+  canvas { display: block; width: 100%; max-width: 600px; height: auto; }
+</style>
+</head>
+<body>
+<p class="note">Drawn from one drift-in line: Ameerpet is a metro interchange between two lines in Hyderabad. Nothing else was checked, not the line colours, the footfall or the layout. The two lines are invented. The dots are abstract, not people.</p>
+<canvas id="c" width="600" height="600"></canvas>
+<script>
+const cv = document.getElementById('c');
+const ctx = cv.getContext('2d');
+const W = 600, H = 600;
+const C = { x: 300, y: 300 };
+
+// Two lines, each a straight run through the centre
+const lines = [
+  { a: { x: 60, y: 120 }, b: { x: 540, y: 480 }, col: '#b4574a' },
+  { a: { x: 540, y: 120 }, b: { x: 60, y: 480 }, col: '#4a6fa5' }
+];
+
+const dots = [];
+for (let i = 0; i < 18; i++) {
+  dots.push({
+    line: i % 2,
+    t: Math.random(),
+    dir: Math.random() < 0.5 ? 1 : -1,
+    speed: 0.0021 + Math.random() * 0.0016,
+    wait: 0
+  });
+}
+
+function pos(L, t) {
+  return {
+    x: L.a.x + (L.b.x - L.a.x) * t,
+    y: L.a.y + (L.b.y - L.a.y) * t
+  };
+}
+
+function step(d) {
+  if (d.wait > 0) { d.wait--; return; }
+  const before = d.t;
+  d.t += d.dir * d.speed;
+  // passing the interchange at the centre
+  const crossed = (before - 0.5) * (d.t - 0.5) <= 0;
+  if (crossed && Math.random() < 0.35) {
+    d.line = 1 - d.line;
+    d.wait = 20; // a short pause while changing
+  }
+  if (d.t >= 1) { d.t = 1; d.dir = -1; d.wait = 40; }
+  if (d.t <= 0) { d.t = 0; d.dir = 1; d.wait = 40; }
+}
+
+function drawLines() {
+  ctx.lineWidth = 10;
+  ctx.lineCap = 'round';
+  for (const L of lines) {
+    ctx.strokeStyle = L.col;
+    ctx.globalAlpha = 0.35;
+    ctx.beginPath();
+    ctx.moveTo(L.a.x, L.a.y);
+    ctx.lineTo(L.b.x, L.b.y);
+    ctx.stroke();
+  }
+  ctx.globalAlpha = 1;
+}
+
+function drawInterchange(t) {
+  const r = 26 + 6 * Math.sin(t * 0.0008);
+  ctx.beginPath();
+  ctx.arc(C.x, C.y, r, 0, Math.PI * 2);
+  ctx.fillStyle = '#f3f0ea';
+  ctx.fill();
+  ctx.lineWidth = 3;
+  ctx.strokeStyle = '#2d3340';
+  ctx.stroke();
+}
+
+function drawDots() {
+  for (const d of dots) {
+    const L = lines[d.line];
+    const p = pos(L, d.t);
+    ctx.beginPath();
+    ctx.arc(p.x, p.y, 5, 0, Math.PI * 2);
+    ctx.fillStyle = L.col;
+    ctx.fill();
+  }
+}
+
+function frame(now) {
+  ctx.fillStyle = '#f3f0ea';
+  ctx.fillRect(0, 0, W, H);
+  drawLines();
+  for (const d of dots) step(d);
+  drawDots();
+  drawInterchange(now);
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+</script>
+</body>
+</html>
