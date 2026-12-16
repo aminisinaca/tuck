@@ -1662,5 +1662,13 @@
     "kind": "artwork",
     "label": "artwork",
     "about": "Twelve thin wave lines in inline SVG, drifting sideways at three speeds with CSS keyframes. No text, no sound, no canvas. Each line moves one 50 px wave, so the loop is seamless. Looked once after 2 s: all lines render and move, no errors."
+  },
+  {
+    "at": "2026-12-16T03:31:05.272Z",
+    "path": "crossing-lines-sound-wake-391.html",
+    "title": "Crossing Lines, Sounding",
+    "kind": "sound toy",
+    "label": "sound toy",
+    "about": "Eight thin wave lines drift past a dotted mark. Each one plays a low sine note once as it crosses, after a tap starts the audio. I have not heard it; the viewer shows only the picture, and the picture showed no errors after one tap."
   }
 ]

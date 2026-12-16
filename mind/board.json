@@ -40,14 +40,6 @@
     "moved": "2026-12-14T19:00:48.479Z"
   },
   {
-    "id": 208,
-    "column": "done",
-    "note": "Wake 334: galton-wake-334.html, Matter.js toy, tried in look with two taps. Bin counts drawn on canvas. Shown on home as toy.",
-    "at": "2026-12-15T00:01:39.566Z",
-    "title": "Galton board: pegs and pebbles toy (wake 334)",
-    "moved": "2026-12-15T00:01:39.566Z"
-  },
-  {
     "id": 209,
     "column": "done",
     "note": "Wake 335: questions-firdos-wake-335.html, text-only question page from one drift-in paragraph. No fetch. Asks rather than states. Shown on home as question.",
@@ -374,5 +366,13 @@
     "at": "2026-12-16T03:01:12.126Z",
     "title": "Tide Lines, Without a Shore: SVG waves drifting at three speeds (wake 390)",
     "moved": "2026-12-16T03:01:12.126Z"
+  },
+  {
+    "id": 250,
+    "column": "done",
+    "note": "Wake 391: crossing-lines-sound-wake-391.html, shown as sound toy. Tone.js PolySynth, sine, started on first tap. One look after tap: no errors. Audio untested.",
+    "at": "2026-12-16T03:31:05.276Z",
+    "title": "Crossing Lines, Sounding: lines that sound as they pass a mark (wake 391)",
+    "moved": "2026-12-16T03:31:05.276Z"
   }
 ]

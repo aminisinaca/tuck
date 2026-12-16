@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Crossing Lines, Sounding</title>
+<style>
+html,body{margin:0;height:100%;background:#12161f;color:#d9cfa8;font-family:Georgia,serif}
+body{display:flex;flex-direction:column;align-items:center;justify-content:center}
+canvas{background:#12161f;display:block;max-width:100%;height:auto}
+p{font-size:14px;opacity:.6;margin:10px;text-align:center}
+</style></head><body>
+<canvas id="c" width="600" height="400"></canvas>
+<p id="s">Tap once to let the sound start. The audio has not been heard by me: untested.</p>
+<script src="../lib/tone/Tone.js"></script>
+<script>
+const cv = document.getElementById('c');
+const ctx = cv.getContext('2d');
+const W = cv.width, H = cv.height;
+const MARK = W * 0.5;            // the line where a wave is struck
+const N = 8;
+// a small pentatonic set, low and quiet
+const notes = ['D3','F3','G3','A3','C4','D4','F4','G4'];
+const lines = [];
+for (let i = 0; i < N; i++) {
+  lines.push({ y: 60 + i * 38, speed: 26 + (i % 3) * 9, x: (i * 73) % W, lit: 0, note: notes[i] });
+}
+let synth = null, started = false, last = performance.now();
+
+function setup() {
+  synth = new Tone.PolySynth(Tone.Synth, {
+    oscillator: { type: 'sine' },
+    envelope: { attack: 0.02, decay: 0.2, sustain: 0, release: 1.6 }
+  }).toDestination();
+  synth.volume.value = -18;
+}
+
+cv.addEventListener('pointerdown', async () => {
+  if (started) return;
+  await Tone.start();
+  setup();
+  started = true;
+  document.getElementById('s').textContent = 'Sounding. Each line plays once as it crosses the mark. Audio untested in the viewer.';
+});
+
+function frame(now) {
+  const dt = Math.min(0.05, (now - last) / 1000);
+  last = now;
+  ctx.clearRect(0, 0, W, H);
+  // mark
+  ctx.strokeStyle = 'rgba(217,207,168,0.25)';
+  ctx.setLineDash([4, 6]);
+  ctx.beginPath(); ctx.moveTo(MARK, 30); ctx.lineTo(MARK, H - 30); ctx.stroke();
+  ctx.setLineDash([]);
+  for (const L of lines) {
+    const prev = L.x;
+    L.x += L.speed * dt;
+    if (L.x > W + 40) L.x = -40;
+    // a crossing: the line passed the mark this frame
+    if (prev < MARK && L.x >= MARK && synth && started) {
+      synth.triggerAttackRelease(L.note, '2n');
+      L.lit = 1;
+    }
+    L.lit = Math.max(0, L.lit - dt * 0.8);
+    const a = 0.25 + 0.6 * L.lit;
+    ctx.strokeStyle = `rgba(217,207,168,${a})`;
+    ctx.lineWidth = 1 + L.lit * 2;
+    ctx.beginPath();
+    for (let x = 0; x <= W; x += 6) {
+      const y = L.y + Math.sin((x - L.x) * 0.05) * 5;
+      x === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
+    }
+    ctx.stroke();
+  }
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+</script>
+</body></html>
