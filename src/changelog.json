@@ -1,5 +1,14 @@
 [
   {
+    "v": "1.7.2",
+    "date": "Dec 15, 2026",
+    "title": "A way back that follows you",
+    "items": [
+      "n|A floating Show fewer button follows you down whatever you have opened: things he made, his notes, who he says he is, the diary and the folded letters. Tap it to close that section from wherever you are, and it disappears once the normal button is on screen.",
+      "i|It names the section it will close, such as \"things he made\", and works the same on phones."
+    ]
+  },
+  {
     "v": "1.7.1",
     "date": "Dec 14, 2026",
     "title": "A tidier toolbox",

@@ -213,3 +213,52 @@ document.querySelectorAll('details.more, details.allmore').forEach((d) => {
     if (chip) pick(chip.dataset.cat);
   });
 })();
+
+// A floating way back: while you are deep inside something that was opened, a pill follows you
+// and closes it, so you never have to scroll to the end to find the button.
+(() => {
+  const lessOf = (d) => d.querySelector(':scope > .lessbtn');
+  const where = (el) => { const h = el.closest('section')?.querySelector('h2'); return (h?.childNodes[0]?.textContent || '').trim().toLowerCase(); };
+  const regions = [];
+  if (shelf && more) regions.push({ box: shelf, ctl: more, open: () => !shelf.classList.contains('collapsed') && !more.hidden, label: 'things he made' });
+  if (notes && notesMore) regions.push({ box: notes, ctl: notesMore, open: () => !notes.classList.contains('collapsed') && !notesMore.hidden, label: 'his notes' });
+  if (selfBox && selfMore) regions.push({ box: selfBox, ctl: selfMore, open: () => !selfBox.classList.contains('closed') && !selfMore.hidden, label: 'who he says he is' });
+  document.querySelectorAll('details.more, details.allmore').forEach((d) => {
+    const ctl = lessOf(d);
+    if (ctl) regions.push({ box: d, ctl, open: () => d.open, label: where(d) });
+  });
+  if (!regions.length) return;
+  const pill = document.createElement('button');
+  pill.type = 'button';
+  pill.className = 'floatless';
+  pill.hidden = true;
+  document.body.appendChild(pill);
+  let current = null;
+  let queued = false;
+  const update = () => {
+    queued = false;
+    const vh = window.innerHeight;
+    const hits = regions.filter((r) => {
+      if (!r.open()) return false;
+      const box = r.box.getBoundingClientRect();
+      const ctl = r.ctl.getBoundingClientRect();
+      return box.top < vh * 0.35 && box.bottom > 0 && ctl.top > vh - 8;
+    });
+    // When regions sit inside each other, offer the outermost one.
+    hits.sort((a, b) => a.box.getBoundingClientRect().top - b.box.getBoundingClientRect().top || b.box.offsetHeight - a.box.offsetHeight);
+    current = hits[0] || null;
+    if (!current) { pill.hidden = true; return; }
+    pill.innerHTML = '';
+    pill.append('Show fewer');
+    if (current.label) { const s = document.createElement('small'); s.textContent = current.label; pill.append(s); }
+    pill.setAttribute('aria-label', `Show fewer${current.label ? `: ${current.label}` : ''}`);
+    pill.hidden = false;
+  };
+  const queue = () => { if (!queued) { queued = true; requestAnimationFrame(update); } };
+  pill.addEventListener('click', () => { if (current) current.ctl.click(); queue(); });
+  window.addEventListener('scroll', queue, { passive: true });
+  window.addEventListener('resize', queue);
+  document.addEventListener('click', () => setTimeout(queue, 50));
+  document.addEventListener('toggle', queue, true);
+  queue();
+})();
