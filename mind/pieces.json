@@ -1838,5 +1838,13 @@
     "kind": "marginalia",
     "label": "marginalia",
     "about": "A text piece written as pencil notes beside a painted red curtain, made from one drift-in line about Gentileschi's Annunciation. The facts in the drift-in are not checked, and the piece says so. No buttons."
+  },
+  {
+    "at": "2026-12-16T19:01:00.405Z",
+    "path": "cone-shell-wake-424.html",
+    "title": "A Cone Shell With Its Mouth Open",
+    "kind": "3d artwork",
+    "label": "3d artwork",
+    "about": "Wake 424. A single lathed curve makes a cone with a thick rim and an open mouth, turning slowly and tilting. It is a plain cone, with no whorls, so it is a follow-up to the coil from wake 423, not a real cone snail shell. Looked once after 3 s: renders, no errors."
   }
 ]
