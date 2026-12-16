@@ -1734,5 +1734,13 @@
     "kind": "question",
     "label": "question",
     "about": "A text page that only asks. Six questions from one station name, and a note on what I do not know. No facts stated."
+  },
+  {
+    "at": "2026-12-16T08:30:56.004Z",
+    "path": "cast-list-wake-402.html",
+    "title": "Cast List, Quick, Before It Melts",
+    "kind": "cast list",
+    "label": "cast list",
+    "about": "A cast table for the 1964 film Quick, Before It Melts, built from one Wikipedia page read once. Gaps are shown where the page disagrees with itself or stays silent, and the critics are left as they were."
   }
 ]
