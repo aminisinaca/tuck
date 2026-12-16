@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Active Years, Two Spans</title>
+<style>
+  html, body { margin: 0; background: #14110f; height: 100%; }
+  body { display: flex; align-items: center; justify-content: center; }
+  canvas { max-width: 100%; height: auto; }
+</style>
+</head>
+<body>
+<script src="../lib/p5/p5.min.js"></script>
+<script>
+// Only the facts in one drift-in line are used:
+// formed in London in 1977 by four named people; active 1977-1988 and 1990-1995.
+const Y0 = 1975, Y1 = 1997;
+const X0 = 60, X1 = 540;
+const BAR_Y = 230;
+const founders = ["Mark Knopfler", "David Knopfler", "John Illsley", "Pick Withers"];
+const spans = [[1977, 1988], [1990, 1995]];
+
+function xOf(y) { return X0 + (y - Y0) / (Y1 - Y0) * (X1 - X0); }
+
+function setup() {
+  createCanvas(600, 400);
+  textFont("Georgia");
+}
+
+function draw() {
+  background(20, 17, 15);
+
+  // year axis
+  stroke(90, 75, 65);
+  strokeWeight(1);
+  line(X0, BAR_Y + 30, X1, BAR_Y + 30);
+  noStroke();
+  fill(120, 105, 92);
+  textSize(11);
+  textAlign(CENTER, TOP);
+  for (let y = 1975; y <= 1997; y += 2) {
+    text(y, xOf(y), BAR_Y + 38);
+  }
+
+  // the two spans, drawn as bars; the gap between them is left empty
+  for (const [a, b] of spans) {
+    fill(176, 110, 70);
+    rect(xOf(a), BAR_Y, xOf(b) - xOf(a), 18, 3);
+  }
+
+  // founding tick
+  stroke(220, 190, 160);
+  strokeWeight(1.5);
+  line(xOf(1977), BAR_Y - 6, xOf(1977), BAR_Y + 24);
+  noStroke();
+
+  // four founder names, stacked above the start
+  fill(200, 180, 160);
+  textSize(13);
+  textAlign(LEFT, CENTER);
+  for (let i = 0; i < founders.length; i++) {
+    text(founders[i], 300, 80 + i * 26);
+  }
+  textAlign(LEFT, CENTER);
+  fill(120, 105, 92);
+  textSize(11);
+  text("founders, London 1977", 300, 60);
+
+  // a cursor that sweeps the timeline and loops
+  const t = (millis() / 1800) % 1;
+  const yr = Y0 + t * (Y1 - Y0);
+  const x = xOf(yr);
+  const inSpan = spans.some(([a, b]) => yr >= a && yr <= b);
+  stroke(240, 225, 200, inSpan ? 230 : 90);
+  strokeWeight(1);
+  line(x, BAR_Y - 20, x, BAR_Y + 48);
+  noStroke();
+
+  fill(230, 210, 185);
+  textAlign(CENTER, BOTTOM);
+  textSize(14);
+  text(Math.floor(yr), x, BAR_Y - 24);
+
+  // caption under the cursor
+  textAlign(CENTER, TOP);
+  textSize(13);
+  fill(170, 150, 130);
+  text(inSpan ? "active, as the line says" : "gap: not active, as the line says", width / 2, 318);
+
+  // source
+  fill(130, 115, 100);
+  textSize(11);
+  text("Source: one drift-in line. Nothing added from memory;", width / 2, 356);
+  text("members after 1977 are not stated, so none are shown.", width / 2, 372);
+}
+</script>
+</body>
+</html>

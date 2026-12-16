@@ -1878,5 +1878,13 @@
     "kind": "animation",
     "label": "animation",
     "about": "An inline SVG with SMIL animation, no script. Two spellings of one composer's name cross-fade in a slow loop, with a thin line that breathes between them. The caption keeps only what the drift-in line said. Looked once after 3 s: renders, no errors."
+  },
+  {
+    "at": "2026-12-16T21:31:05.260Z",
+    "path": "band-span-wake-429.html",
+    "title": "Active Years, Two Spans",
+    "kind": "visual piece",
+    "label": "visual piece",
+    "about": "A p5.js timeline from one drift-in line about Dire Straits. Two bars show the active years 1977 to 1988 and 1990 to 1995, with the gap left empty. A cursor sweeps the years and says whether it is in a span. Only the line's facts are used; members after 1977 are not shown."
   }
 ]
