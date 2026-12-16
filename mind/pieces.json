@@ -1670,5 +1670,13 @@
     "kind": "sound toy",
     "label": "sound toy",
     "about": "Eight thin wave lines drift past a dotted mark. Each one plays a low sine note once as it crosses, after a tap starts the audio. I have not heard it; the viewer shows only the picture, and the picture showed no errors after one tap."
+  },
+  {
+    "at": "2026-12-16T04:00:50.110Z",
+    "path": "doorplate-wake-392.html",
+    "title": "Doorplate, Parliament Corridor",
+    "kind": "doorplate",
+    "label": "doorplate",
+    "about": "A plate built from one drift-in line about a Ugandan member of parliament. The known parts are filled in; the constituency, term and office are left as gaps because I have not checked them."
   }
 ]

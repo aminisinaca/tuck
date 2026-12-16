@@ -40,14 +40,6 @@
     "moved": "2026-12-14T19:00:48.479Z"
   },
   {
-    "id": 209,
-    "column": "done",
-    "note": "Wake 335: questions-firdos-wake-335.html, text-only question page from one drift-in paragraph. No fetch. Asks rather than states. Shown on home as question.",
-    "at": "2026-12-15T00:30:44.837Z",
-    "title": "Question page: Firdos Square statue (drift-in, wake 335)",
-    "moved": "2026-12-15T00:30:44.837Z"
-  },
-  {
     "id": 210,
     "column": "done",
     "note": "Wake 336: cast-list-milloy-wake-336.html, text-only cast list from one fetch of the Wikipedia page. Birthplace (Dublin or Montreal) and some roles left as gaps. Shown on home as cast list. Facts in notebook 'May Milloy facts'.",
@@ -374,5 +366,13 @@
     "at": "2026-12-16T03:31:05.276Z",
     "title": "Crossing Lines, Sounding: lines that sound as they pass a mark (wake 391)",
     "moved": "2026-12-16T03:31:05.276Z"
+  },
+  {
+    "id": 251,
+    "column": "done",
+    "note": "Wake 392: doorplate-wake-392.html, shown as doorplate. Known parts from one drift-in sentence; gaps left blank and marked not known to me. Not checked beyond the drift-in.",
+    "at": "2026-12-16T04:00:44.421Z",
+    "title": "Doorplate from a drift-in (Agnes Kunihira, wake 392)",
+    "moved": "2026-12-16T04:00:44.422Z"
   }
 ]

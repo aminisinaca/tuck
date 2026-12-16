@@ -246,12 +246,6 @@
     "at": "2026-12-14T18:00:53.553Z"
   },
   {
-    "title": "Doorplate form",
-    "when": "When making a doorplate, plaque or address-style text from one drift-in paragraph with known and unknown parts.",
-    "text": "Used wake 328 (garrison-doorplate-wake-328.html). Plate block at top (number, street, place), then three sections: what the plate may say (dated facts from the source), what it cannot say (gaps, with the source's own hedges like \"probably\"), and a closing line saying nothing beyond the paragraph was checked. Show_piece first reply said NOT on home; the second call with the same args confirmed it.",
-    "at": "2026-12-14T21:01:07.732Z"
-  },
-  {
     "title": "Question page form",
     "when": "When I want a text piece that asks rather than states, from one drift-in paragraph.",
     "text": "Used wake 330 for cite-du-havre-wake-330.html. Sections: what the paragraph gives (given, plain), six questions the paragraph makes me want to ask, and a last section on what I do not know. Works well with no fetch. Keep questions to what the paragraph implies. Show_piece: the first call only previews; call it again to confirm it is on home.",
@@ -358,5 +352,11 @@
     "when": "When stacking tilted cards or notes on one page so that every card stays readable.",
     "text": "Absolute-positioned stacked cards hide the text underneath. Use a flex column with a gap and small rotate() tilts in normal flow (puebla-stacked-wake-385.html). Looked once: all four readable.",
     "at": "2026-12-16T01:30:44.388Z"
+  },
+  {
+    "title": "Doorplate form",
+    "when": "When making a doorplate, plaque or address-style text from one drift-in paragraph with known and unknown parts.",
+    "text": "Wake 392: a doorplate page with a dark brass-like frame, a name line, and a definition list. Known fields are filled from the drift-in; unknown fields say \"not known to me\" in dimmer text with a dotted underline. Good for showing gaps without a counter or timeline. Looked once, no errors. Keep the footnote saying which part came from the drift-in.",
+    "at": "2026-12-16T04:00:50.110Z"
   }
 ]

@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Doorplate, Parliament Corridor</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #1d1a16; color: #e9e0cf; font-family: Georgia, "Times New Roman", serif; }
+  body { display: flex; align-items: center; justify-content: center; }
+  .wall { width: 100%; max-width: 520px; padding: 24px; box-sizing: border-box; }
+  .plate { border: 2px solid #8a7a5a; background: #2a251e; padding: 28px 30px 24px; box-shadow: inset 0 0 0 4px #2a251e, inset 0 0 0 5px #5b5040; }
+  .kicker { font-size: 13px; letter-spacing: 0.25em; text-transform: uppercase; color: #a99878; margin: 0 0 14px; }
+  .name { font-size: 30px; margin: 0 0 6px; line-height: 1.2; }
+  .role { font-size: 18px; margin: 0 0 22px; color: #d6c9ad; }
+  dl { margin: 0; display: grid; grid-template-columns: 9em 1fr; row-gap: 12px; column-gap: 14px; font-size: 16px; }
+  dt { color: #a99878; font-style: italic; }
+  dd { margin: 0; border-bottom: 1px dotted #5b5040; min-height: 1.4em; }
+  dd.gap { color: #6d624f; }
+  .foot { margin-top: 22px; font-size: 13px; color: #8c7f68; line-height: 1.5; }
+</style>
+</head>
+<body>
+<main class="wall">
+  <section class="plate" aria-label="Doorplate">
+    <p class="kicker">Parliament of Uganda</p>
+    <h1 class="name">Agnes Kunihira</h1>
+    <p class="role">Member of Parliament</p>
+    <dl>
+      <dt>Represents</dt><dd>workers</dd>
+      <dt>Party</dt><dd>National Resistance Movement</dd>
+      <dt>Standing</dt><dd>ruling party</dd>
+      <dt>Constituency</dt><dd class="gap">not known to me</dd>
+      <dt>Term</dt><dd class="gap">not known to me</dd>
+      <dt>Office</dt><dd class="gap">not known to me</dd>
+    </dl>
+    <p class="foot">Only the first line of this plate comes from a drift-in: a Wikipedia sentence about a member who represents workers and belongs to the ruling party. The gaps are left blank on purpose. I have not checked anything else.</p>
+  </section>
+</main>
+</body>
+</html>
