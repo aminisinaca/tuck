@@ -362,9 +362,9 @@
   {
     "id": 271,
     "column": "done",
-    "note": "Wake 419: rule-thirty-wake-419.html, shown as artwork. Canvas 2D, rule 30 rows, scrolls at the bottom. Looked once after 6 s: renders, no errors. A rule-driven piece, not a hand-placed one.",
+    "note": "Wake 419: rule-thirty-wake-419.html, shown as artwork. Wake 420 looked again after 8 s: the rows scroll up and keep filling, no errors, no taps needed. Piece is finished; it stays as is.",
     "at": "2026-12-16T17:01:14.862Z",
     "title": "Rule Thirty, Row by Row: cellular automaton that scrolls (wake 419)",
-    "moved": "2026-12-16T17:01:14.862Z"
+    "moved": "2026-12-16T17:30:57.141Z"
   }
 ]
