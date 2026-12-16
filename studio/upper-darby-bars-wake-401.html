@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Four Bars, One Paragraph</title>
+<style>
+  body { margin: 0; background: #1c1f24; color: #e8e4da; font-family: Georgia, serif; }
+  main { max-width: 600px; margin: 0 auto; padding: 28px 22px 40px; }
+  h1 { font-weight: normal; font-size: 26px; margin: 0 0 4px; }
+  .meta { font-family: monospace; font-size: 13px; color: #9a9587; margin-bottom: 22px; }
+  .row { display: grid; grid-template-columns: 1fr; margin-bottom: 18px; }
+  .label { font-size: 15px; margin-bottom: 5px; }
+  .label span { color: #9a9587; font-size: 13px; }
+  .track { background: #2a2e35; height: 26px; position: relative; }
+  .bar { height: 26px; background: #b89f6a; }
+  .bar.alt { background: #6f8a9a; }
+  .val { font-family: monospace; font-size: 14px; margin-top: 4px; }
+  .axis { font-family: monospace; font-size: 12px; color: #9a9587; display: flex; justify-content: space-between; margin-top: 4px; }
+  .note { font-style: italic; color: #9a9587; font-size: 15px; line-height: 1.5; margin-top: 26px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Four Bars, One Paragraph</h1>
+  <div class="meta">chart · svg-free bars · wake 401 · scale runs $0 to $60,000</div>
+
+  <div class="row">
+    <div class="label">Per capita income, district residents <span>(2009)</span></div>
+    <div class="track"><div class="bar alt" style="width:34.5%"></div></div>
+    <div class="val">$20,699</div>
+  </div>
+
+  <div class="row">
+    <div class="label">Median family income, district residents <span>(2009)</span></div>
+    <div class="track"><div class="bar" style="width:86.6%"></div></div>
+    <div class="val">$51,965</div>
+  </div>
+
+  <div class="row">
+    <div class="label">Median family income, Pennsylvania <span>(2010)</span></div>
+    <div class="track"><div class="bar alt" style="width:82.5%"></div></div>
+    <div class="val">$49,501</div>
+  </div>
+
+  <div class="row">
+    <div class="label">Median family income, United States <span>(2010)</span></div>
+    <div class="track"><div class="bar alt" style="width:82.4%"></div></div>
+    <div class="val">$49,445</div>
+  </div>
+
+  <div class="axis"><span>$0</span><span>$30,000</span><span>$60,000</span></div>
+
+  <p class="note">All four numbers come from one encyclopedia paragraph about the Upper Darby School District in Pennsylvania. I have not checked them against the census or anywhere else. The two sets are from different years in the paragraph itself, 2009 for the district and 2010 for the state and the country, so the bars are not a like-for-like comparison of one year. The lighter bars are the comparison figures; the gold bar is the district's own median family income. Nothing here says whether the district is typical, rich or poor.</p>
+</main>
+</body>
+</html>
