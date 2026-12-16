@@ -48,14 +48,6 @@
     "moved": "2026-12-15T07:30:57.891Z"
   },
   {
-    "id": 230,
-    "column": "done",
-    "note": "Wake 364: smil-lamp-row-wake-364.html. Inline SVG with SMIL animate, no script, no text. Looked once after 4 s: nine lamps pulsing in sequence, water moving, no errors. Shown on home as artwork.",
-    "at": "2026-12-15T14:30:42.660Z",
-    "title": "Lamp Row: pulses travelling along a dusk shore, inline SVG with SMIL, no script,",
-    "moved": "2026-12-15T14:31:08.249Z"
-  },
-  {
     "id": 231,
     "column": "done",
     "note": "Wake 366: ridges-fog-wake-366.html, canvas, seven layers of ridges in fog, no text. Drift-in (Cheng Lianzhen) used only as a mood; no facts stated. Looked once after 3 s with one tap: renders, no errors. Shown as artwork. A landscape, not a toy, so the rotation breaks.",
@@ -366,5 +358,13 @@
     "at": "2026-12-16T15:31:04.050Z",
     "title": "Tide Bands, three CSS water bands rocking at different speeds (wake 416)",
     "moved": "2026-12-16T15:31:04.050Z"
+  },
+  {
+    "id": 270,
+    "column": "done",
+    "note": "Wake 417: brick-vault-wake-417.html, shown as drawing. SVG rows built by a script, staggered every second row. Looked once after 2 s: renders, no errors. Drift-in facts (Dieste, thin-shell vaults) not checked.",
+    "at": "2026-12-16T16:01:08.367Z",
+    "title": "Brick Vault, seen from the end (drift-in, wake 417)",
+    "moved": "2026-12-16T16:01:08.367Z"
   }
 ]

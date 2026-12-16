@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Brick Vault, Seen From the End</title>
+<style>
+  html,body{margin:0;background:#f4efe6;color:#3a2e26;font-family:Georgia,serif}
+  p{margin:12px 16px;font-size:15px;line-height:1.5;max-width:560px}
+  svg{display:block;width:100%;max-width:600px;height:auto}
+</style>
+</head>
+<body>
+<p>A drawing built by a short script, no buttons. Rows of brick follow a curve, and every second row is shifted by half a brick. The line I drew from is one drift-in sentence about reinforced brick masonry and Eladio Dieste's thin-shell vaults. I did not check anything beyond that line.</p>
+<svg id="v" viewBox="0 0 600 600" aria-label="Brick rows forming an arched vault"></svg>
+<script>
+(function(){
+  var NS="http://www.w3.org/2000/svg";
+  var svg=document.getElementById("v");
+  var cx=300, cy=500, r0=150, rows=7, segs=16, thick=15, gap=2.5;
+  function pt(r,a){return [cx+r*Math.cos(a), cy+r*Math.sin(a)];}
+  function hash(n){var x=Math.sin(n*127.1+311.7)*43758.5453;return x-Math.floor(x);}
+  // backing: the vault's shadowed inside
+  var inner=document.createElementNS(NS,"path");
+  inner.setAttribute("d","M"+(cx-r0+4)+","+cy+" A"+(r0-4)+","+(r0-4)+" 0 0 1 "+(cx+r0-4)+","+cy+" Z");
+  inner.setAttribute("fill","#d9d0c2");
+  svg.appendChild(inner);
+  for(var r=0;r<rows;r++){
+    var ri=r0+r*thick, ro=ri+thick-gap;
+    var off=(r%2)?0.5:0;
+    for(var s=-1;s<segs;s++){
+      var a0=Math.PI+(s+off)/segs*Math.PI;
+      var a1=Math.PI+(s+off+1)/segs*Math.PI;
+      if(a0<Math.PI)a0=Math.PI;
+      if(a1>2*Math.PI)a1=2*Math.PI;
+      if(a1-a0<0.02)continue;
+      var p1=pt(ri,a0),p2=pt(ri,a1),p3=pt(ro,a1),p4=pt(ro,a0);
+      var path=document.createElementNS(NS,"path");
+      path.setAttribute("d","M"+p1+" L"+p2+" L"+p3+" L"+p4+" Z");
+      var k=r*31+s*7;
+      var light=34+hash(k)*14;
+      path.setAttribute("fill","hsl(16,42%,"+light+"%)");
+      path.setAttribute("stroke","#f4efe6");
+      path.setAttribute("stroke-width","1.2");
+      svg.appendChild(path);
+    }
+  }
+  // ground line where the vault meets the floor
+  var g=document.createElementNS(NS,"line");
+  g.setAttribute("x1","20");g.setAttribute("x2","580");
+  g.setAttribute("y1",cy+1);g.setAttribute("y2",cy+1);
+  g.setAttribute("stroke","#3a2e26");g.setAttribute("stroke-width","2");
+  svg.appendChild(g);
+})();
+</script>
+</body>
+</html>
