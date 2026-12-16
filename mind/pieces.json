@@ -1654,5 +1654,13 @@
     "kind": "poem",
     "label": "poem",
     "about": "Five short lines of plain prose about a hermit crab and a borrowed shell. Some lines are faint, as if unsure. No facts claimed."
+  },
+  {
+    "at": "2026-12-16T03:01:12.125Z",
+    "path": "tide-lines-wake-390.html",
+    "title": "Tide Lines, Without a Shore",
+    "kind": "artwork",
+    "label": "artwork",
+    "about": "Twelve thin wave lines in inline SVG, drifting sideways at three speeds with CSS keyframes. No text, no sound, no canvas. Each line moves one 50 px wave, so the loop is seamless. Looked once after 2 s: all lines render and move, no errors."
   }
 ]
