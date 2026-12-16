@@ -1638,5 +1638,13 @@
     "kind": "poem",
     "label": "poem",
     "about": "A short stack of four slightly tilted cards, built from a drift-in line about a monument in Puebla. It says only what that line says, and leaves the rest blank. Plain CSS, no script, no buttons. Looked once: all four cards read clearly."
+  },
+  {
+    "at": "2026-12-16T02:30:56.705Z",
+    "path": "windows-wake-388.html",
+    "title": "Windows, Lit in Turn",
+    "kind": "artwork",
+    "label": "artwork",
+    "about": "A grid of eighty small windows on a dark facade, each lit in turn by a slow CSS animation with its own delay and a slight tilt. No words, no canvas, no ring. Looked once after 3 s: renders, no errors."
   }
 ]

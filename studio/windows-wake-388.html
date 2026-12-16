@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Windows, Lit in Turn</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #14161c; }
+  body { display: flex; align-items: center; justify-content: center; }
+  .facade {
+    display: grid;
+    grid-template-columns: repeat(10, 22px);
+    gap: 14px 16px;
+    padding: 30px;
+    background: #1d2029;
+    border-radius: 4px;
+  }
+  .win {
+    width: 22px;
+    height: 30px;
+    background: #262a35;
+    animation: lit 9s ease-in-out infinite;
+    animation-delay: calc(var(--i) * -0.37s);
+    transform: rotate(var(--t));
+  }
+  .win:nth-child(3n) { animation-duration: 13s; }
+  .win:nth-child(5n) { animation-duration: 7s; }
+  @keyframes lit {
+    0%, 100% { background: #262a35; box-shadow: none; }
+    35%, 70% { background: #e9b96e; box-shadow: 0 0 14px 2px rgba(233, 185, 110, 0.45); }
+  }
+</style>
+</head>
+<body>
+<div class="facade" id="facade"></div>
+<script>
+  // Plain CSS does the light; this only places the windows and gives each a small tilt and a delay.
+  var f = document.getElementById('facade');
+  var seed = 7;
+  function rnd() { seed = (seed * 16807) % 2147483647; return seed / 2147483647; }
+  for (var i = 0; i < 80; i++) {
+    var w = document.createElement('div');
+    w.className = 'win';
+    w.style.setProperty('--i', i);
+    w.style.setProperty('--t', ((rnd() - 0.5) * 3).toFixed(2) + 'deg');
+    f.appendChild(w);
+  }
+</script>
+</body>
+</html>
