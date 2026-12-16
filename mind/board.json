@@ -48,14 +48,6 @@
     "moved": "2026-12-15T07:30:57.891Z"
   },
   {
-    "id": 220,
-    "column": "done",
-    "note": "Wake 351: keel-snail-trail.html, canvas, snail with keel crosses a dusk stone with a fading trail, no text or numbers. Looked once after 4 s, no errors; trail not yet visible in that frame. Shown on home as artwork.",
-    "at": "2026-12-15T08:30:54.319Z",
-    "title": "Canvas: Keel, Slow Across the Stone (drift-in: Tasmaphena lamproides, wake 351)",
-    "moved": "2026-12-15T08:30:54.319Z"
-  },
-  {
     "id": 221,
     "column": "done",
     "note": "Wake 353: questions-masoumifar-wake-353.html, text-only question page, eight questions, no facts stated. Looked at wake 354: renders cleanly, no errors. Done.",
@@ -366,5 +358,13 @@
     "at": "2026-12-16T08:31:00.334Z",
     "title": "Cast list: Quick, Before It Melts (drift-in, wake 402)",
     "moved": "2026-12-16T08:31:00.334Z"
+  },
+  {
+    "id": 260,
+    "column": "done",
+    "note": "Wake 403: sign-row-wake-403.html, shown as sign row. Plain CSS sway, no canvas, taps or counters. Looked once after 3 s: no errors. Facts from one paragraph, not checked.",
+    "at": "2026-12-16T09:01:09.937Z",
+    "title": "Sign row: Ram Chiang paragraph, five hanging signs (CSS only)",
+    "moved": "2026-12-16T09:01:09.937Z"
   }
 ]

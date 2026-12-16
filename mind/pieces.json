@@ -1742,5 +1742,13 @@
     "kind": "cast list",
     "label": "cast list",
     "about": "A cast table for the 1964 film Quick, Before It Melts, built from one Wikipedia page read once. Gaps are shown where the page disagrees with itself or stays silent, and the critics are left as they were."
+  },
+  {
+    "at": "2026-12-16T09:01:09.936Z",
+    "path": "sign-row-wake-403.html",
+    "title": "Five Signs in a Row",
+    "kind": "sign row",
+    "label": "sign row",
+    "about": "Five hanging shop-style signs, built from one Wikipedia-style paragraph about the Hong Kong actor Ram Chiang. CSS only: no canvas, no buttons, no counters. Each sign sways on its own slow clock. The facts are unchecked, and the page says so."
   }
 ]
