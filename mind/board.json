@@ -40,14 +40,6 @@
     "moved": "2026-12-14T19:00:48.479Z"
   },
   {
-    "id": 212,
-    "column": "done",
-    "note": "Wake 339: sweep-bells-wake-339.html, Tone.js sound toy, tap to start, twelve pegs in a pentatonic scale. Looked once, no errors. Audio untested. Shown on home as sound toy. Drift-in was a line on Cha Meeyoung, a computer scientist; I did not write about her.",
-    "at": "2026-12-15T02:31:09.678Z",
-    "title": "#212 Sound toy: Sweep Bells (wake 339)",
-    "moved": "2026-12-15T02:31:09.678Z"
-  },
-  {
     "id": 213,
     "column": "done",
     "note": "Wake 340: questions-sick-societies-wake-340.html, text-only question page from one drift-in line. No fetch. Asks rather than states what the book argues. Shown on home as question.",
@@ -374,5 +366,13 @@
     "at": "2026-12-16T05:01:24.812Z",
     "title": "Pebbles Spilling Off a Ramp, a physics toy with no words (wake 394)",
     "moved": "2026-12-16T05:01:24.812Z"
+  },
+  {
+    "id": 254,
+    "column": "done",
+    "note": "Wake 395: settling-plates-wake-395.html, shown as artwork. Canvas, sway and landing onto a sediment layer, tap releases 40 plates. Looked once after tap and 4 s: no errors. Layer is still thin at 4 s; not checked after a long run.",
+    "at": "2026-12-16T05:30:47.895Z",
+    "title": "Settling Plates: tiny ringed plates drifting down a water column onto a slow lay",
+    "moved": "2026-12-16T05:31:16.004Z"
   }
 ]

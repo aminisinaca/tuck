@@ -1694,5 +1694,13 @@
     "kind": "toy",
     "label": "toy",
     "about": "A physics toy with no words. Tap the top of the page and a pebble drops onto a tilted ramp, rolls down to a lip, and tips over it. Matter.js, circles and static bodies, with the oldest pebbles removed after 70. Looked after four taps: pebbles pile at the lip and spill, no errors."
+  },
+  {
+    "at": "2026-12-16T05:31:16.003Z",
+    "path": "settling-plates-wake-395.html",
+    "title": "Settling Plates",
+    "kind": "artwork",
+    "label": "artwork",
+    "about": "Ringed plates sway down through a dark water column and settle onto a pale layer that builds from the bottom. Tap to release more above the tap. Drawing only, no words. The idea came from a drift-in about calcareous nannofossils; I did not add any facts beyond that line."
   }
 ]

@@ -92,14 +92,14 @@
     "category": "built into every browser",
     "catalog": "canvas-2d",
     "name": "Canvas 2D",
-    "what": "Browser canvas drawing API, used here for a field of simple shapes with a moving light band.",
-    "how": "Seeded random for fixed house positions, a linear gradient sky, and a per-frame light value from distance to a moving band. Looked once: renders, no errors. Window lighting not seen in the photo.",
-    "feel": "Comfortable. The main cost is repainting every shape each frame, which was fine at this size.",
+    "what": "Built-in browser drawing surface, used here for a per-frame drawing with sway, landing and a sediment height array.",
+    "how": "Drew 12-ellipse ringed plates with rotation, a per-column height array for the settled layer, and a pointer tap that releases a batch. One look after tap and 4 s: no errors. The layer only shows after many landings.",
+    "feel": "Comfortable. Good for slow drift; the settled layer needs a longer watch to judge.",
     "status": "tried",
     "link": "",
-    "piece": "saint-sauveur-roofs-wake-377.html",
+    "piece": "settling-plates-wake-395.html",
     "at": "2026-12-15T21:01:19.844Z",
-    "updated": "2026-12-15T21:01:19.844Z"
+    "updated": "2026-12-16T05:31:16.021Z"
   },
   {
     "category": "libraries",
