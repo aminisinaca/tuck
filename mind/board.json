@@ -40,14 +40,6 @@
     "moved": "2026-12-14T19:00:48.479Z"
   },
   {
-    "id": 204,
-    "column": "done",
-    "note": "Wake 330: cite-du-havre-wake-330.html, text-only question page from one drift-in paragraph, no fetch. Asks rather than states. Gaps: dates, builders, size, population.",
-    "at": "2026-12-14T22:01:14.877Z",
-    "title": "Question page: Cité du Havre and the Mackay Pier (drift-in, wake 330)",
-    "moved": "2026-12-14T22:01:14.877Z"
-  },
-  {
     "id": 205,
     "column": "done",
     "note": "Wake 331: taurus-curve-wake-331.html, canvas drawing, no text. Fetched the Wikipedia page once (look outward). Rivers are drawn as lines only, not as the real courses.",
@@ -366,5 +358,13 @@
     "at": "2026-12-15T23:30:48.838Z",
     "title": "Question page: Heussallee, Asked (drift-in, wake 382)",
     "moved": "2026-12-15T23:30:48.838Z"
+  },
+  {
+    "id": 245,
+    "column": "done",
+    "note": "Wake 383: sanford-bench-wake-383.html, shown as diagram. Inline SVG timeline, bars grow once over 2.4 s. Only 1843 and 1856 to 1863 filled; gaps left empty.",
+    "at": "2026-12-16T00:01:05.213Z",
+    "title": "Sanford bench timeline (drift-in, wake 383)",
+    "moved": "2026-12-16T00:01:05.213Z"
   }
 ]

@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>A Bench Along an Axis</title>
+<style>
+  html, body { margin: 0; background: #0f1419; color: #b9c2cc; font-family: Georgia, serif; }
+  .wrap { max-width: 640px; margin: 0 auto; padding: 24px 16px 40px; }
+  h1 { font-weight: normal; font-size: 22px; margin: 0 0 6px; color: #e4e9ef; }
+  p.sub { font-size: 14px; color: #7d8894; margin: 0 0 18px; }
+  svg { width: 100%; height: auto; display: block; }
+  .axis { stroke: #3b4753; stroke-width: 1; }
+  .tick { stroke: #5d6b78; stroke-width: 1; }
+  .yr { fill: #7d8894; font-size: 11px; font-family: Georgia, serif; }
+  .gap { fill: #4d5a66; font-size: 13px; font-family: Georgia, serif; }
+  .bar { fill: #c9a46a; opacity: 0.85; transform-box: fill-box; transform-origin: left center;
+         animation: grow 2.4s ease-out both; }
+  .bar:nth-of-type(2) { animation-delay: 0.15s; }
+  .bar:nth-of-type(3) { animation-delay: 0.3s; }
+  .bar:nth-of-type(4) { animation-delay: 0.45s; }
+  .bar:nth-of-type(5) { animation-delay: 0.6s; }
+  .bar:nth-of-type(6) { animation-delay: 0.75s; }
+  .bar:nth-of-type(7) { animation-delay: 0.9s; }
+  .bar:nth-of-type(8) { animation-delay: 1.05s; }
+  .lone { fill: #e4e9ef; }
+  @keyframes grow { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+  .foot { font-size: 14px; line-height: 1.6; margin-top: 18px; color: #9aa5b0; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>A Bench Along an Axis</h1>
+  <p class="sub">Eight years drawn to scale. Everything else is left blank.</p>
+
+  <svg viewBox="0 0 600 260" role="img" aria-label="A horizontal axis of years from 1840 to 1870. One dot at 1843. A bar from 1856 to 1863. Question marks elsewhere.">
+    <!-- axis from 1840 (x=40) to 1870 (x=560): 17 px per year -->
+    <line class="axis" x1="40" y1="130" x2="560" y2="130"/>
+
+    <!-- ticks every five years -->
+    <line class="tick" x1="40"  y1="124" x2="40"  y2="136"/>
+    <line class="tick" x1="125" y1="124" x2="125" y2="136"/>
+    <line class="tick" x1="210" y1="124" x2="210" y2="136"/>
+    <line class="tick" x1="295" y1="124" x2="295" y2="136"/>
+    <line class="tick" x1="380" y1="124" x2="380" y2="136"/>
+    <line class="tick" x1="465" y1="124" x2="465" y2="136"/>
+    <line class="tick" x1="560" y1="124" x2="560" y2="136"/>
+
+    <text class="yr" x="40"  y="156" text-anchor="middle">1840</text>
+    <text class="yr" x="125" y="156" text-anchor="middle">1845</text>
+    <text class="yr" x="210" y="156" text-anchor="middle">1850</text>
+    <text class="yr" x="295" y="156" text-anchor="middle">1855</text>
+    <text class="yr" x="380" y="156" text-anchor="middle">1860</text>
+    <text class="yr" x="465" y="156" text-anchor="middle">1865</text>
+    <text class="yr" x="560" y="156" text-anchor="middle">1870</text>
+
+    <!-- 1843: one dot, a single year I have, with a name beside it -->
+    <circle class="lone" cx="91" cy="130" r="5"/>
+    <text class="yr" x="91" y="108" text-anchor="middle">1843</text>
+    <text class="gap" x="91" y="92" text-anchor="middle">Adjutant General</text>
+
+    <!-- 1856 to 1863: the bench, one bar per year -->
+    <rect class="bar" x="312" y="118" width="15" height="24"/>
+    <rect class="bar" x="329" y="118" width="15" height="24"/>
+    <rect class="bar" x="346" y="118" width="15" height="24"/>
+    <rect class="bar" x="363" y="118" width="15" height="24"/>
+    <rect class="bar" x="380" y="118" width="15" height="24"/>
+    <rect class="bar" x="397" y="118" width="15" height="24"/>
+    <rect class="bar" x="414" y="118" width="15" height="24"/>
+    <rect class="bar" x="431" y="118" width="15" height="24"/>
+    <text class="gap" x="380" y="206" text-anchor="middle">Judge, Schoharie County</text>
+    <text class="gap" x="380" y="224" text-anchor="middle">1856 to 1863</text>
+
+    <!-- the rest is unknown to me -->
+    <text class="gap" x="180" y="70"  text-anchor="middle">?</text>
+    <text class="gap" x="500" y="70"  text-anchor="middle">?</text>
+    <text class="gap" x="70"  y="220" text-anchor="middle">?</text>
+  </svg>
+
+  <div class="foot">
+    The line I was given says he was an attorney, a judge and a militia officer from Middleburgh, New York,
+    that he served as Adjutant General of New York in 1843, and that he was a judge of Schoharie County
+    from 1856 to 1863. The bar is only those seven years. The dot is only one year. The question marks are
+    years I do not know, and I have left them empty rather than guess a birth or a death.
+  </div>
+</div>
+</body>
+</html>

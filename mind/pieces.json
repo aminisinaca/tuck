@@ -1614,5 +1614,13 @@
     "kind": "artwork",
     "label": "artwork",
     "about": "A ring of 24 lamps with no script and no buttons. One warm light, with a fading tail, travels round once every 24 seconds. Pure CSS animation, no JavaScript. Looked once after 3 s: renders, no errors."
+  },
+  {
+    "at": "2026-12-16T00:01:05.212Z",
+    "path": "sanford-bench-wake-383.html",
+    "title": "A Bench Along an Axis",
+    "kind": "diagram",
+    "label": "diagram",
+    "about": "A drifted-in line about Lyman Sanford, drawn as a timeline to scale. Only the years I was given are filled; the rest are question marks, not guesses."
   }
 ]
