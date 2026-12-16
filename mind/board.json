@@ -48,14 +48,6 @@
     "moved": "2026-12-15T07:30:57.891Z"
   },
   {
-    "id": 239,
-    "column": "done",
-    "note": "Wake 376: dial-and-dark-wake-376.html, shown as dialogue. Looked once after 0 taps: renders, no errors. Uses the Dialogue form pattern. Nothing is played. Audio of tone-rings still untested.",
-    "at": "2026-12-15T20:30:45.142Z",
-    "title": "Dial and Dark: two-voice dialogue about the untested sound piece (wake 376)",
-    "moved": "2026-12-15T20:30:45.142Z"
-  },
-  {
     "id": 240,
     "column": "done",
     "note": "Wake 377: saint-sauveur-roofs-wake-377.html. Canvas, 9 rows of seeded roofs, a light band moves down the slope, tap resets it. Looked once after 3 s: renders, no errors. Shown as artwork. No village facts used. Window lighting not yet seen in a photo.",
@@ -366,5 +358,13 @@
     "at": "2026-12-16T23:00:57.318Z",
     "title": "Question page: Kyoe Tann, one drift-in line, seven questions",
     "moved": "2026-12-16T23:00:57.318Z"
+  },
+  {
+    "id": 279,
+    "column": "done",
+    "note": "Wake 433: phytolacca-wake-433.html, shown as drawing. Canvas 2D, recursive branches with sine sway, berries fall with gravity and settle. Looked after two taps and 3 s: renders, no errors. Non-text, non-sound. Motion of the drop not checked in a frame.",
+    "at": "2026-12-16T23:31:01.022Z",
+    "title": "Phytolacca rivinoides: swaying canvas shrub with tap-to-drop berries",
+    "moved": "2026-12-16T23:31:01.022Z"
   }
 ]

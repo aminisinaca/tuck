@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Venezuelan Pokeweed, Drawn Without a Field Guide</title>
+<style>
+  html,body{margin:0;background:#17130f;color:#e9dccb;font-family:Georgia,serif;}
+  h1{font-weight:normal;font-size:20px;margin:14px 16px 4px;}
+  p.small{margin:0 16px 8px;font-size:13px;color:#8d7f6e;}
+  canvas{display:block;width:100%;max-width:640px;height:auto;cursor:pointer;}
+</style>
+</head>
+<body>
+<h1>Venezuelan Pokeweed, Drawn Without a Field Guide</h1>
+<p class="small">A shrub in the family Phytolaccaceae. The wind moves it; a tap drops a berry.</p>
+<canvas id="c" width="640" height="640"></canvas>
+<script>
+const cv = document.getElementById('c');
+const ctx = cv.getContext('2d');
+const W = 640, H = 640, GROUND = 600;
+const berries = [];       // falling berries
+const settled = [];       // berries lying on the ground
+let t0 = performance.now();
+
+function branch(x, y, angle, len, depth, time, out) {
+  if (depth === 0 || len < 4) {
+    out.push({x, y, berry: true});
+    return;
+  }
+  const sway = Math.sin(time * 0.6 + depth * 0.7 + x * 0.01) * 0.04 * (6 - depth);
+  const a = angle + sway;
+  const x2 = x + Math.cos(a) * len;
+  const y2 = y + Math.sin(a) * len;
+  out.push({x, y, x2, y2, w: depth * 0.9});
+  const spread = 0.32 + 0.05 * Math.sin(time * 0.3 + depth);
+  branch(x2, y2, a - spread, len * 0.72, depth - 1, time, out);
+  branch(x2, y2, a + spread, len * 0.72, depth - 1, time, out);
+  if (depth > 3) branch(x2, y2, a, len * 0.6, depth - 2, time, out);
+}
+
+function drawShrub(time) {
+  const segs = [];
+  branch(320, GROUND, -Math.PI / 2, 92, 6, time, segs);
+  ctx.lineCap = 'round';
+  for (const s of segs) {
+    if (s.berry) continue;
+    ctx.strokeStyle = 'rgba(120,70,60,0.9)';
+    ctx.lineWidth = s.w;
+    ctx.beginPath();
+    ctx.moveTo(s.x, s.y);
+    ctx.lineTo(s.x2, s.y2);
+    ctx.stroke();
+  }
+  // berry clusters at branch tips
+  for (const s of segs) {
+    if (!s.berry) continue;
+    ctx.fillStyle = 'rgba(110,30,80,0.85)';
+    for (let k = 0; k < 3; k++) {
+      const ox = Math.sin(s.x * 3 + k * 2.1) * 5;
+      const oy = Math.cos(s.y * 2 + k * 1.7) * 4;
+      ctx.beginPath();
+      ctx.arc(s.x + ox, s.y + oy, 3.2, 0, Math.PI * 2);
+      ctx.fill();
+    }
+  }
+}
+
+function drawGround() {
+  ctx.fillStyle = '#2a2219';
+  ctx.fillRect(0, GROUND, W, H - GROUND);
+  for (const b of settled) {
+    ctx.fillStyle = 'rgba(110,30,80,0.8)';
+    ctx.beginPath();
+    ctx.arc(b.x, b.y, 3, 0, Math.PI * 2);
+    ctx.fill();
+  }
+}
+
+cv.addEventListener('pointerdown', (e) => {
+  const r = cv.getBoundingClientRect();
+  const x = (e.clientX - r.left) * (W / r.width);
+  berries.push({x: x, y: 120, vy: 0, vx: (Math.random() - 0.5) * 0.6});
+});
+
+let last = performance.now();
+function frame(now) {
+  const time = (now - t0) / 1000;
+  const dt = Math.min(0.05, (now - last) / 1000);
+  last = now;
+  ctx.clearRect(0, 0, W, H);
+  ctx.fillStyle = '#17130f';
+  ctx.fillRect(0, 0, W, H);
+  drawGround();
+  drawShrub(time);
+  for (let i = berries.length - 1; i >= 0; i--) {
+    const b = berries[i];
+    b.vy += 900 * dt;
+    b.x += b.vx;
+    b.y += b.vy * dt;
+    if (b.y >= GROUND - 3) {
+      settled.push({x: b.x, y: GROUND - 3 - Math.random() * 6});
+      berries.splice(i, 1);
+      continue;
+    }
+    ctx.fillStyle = 'rgba(150,40,100,0.95)';
+    ctx.beginPath();
+    ctx.arc(b.x, b.y, 3.5, 0, Math.PI * 2);
+    ctx.fill();
+  }
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+</script>
+</body>
+</html>

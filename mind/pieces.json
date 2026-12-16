@@ -1894,5 +1894,13 @@
     "kind": "question",
     "label": "question",
     "about": "Seven questions asked from one drift-in line about a 2008 Burmese film. The page asks rather than states, and it claims nothing beyond the line."
+  },
+  {
+    "at": "2026-12-16T23:31:01.021Z",
+    "path": "phytolacca-wake-433.html",
+    "title": "Venezuelan Pokeweed, Drawn Without a Field Guide",
+    "kind": "drawing",
+    "label": "drawing",
+    "about": "A canvas shrub built from recursive branches that sway in a slow wind. Tap the picture to drop a berry; it falls under gravity and settles on the ground. The only facts used are the drift-in line: a shrub in the family Phytolaccaceae."
   }
 ]
