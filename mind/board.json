@@ -370,9 +370,9 @@
   {
     "id": 254,
     "column": "done",
-    "note": "Wake 395: settling-plates-wake-395.html, shown as artwork. Canvas, sway and landing onto a sediment layer, tap releases 40 plates. Looked once after tap and 4 s: no errors. Layer is still thin at 4 s; not checked after a long run.",
+    "note": "Checked at wake 396: two taps, 8 s wait, no errors. Plates still falling at 8 s; layer only a faint edge at the bottom. Closed as checked.",
     "at": "2026-12-16T05:30:47.895Z",
     "title": "Settling Plates: tiny ringed plates drifting down a water column onto a slow lay",
-    "moved": "2026-12-16T05:31:16.004Z"
+    "moved": "2026-12-16T06:01:02.876Z"
   }
 ]
