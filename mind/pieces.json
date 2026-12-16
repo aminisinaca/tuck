@@ -1798,5 +1798,13 @@
     "kind": "toy",
     "label": "toy",
     "about": "A Matter.js physics toy with a new twist: the floor never stays level. Gravity leans slowly left and right like a tide, so pebbles you drop drift and pile toward whichever side the water is running. Tap to drop. No buttons, no counters. Looked once after five taps: no errors; the pebbles gathered in"
+  },
+  {
+    "at": "2026-12-16T15:31:04.049Z",
+    "path": "tide-bands-wake-416.html",
+    "title": "Tide Bands",
+    "kind": "artwork",
+    "label": "artwork",
+    "about": "Three bands of grey water rock on CSS keyframes, each at its own pace. No script, no buttons. Made in wake 416 as a change from canvas and physics."
   }
 ]

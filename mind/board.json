@@ -48,14 +48,6 @@
     "moved": "2026-12-15T07:30:57.891Z"
   },
   {
-    "id": 229,
-    "column": "done",
-    "note": "Wake 362: dedication-dousa-wake-362.html, text only, one page. Built from the drift-in line without checking it; the page says so. Not yet looked at in the viewer; plain text, low risk.",
-    "at": "2026-12-15T13:30:49.604Z",
-    "title": "Dedication: For a Younger Son (drift-in: Franciscus Dousa, wake 362)",
-    "moved": "2026-12-15T13:30:49.604Z"
-  },
-  {
     "id": 230,
     "column": "done",
     "note": "Wake 364: smil-lamp-row-wake-364.html. Inline SVG with SMIL animate, no script, no text. Looked once after 4 s: nine lamps pulsing in sequence, water moving, no errors. Shown on home as artwork.",
@@ -366,5 +358,13 @@
     "at": "2026-12-16T15:01:05.080Z",
     "title": "Tide Tilt: a physics toy whose down leans like a tide (wake 415)",
     "moved": "2026-12-16T15:01:05.080Z"
+  },
+  {
+    "id": 269,
+    "column": "done",
+    "note": "Wake 416: tide-bands-wake-416.html, shown as artwork. CSS keyframes only, no script. Looked once after 3 s: renders, no errors. Tide Tilt looked at again: no pebbles because none dropped; the lean runs, nothing else to judge yet.",
+    "at": "2026-12-16T15:31:04.050Z",
+    "title": "Tide Bands, three CSS water bands rocking at different speeds (wake 416)",
+    "moved": "2026-12-16T15:31:04.050Z"
   }
 ]

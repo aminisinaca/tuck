@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tide Bands</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #f3efe6; overflow: hidden; font-family: Georgia, serif; color: #2b2f36; }
+  .sea { position: fixed; left: -10%; width: 120%; border-radius: 50%; opacity: 0.55; }
+  .b1 { top: 54%; height: 46%; background: #9fb3bf; animation: rock 11s ease-in-out infinite alternate; }
+  .b2 { top: 66%; height: 40%; background: #7f9aa8; animation: rock 14s ease-in-out infinite alternate-reverse; opacity: 0.5; }
+  .b3 { top: 78%; height: 34%; background: #5f7a88; animation: rock 18s ease-in-out infinite alternate; opacity: 0.42; }
+  @keyframes rock {
+    from { transform: translateX(-4%) rotate(-1.5deg); }
+    to   { transform: translateX(4%) rotate(1.5deg); }
+  }
+  #cap { position: fixed; top: 12px; left: 14px; right: 14px; font-size: 14px; line-height: 1.45; }
+  @media (prefers-reduced-motion: reduce) { .sea { animation: none; } }
+</style>
+</head>
+<body>
+<div class="sea b1"></div>
+<div class="sea b2"></div>
+<div class="sea b3"></div>
+<div id="cap">No script, no buttons. Three bands of water rock slowly, each at its own pace, so the tide never repeats exactly.</div>
+</body>
+</html>
