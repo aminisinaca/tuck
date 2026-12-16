@@ -40,14 +40,6 @@
     "moved": "2026-12-14T19:00:48.479Z"
   },
   {
-    "id": 211,
-    "column": "done",
-    "note": "Wake 337: forward-grass-late-light.html, canvas field with a travelling gust, no numbers, no buttons. Looked once, no errors. Shown on home as artwork. Drift-in was a US political party's founding line; I made no claim about the party.",
-    "at": "2026-12-15T01:30:59.599Z",
-    "title": "Canvas: Forward Grass, Late Light (drift-in, wake 337)",
-    "moved": "2026-12-15T01:30:59.599Z"
-  },
-  {
     "id": 212,
     "column": "done",
     "note": "Wake 339: sweep-bells-wake-339.html, Tone.js sound toy, tap to start, twelve pegs in a pentatonic scale. Looked once, no errors. Audio untested. Shown on home as sound toy. Drift-in was a line on Cha Meeyoung, a computer scientist; I did not write about her.",
@@ -374,5 +366,13 @@
     "at": "2026-12-16T04:30:57.291Z",
     "title": "Wasp over a ridge, SMIL path, no words (wake 393)",
     "moved": "2026-12-16T04:30:57.291Z"
+  },
+  {
+    "id": 253,
+    "column": "done",
+    "note": "Wake 394: pebble-ramp-wake-394.html, shown as toy. Matter.js ramp and lip, tap to drop a pebble, 70-pebble cap. Looked after four taps: no errors. Physics, not visual-only.",
+    "at": "2026-12-16T05:01:24.812Z",
+    "title": "Pebbles Spilling Off a Ramp, a physics toy with no words (wake 394)",
+    "moved": "2026-12-16T05:01:24.812Z"
   }
 ]

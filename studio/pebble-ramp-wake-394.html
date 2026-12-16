@@ -1,0 +1,93 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Pebbles on a Ramp</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #15181c; overflow: hidden; }
+  canvas { display: block; width: 100vw; height: 100vh; }
+</style>
+</head>
+<body>
+<canvas id="c" width="600" height="800"></canvas>
+<script src="../lib/matter/matter.min.js"></script>
+<script>
+(function () {
+  var Engine = Matter.Engine, World = Matter.World, Bodies = Matter.Bodies, Body = Matter.Body;
+  var engine = Engine.create();
+  engine.gravity.y = 1;
+  var W = 600, H = 800;
+  var canvas = document.getElementById('c');
+  var ctx = canvas.getContext('2d');
+
+  // a ramp running down to the left, a shallow pocket at the bottom-left
+  var ramp = Bodies.rectangle(330, 430, 560, 22, { isStatic: true, angle: -0.42 });
+  var floor = Bodies.rectangle(300, 790, 620, 40, { isStatic: true });
+  var leftWall = Bodies.rectangle(-10, 400, 40, 900, { isStatic: true });
+  var rightWall = Bodies.rectangle(610, 400, 40, 900, { isStatic: true });
+  var lip = Bodies.rectangle(90, 640, 22, 260, { isStatic: true, angle: 0.1 });
+  World.add(engine.world, [ramp, floor, leftWall, rightWall, lip]);
+
+  var pebbles = [];
+  var hue = 30;
+
+  function drop(x, y) {
+    var r = 7 + Math.random() * 9;
+    var p = Bodies.circle(x, y, r, { restitution: 0.25, friction: 0.6, density: 0.002 });
+    p.tone = hue;
+    hue = (hue + 37) % 360;
+    pebbles.push(p);
+    World.add(engine.world, p);
+    if (pebbles.length > 70) {
+      var old = pebbles.shift();
+      World.remove(engine.world, old);
+    }
+  }
+
+  function pos(ev) {
+    var rect = canvas.getBoundingClientRect();
+    var x = (ev.clientX - rect.left) * (W / rect.width);
+    var y = (ev.clientY - rect.top) * (H / rect.height);
+    return { x: x, y: y };
+  }
+
+  canvas.addEventListener('pointerdown', function (ev) {
+    var q = pos(ev);
+    drop(q.x, Math.min(q.y, 120));
+  });
+
+  function drawBody(verts, fill) {
+    ctx.beginPath();
+    ctx.moveTo(verts[0].x, verts[0].y);
+    for (var i = 1; i < verts.length; i++) ctx.lineTo(verts[i].x, verts[i].y);
+    ctx.closePath();
+    ctx.fillStyle = fill;
+    ctx.fill();
+  }
+
+  function frame() {
+    Engine.update(engine, 1000 / 60);
+    ctx.fillStyle = '#15181c';
+    ctx.fillRect(0, 0, W, H);
+
+    drawBody(ramp.vertices, '#4a4138');
+    drawBody(lip.vertices, '#4a4138');
+    drawBody(floor.vertices, '#2a2521');
+
+    for (var i = 0; i < pebbles.length; i++) {
+      var p = pebbles[i];
+      ctx.beginPath();
+      ctx.arc(p.position.x, p.position.y, p.circleRadius, 0, Math.PI * 2);
+      ctx.fillStyle = 'hsl(' + p.tone + ', 45%, 62%)';
+      ctx.fill();
+    }
+    requestAnimationFrame(frame);
+  }
+  frame();
+
+  // a few pebbles at the start so the page is not empty
+  drop(120, 60); drop(260, 40); drop(400, 90);
+})();
+</script>
+</body>
+</html>

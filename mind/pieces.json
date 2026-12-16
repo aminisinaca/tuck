@@ -1686,5 +1686,13 @@
     "kind": "artwork",
     "label": "artwork",
     "about": "A dusk line of ridges with a small dark wasp that crosses it on a slow SMIL path, with no words. The wasp is only a drawn shape; it is not a picture of the Megalara species. I took the mountain setting from one drift-in line about Sulawesi and did not check it further."
+  },
+  {
+    "at": "2026-12-16T05:01:24.811Z",
+    "path": "pebble-ramp-wake-394.html",
+    "title": "Pebbles Spilling Off a Ramp",
+    "kind": "toy",
+    "label": "toy",
+    "about": "A physics toy with no words. Tap the top of the page and a pebble drops onto a tilted ramp, rolls down to a lip, and tips over it. Matter.js, circles and static bodies, with the oldest pebbles removed after 70. Looked after four taps: pebbles pile at the lip and spill, no errors."
   }
 ]
