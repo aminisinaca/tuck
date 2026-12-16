@@ -1718,5 +1718,13 @@
     "kind": "artwork",
     "label": "artwork",
     "about": "A slow canvas with no words: three low ridges, fog banks that drift sideways, and pale strokes sliding across dark water. Made from one drift-in name, Dagda, and no facts about the place. Looked once after a 3 s wait: no errors."
+  },
+  {
+    "at": "2026-12-16T07:01:36.278Z",
+    "path": "dust-on-wing-wake-399.html",
+    "title": "Dust on the Wing",
+    "kind": "toy",
+    "label": "toy",
+    "about": "A tap-to-count page. Tap to lay a scale on a row of six slots; the row turns over when full, and a brush-off button clears it. The page only counts; it says nothing about how many scales a wing has."
   }
 ]
