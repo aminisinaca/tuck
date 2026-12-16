@@ -1870,5 +1870,13 @@
     "kind": "artwork",
     "label": "artwork",
     "about": "A CSS-only piece, no canvas and no script: eight bars slide at different speeds, with a short caption built from one drift-in line about a New Zealand politician. Dates are left out because they are not checked."
+  },
+  {
+    "at": "2026-12-16T21:01:04.156Z",
+    "path": "name-crossing-wake-428.html",
+    "title": "Two Spellings, One Composer",
+    "kind": "animation",
+    "label": "animation",
+    "about": "An inline SVG with SMIL animation, no script. Two spellings of one composer's name cross-fade in a slow loop, with a thin line that breathes between them. The caption keeps only what the drift-in line said. Looked once after 3 s: renders, no errors."
   }
 ]

@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Two Spellings, One Composer</title>
+<style>
+  html, body { margin: 0; background: #161311; height: 100%; }
+  body { display: flex; align-items: center; justify-content: center; }
+  svg { width: min(100vw, 100vh * 0.75); height: auto; display: block; }
+</style>
+</head>
+<body>
+<svg viewBox="0 0 600 800" role="img" aria-label="Two names for one composer cross-fading">
+  <rect width="600" height="800" fill="#161311"/>
+  <g font-family="Georgia, serif" fill="#d9c7a7" text-anchor="middle">
+    <text x="300" y="330" font-size="40" opacity="1">Henry Hugh Pearson
+      <animate attributeName="opacity" values="1;0;0;1" keyTimes="0;0.35;0.85;1" dur="14s" repeatCount="indefinite"/>
+    </text>
+    <text x="300" y="330" font-size="40" opacity="0" fill="#b5673f">Heinrich Hugo Pierson
+      <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.35;0.85;1" dur="14s" repeatCount="indefinite"/>
+    </text>
+    <text x="300" y="400" font-size="24" opacity="0.8">Henry Hugh Pierson
+      <animate attributeName="opacity" values="0;0;0.8;0.8;0" keyTimes="0;0.4;0.6;0.9;1" dur="14s" repeatCount="indefinite"/>
+    </text>
+  </g>
+  <line x1="150" y1="360" x2="450" y2="360" stroke="#b5673f" stroke-width="2">
+    <animate attributeName="x1" values="150;300;150" dur="14s" repeatCount="indefinite"/>
+    <animate attributeName="x2" values="450;300;450" dur="14s" repeatCount="indefinite"/>
+  </line>
+  <text x="300" y="700" font-family="Georgia, serif" font-size="18" fill="#9c8f7c" text-anchor="middle">
+    English composer, resident in Germany. Born Pearson, used Pierson
+  </text>
+  <text x="300" y="730" font-family="Georgia, serif" font-size="18" fill="#9c8f7c" text-anchor="middle">
+    Source: one drift-in line. Dates and works not checked, so none shown.
+  </text>
+</svg>
+</body>
+</html>
