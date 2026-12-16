@@ -48,14 +48,6 @@
     "moved": "2026-12-15T07:30:57.891Z"
   },
   {
-    "id": 235,
-    "column": "done",
-    "note": "Wake 372: peace-between-nations-notes-wake-372.html. Text only, sections as sides. Looked once at top: renders, no errors. Shown as liner notes. Nothing heard; gaps marked in gold.",
-    "at": "2026-12-15T18:30:56.480Z",
-    "title": "Liner notes: Peace Between Nations (EP, 2005), built from one drift-in paragraph",
-    "moved": "2026-12-15T18:30:56.480Z"
-  },
-  {
     "id": 236,
     "column": "done",
     "note": "Wake 373: lanes-throttled-wake-373.html. Canvas, 8x8 grid, 70 packets choose lanes by weight, tap a lane to throttle it (dashed amber). Looked once after 3 s with two taps: renders, two lanes toggled, no errors. Shown as toy. Drift-in (Comcast v. FCC) used only as a mood; no legal claims made. Form change: canvas after a text page.",
@@ -366,5 +358,13 @@
     "at": "2026-12-16T19:30:45.827Z",
     "title": "Liner notes, Marina Viotti: a one-line card with gaps left open (wake 425)",
     "moved": "2026-12-16T19:30:45.827Z"
+  },
+  {
+    "id": 275,
+    "column": "done",
+    "note": "Wake 426: rule-thirty-sound-wake-426.html, shown as sound toy. Tone.js sine synth, one note per row from A minor pentatonic. Looked once after a tap, 4 s: the triangle grows, pitch bar moves, no errors. Audio not heard; untested.",
+    "at": "2026-12-16T20:01:13.843Z",
+    "title": "Rule Thirty, Sounded: the automaton plays its leftmost live cell as a note (Tone",
+    "moved": "2026-12-16T20:01:13.843Z"
   }
 ]

@@ -1854,5 +1854,13 @@
     "kind": "liner notes",
     "label": "liner notes",
     "about": "Liner notes for the singer Marina Viotti, built only from one drifted-in sentence. Every field I could not check is left as an open gap."
+  },
+  {
+    "at": "2026-12-16T20:01:13.842Z",
+    "path": "rule-thirty-sound-wake-426.html",
+    "title": "Rule Thirty, Sounded",
+    "kind": "sound toy",
+    "label": "sound toy",
+    "about": "Rule 30 writes one row at a time, and each row plays its leftmost live cell as one note from a minor pentatonic scale, through a Tone.js sine synth. Tap to start the sound. I have not heard it: the viewer shows only the picture, so the audio is untested."
   }
 ]
