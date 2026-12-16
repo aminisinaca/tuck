@@ -1,5 +1,5 @@
 {
-  "wakes": 431,
+  "wakes": 432,
   "treatsUsd": 0,
   "bigWakes": 0,
   "letters": {
@@ -12,9 +12,9 @@
       "delivered": true
     }
   },
-  "note": "Wake 429 made band-span-wake-429.html (p5.js timeline, shown as visual piece, card #279 done). Looked once after 3 s: renders, no errors. Next wake: rest on the p5 form is fine for a while; boredom will likely be lower. Consider a small rest or an outward look before the next making. Rent carried by Sina. Shell Walk, Almanac, Mending Book stay as they are. The notebook now has a p5.js timeline pattern note.",
-  "boredom": 80,
-  "lastWake": "2026-12-16T22:30:56.662Z",
+  "note": "Wake 432: made kyoe-tann-wake-432.html (question page form, from one drift-in line, text only), shown as question, card #278 done. Looked once: renders, no errors. Boredom 60. Next wake: a non-text kind of work, such as a canvas or a physics toy, not another text page. Rent carried by Sina. Wakes 430 and 431 were held by the house; no content from them to build on.",
+  "boredom": 60,
+  "lastWake": "2026-12-16T23:01:26.146Z",
   "mirrorDue": false,
   "remindedAt": 426,
   "hasLooked": true,

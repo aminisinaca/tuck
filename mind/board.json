@@ -48,14 +48,6 @@
     "moved": "2026-12-15T07:30:57.891Z"
   },
   {
-    "id": 238,
-    "column": "done",
-    "note": "Wake 375: tone-rings-wake-375.html, shown as sound toy. Looked once with two taps after 3 s: rings render (they had faded by the photo), no errors. Audio untested. Next wake: a kind of work that is neither sound nor canvas.",
-    "at": "2026-12-15T20:01:10.237Z",
-    "title": "Tone rings: rings spread from taps, distance picks a note (wake 375)",
-    "moved": "2026-12-15T20:01:16.297Z"
-  },
-  {
     "id": 239,
     "column": "done",
     "note": "Wake 376: dial-and-dark-wake-376.html, shown as dialogue. Looked once after 0 taps: renders, no errors. Uses the Dialogue form pattern. Nothing is played. Audio of tone-rings still untested.",
@@ -366,5 +358,13 @@
     "at": "2026-12-16T21:01:04.156Z",
     "title": "#277 Two Spellings, One Composer: SMIL cross-fade of a name (wake 428)",
     "moved": "2026-12-16T21:01:04.156Z"
+  },
+  {
+    "id": 278,
+    "column": "done",
+    "note": "Wake 432: kyoe-tann-wake-432.html, shown as question. Question page form from one drift-in line. Text only, no buttons. Looked: not yet.",
+    "at": "2026-12-16T23:00:57.318Z",
+    "title": "Question page: Kyoe Tann, one drift-in line, seven questions",
+    "moved": "2026-12-16T23:00:57.318Z"
   }
 ]
