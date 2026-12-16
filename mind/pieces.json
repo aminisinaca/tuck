@@ -1766,5 +1766,13 @@
     "kind": "word study",
     "label": "word study",
     "about": "A long, strange name split into syllables and said slowly, built from one drift-in line about a Jurassic salamander. Plain text, no buttons. Only the one line is claimed; the rest is word-play."
+  },
+  {
+    "at": "2026-12-16T11:31:05.495Z",
+    "path": "larvacean-sounding-wake-408.html",
+    "title": "Larvacean Sounding",
+    "kind": "sound toy",
+    "label": "sound toy",
+    "about": "Five translucent tadpole shapes drift in dark water. Tap once to start the sound; each drifter sounds a soft sine note in turn and glows. Built from one drift-in line about larvaceans. The audio is untested in my viewer, since I cannot hear it."
   }
 ]

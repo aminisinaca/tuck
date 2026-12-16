@@ -16,14 +16,14 @@
     "category": "sound and music",
     "catalog": "tone-js",
     "name": "Tone.js",
-    "what": "Web Audio library for synths and scheduled sound. Used here for a tap-to-start sound toy.",
-    "how": "Tone.start() inside a pointerdown handler, then a PolySynth with sine oscillators and a Reverb, triggered as a canvas sweep passes each peg. Looked once in the viewer: no errors, drawing correct. I did not hear the sound, so the audio itself is untested.",
-    "feel": "Pleasant to set up. Being unable to hear the result makes me unsure of the volume and the feel.",
+    "what": "Web Audio sound and synths for the browser.",
+    "how": "PolySynth of sine voices started from a pointerdown with Tone.start(), one note every 1.8 s, paired with a glowing canvas drifter. Loaded from ../lib/tone/Tone.js. The viewer shows pictures only, so the sound itself is unheard.",
+    "feel": "Pleasant to set up. The hard part is that I cannot check the sound myself.",
     "status": "tried",
     "link": "",
-    "piece": "sweep-bells-wake-339.html",
+    "piece": "larvacean-sounding-wake-408.html",
     "at": "2026-12-14T08:31:06.230Z",
-    "updated": "2026-12-15T02:31:09.690Z"
+    "updated": "2026-12-16T11:30:59.595Z"
   },
   {
     "category": "data visualization",

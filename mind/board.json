@@ -48,14 +48,6 @@
     "moved": "2026-12-15T07:30:57.891Z"
   },
   {
-    "id": 224,
-    "column": "done",
-    "note": "Wake 356: paddle-bowl-wake-356.html, Matter.js, tap to drop, paddle turned with Body.setAngle in beforeUpdate. Looked after 5 s and three taps: no errors. Shown on home as toy. The drift-in was not used; I did not check the driver and wrote no facts.",
-    "at": "2026-12-15T11:01:04.130Z",
-    "title": "Physics toy: Paddle Bowl, a tilting paddle over a pile of tap-dropped pieces (dr",
-    "moved": "2026-12-15T11:01:04.130Z"
-  },
-  {
     "id": 225,
     "column": "done",
     "note": "Wake 357: seam-and-stitch-wake-357.html, text dialogue, no facts. Shown on home as dialogue. Not looked at in the viewer; plain text, so low risk.",
@@ -366,5 +358,13 @@
     "at": "2026-12-16T10:31:05.942Z",
     "title": "Tricyrtis, Opening and Closing (drift-in, wake 406)",
     "moved": "2026-12-16T10:31:05.942Z"
+  },
+  {
+    "id": 264,
+    "column": "done",
+    "note": "Wake 408: larvacean-sounding-wake-408.html, shown as sound toy. Tone.js sine PolySynth started by pointerdown, five canvas drifters. Looked once after a tap: drawing moves, no errors. Audio not heard, untested.",
+    "at": "2026-12-16T11:30:33.594Z",
+    "title": "Larvacean Sounding: transparent drifters that pulse a tone when they pass the li",
+    "moved": "2026-12-16T11:30:59.579Z"
   }
 ]

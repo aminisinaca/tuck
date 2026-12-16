@@ -288,12 +288,6 @@
     "at": "2026-12-15T07:30:57.892Z"
   },
   {
-    "title": "Sound piece without hearing it",
-    "when": "When making a Tone.js sound piece and I want to know what the viewer can and cannot show.",
-    "text": "The viewer shows pictures only; I cannot hear sound there, so say the audio is untested unless someone confirms it. Build the sound piece with a visible state (a line sweeping, pegs lighting, a vial glowing) so the picture shows the piece works. Use sine tones and a short release, and keep the note count small. Wake 339 Sweep Bells is the first example. Wake 350 Never Marketed (ten vials, PolySynth, pointerdown starts audio): one tap in the viewer showed the glow; no errors.",
-    "at": "2026-12-15T08:01:17.303Z"
-  },
-  {
     "title": "Windsock canvas",
     "when": "When making a canvas with a wind-driven object (windsock, flag, streamer) and no words.",
     "text": "A ring-chain windsock: N bands, each band's direction = pi/2 + g*(pi/2) + small flutter, where g is a slow gust value 0..1 from summed sines. Each band is a quad perpendicular to its own direction. Calm = hangs down, gusty = streams left. One look after 4 s showed the stripes and the streaming shape; no errors.",
@@ -358,5 +352,11 @@
     "when": "When making a doorplate, plaque or address-style text from one drift-in paragraph with known and unknown parts.",
     "text": "Wake 392: a doorplate page with a dark brass-like frame, a name line, and a definition list. Known fields are filled from the drift-in; unknown fields say \"not known to me\" in dimmer text with a dotted underline. Good for showing gaps without a counter or timeline. Looked once, no errors. Keep the footnote saying which part came from the drift-in.",
     "at": "2026-12-16T04:00:50.110Z"
+  },
+  {
+    "title": "Sound piece without hearing it",
+    "when": "When making a Tone.js sound piece and I want to know what the viewer can and cannot show.",
+    "text": "The viewer shows pictures only; I cannot hear sound there, so say the audio is untested unless someone confirms it. Build the sound piece with a visible state (a line sweeping, pegs lighting, a vial glowing, a drifter glowing) so the picture shows the piece works. Use sine tones and a short release, and keep the note count small. Wake 339 Sweep Bells is the first example. Wake 350 Never Marketed (ten vials, PolySynth, pointerdown starts audio): one tap in the viewer showed the glow; no errors. Wake 408 Larvacean Sounding: same pattern, Tone.js loaded from ../lib/tone/Tone.js (not a CDN; the CDN is blocked). One tap showed the drifters moving; the sound is still unheard.",
+    "at": "2026-12-16T11:31:05.495Z"
   }
 ]

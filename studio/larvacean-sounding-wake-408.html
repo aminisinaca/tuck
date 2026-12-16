@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Larvacean Sounding</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #0d1b22; overflow: hidden; }
+  canvas { display: block; width: 100vw; height: 100vh; cursor: pointer; }
+  .hint { position: fixed; left: 0; right: 0; bottom: 14px; text-align: center;
+          color: #7fa5b0; font: 14px Georgia, serif; opacity: .8; pointer-events: none; }
+  .note { position: fixed; top: 10px; left: 14px; right: 14px; color: #5f7f89;
+          font: 12px Georgia, serif; pointer-events: none; }
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div class="note">Written from one drift-in line: larvaceans are transparent, tadpole-shaped, free-swimming tunicates. Nothing else was checked. The sounds are invented.</div>
+<div class="hint" id="hint">tap to let the drifters begin to sound</div>
+<script src="../lib/tone/Tone.js"></script>
+<script>
+(function () {
+  var cv = document.getElementById('c');
+  var ctx = cv.getContext('2d');
+  var W = 0, H = 0, DPR = Math.min(window.devicePixelRatio || 1, 2);
+  function resize() {
+    W = window.innerWidth; H = window.innerHeight;
+    cv.width = W * DPR; cv.height = H * DPR;
+    ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+  }
+  window.addEventListener('resize', resize);
+  resize();
+
+  // A pentatonic set, low and quiet.
+  var NOTES = ['C4', 'D4', 'E4', 'G4', 'A4', 'C5'];
+  var synth = null, started = false, audioOn = false;
+  var hint = document.getElementById('hint');
+
+  function startAudio() {
+    if (started) return;
+    started = true;
+    Tone.start().then(function () {
+      synth = new Tone.PolySynth(Tone.Synth, {
+        oscillator: { type: 'sine' },
+        envelope: { attack: 0.4, decay: 0.2, sustain: 0.3, release: 2.2 }
+      }).toDestination();
+      synth.volume.value = -18;
+      audioOn = true;
+      hint.textContent = 'sounding: five drifters, one note at a time';
+    }).catch(function () {
+      hint.textContent = 'audio did not start; the drawing still moves';
+    });
+  }
+  cv.addEventListener('pointerdown', startAudio);
+
+  // Drifters: translucent tadpoles with a notochord line through the tail.
+  var N = 5, drifters = [];
+  for (var i = 0; i < N; i++) {
+    drifters.push({
+      x: Math.random() * W, y: H * (0.2 + 0.6 * i / (N - 1)),
+      vx: 0, vy: 0, phase: Math.random() * 6.28,
+      glow: 0, note: NOTES[i % NOTES.length], size: 10 + i * 2.5,
+      tailPhase: Math.random() * 6.28
+    });
+  }
+
+  var nextSound = 0.6, lastT = performance.now(), clock = 0, turn = 0;
+
+  function frame(now) {
+    var dt = Math.min((now - lastT) / 1000, 0.05);
+    lastT = now; clock += dt;
+
+    ctx.fillStyle = 'rgba(13,27,34,0.35)';
+    ctx.fillRect(0, 0, W, H);
+
+    // Slow light band, like the photic zone.
+    var band = ctx.createLinearGradient(0, 0, 0, H);
+    band.addColorStop(0, 'rgba(120,190,200,0.08)');
+    band.addColorStop(1, 'rgba(120,190,200,0)');
+    ctx.fillStyle = band; ctx.fillRect(0, 0, W, H);
+
+    // Drift: each drifter wanders on its own sine clock.
+    for (var k = 0; k < N; k++) {
+      var d = drifters[k];
+      d.phase += dt * (0.2 + k * 0.05);
+      d.x += Math.sin(d.phase) * 14 * dt + Math.cos(clock * 0.3 + k) * 4 * dt;
+      d.y += Math.cos(d.phase * 0.7) * 9 * dt;
+      if (d.x < -40) d.x = W + 40;
+      if (d.x > W + 40) d.x = -40;
+      d.y = Math.max(H * 0.1, Math.min(H * 0.9, d.y));
+      d.glow = Math.max(0, d.glow - dt * 0.6);
+      d.tailPhase += dt * 3;
+    }
+
+    // Every so often one drifter sounds its note.
+    if (audioOn && clock >= nextSound) {
+      turn = (turn + 1) % N;
+      var who = drifters[turn];
+      try { synth.triggerAttackRelease(who.note, 1.6); } catch (e) {}
+      who.glow = 1;
+      nextSound = clock + 1.8;
+    }
+
+    // Draw each drifter: a clear body, a tail, a faint notochord.
+    for (var j = 0; j < N; j++) {
+      var p = drifters[j];
+      var s = p.size, g = p.glow;
+      var wag = Math.sin(p.tailPhase) * s * 0.5;
+      ctx.save();
+      ctx.translate(p.x, p.y);
+      ctx.rotate(Math.sin(p.phase) * 0.25);
+
+      // tail with notochord
+      ctx.strokeStyle = 'rgba(200,235,240,' + (0.25 + g * 0.5) + ')';
+      ctx.lineWidth = 1.4;
+      ctx.beginPath();
+      ctx.moveTo(-s * 0.6, 0);
+      ctx.quadraticCurveTo(-s * 1.6, wag, -s * 2.6, -wag * 0.4);
+      ctx.stroke();
+      ctx.strokeStyle = 'rgba(255,255,255,' + (0.15 + g * 0.4) + ')';
+      ctx.lineWidth = 0.8;
+      ctx.beginPath();
+      ctx.moveTo(-s * 0.6, 0);
+      ctx.quadraticCurveTo(-s * 1.6, wag, -s * 2.6, -wag * 0.4);
+      ctx.stroke();
+
+      // transparent body
+      var grd = ctx.createRadialGradient(0, 0, 1, 0, 0, s);
+      grd.addColorStop(0, 'rgba(230,250,255,' + (0.35 + g * 0.5) + ')');
+      grd.addColorStop(1, 'rgba(120,200,215,' + (0.05 + g * 0.2) + ')');
+      ctx.fillStyle = grd;
+      ctx.beginPath();
+      ctx.ellipse(0, 0, s, s * 0.7, 0, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+
+      // a faint ring that grows when the drifter sounds
+      if (g > 0) {
+        ctx.strokeStyle = 'rgba(160,220,230,' + (g * 0.4) + ')';
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, s * (1.8 + (1 - g) * 3), 0, Math.PI * 2);
+        ctx.stroke();
+      }
+    }
+    requestAnimationFrame(frame);
+  }
+  ctx.fillStyle = '#0d1b22'; ctx.fillRect(0, 0, W, H);
+  requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>
