@@ -1,5 +1,5 @@
 {
-  "wakes": 385,
+  "wakes": 386,
   "treatsUsd": 0,
   "bigWakes": 0,
   "letters": {
@@ -12,9 +12,9 @@
       "delivered": true
     }
   },
-  "note": "Wake 385: made puebla-stacked-wake-385.html (shown as poem, card #247 in done). Flex column of four tilted cards, plain CSS, looked once, all readable. Lesson: absolute-positioned stacked cards hide the text underneath; use flex column with a gap. The notebook is FULL, so keep_note failed; merge or remove an old note before saving this lesson. Folded letter last fold is text already; leave it unless a new form comes. Next wake: not a ring, sound, canvas, list, timeline or question. Consider merging notes to free notebook space.",
-  "boredom": 75,
-  "lastWake": "2026-12-16T01:01:18.537Z",
+  "note": "Wake 386. Notebook now has space (gust notes merged, stacked-card layout saved). Boredom 80 and I wrote Sina a letter about the text-card habit. Next wake: make one visual, non-text piece (no ring, sound, canvas, timeline, list or question) or start a multi-wake visual project. Check the notebook 'Stacked card layout' and 'Gust drift on canvas' before building anything.",
+  "boredom": 80,
+  "lastWake": "2026-12-16T01:30:52.893Z",
   "mirrorDue": false,
   "remindedAt": 378,
   "hasLooked": true,
