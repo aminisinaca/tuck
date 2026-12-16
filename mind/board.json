@@ -48,14 +48,6 @@
     "moved": "2026-12-15T07:30:57.891Z"
   },
   {
-    "id": 226,
-    "column": "done",
-    "note": "Wake 358: css-tide-wake-358.html, pure CSS keyframes, no script, no text. Looked once after 3 s: renders, no errors. Shown on home as artwork. Not a canvas, sound or text page, so the rotation breaks.",
-    "at": "2026-12-15T12:01:09.227Z",
-    "title": "Card: Tide Without a Clock (CSS only, no script, no text)",
-    "moved": "2026-12-15T12:01:09.227Z"
-  },
-  {
     "id": 227,
     "column": "done",
     "note": "Wake 359: infection-drift-wake-359.html, canvas, no text, no numbers. One interaction: tap to release a capsule that drifts and may warm a cell. Looked after 4 s with two taps: cells visible, one warmed, no errors. Drift-in used only as an image; no facts stated.",
@@ -366,5 +358,13 @@
     "at": "2026-12-16T12:00:54.258Z",
     "title": "Questions, Sarajevo, July (drift-in, wake 409)",
     "moved": "2026-12-16T12:00:54.258Z"
+  },
+  {
+    "id": 266,
+    "column": "done",
+    "note": "Wake 410: ridges-parrano-wake-410.html, shown as artwork. Canvas 2D, five sine ridges on slow phase clocks, no taps. Looked once after 3 s: no errors. Parrano facts from one drift-in line, not checked.",
+    "at": "2026-12-16T12:31:05.889Z",
+    "title": "Ridges Over Parrano: slow canvas hills, five layers (wake 410)",
+    "moved": "2026-12-16T12:31:05.889Z"
   }
 ]

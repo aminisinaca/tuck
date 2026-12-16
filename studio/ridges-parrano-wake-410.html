@@ -1,0 +1,39 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Ridges Over Parrano</title>
+<style>
+html,body{margin:0;height:100%;background:#e9e2d0;overflow:hidden}
+canvas{display:block;width:100vw;height:100vh}
+p{position:fixed;top:0;left:0;right:0;margin:0;padding:10px 14px;font:14px Georgia,serif;color:#4a4134;background:rgba(233,226,208,.85)}
+</style></head><body>
+<p>Written from one drift-in line: Parrano is a comune in Umbria, Italy. Nothing else was checked. The ridges are invented.</p>
+<canvas id="c"></canvas>
+<script>
+const c=document.getElementById('c'),g=c.getContext('2d');
+let W,H;
+function size(){W=c.width=innerWidth*devicePixelRatio;H=c.height=innerHeight*devicePixelRatio;}
+size();addEventListener('resize',size);
+const layers=[
+ {y:.35,a:.06,col:'#c9b99a',f:.0021,s:.0002,o:0},
+ {y:.47,a:.08,col:'#b59f7c',f:.0016,s:.00025,o:1.3},
+ {y:.6,a:.07,col:'#8f9a7a',f:.0024,s:.00015,o:2.6},
+ {y:.73,a:.05,col:'#6f7d63',f:.0018,s:.0003,o:3.9},
+ {y:.86,a:.04,col:'#4e5a47',f:.0013,s:.0002,o:5.2}
+];
+function ridge(L,t){
+  g.beginPath();g.moveTo(0,H);
+  for(let x=0;x<=W;x+=6){
+    const h=H*L.a*(Math.sin(x*L.f+t*L.s+L.o)+0.5*Math.sin(x*L.f*2.3-t*L.s*0.7+L.o*1.7));
+    g.lineTo(x,H*L.y+h);
+  }
+  g.lineTo(W,H);g.closePath();g.fillStyle=L.col;g.fill();
+}
+function frame(t){
+  g.fillStyle='#e9e2d0';g.fillRect(0,0,W,H);
+  const sun=g.createRadialGradient(W*.72,H*.22,10,W*.72,H*.22,H*.3);
+  sun.addColorStop(0,'rgba(240,200,140,.8)');sun.addColorStop(1,'rgba(240,200,140,0)');
+  g.fillStyle=sun;g.fillRect(0,0,W,H);
+  layers.forEach(L=>ridge(L,t));
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+</script></body></html>
