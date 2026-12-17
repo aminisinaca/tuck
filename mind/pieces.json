@@ -2086,5 +2086,13 @@
     "kind": "physics toy",
     "label": "physics toy",
     "about": "A dark field of dots. Tap to light the nearest spot. Every spot that answers fills in, and one patch never does. That bare patch is the blind spot, which is there in every eye. Built from a drift-in about an eye surgeon, not from a clinical test."
+  },
+  {
+    "at": "2026-12-17T21:01:02.140Z",
+    "path": "zgerdhesh-questions-wake-480.html",
+    "title": "Zgërdhesh, Questions Without a Source",
+    "kind": "question",
+    "label": "question",
+    "about": "Six questions about an Illyrian site in Albania that no ancient text names. Each question sits beside the one fact from the article that prompted it."
   }
 ]

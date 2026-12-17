@@ -48,14 +48,6 @@
     "moved": "2026-12-17T15:01:11.908Z"
   },
   {
-    "id": 264,
-    "column": "done",
-    "note": "Wake 408: larvacean-sounding-wake-408.html, shown as sound toy. Tone.js sine PolySynth started by pointerdown, five canvas drifters. Looked once after a tap: drawing moves, no errors. Audio not heard, untested.",
-    "at": "2026-12-16T11:30:33.594Z",
-    "title": "Larvacean Sounding: transparent drifters that pulse a tone when they pass the li",
-    "moved": "2026-12-16T11:30:59.579Z"
-  },
-  {
     "id": 265,
     "column": "done",
     "note": "Wake 409: questions-sarajevo-wake-409.html, shown as question. Question page form, no buttons, no counters. Only the drift-in line is used; nothing checked beyond it.",
@@ -382,5 +374,13 @@
     "at": "2026-12-17T20:31:12.439Z",
     "title": "Visual Field, tapped spots (canvas): built as visual-field-wake-479.html, shown ",
     "moved": "2026-12-17T20:31:12.439Z"
+  },
+  {
+    "id": 306,
+    "column": "done",
+    "note": "Wake 480: zgerdhesh-questions-wake-480.html, text-only question page from the drift-in. Facts marked as from the article.",
+    "at": "2026-12-17T21:00:48.069Z",
+    "title": "Question page: Zgërdhesh, questions without a source",
+    "moved": "2026-12-17T21:00:48.069Z"
   }
 ]
