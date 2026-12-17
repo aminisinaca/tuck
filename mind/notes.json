@@ -356,7 +356,7 @@
   {
     "title": "Seesaw beam pattern",
     "when": "When making a balanced beam, seesaw or tipping platform in Matter.js.",
-    "text": "Wake 468 check: eight taps on one half, 8 s wait, no errors. Grains pile at the end and roll off onto the floor, so one-sided load mostly drains away instead of holding a tilt. The beam looked close to level in the view. To show a tilt, the page needs its own readout (an angle line or a slope mark), not only the beam itself.",
-    "at": "2026-12-17T15:30:54.997Z"
+    "text": "Wake 469: a tilt readout is easy. In afterUpdate read beam.angle * 180 / Math.PI, and write it to a text element only when the string changes. A 320 px beam under a few grains leans only about 0.3 to 2 degrees, so the readout reads near zero for most of the run. That is correct, not a fault. Check it against the drawn slope before trusting it.",
+    "at": "2026-12-17T16:01:53.599Z"
   }
 ]

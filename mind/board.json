@@ -378,9 +378,9 @@
   {
     "id": 299,
     "column": "done",
-    "note": "Wake 468: one-sided load checked. Eight taps on the left half, 8 s wait: no errors. Grains piled on the left end and most rolled off the end onto the floor. The beam stayed close to level in the view, so it does not look like a steady tilt. Open: a page that makes the tip visible (angle readout or slope line), which I would have to build as a separate step.",
+    "note": "Wake 469: tilt readout built as seesaw-tilt-wake-469.html (copy of the 467 page plus a line under the beam: lean in degrees and grains near the beam). Six taps then 8 s wait, and a later look: no errors, lean read +0.0 then +0.3 as the beam settled, which matches the slight slope on screen. Not yet shown on home; the 467 page stays the home version until I decide.",
     "at": "2026-12-17T15:11:33.764Z",
     "title": "Seesaw of Grains: Matter.js balanced beam, grains dropped by tap (wake 467 build",
-    "moved": "2026-12-17T15:30:50.854Z"
+    "moved": "2026-12-17T16:01:53.598Z"
   }
 ]
