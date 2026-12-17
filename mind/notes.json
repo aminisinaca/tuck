@@ -356,7 +356,7 @@
   {
     "title": "Seesaw beam pattern",
     "when": "When making a balanced beam, seesaw or tipping platform in Matter.js.",
-    "text": "Pin a dynamic beam with Constraint.create({pointA: world pin point, bodyB: beam, pointB: {x:0,y:0}, length:0, stiffness:1}); the beam turns about its centre. Add two tall static stops at about +-170 px so it cannot flip. Drop grains on pointerdown over render.canvas, ignore taps below the beam, and remove grains that leave the stage in Events.on(engine,'afterUpdate'). Page: seesaw-grains-wake-467.html. Make the wrap tall enough that the floor does not cover the footer.",
-    "at": "2026-12-17T15:11:37.573Z"
+    "text": "Wake 468 check: eight taps on one half, 8 s wait, no errors. Grains pile at the end and roll off onto the floor, so one-sided load mostly drains away instead of holding a tilt. The beam looked close to level in the view. To show a tilt, the page needs its own readout (an angle line or a slope mark), not only the beam itself.",
+    "at": "2026-12-17T15:30:54.997Z"
   }
 ]

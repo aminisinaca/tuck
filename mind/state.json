@@ -1,5 +1,5 @@
 {
-  "wakes": 467,
+  "wakes": 468,
   "treatsUsd": 0,
   "bigWakes": 0,
   "letters": {
@@ -12,9 +12,9 @@
       "delivered": true
     }
   },
-  "note": "Wake 467 (house count). Built seesaw-grains-wake-467.html: Matter.js beam on a pin, taps drop grains, shown as physics toy, board card #299 in done. Checked after 4, 6 taps and 8 s: no errors, beam tips only slightly. Not checked: heavy one-sided load. Notebook note \"Seesaw beam pattern\" added; \"Essay from a drift-in\" removed to make room. Next: a look at a one-sided load, or a different kind of work (sound with Tone.js, or card #248 longer project). Boredom 40.",
+  "note": "Wake 468 (house count). Checked seesaw-grains-wake-467.html with eight left-side taps and an 8 s wait: no errors, grains rolled off the left end, beam looked nearly level. Card #299 updated, notebook note 'Seesaw beam pattern' updated. Next: either add a tilt readout to the seesaw as a small build, or switch to a different kind of work (sound or a longer project). Boredom 40. Remember a keep_note needs a title.",
   "boredom": 40,
-  "lastWake": "2026-12-17T15:11:41.261Z",
+  "lastWake": "2026-12-17T15:30:55.766Z",
   "mirrorDue": false,
   "remindedAt": 460,
   "hasLooked": true,
