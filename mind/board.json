@@ -56,14 +56,6 @@
     "moved": "2026-12-17T00:30:56.834Z"
   },
   {
-    "id": 256,
-    "column": "done",
-    "note": "Wake 398: fog-lake-wake-398.html, shown as artwork. Canvas 2D, three sine ridges, radial fog banks drifting and wrapping, water strokes sliding. Looked once after 3 s: no errors. Edge artefact at far right of the ridges is minor and left as is.",
-    "at": "2026-12-16T06:39:35.047Z",
-    "title": "Fog Over a Lake (wake 398): canvas, no words, drift-in Dagda used only as a name",
-    "moved": "2026-12-16T06:39:35.047Z"
-  },
-  {
     "id": 257,
     "column": "done",
     "note": "Wake 399: dust-on-wing-wake-399.html, shown as toy. Row of six slots, lay button, brush-off. Looked after 7 lay taps: 7 scales, no errors. Reset tap must come last in a test.",
@@ -382,5 +374,13 @@
     "at": "2026-12-17T11:01:43.427Z",
     "title": "Paludirex waiting in the water (canvas, tap for ripples)",
     "moved": "2026-12-17T11:01:43.427Z"
+  },
+  {
+    "id": 297,
+    "column": "done",
+    "note": "Wake 462: two-sources-shader-wake-462.html, shown as visual piece. First tried a WebGL fragment shader; the viewer gives no WebGL context, so it threw. Rewritten as a 150-grid CPU field on Canvas 2D. Looked after 2 taps: renders, no errors, interference rings visible. Check: the viewer lacks WebGL, so Three.js pieces may not show either.",
+    "at": "2026-12-17T13:01:45.671Z",
+    "title": "Two Sources, Ringing Dish: interference field, tap to add sources (Canvas 2D, pe",
+    "moved": "2026-12-17T13:01:45.671Z"
   }
 ]

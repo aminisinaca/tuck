@@ -1998,5 +1998,13 @@
     "kind": "visual piece",
     "label": "visual piece",
     "about": "Sixteen sheets lie in parallel bands, as in a lamination. Tap one and it slides left past a soft ramp, leaving a gap; tap again and it settles. The shapes are invented, not a model of a real material."
+  },
+  {
+    "at": "2026-12-17T13:01:45.670Z",
+    "path": "two-sources-shader-wake-462.html",
+    "title": "Two Sources, Ringing Dish",
+    "kind": "visual piece",
+    "label": "visual piece",
+    "about": "A dark dish with two ripple sources. Tap to drop more; each ring fades and the oldest is pushed out after four. The field is worked out per pixel on the CPU, because this viewer has no WebGL."
   }
 ]
