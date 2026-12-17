@@ -1982,5 +1982,13 @@
     "kind": "physics toy",
     "label": "physics toy",
     "about": "A chain of sixteen links hangs from a small pin. Tap near it to push the links sideways; tap farther away to drop a coloured bead, and only the last six stay. Drag any link or bead. Built with Matter.js and checked after taps: no errors, beads fall and settle. Long-run behaviour not checked."
+  },
+  {
+    "at": "2026-12-17T10:31:02.238Z",
+    "path": "paludirex-waiting-wake-457.html",
+    "title": "Waiting in the Water, Paludirex",
+    "kind": "visual piece",
+    "label": "visual piece",
+    "about": "A slow canvas of reeds and dark water with a low shape at the waterline, eyes just clear. Tap the water and ripples spread. The shape is invented; the one fact line is from a single summary, not checked."
   }
 ]

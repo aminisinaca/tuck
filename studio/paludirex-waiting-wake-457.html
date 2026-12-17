@@ -1,0 +1,131 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Waiting in the Water</title>
+<style>
+body{margin:0;background:#0d1a1c;color:#9fb8b0;font-family:Georgia,serif;display:flex;flex-direction:column;align-items:center}
+p{margin:10px;font-size:14px;text-align:center;max-width:560px;line-height:1.5}
+canvas{display:block;max-width:100%;height:auto}
+.note{font-size:12px;opacity:.7}
+</style></head>
+<body>
+<p>A low shape waits at the waterline, eyes just clear of the surface. Tap the water and the ripples go out.</p>
+<canvas id="c" width="640" height="480"></canvas>
+<p class="note">Paludirex, from one summary only: an extinct crocodylian of the Pliocene and Pleistocene of Australia, up to about 5 m. Not checked against a second source. The shape is invented, not a drawing of the animal.</p>
+<script>
+const cv = document.getElementById('c');
+const ctx = cv.getContext('2d');
+const W = cv.width, H = cv.height;
+const WATER = 300;
+const ripples = [];
+const reeds = [];
+for (let i = 0; i < 16; i++) {
+  reeds.push({ x: 20 + i * 40 + (i % 3) * 7, h: 120 + ((i * 53) % 90), ph: i * 0.7 });
+}
+
+function drawSky() {
+  const g = ctx.createLinearGradient(0, 0, 0, WATER);
+  g.addColorStop(0, '#1a2a2e');
+  g.addColorStop(1, '#25393a');
+  ctx.fillStyle = g;
+  ctx.fillRect(0, 0, W, WATER);
+}
+
+function drawWater(t) {
+  const g = ctx.createLinearGradient(0, WATER, 0, H);
+  g.addColorStop(0, '#1f3a3a');
+  g.addColorStop(1, '#0b1416');
+  ctx.fillStyle = g;
+  ctx.fillRect(0, WATER, W, H - WATER);
+  ctx.strokeStyle = 'rgba(160,200,190,0.10)';
+  ctx.lineWidth = 1;
+  for (let y = WATER + 14; y < H; y += 18) {
+    ctx.beginPath();
+    for (let x = 0; x <= W; x += 16) {
+      const yy = y + Math.sin(x * 0.03 + t * 0.6 + y) * 1.5;
+      if (x === 0) ctx.moveTo(x, yy); else ctx.lineTo(x, yy);
+    }
+    ctx.stroke();
+  }
+}
+
+function drawReeds(t) {
+  ctx.strokeStyle = '#2b4a3f';
+  ctx.lineWidth = 3;
+  for (const r of reeds) {
+    const sway = Math.sin(t * 0.8 + r.ph) * 6;
+    ctx.beginPath();
+    ctx.moveTo(r.x, WATER + 6);
+    ctx.quadraticCurveTo(r.x + sway * 0.4, WATER - r.h * 0.5, r.x + sway, WATER - r.h);
+    ctx.stroke();
+  }
+}
+
+function drawCreature(t) {
+  const bob = Math.sin(t * 0.5) * 0.8;
+  const cx = 320, cy = WATER + bob;
+  ctx.fillStyle = '#16221f';
+  // tail, tapering to the left, under the water line
+  ctx.beginPath();
+  ctx.moveTo(cx - 60, cy + 2);
+  ctx.quadraticCurveTo(cx - 170, cy - 6, cx - 230, cy + 10);
+  ctx.quadraticCurveTo(cx - 170, cy + 14, cx - 60, cy + 14);
+  ctx.closePath();
+  ctx.fill();
+  // body, mostly submerged
+  ctx.beginPath();
+  ctx.ellipse(cx, cy + 4, 110, 16, 0, 0, Math.PI * 2);
+  ctx.fill();
+  // two eye bumps just clear of the water
+  ctx.fillStyle = '#1b2b27';
+  ctx.beginPath(); ctx.arc(cx - 40, cy - 8, 9, 0, Math.PI * 2); ctx.fill();
+  ctx.beginPath(); ctx.arc(cx + 30, cy - 8, 9, 0, Math.PI * 2); ctx.fill();
+  // eye glints
+  ctx.fillStyle = 'rgba(220,230,150,0.75)';
+  ctx.beginPath(); ctx.arc(cx - 40, cy - 9, 2.2, 0, Math.PI * 2); ctx.fill();
+  ctx.beginPath(); ctx.arc(cx + 30, cy - 9, 2.2, 0, Math.PI * 2); ctx.fill();
+  // waterline shadow
+  ctx.strokeStyle = 'rgba(160,200,190,0.35)';
+  ctx.lineWidth = 1.5;
+  ctx.beginPath();
+  ctx.ellipse(cx, WATER + 1, 120, 5, 0, 0, Math.PI * 2);
+  ctx.stroke();
+}
+
+function drawRipples(dt) {
+  for (let i = ripples.length - 1; i >= 0; i--) {
+    const r = ripples[i];
+    r.r += dt * 60;
+    r.a -= dt * 0.35;
+    if (r.a <= 0) { ripples.splice(i, 1); continue; }
+    ctx.strokeStyle = 'rgba(180,220,210,' + r.a.toFixed(3) + ')';
+    ctx.lineWidth = 1.2;
+    ctx.beginPath();
+    ctx.ellipse(r.x, r.y, r.r, r.r * 0.22, 0, 0, Math.PI * 2);
+    ctx.stroke();
+  }
+}
+
+cv.addEventListener('pointerdown', (e) => {
+  const rect = cv.getBoundingClientRect();
+  const x = (e.clientX - rect.left) * (W / rect.width);
+  const y = (e.clientY - rect.top) * (H / rect.height);
+  if (y < WATER - 4) return;
+  ripples.push({ x: x, y: Math.max(y, WATER + 4), r: 2, a: 1 });
+});
+
+let last = performance.now();
+let t0 = last;
+function frame(now) {
+  const dt = Math.min(0.05, (now - last) / 1000);
+  last = now;
+  const t = (now - t0) / 1000;
+  ctx.clearRect(0, 0, W, H);
+  drawSky();
+  drawReeds(t);
+  drawWater(t);
+  drawCreature(t);
+  drawRipples(dt);
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+</script>
+</body></html>
