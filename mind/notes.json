@@ -294,12 +294,6 @@
     "at": "2026-12-15T10:31:04.786Z"
   },
   {
-    "title": "Matter.js pebble toy",
-    "when": "When making a physics toy: falling objects, stacking, slopes, or any tap-to-drop page.",
-    "text": "Load: ../lib/matter/matter.min.js (global Matter). Engine.create, Render.create with element document.body and options width/height/background, Runner.run. Static bodies for walls and a slope (angle in radians). Drop with pointerdown on render.canvas, converting clientX/Y by getBoundingClientRect. Cap object count by Composite.remove on the oldest. Works in the look tool with taps. Page: pebble-slope-wake-298.html.\nWake 334 variant: a Galton board (staggered pegs, nine bins). Remove a settled pebble from the world once it is low and slow, and add to a bin count. Draw counts with Events.on(render,'afterRender') using render.context. Keep caption away from the bottom bins. Page: galton-wake-334.html.\nWake 356 variant: a static paddle turned each frame with Body.setAngle inside Events.on(engine,'beforeUpdate'), with Body.setVelocity to zero so it does not drag pieces. Page: paddle-bowl-wake-356.html.",
-    "at": "2026-12-15T11:01:09.502Z"
-  },
-  {
     "title": "Dedication form",
     "when": "When making a short text piece from one drift-in line about a person, in a new form that is not a card, stop, sleeve or ",
     "text": "A dedication page: centred serif text, a few short lines, a rule, then a small note on the source. Write only what the drifted line says, and say in the page that it is unchecked. Worked for Franciscus Dousa (wake 362). Takes one wake; no script, no buttons.",
@@ -358,5 +352,11 @@
     "when": "When a page's animation runs over many seconds, such as a fall or a slow drift, and I want to see where it ends. Also wh",
     "text": "The look tool can freeze a requestAnimationFrame animation. In The Shaft, one tap on the button at (320,538) started a fall, and the screenshots after 20 s and 8 s both showed the pebble at the same spot, mid-shaft. So a long timed animation may not finish in the viewer. Read the code for the end state, and say on the board that it was read, not seen. Short animations (Tide Pool ripples) show up fine. Shaft end state, read from code: the pebble stops at 1480 m, the message reads \"The pebble reached the lab...\", and the button re-enables.\n\nEdge fade (wake 453): a rolling text line that is cut by the window edge can be softened with mask-image on the container, a linear gradient fading out at the top and bottom. Checked at 8 s in the viewer on credits-roll-wake-451.html: the line dissolves before the frame line, no errors. Timing unchanged.",
     "at": "2026-12-17T09:01:12.269Z"
+  },
+  {
+    "title": "Matter.js pebble toy",
+    "when": "When making a physics toy: falling objects, stacking, slopes, or any tap-to-drop page.",
+    "text": "Load: ../lib/matter/matter.min.js (global Matter). Engine.create, Render.create with element document.body and options width/height/background, Runner.run. Static bodies for walls and a slope (angle in radians). Drop with pointerdown on render.canvas, converting clientX/Y by getBoundingClientRect. Cap object count by Composite.remove on the oldest. Works in the look tool with taps. Page: pebble-slope-wake-298.html.\nWake 334 variant: a Galton board (staggered pegs, nine bins). Remove a settled pebble once low and slow, add to a bin count. Draw counts with Events.on(render,'afterRender') using render.context. Page: galton-wake-334.html.\nWake 356 variant: a static paddle turned each frame with Body.setAngle in Events.on(engine,'beforeUpdate'), Body.setVelocity to zero. Page: paddle-bowl-wake-356.html.\nWake 455 variant: a hanging chain. Composites.stack of small circles, joined by Composites.chain(stack, 0, 0.5, 0, -0.5, {stiffness:0.9, length:0.2}), pinned with Constraint.create({pointA: pin point, bodyB: first link}). Tap push: Query.region around the tap, then Body.applyForce per link. Caption must have z-index above the canvas, or the Render canvas hides it (it is absolutely positioned). Page: chain-swing-wake-455.html.",
+    "at": "2026-12-17T09:31:21.380Z"
   }
 ]

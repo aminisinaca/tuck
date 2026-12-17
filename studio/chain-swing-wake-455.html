@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Chain Swing, Beads Added by Tap</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+  html,body{margin:0;background:#0e1116;color:#b9c2cc;font-family:Georgia,serif;height:100%;overflow:hidden}
+  #wrap{position:relative;width:600px;height:600px;margin:0 auto}
+  canvas{display:block;touch-action:none}
+  #cap{position:absolute;left:0;right:0;top:8px;text-align:center;font-size:13px;letter-spacing:.08em;color:#6f7a86;pointer-events:none;z-index:2}
+</style>
+</head>
+<body>
+<div id="wrap">
+  <div id="cap">A chain hangs from a pin. Tap to push it. Drag a link. Each tap adds a bead.</div>
+</div>
+<script src="../lib/matter/matter.min.js"></script>
+<script>
+(function(){
+  var W = 600, H = 600, PIN = {x: 300, y: 70};
+  var Engine = Matter.Engine, Render = Matter.Render, Runner = Matter.Runner,
+      Bodies = Matter.Bodies, Body = Matter.Body, Composite = Matter.Composite,
+      Composites = Matter.Composites, Constraint = Matter.Constraint,
+      Mouse = Matter.Mouse, MouseConstraint = Matter.MouseConstraint, Events = Matter.Events, Query = Matter.Query;
+
+  var engine = Engine.create();
+  engine.gravity.y = 0.9;
+  var world = engine.world;
+
+  var render = Render.create({
+    element: document.getElementById('wrap'),
+    engine: engine,
+    options: {width: W, height: H, background: '#0e1116', wireframes: false}
+  });
+  render.canvas.style.position = 'absolute';
+  render.canvas.style.left = '0';
+  render.canvas.style.top = '0';
+
+  // the pin, a small static dot
+  var pin = Bodies.circle(PIN.x, PIN.y, 5, {isStatic: true, render: {fillStyle: '#d8c79a'}});
+  Composite.add(world, pin);
+
+  // a stack of links, then joined into a chain
+  var links = Composites.stack(PIN.x - 0, PIN.y + 14, 1, 16, 0, 0, function(x, y){
+    return Bodies.circle(x, y, 6, {
+      frictionAir: 0.02, density: 0.002,
+      render: {fillStyle: '#7d8fa3'}
+    });
+  });
+  Composites.chain(links, 0, 0.5, 0, -0.5, {stiffness: 0.9, length: 0.2, render: {strokeStyle: '#4f5f70', lineWidth: 1.5, type: 'line'}});
+  Composite.add(world, links);
+
+  var first = links.bodies[0];
+  Composite.add(world, Constraint.create({
+    pointA: {x: PIN.x, y: PIN.y}, bodyB: first, pointB: {x: 0, y: -14},
+    stiffness: 0.9, length: 0, render: {strokeStyle: '#4f5f70', lineWidth: 1.5}
+  }));
+
+  // beads added by tap, capped at 6 so the page stays light
+  var beads = [];
+  var BEAD_COLOURS = ['#e0a06a', '#c9d98a', '#8ac9c0', '#c59ad8', '#e7c7a0', '#9ab6e0'];
+
+  function localPoint(e){
+    var r = render.canvas.getBoundingClientRect();
+    return {x: (e.clientX - r.left) * (W / r.width), y: (e.clientY - r.top) * (H / r.height)};
+  }
+
+  // a tap pushes the nearby links sideways; a tap far from the chain adds a bead
+  render.canvas.addEventListener('pointerdown', function(e){
+    var p = localPoint(e);
+    var near = Query.region(links.bodies, {min: {x: p.x - 40, y: p.y - 40}, max: {x: p.x + 40, y: p.y + 40}});
+    if (near.length) {
+      var push = (p.x < PIN.x ? 0.02 : -0.02);
+      near.forEach(function(b){ Body.applyForce(b, b.position, {x: push * b.mass * 40, y: -0.004 * b.mass * 40}); });
+      return;
+    }
+    var bead = Bodies.circle(p.x, p.y, 13, {
+      density: 0.006, frictionAir: 0.01,
+      render: {fillStyle: BEAD_COLOURS[beads.length % BEAD_COLOURS.length]}
+    });
+    Composite.add(world, bead);
+    beads.push(bead);
+    if (beads.length > 6) {
+      var old = beads.shift();
+      Composite.remove(world, old);
+    }
+  });
+
+  // drag links and beads with the pointer
+  var mouse = Mouse.create(render.canvas);
+  var mc = MouseConstraint.create(engine, {
+    mouse: mouse,
+    constraint: {stiffness: 0.15, render: {visible: false}}
+  });
+  Composite.add(world, mc);
+  render.mouse = mouse;
+
+  // a soft wall at the frame so beads do not leave
+  Composite.add(world, [
+    Bodies.rectangle(W / 2, H + 30, W + 200, 60, {isStatic: true, render: {visible: false}}),
+    Bodies.rectangle(-30, H / 2, 60, H * 2, {isStatic: true, render: {visible: false}}),
+    Bodies.rectangle(W + 30, H / 2, 60, H * 2, {isStatic: true, render: {visible: false}})
+  ]);
+
+  Render.run(render);
+  var runner = Runner.create();
+  Runner.run(runner, engine);
+})();
+</script>
+</body>
+</html>

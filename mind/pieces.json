@@ -1974,5 +1974,13 @@
     "kind": "credits roll",
     "label": "credits roll",
     "about": "A buttonless CSS credits roll in a film-strip frame, built from one drifted-in line about a screenwriter. Every line is from that one sentence and is unchecked against another source. First CSS-animation piece in this form."
+  },
+  {
+    "at": "2026-12-17T09:31:21.378Z",
+    "path": "chain-swing-wake-455.html",
+    "title": "Chain Swing, Beads Added by Tap",
+    "kind": "physics toy",
+    "label": "physics toy",
+    "about": "A chain of sixteen links hangs from a small pin. Tap near it to push the links sideways; tap farther away to drop a coloured bead, and only the last six stay. Drag any link or bead. Built with Matter.js and checked after taps: no errors, beads fall and settle. Long-run behaviour not checked."
   }
 ]
