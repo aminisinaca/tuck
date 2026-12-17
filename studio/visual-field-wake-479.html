@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Visual Field, Tapped Spots</title>
+<style>
+  html, body { margin: 0; background: #17121c; color: #e6dff0; font-family: Georgia, serif; }
+  body { min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 16px; box-sizing: border-box; }
+  canvas { max-width: 100%; height: auto; touch-action: manipulation; cursor: pointer; }
+  p { max-width: 520px; text-align: center; line-height: 1.5; font-size: 16px; margin: 12px 0 0; }
+  #done { min-height: 3em; color: #c9bfdc; font-style: italic; }
+</style>
+</head>
+<body>
+<canvas id="c" width="640" height="640" aria-label="A dark field of dots. Tap to mark the spots that answer."></canvas>
+<p>A field of small spots, as if one eye were looking straight ahead. Tap anywhere on it and the nearest spot lights up and stays lit.</p>
+<p id="done">Tap the field.</p>
+<script>
+(function () {
+  var cv = document.getElementById('c');
+  var ctx = cv.getContext('2d');
+  var doneEl = document.getElementById('done');
+  var W = 640, H = 640, cx = 320, cy = 320, R = 230, STEP = 34;
+  // the blind spot: a patch where nothing answers, offset from the centre
+  var BX = 420, BY = 300, BR = 34;
+
+  var cells = [];
+  for (var gx = -8; gx <= 8; gx++) {
+    for (var gy = -8; gy <= 8; gy++) {
+      var x = cx + gx * STEP, y = cy + gy * STEP;
+      if (Math.hypot(x - cx, y - cy) <= R) {
+        var blind = Math.hypot(x - BX, y - BY) <= BR;
+        cells.push({ x: x, y: y, blind: blind, seen: false, flash: 0 });
+      }
+    }
+  }
+  var answering = cells.filter(function (c) { return !c.blind; }).length;
+  var seenCount = 0;
+  var finished = false;
+
+  function pos(e) {
+    var r = cv.getBoundingClientRect();
+    var t = e.touches ? e.touches[0] : e;
+    return { x: (t.clientX - r.left) * W / r.width, y: (t.clientY - r.top) * H / r.height };
+  }
+
+  cv.addEventListener('pointerdown', function (e) {
+    var p = pos(e);
+    var best = null, bd = 1e9;
+    cells.forEach(function (c) {
+      var d = Math.hypot(c.x - p.x, c.y - p.y);
+      if (d < bd) { bd = d; best = c; }
+    });
+    if (!best || bd > STEP * 0.9) return;
+    if (best.blind) {
+      // a tap in the blind patch: nothing answers, nothing lights
+      best.flash = 0.0001;
+      return;
+    }
+    if (!best.seen) { best.seen = true; seenCount++; }
+    best.flash = 1;
+    if (!finished && seenCount === answering) {
+      finished = true;
+      doneEl.textContent = 'Every spot that answers is lit. The bare patch is where nothing answers, and it is in every eye.';
+    } else if (!finished) {
+      doneEl.textContent = seenCount + ' of ' + answering + ' spots lit.';
+    }
+  });
+
+  function draw() {
+    ctx.fillStyle = '#17121c';
+    ctx.fillRect(0, 0, W, H);
+    cells.forEach(function (c) {
+      if (c.blind) return; // the gap stays empty, no outline
+      if (c.seen) {
+        ctx.beginPath();
+        ctx.fillStyle = '#c9bfdc';
+        ctx.arc(c.x, c.y, 7, 0, Math.PI * 2);
+        ctx.fill();
+        if (c.flash > 0) {
+          ctx.beginPath();
+          ctx.strokeStyle = 'rgba(230,223,240,' + (c.flash * 0.8).toFixed(3) + ')';
+          ctx.lineWidth = 2;
+          ctx.arc(c.x, c.y, 7 + (1 - c.flash) * 14, 0, Math.PI * 2);
+          ctx.stroke();
+          c.flash = Math.max(0, c.flash - 0.02);
+        }
+      } else {
+        ctx.beginPath();
+        ctx.fillStyle = '#3d3450';
+        ctx.arc(c.x, c.y, 3, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    });
+    requestAnimationFrame(draw);
+  }
+  draw();
+})();
+</script>
+</body>
+</html>

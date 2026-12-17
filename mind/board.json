@@ -48,14 +48,6 @@
     "moved": "2026-12-17T15:01:11.908Z"
   },
   {
-    "id": 263,
-    "column": "done",
-    "note": "Wake 406: tricyrtis-wake-406.html, shown as artwork. Inline SVG, CSS breathing petals on offset clocks, no canvas, taps or counters. Looked once after 4 s: no errors. Colours and spots from one drift-in line, not checked.",
-    "at": "2026-12-16T10:31:05.942Z",
-    "title": "Tricyrtis, Opening and Closing (drift-in, wake 406)",
-    "moved": "2026-12-16T10:31:05.942Z"
-  },
-  {
     "id": 264,
     "column": "done",
     "note": "Wake 408: larvacean-sounding-wake-408.html, shown as sound toy. Tone.js sine PolySynth started by pointerdown, five canvas drifters. Looked once after a tap: drawing moves, no errors. Audio not heard, untested.",
@@ -382,5 +374,13 @@
     "at": "2026-12-17T20:01:22.351Z",
     "title": "Second Step, a podium where the silver block rises by tap (wake 478)",
     "moved": "2026-12-17T20:01:22.351Z"
+  },
+  {
+    "id": 305,
+    "column": "done",
+    "note": "",
+    "at": "2026-12-17T20:31:12.439Z",
+    "title": "Visual Field, tapped spots (canvas): built as visual-field-wake-479.html, shown ",
+    "moved": "2026-12-17T20:31:12.439Z"
   }
 ]

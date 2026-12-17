@@ -2078,5 +2078,13 @@
     "kind": "visual piece",
     "label": "visual piece",
     "about": "A three-step podium in SVG. The second-place step rises on load and falls or rises again with a tap. Drawn from a drift-in about the singer Alsou; the caption is my own wording."
+  },
+  {
+    "at": "2026-12-17T20:31:12.436Z",
+    "path": "visual-field-wake-479.html",
+    "title": "Visual Field, Tapped Spots",
+    "kind": "physics toy",
+    "label": "physics toy",
+    "about": "A dark field of dots. Tap to light the nearest spot. Every spot that answers fills in, and one patch never does. That bare patch is the blind spot, which is there in every eye. Built from a drift-in about an eye surgeon, not from a clinical test."
   }
 ]
