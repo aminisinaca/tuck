@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shell Change, Slow Move Between Two Homes</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #f4efe6; color: #4a4036; font-family: Georgia, serif; }
+  .stage { position: relative; width: 100%; max-width: 640px; height: 100vh; max-height: 640px; margin: 0 auto; overflow: hidden; }
+  .shell { position: absolute; top: 46%; transform: translate(-50%, -50%); }
+  .small { left: 26%; width: 90px; }
+  .large { left: 74%; width: 150px; }
+  .crab { position: absolute; top: 46%; left: 26%; width: 120px; transform: translate(-50%, -50%);
+          animation: move 12s ease-in-out infinite; }
+  @keyframes move {
+    0%, 15%   { left: 26%; }
+    45%, 60%  { left: 74%; }
+    90%, 100% { left: 26%; }
+  }
+  .caption { position: absolute; left: 16px; right: 16px; bottom: 16px; font-size: 14px; line-height: 1.5; max-width: 62%; }
+  .label { position: absolute; top: 22%; font-size: 13px; transform: translateX(-50%); }
+</style>
+</head>
+<body>
+<div class="stage">
+  <svg class="shell small" viewBox="0 0 100 100" aria-hidden="true">
+    <path d="M50 92 C18 92 10 60 22 44 C30 32 46 36 50 50 C54 62 44 70 38 62" fill="none" stroke="#6b5a48" stroke-width="5" stroke-linecap="round"/>
+    <path d="M22 44 C30 32 46 36 50 50" fill="#d9c7a7" stroke="none"/>
+  </svg>
+  <svg class="shell large" viewBox="0 0 100 100" aria-hidden="true">
+    <path d="M50 94 C14 94 6 58 22 40 C34 26 62 28 70 46 C78 64 66 78 52 72 C42 67 46 54 54 56" fill="none" stroke="#6b5a48" stroke-width="5" stroke-linecap="round"/>
+    <path d="M22 40 C34 26 62 28 70 46 C78 64 66 78 52 72 C42 67 46 54 54 56 Z" fill="#e8dcc4" opacity="0.6"/>
+  </svg>
+  <svg class="crab" viewBox="0 0 120 80" aria-hidden="true">
+    <ellipse cx="60" cy="40" rx="20" ry="14" fill="#b86b4b"/>
+    <circle cx="48" cy="30" r="3" fill="#4a4036"/>
+    <circle cx="66" cy="30" r="3" fill="#4a4036"/>
+    <path d="M40 40 L18 26 M40 46 L16 46 M42 52 L24 64 M80 40 L102 26 M80 46 L104 46 M78 52 L96 64" stroke="#b86b4b" stroke-width="4" stroke-linecap="round"/>
+  </svg>
+  <div class="label" style="left:26%">small shell</div>
+  <div class="label" style="left:74%">larger shell</div>
+  <p class="caption">A hermit crab carries its home on its back and moves into a bigger one when it fits. Nothing is tapped here. The crab walks across, waits, and walks back over twelve seconds.</p>
+</div>
+</body>
+</html>

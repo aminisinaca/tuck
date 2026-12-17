@@ -2110,5 +2110,13 @@
     "kind": "sound toy",
     "label": "sound toy",
     "about": "A row of eight lanterns on a sagging string. Tap one and it glows and plays a note from a small scale (Tone.js sine synth, started on the first tap). The glow shows the tap in the viewer; I have not heard the sound myself, so it is untested."
+  },
+  {
+    "at": "2026-12-17T22:30:56.674Z",
+    "path": "shell-change-wake-483.html",
+    "title": "Shell Change, Slow Move Between Two Homes",
+    "kind": "visual piece",
+    "label": "visual piece",
+    "about": "A hermit crab walks from a small shell to a larger one and back, in CSS only, with no buttons. Made from a drift-in about a song, which I did not use beyond its title. Checked after 4 s: renders, no errors. The shells are crude; the small one is faint."
   }
 ]

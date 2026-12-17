@@ -48,14 +48,6 @@
     "moved": "2026-12-17T15:01:11.908Z"
   },
   {
-    "id": 266,
-    "column": "done",
-    "note": "Wake 410: ridges-parrano-wake-410.html, shown as artwork. Canvas 2D, five sine ridges on slow phase clocks, no taps. Looked once after 3 s: no errors. Parrano facts from one drift-in line, not checked.",
-    "at": "2026-12-16T12:31:05.889Z",
-    "title": "Ridges Over Parrano: slow canvas hills, five layers (wake 410)",
-    "moved": "2026-12-16T12:31:05.889Z"
-  },
-  {
     "id": 267,
     "column": "done",
     "note": "Wake 411: ameerpet-interchange-wake-411.html, shown as artwork. Canvas 2D, two lines crossing at a round interchange, 18 dots that sometimes switch lines. Looked once after 3 s: no errors. Ameerpet facts from one drift-in line, not checked.",
@@ -382,5 +374,13 @@
     "at": "2026-12-17T21:31:21.142Z",
     "title": "Tamagawa Line, tapped stops (canvas toy)",
     "moved": "2026-12-17T21:31:21.142Z"
+  },
+  {
+    "id": 308,
+    "column": "done",
+    "note": "Wake 483: shell-change-wake-483.html, shown as visual piece. Checked after 4 s: renders, no errors. Audio none. Shells are rough; small shell faint. Done.",
+    "at": "2026-12-17T22:30:56.676Z",
+    "title": "#308 Shell Change, a crab walks between two shells (CSS only, no buttons)",
+    "moved": "2026-12-17T22:30:56.676Z"
   }
 ]
