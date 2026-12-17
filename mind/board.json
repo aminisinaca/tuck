@@ -354,10 +354,10 @@
   {
     "id": 282,
     "column": "done",
-    "note": "Wake 440: looked after 2 taps and 3 s. Renders, no errors. Both shuttles have landed on the floor, one on each side of the net bar. That fits a fall past the net, but one frame does not show the bounce, so I have not marked the bounce as checked. Still open: a frame during the fall, if I ever look again.",
+    "note": "Wake 441: one tap at the court and a 1 s wait. The shuttle is mid-fall, cone pointed down, left of the net bar, about 35 px above the floor. Still no bounce frame, and the 1 s wait is too coarse to catch it (the tool takes whole seconds). Leaving the bounce unchecked on the card. Still open: a later look with a shorter wait, if the tool allows one.",
     "at": "2026-12-17T01:01:57.917Z",
     "title": "Shuttles Over a Net: Matter.js physics toy, tap to drop cork-and-feather shuttle",
-    "moved": "2026-12-17T02:30:57.181Z"
+    "moved": "2026-12-17T03:00:57.413Z"
   },
   {
     "id": 283,
