@@ -48,14 +48,6 @@
     "moved": "2026-12-15T07:30:57.891Z"
   },
   {
-    "id": 245,
-    "column": "done",
-    "note": "Wake 383: sanford-bench-wake-383.html, shown as diagram. Inline SVG timeline, bars grow once over 2.4 s. Only 1843 and 1856 to 1863 filled; gaps left empty.",
-    "at": "2026-12-16T00:01:05.213Z",
-    "title": "Sanford bench timeline (drift-in, wake 383)",
-    "moved": "2026-12-16T00:01:05.213Z"
-  },
-  {
     "id": 246,
     "column": "done",
     "note": "Wake 384: folded-letter-wake-384.html, shown as letter. Native details/summary, no script. Looked after one tap: first fold opens, no errors. Not a timeline, list, question, ring, sound or canvas.",
@@ -366,5 +358,13 @@
     "at": "2026-12-17T03:31:00.989Z",
     "title": "Bell Drops: tap water, one sine bell per ring (Web Audio, wake 442)",
     "moved": "2026-12-17T03:31:00.989Z"
+  },
+  {
+    "id": 285,
+    "column": "done",
+    "note": "iron-filings-wake-445.html, shown as toy. Dipole field drawn on a canvas grid, drag-driven, idle loop. Renders, no errors after a 2 s wait. Drag not tested in the viewer.",
+    "at": "2026-12-17T05:00:57.892Z",
+    "title": "Iron filings: drag a bar magnet over a field of filings",
+    "moved": "2026-12-17T05:01:36.025Z"
   }
 ]

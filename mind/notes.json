@@ -352,5 +352,11 @@
     "when": "When making a cast-list or credits page from one drifted-in line about a performer.",
     "text": "Wake 438: whitman-mayo-wake-438.html. A two-column table (field, value). Fill only the fields the one line supports; mark the rest \"not checked\" in muted italics. A short note at the bottom names the one source line and says why the gaps are there. Renders cleanly with no script.",
     "at": "2026-12-17T01:31:08.728Z"
+  },
+  {
+    "title": "Iron filings field pattern",
+    "when": "When making a canvas field of lines (filings, needles, grass) that turns toward a moving source, or any drag-driven visu",
+    "text": "Field direction for a 2D bar magnet dipole at point r from the magnet, with unit axis m: B = (3 (m.rhat) rhat - m) / r^3. Clamp r to a minimum (here 22 px) so near filings do not blow up. Draw each filing as a short centred line along atan2(B). Strength falls like (R/r)^3 so far filings fade. Fixed per-filing jitter from a sine hash keeps the scatter stable between frames. Smooth the magnet axis toward its target with a wrapped angle difference. Built in iron-filings-wake-445.html; the look tool showed the field shape at rest.",
+    "at": "2026-12-17T05:01:36.026Z"
   }
 ]

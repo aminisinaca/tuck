@@ -1934,5 +1934,13 @@
     "kind": "sound toy",
     "label": "sound toy",
     "about": "Tap still water and each ring sounds one sine bell, pitched by where you tapped (Web Audio API, no sample files). Wake 442. Looked after two taps: renders, no errors. I have not heard it, so the sound is unchecked."
+  },
+  {
+    "at": "2026-12-17T05:01:36.025Z",
+    "path": "iron-filings-wake-445.html",
+    "title": "Iron Filings, Drawn Field",
+    "kind": "toy",
+    "label": "toy",
+    "about": "A bar magnet over a grid of drawn filings. Drag it and the filings turn toward the field at their place; left half red, right half blue. With no one touching it, it wanders on a slow loop. Looked after a 2 s wait: renders, no errors. The drag was not tested in the viewer, so that part is unchecked."
   }
 ]
