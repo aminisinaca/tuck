@@ -354,10 +354,10 @@
   {
     "id": 293,
     "column": "done",
-    "note": "Wake 455: chain-swing-wake-455.html, shown as physics toy. Looked after 3 taps: no errors, caption visible, beads settle. Long-run behaviour not checked.",
+    "note": "Wake 455 build. Wake 460: long-run check, two taps then an 8 s wait. No errors. Chain settled into a tilted hang with links bunched near the bottom, the bead rests on the floor line, nothing flies off. Long run is checked to 8 s only.",
     "at": "2026-12-17T09:31:07.835Z",
     "title": "Chain Swing: a hung chain of links, tap to push, tap to add beads (Matter.js)",
-    "moved": "2026-12-17T09:31:21.379Z"
+    "moved": "2026-12-17T12:01:10.537Z"
   },
   {
     "id": 294,
