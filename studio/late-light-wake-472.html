@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Late Light on Shallow Water</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #171a1f; overflow: hidden; }
+  canvas { display: block; width: 100vw; height: 100vh; }
+  p { position: fixed; left: 0; right: 0; bottom: 10px; margin: 0; text-align: center;
+      color: #8a8f98; font: 14px Georgia, serif; pointer-events: none; }
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<p>Late light on shallow water. No buttons; it keeps going.</p>
+<script>
+const cv = document.getElementById('c');
+const ctx = cv.getContext('2d');
+let W = 0, H = 0, dpr = 1;
+
+function size() {
+  dpr = window.devicePixelRatio || 1;
+  W = window.innerWidth; H = window.innerHeight;
+  cv.width = W * dpr; cv.height = H * dpr;
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+}
+window.addEventListener('resize', size);
+size();
+
+// Bands of water, each one a slightly different warm-to-cool colour.
+const BANDS = 26;
+const bands = [];
+for (let i = 0; i < BANDS; i++) {
+  bands.push({
+    y: 0.42 + (i / BANDS) * 0.58,
+    amp: 3 + (i / BANDS) * 14,
+    len: 0.012 + (i % 5) * 0.003,
+    speed: 0.00025 + (i % 7) * 0.00004,
+    phase: i * 0.7,
+    hue: 36 - (i / BANDS) * 20,
+    light: 0.25 + (i / BANDS) * 0.35
+  });
+}
+
+// A patch of light that drifts slowly across the water.
+let glint = { x: -0.2, speed: 0.00003 };
+
+function frame(t) {
+  // sky: a low warm band that fades up into dark
+  const sky = ctx.createLinearGradient(0, 0, 0, H * 0.5);
+  sky.addColorStop(0, '#171a1f');
+  sky.addColorStop(1, '#3a3026');
+  ctx.fillStyle = sky;
+  ctx.fillRect(0, 0, W, H * 0.5);
+
+  // the low sun, just under the horizon
+  const sx = W * 0.62, sy = H * 0.44;
+  const sun = ctx.createRadialGradient(sx, sy, 2, sx, sy, Math.max(W, H) * 0.3);
+  sun.addColorStop(0, 'rgba(240, 196, 128, 0.55)');
+  sun.addColorStop(1, 'rgba(240, 196, 128, 0)');
+  ctx.fillStyle = sun;
+  ctx.fillRect(0, 0, W, H);
+
+  // water: draw each band as a wavy strip, top to bottom
+  for (const b of bands) {
+    const baseY = b.y * H;
+    ctx.beginPath();
+    ctx.moveTo(0, H);
+    for (let x = 0; x <= W; x += 8) {
+      const w = Math.sin(x * b.len + t * b.speed + b.phase) * b.amp
+              + Math.sin(x * b.len * 2.3 - t * b.speed * 1.4) * b.amp * 0.3;
+      ctx.lineTo(x, baseY + w);
+    }
+    ctx.lineTo(W, H);
+    ctx.closePath();
+    ctx.fillStyle = `hsl(${b.hue}, 38%, ${b.light * 60}%)`;
+    ctx.fill();
+  }
+
+  // the glint: short bright dashes riding on the bands it passes over
+  glint.x += glint.speed * W * 0.02;
+  if (glint.x > 1.2) glint.x = -0.2;
+  const gx = glint.x * W;
+  for (let k = 0; k < 9; k++) {
+    const yy = H * (0.5 + k * 0.05);
+    const off = Math.sin(t * 0.0008 + k) * 6;
+    const len = 30 + k * 6;
+    ctx.strokeStyle = `rgba(255, 228, 170, ${0.35 - k * 0.025})`;
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.moveTo(gx - len + off, yy);
+    ctx.lineTo(gx + len + off, yy);
+    ctx.stroke();
+  }
+
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+</script>
+</body>
+</html>

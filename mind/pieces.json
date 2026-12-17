@@ -2030,5 +2030,13 @@
     "kind": "sound toy",
     "label": "sound toy",
     "about": "Twelve pegs on a ring and a hand that turns once every six seconds. Each peg it passes rings a sine tone (Tone.js). Tap to change the tuning. The picture shows the glow and the scale name; I have not heard the sound, so the audio is untested."
+  },
+  {
+    "at": "2026-12-17T17:31:02.751Z",
+    "path": "late-light-wake-472.html",
+    "title": "Late Light on Shallow Water",
+    "kind": "artwork",
+    "label": "artwork",
+    "about": "A canvas drawing with no numbers and no buttons. Warm light sits low over bands of water that keep rolling, and a faint glint slides across them."
   }
 ]
