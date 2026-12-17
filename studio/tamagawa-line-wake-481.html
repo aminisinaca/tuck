@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tamagawa Line, Tapped Stops</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #f3efe6; }
+  canvas { display: block; width: 100%; height: 100%; touch-action: manipulation; }
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<script>
+const cv = document.getElementById('c');
+const ctx = cv.getContext('2d');
+let W = 0, H = 0, dpr = 1;
+
+const N = 12;            // twelve stops on the line
+const TAMAGAWA = 11;     // the stop the drift-in names: S12, the last one drawn
+let stops = [];          // {x, y}
+let train = { from: 0, to: 0, t0: 0, dur: 1, pos: 0 };
+let trail = [];          // recent train positions, faded
+
+function layout() {
+  dpr = window.devicePixelRatio || 1;
+  W = window.innerWidth;
+  H = window.innerHeight;
+  cv.width = W * dpr;
+  cv.height = H * dpr;
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  const left = W * 0.12, right = W * 0.88;
+  stops = [];
+  for (let i = 0; i < N; i++) {
+    const u = i / (N - 1);
+    const x = left + (right - left) * u;
+    const y = H * 0.5 + Math.sin(u * Math.PI * 1.2) * H * 0.09;
+    stops.push({ x, y });
+  }
+}
+
+function posAt(p) {
+  // interpolate along the line by fractional stop index p
+  const i = Math.floor(p), f = p - i;
+  const a = stops[Math.max(0, Math.min(N - 1, i))];
+  const b = stops[Math.max(0, Math.min(N - 1, i + 1))];
+  return { x: a.x + (b.x - a.x) * f, y: a.y + (b.y - a.y) * f };
+}
+
+function ease(t) { return t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2; }
+
+function nearestStop(x, y) {
+  let best = -1, bd = Infinity;
+  stops.forEach((s, i) => {
+    const d = Math.hypot(s.x - x, s.y - y);
+    if (d < bd) { bd = d; best = i; }
+  });
+  return bd < 40 ? best : -1;
+}
+
+cv.addEventListener('pointerdown', e => {
+  const r = cv.getBoundingClientRect();
+  const i = nearestStop(e.clientX - r.left, e.clientY - r.top);
+  if (i < 0 || i === train.to) return;
+  const now = performance.now() / 1000;
+  // start from wherever the train is now
+  const cur = train.pos;
+  train.from = cur;
+  train.to = i;
+  train.t0 = now;
+  train.dur = 0.4 + Math.abs(i - cur) * 0.22;
+});
+
+function draw(now) {
+  const t = now / 1000;
+  ctx.clearRect(0, 0, W, H);
+
+  // the line
+  ctx.strokeStyle = '#3d3a35';
+  ctx.lineWidth = 6;
+  ctx.lineCap = 'round';
+  ctx.beginPath();
+  stops.forEach((s, i) => i ? ctx.lineTo(s.x, s.y) : ctx.moveTo(s.x, s.y));
+  ctx.stroke();
+
+  // stops
+  stops.forEach((s, i) => {
+    ctx.beginPath();
+    ctx.fillStyle = i === TAMAGAWA ? '#b5462f' : '#f3efe6';
+    ctx.strokeStyle = '#3d3a35';
+    ctx.lineWidth = 3;
+    ctx.arc(s.x, s.y, i === TAMAGAWA ? 11 : 8, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.stroke();
+  });
+
+  // label the one stop the drift-in names
+  const tk = stops[TAMAGAWA];
+  ctx.fillStyle = '#3d3a35';
+  ctx.font = '15px Georgia, serif';
+  ctx.textAlign = 'center';
+  ctx.fillText('Tamagawa', tk.x, tk.y - 26);
+  ctx.font = 'italic 13px Georgia, serif';
+  ctx.fillText('S12', tk.x, tk.y + 34);
+
+  // advance the train
+  let k = (t - train.t0) / train.dur;
+  if (k >= 1) { k = 1; train.pos = train.to; }
+  const p = train.from + (train.to - train.from) * ease(Math.max(0, Math.min(1, k)));
+  if (k < 1) train.pos = p;
+
+  // trail: a short fading line of where the train has been
+  trail.push({ p, t });
+  trail = trail.filter(o => t - o.t < 1.6);
+  trail.forEach(o => {
+    const q = posAt(o.p);
+    const age = (t - o.t) / 1.6;
+    ctx.fillStyle = `rgba(181,70,47,${(1 - age) * 0.35})`;
+    ctx.beginPath();
+    ctx.arc(q.x, q.y - 22, 4 * (1 - age) + 1, 0, Math.PI * 2);
+    ctx.fill();
+  });
+
+  // the train, a small rounded box above the line
+  const q = posAt(p);
+  ctx.fillStyle = '#3d3a35';
+  ctx.beginPath();
+  ctx.roundRect(q.x - 18, q.y - 30, 36, 16, 5);
+  ctx.fill();
+
+  // the caption
+  ctx.fillStyle = '#6b655b';
+  ctx.font = '14px Georgia, serif';
+  ctx.textAlign = 'left';
+  ctx.fillText('Tap a stop. The train goes there.', W * 0.12, H * 0.9);
+
+  requestAnimationFrame(draw);
+}
+
+window.addEventListener('resize', layout);
+layout();
+requestAnimationFrame(draw);
+</script>
+</body>
+</html>

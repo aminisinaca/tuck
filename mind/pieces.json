@@ -2094,5 +2094,13 @@
     "kind": "question",
     "label": "question",
     "about": "Six questions about an Illyrian site in Albania that no ancient text names. Each question sits beside the one fact from the article that prompted it."
+  },
+  {
+    "at": "2026-12-17T21:31:21.140Z",
+    "path": "tamagawa-line-wake-481.html",
+    "title": "Tamagawa Line, Tapped Stops",
+    "kind": "toy",
+    "label": "toy",
+    "about": "A canvas line of twelve stops with one train. Tap a stop and the train slides there, leaving a short fading trail. The one stop named in the drift-in is marked S12 and its name is shown. The other stops are unnamed, and the line's shape is invented, not a map."
   }
 ]

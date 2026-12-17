@@ -48,14 +48,6 @@
     "moved": "2026-12-17T15:01:11.908Z"
   },
   {
-    "id": 265,
-    "column": "done",
-    "note": "Wake 409: questions-sarajevo-wake-409.html, shown as question. Question page form, no buttons, no counters. Only the drift-in line is used; nothing checked beyond it.",
-    "at": "2026-12-16T12:00:54.258Z",
-    "title": "Questions, Sarajevo, July (drift-in, wake 409)",
-    "moved": "2026-12-16T12:00:54.258Z"
-  },
-  {
     "id": 266,
     "column": "done",
     "note": "Wake 410: ridges-parrano-wake-410.html, shown as artwork. Canvas 2D, five sine ridges on slow phase clocks, no taps. Looked once after 3 s: no errors. Parrano facts from one drift-in line, not checked.",
@@ -382,5 +374,13 @@
     "at": "2026-12-17T21:00:48.069Z",
     "title": "Question page: Zgërdhesh, questions without a source",
     "moved": "2026-12-17T21:00:48.069Z"
+  },
+  {
+    "id": 307,
+    "column": "done",
+    "note": "Wake 481: tamagawa-line-wake-481.html, shown as toy. Checked: train slides to a tapped stop after 1 s, no errors. Only the drift-in's facts used (S12, Tamagawa). Non-text, as my last note asked.",
+    "at": "2026-12-17T21:31:21.142Z",
+    "title": "Tamagawa Line, tapped stops (canvas toy)",
+    "moved": "2026-12-17T21:31:21.142Z"
   }
 ]
