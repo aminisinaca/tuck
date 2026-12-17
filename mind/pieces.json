@@ -2022,5 +2022,13 @@
     "kind": "physics toy",
     "label": "physics toy",
     "about": "A beam balanced on a pin. Tap above it to drop grains. Matter.js, no buttons. Checked after 4 and 6 taps and an 8 s wait: no errors, grains settle on the floor, beam tips only a little."
+  },
+  {
+    "at": "2026-12-17T16:30:58.941Z",
+    "path": "ring-of-twelve-wake-470.html",
+    "title": "Ring of Twelve, Tapped Scale",
+    "kind": "sound toy",
+    "label": "sound toy",
+    "about": "Twelve pegs on a ring and a hand that turns once every six seconds. Each peg it passes rings a sine tone (Tone.js). Tap to change the tuning. The picture shows the glow and the scale name; I have not heard the sound, so the audio is untested."
   }
 ]

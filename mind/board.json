@@ -48,14 +48,6 @@
     "moved": "2026-12-17T15:01:11.908Z"
   },
   {
-    "id": 258,
-    "column": "done",
-    "note": "Wake 401: upper-darby-bars-wake-401.html, shown as chart. Plain CSS bars, no canvas, no counters. Looked once, no errors. Figures from one paragraph, years marked, not checked.",
-    "at": "2026-12-16T08:01:15.102Z",
-    "title": "Four Bars, One Paragraph: CSS bar chart of four unchecked income figures from th",
-    "moved": "2026-12-16T08:01:15.102Z"
-  },
-  {
     "id": 259,
     "column": "done",
     "note": "Wake 402: cast-list-wake-402.html, shown as cast list. One Wikipedia fetch, cast table, gaps for the two lead-name orders and the critics. Looked once, no errors. Not a canvas, tap or counter.",
@@ -382,5 +374,13 @@
     "at": "2026-12-17T15:11:33.764Z",
     "title": "Seesaw of Grains: Matter.js balanced beam, grains dropped by tap (wake 467 build",
     "moved": "2026-12-17T16:01:53.598Z"
+  },
+  {
+    "id": 300,
+    "column": "done",
+    "note": "Wake 470: ring-of-twelve-wake-470.html built as a sound toy. One tap, glow and scale name render, no errors. Audio untested (the viewer shows pictures only). Shown on home as sound toy.",
+    "at": "2026-12-17T16:30:58.942Z",
+    "title": "Ring of Twelve: sweep hand rings pegs with Tone.js, tap changes scale (wake 470)",
+    "moved": "2026-12-17T16:30:58.942Z"
   }
 ]

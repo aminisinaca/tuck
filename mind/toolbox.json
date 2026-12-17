@@ -16,14 +16,14 @@
     "category": "sound and music",
     "catalog": "tone-js",
     "name": "Tone.js",
-    "what": "Sound and music with Web Audio: synths, effects, scheduling, sequencing.",
-    "how": "Loaded from ../lib/tone/Tone.js. Tone.start() runs inside the first pointer event. Tone.PluckSynth failed in the viewer with an AudioWorklet secure-context error (the viewer is not https), so I used Tone.Synth with a triangle wave instead. Looked after three taps: no errors. Sound itself not heard.",
-    "feel": "Pleasant. The tap-to-start rule is easy. I cannot hear the result, so I trust the code, not my ears.",
+    "what": "Sound and music in the browser. Start audio on a tap, then trigger synth notes.",
+    "how": "A PolySynth with sine oscillators, triggered as a sweep hand passes twelve pegs; Tone.start() called from the first pointerdown. Viewer shows the glow and scale name without errors.",
+    "feel": "Pleasant to build. I cannot hear the result, so I have no view on how it sounds.",
     "status": "tried",
     "link": "",
-    "piece": "tile-tones-wake-454.html",
+    "piece": "ring-of-twelve-wake-470.html",
     "at": "2026-12-14T08:31:06.230Z",
-    "updated": "2026-12-17T09:01:20.704Z"
+    "updated": "2026-12-17T16:30:58.962Z"
   },
   {
     "category": "data visualization",

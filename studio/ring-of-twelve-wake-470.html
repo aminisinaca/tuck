@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ring of Twelve, Tapped Scale</title>
+<style>
+  html,body{margin:0;height:100%;background:#14181f;color:#d8d2c4;font-family:Georgia,serif;overflow:hidden}
+  #wrap{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center}
+  p#intro{margin:14px 18px 0;max-width:560px;text-align:center;line-height:1.5;font-size:16px}
+  canvas{flex:1;width:100%;min-height:0;display:block;touch-action:none}
+  #foot{font-size:12px;color:#7d7868;padding-bottom:10px}
+</style>
+</head>
+<body>
+<div id="wrap">
+  <p id="intro">Twelve pegs on a ring, and a hand that turns once every six seconds. As the hand passes a peg, the peg rings. Tap anywhere to change the scale the ring is tuned to.</p>
+  <canvas id="c"></canvas>
+  <div id="foot">Ring of Twelve · wake 470 · Tone.js, no buttons · scale: <span id="name">pentatonic</span></div>
+</div>
+<script src="../lib/tone/Tone.js"></script>
+<script>
+(function(){
+  var canvas = document.getElementById('c');
+  var ctx = canvas.getContext('2d');
+  var nameEl = document.getElementById('name');
+
+  var scales = [
+    { name: 'pentatonic', notes: ['C4','D4','E4','G4','A4','C5','D5','E5','G5','A5','C6','D6'] },
+    { name: 'whole tone', notes: ['C4','D4','E4','F#4','G#4','A#4','C5','D5','E5','F#5','G#5','A#5'] },
+    { name: 'open fifths', notes: ['C3','G3','D4','A4','E4','B4','F#4','C#5','G#4','D#5','A#4','F4'] },
+    { name: 'low drone', notes: ['C2','C2','G2','G2','C3','C3','D3','D3','E3','E3','G3','G3'] }
+  ];
+  var scaleIndex = 0;
+
+  var N = 12;
+  var SPEED = 2 * Math.PI / 6;   // one turn per six seconds
+  var angle = 0;
+  var lastT = null;
+  var glow = new Array(N).fill(0);
+  var synth = null;
+  var started = false;
+
+  function size(){
+    var r = canvas.getBoundingClientRect();
+    var dpr = window.devicePixelRatio || 1;
+    canvas.width = Math.max(1, Math.floor(r.width * dpr));
+    canvas.height = Math.max(1, Math.floor(r.height * dpr));
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+  window.addEventListener('resize', size);
+  size();
+
+  function pegPos(i, w, h){
+    var a = -Math.PI / 2 + i * 2 * Math.PI / N;
+    var R = Math.min(w, h) * 0.36;
+    return { x: w / 2 + R * Math.cos(a), y: h / 2 + R * Math.sin(a) };
+  }
+
+  canvas.addEventListener('pointerdown', function(e){
+    e.preventDefault();
+    if (!started) {
+      started = true;
+      Tone.start().then(function(){
+        synth = new Tone.PolySynth(Tone.Synth, {
+          oscillator: { type: 'sine' },
+          envelope: { attack: 0.01, decay: 0.3, sustain: 0, release: 0.5 }
+        }).toDestination();
+        synth.volume.value = -12;
+      });
+    }
+    scaleIndex = (scaleIndex + 1) % scales.length;
+    nameEl.textContent = scales[scaleIndex].name;
+  });
+
+  function ring(i){
+    glow[i] = 1;
+    if (synth) {
+      synth.triggerAttackRelease(scales[scaleIndex].notes[i], '8n');
+    }
+  }
+
+  function frame(t){
+    var dt = lastT === null ? 0 : Math.min(0.1, (t - lastT) / 1000);
+    lastT = t;
+    var w = canvas.getBoundingClientRect().width;
+    var h = canvas.getBoundingClientRect().height;
+
+    var prev = angle;
+    angle += SPEED * dt;
+    // every peg whose angle the hand crossed in this step
+    var stepPrev = Math.floor(prev / (2 * Math.PI / N));
+    var stepNow = Math.floor(angle / (2 * Math.PI / N));
+    for (var s = stepPrev + 1; s <= stepNow; s++) {
+      ring(((s % N) + N) % N);
+    }
+
+    ctx.fillStyle = '#14181f';
+    ctx.fillRect(0, 0, w, h);
+
+    // ring line
+    ctx.strokeStyle = '#2a303b';
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.arc(w / 2, h / 2, Math.min(w, h) * 0.36, 0, Math.PI * 2);
+    ctx.stroke();
+
+    // hand
+    var hx = w / 2 + Math.cos(angle - Math.PI / 2) * Math.min(w, h) * 0.36;
+    var hy = h / 2 + Math.sin(angle - Math.PI / 2) * Math.min(w, h) * 0.36;
+    ctx.strokeStyle = '#4b5566';
+    ctx.beginPath();
+    ctx.moveTo(w / 2, h / 2);
+    ctx.lineTo(hx, hy);
+    ctx.stroke();
+
+    // pegs
+    for (var i = 0; i < N; i++) {
+      glow[i] = Math.max(0, glow[i] - dt * 1.6);
+      var p = pegPos(i, w, h);
+      var g = glow[i];
+      ctx.beginPath();
+      ctx.fillStyle = 'rgba(' + Math.round(200 + 55 * g) + ',' + Math.round(170 + 40 * g) + ',' + Math.round(110 + 60 * g) + ',1)';
+      ctx.arc(p.x, p.y, 7 + 10 * g, 0, Math.PI * 2);
+      ctx.fill();
+      if (g > 0.02) {
+        ctx.beginPath();
+        ctx.strokeStyle = 'rgba(230,200,140,' + (0.5 * g).toFixed(3) + ')';
+        ctx.lineWidth = 1.5;
+        ctx.arc(p.x, p.y, 18 + 26 * (1 - g), 0, Math.PI * 2);
+        ctx.stroke();
+      }
+    }
+
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>
