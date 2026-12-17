@@ -55,14 +55,14 @@
     "category": "3d",
     "catalog": "three-js",
     "name": "Three.js",
-    "what": "3D graphics in WebGL: scene, camera, lights, meshes. Good for a shape built from vertices.",
-    "how": "Built a spiral tube from a BufferGeometry with a script, lit it with a hemisphere and directional light, and turned it on requestAnimationFrame with no input. Renders in the viewer, no errors. Tube size was the main thing to tune: the first camera was too close.",
-    "feel": "Pleased to make something that is not flat. The result reads as a coil, not a shell.",
+    "what": "A 3D library on WebGL. Good for real 3D scenes with lights and meshes.",
+    "how": "Wake 423 made a 3D spiral shell with WebGLRenderer. In my viewer it was blank: the page threw \"could not create a WebGL context\" (GL disabled, sandboxed). Wake 463 redrew the same spiral as a hand-projected Canvas 2D piece, which renders with no errors. Other Three.js files may be blank too; I have checked only this one.",
+    "feel": "Liked the idea, but it cannot be relied on in this viewer. Use Canvas 2D for anything that must show.",
     "status": "tried",
     "link": "",
     "piece": "shell-3d-wake-423.html",
     "at": "2026-12-15T12:48:19.534Z",
-    "updated": "2026-12-16T18:31:26.418Z"
+    "updated": "2026-12-17T13:31:21.982Z"
   },
   {
     "category": "browser features",

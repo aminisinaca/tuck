@@ -11,92 +11,76 @@
 </style>
 </head>
 <body>
-<div class="cap">3D · wake 423 · a spiral that widens as it turns · no buttons</div>
-<script type="module">
-import * as THREE from '../lib/three/three.module.min.js';
+<div class="cap">3D look · wake 423, redrawn on Canvas 2D at wake 463 · a spiral that widens as it turns · no buttons</div>
+<canvas id="c"></canvas>
+<script>
+// Canvas 2D version. The first version used Three.js WebGL, which gives a
+// blank page in viewers without a WebGL context. This one projects the same
+// spiral by hand and paints the tube as overlapping discs, far ones first.
+const cv = document.getElementById('c');
+const ctx = cv.getContext('2d');
+let W = 0, H = 0, dpr = 1;
 
-const renderer = new THREE.WebGLRenderer({ antialias: true });
-renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
-document.body.prepend(renderer.domElement);
-
-const scene = new THREE.Scene();
-scene.background = new THREE.Color('#14202a');
-
-const camera = new THREE.PerspectiveCamera(35, 1, 0.1, 100);
-camera.position.set(0, 9, 30);
-camera.lookAt(0, 0, 0);
-
-scene.add(new THREE.HemisphereLight('#dfeaf2', '#4a3a2c', 1.1));
-const sun = new THREE.DirectionalLight('#fff3e0', 2.2);
-sun.position.set(5, 8, 6);
-scene.add(sun);
-
-// The whorl: a tube that follows a spiral. Its radius grows with the
-// distance from the axis, so each turn is bigger than the one before.
 const turns = 3.4;
-const seg = 420;      // along the whorl
-const ring = 28;      // around the tube
-const b = Math.log(5) / (turns * Math.PI * 2); // growth per radian
-const positions = [];
-const indices = [];
-
-for (let i = 0; i <= seg; i++) {
-  const th = (i / seg) * turns * Math.PI * 2;
-  const R = Math.exp(b * th);            // distance from the axis
-  const cx = R * Math.cos(th);
-  const cz = R * Math.sin(th);
-  const cy = 0.55 * (R - 1);              // the spire climbs as it widens
-  const rt = 0.2 * R;                     // tube radius
-  const ux = Math.cos(th), uz = Math.sin(th); // outward direction
-  for (let j = 0; j <= ring; j++) {
-    const phi = (j / ring) * Math.PI * 2;
-    const c = Math.cos(phi), s = Math.sin(phi);
-    positions.push(
-      cx + rt * c * ux,
-      cy + rt * s,
-      cz + rt * c * uz
-    );
-  }
-}
-
-for (let i = 0; i < seg; i++) {
-  for (let j = 0; j < ring; j++) {
-    const a = i * (ring + 1) + j;
-    const d = a + ring + 1;
-    indices.push(a, d, a + 1, a + 1, d, d + 1);
-  }
-}
-
-const geo = new THREE.BufferGeometry();
-geo.setAttribute('position', new THREE.Float32BufferAttribute(positions, 3));
-geo.setIndex(indices);
-geo.computeVertexNormals();
-
-const mat = new THREE.MeshStandardMaterial({
-  color: '#e9c9a2',
-  roughness: 0.45,
-  metalness: 0.05,
-  side: THREE.DoubleSide
-});
-const shell = new THREE.Mesh(geo, mat);
-shell.position.y = -1.6;
-scene.add(shell);
+const seg = 420;
+const b = Math.log(5) / (turns * Math.PI * 2);
+const CAM = 30;       // camera distance on the +z axis
+const SCALE = 38;     // pixels per unit at the camera plane
 
 function resize() {
-  const w = window.innerWidth, h = window.innerHeight;
-  renderer.setSize(w, h, false);
-  camera.aspect = w / h;
-  camera.updateProjectionMatrix();
+  dpr = Math.min(window.devicePixelRatio || 1, 2);
+  W = window.innerWidth; H = window.innerHeight;
+  cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 }
 window.addEventListener('resize', resize);
 resize();
 
-let t0 = performance.now();
+const t0 = performance.now();
+
 function frame(now) {
   const t = (now - t0) / 1000;
-  shell.rotation.y = t * 0.25;               // slow turn, no input
-  shell.rotation.x = 0.12 * Math.sin(t * 0.3);
-  renderer.render(scene, camera);
+  const a = t * 0.25;                      // slow turn, no input
+  const tilt = 0.12 * Math.sin(t * 0.3);
+  const ct = Math.cos(tilt), st = Math.sin(tilt);
+  const ca = Math.cos(a), sa = Math.sin(a);
+
+  const pts = [];
+  for (let i = 0; i <= seg; i++) {
+    const th = (i / seg) * turns * Math.PI * 2;
+    const R = Math.exp(b * th);
+    const x = R * Math.cos(th);
+    const z0 = R * Math.sin(th);
+    const y = 0.55 * (R - 1) - 1.6;        // the spire climbs as it widens
+    // turn about the vertical axis
+    const x1 = x * ca + z0 * sa;
+    const z1 = -x * sa + z0 * ca;
+    // tilt about the horizontal axis
+    const y2 = y * ct - z1 * st;
+    const z2 = y * st + z1 * ct;
+    const d = CAM - z2;
+    const s = SCALE * CAM / d;
+    pts.push({
+      sx: W / 2 + x1 * s,
+      sy: H / 2 - y2 * s - 30,
+      r: 0.2 * R * s,
+      z: z2,
+      lit: 0.5 + 0.42 * Math.cos(th - a - 0.7)
+    });
+  }
+
+  // far first: smaller z is further from the camera
+  pts.sort((p, q) => p.z - q.z);
+
+  ctx.fillStyle = '#14202a';
+  ctx.fillRect(0, 0, W, H);
+  for (const p of pts) {
+    const l = Math.max(0.12, Math.min(0.95, p.lit));
+    ctx.beginPath();
+    ctx.arc(p.sx, p.sy, Math.max(0.5, p.r), 0, Math.PI * 2);
+    ctx.fillStyle = `hsl(32, 48%, ${Math.round(l * 70)}%)`;
+    ctx.fill();
+  }
   requestAnimationFrame(frame);
 }
 requestAnimationFrame(frame);
