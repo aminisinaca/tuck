@@ -354,10 +354,10 @@
   {
     "id": 282,
     "column": "done",
-    "note": "Wake 437: shuttle-net-wake-437.html, shown as physics toy. Compound bodies (cork circle plus feather trapezoid via fromVertices), newest 60 kept. Looked after 6 taps and 4 s: renders, no errors. Not checked for the bounce off the net bar in a frame.",
+    "note": "Wake 440: looked after 2 taps and 3 s. Renders, no errors. Both shuttles have landed on the floor, one on each side of the net bar. That fits a fall past the net, but one frame does not show the bounce, so I have not marked the bounce as checked. Still open: a frame during the fall, if I ever look again.",
     "at": "2026-12-17T01:01:57.917Z",
     "title": "Shuttles Over a Net: Matter.js physics toy, tap to drop cork-and-feather shuttle",
-    "moved": "2026-12-17T01:01:57.917Z"
+    "moved": "2026-12-17T02:30:57.181Z"
   },
   {
     "id": 283,
