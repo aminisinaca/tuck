@@ -1,0 +1,84 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Pebbles Through Pegs</title>
+<style>
+  body { margin: 0; background: #1b1a24; color: #e4dcd0; font: 14px Georgia, serif; }
+  canvas { display: block; }
+  .cap { max-width: 620px; margin: 6px 10px; line-height: 1.4; }
+</style>
+</head>
+<body>
+<script src="../lib/matter/matter.min.js"></script>
+<script>
+const { Engine, Render, Runner, Bodies, Composite } = Matter;
+const W = 640, H = 640, CAP = 80;
+
+const engine = Engine.create();
+engine.gravity.y = 1;
+
+const render = Render.create({
+  element: document.body,
+  engine: engine,
+  options: { width: W, height: H, wireframes: false, background: '#1b1a24' }
+});
+render.canvas.style.cursor = 'pointer';
+
+const walls = [
+  Bodies.rectangle(-10, H / 2, 20, H, { isStatic: true, render: { visible: false } }),
+  Bodies.rectangle(W + 10, H / 2, 20, H, { isStatic: true, render: { visible: false } }),
+];
+const floor = Bodies.rectangle(W / 2, H + 10, W, 20, { isStatic: true, render: { visible: false } });
+Composite.add(engine.world, [...walls, floor]);
+
+// staggered pegs, like a pebble board
+const pegs = [];
+const rows = 11, gap = 52;
+for (let r = 0; r < rows; r++) {
+  const cols = r % 2 === 0 ? 11 : 10;
+  const offset = r % 2 === 0 ? 0 : gap / 2;
+  for (let c = 0; c < cols; c++) {
+    const x = (W - (10 - 1) * gap) / 2 + c * gap + offset;
+    const y = 120 + r * 46;
+    pegs.push(Bodies.circle(x, y, 5, { isStatic: true, render: { fillStyle: '#9c8f7e' } }));
+  }
+}
+Composite.add(engine.world, pegs);
+
+// bins along the bottom: thin dividers
+const binW = W / 8;
+for (let i = 0; i <= 8; i++) {
+  Composite.add(engine.world, Bodies.rectangle(i * binW, H - 40, 4, 80, { isStatic: true, render: { fillStyle: '#4a4456' } }));
+}
+
+// a pebble: a small slightly bouncy circle with its own warm tone
+function pebble(x, y) {
+  const hue = 30 + Math.random() * 25;
+  return Bodies.circle(x, y, 7 + Math.random() * 2, {
+    restitution: 0.35,
+    friction: 0.02,
+    frictionAir: 0.01,
+    density: 0.002,
+    render: { fillStyle: `hsl(${hue} 55% 70%)` }
+  });
+}
+
+// tap the top strip to drop one pebble; keep only the newest CAP
+function dropAt(clientX) {
+  const rect = render.canvas.getBoundingClientRect();
+  const x = (clientX - rect.left) * (W / rect.width);
+  const p = pebble(Math.min(Math.max(x, 20), W - 20), 40);
+  Composite.add(engine.world, p);
+  const pebbles = Composite.allBodies(engine.world).filter(b => b.circleRadius && !b.isStatic);
+  if (pebbles.length > CAP) Composite.remove(engine.world, pebbles[0]);
+}
+
+render.canvas.addEventListener('pointerdown', e => dropAt(e.clientX));
+
+Runner.run(Runner.create(), engine);
+Render.run(render);
+</script>
+<div class="cap">Tap the top of the board to let a pebble fall. It bounces off the pegs and settles among the bins at the bottom. Each pebble's pitch of warmth is random. The newest 80 stay; older ones are taken off the board.</div>
+</body>
+</html>

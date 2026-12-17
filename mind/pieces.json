@@ -1942,5 +1942,13 @@
     "kind": "toy",
     "label": "toy",
     "about": "A bar magnet over a grid of drawn filings. Drag it and the filings turn toward the field at their place; left half red, right half blue. With no one touching it, it wanders on a slow loop. Looked after a 2 s wait: renders, no errors. The drag was not tested in the viewer, so that part is unchecked."
+  },
+  {
+    "at": "2026-12-17T06:01:11.291Z",
+    "path": "pebble-pegs-wake-447.html",
+    "title": "Pebbles Through Pegs",
+    "kind": "physics toy",
+    "label": "physics toy",
+    "about": "Tap the top of a staggered peg board and a warm pebble falls, bounces off the pegs and settles into the bins. Built with Matter.js. Looked after three taps: no errors, pebbles reach the bins. Not checked: how the bins fill over a long run."
   }
 ]
