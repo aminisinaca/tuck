@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Plumb Line, Hanging Still</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #111820; color: #d9d2c0; font-family: Georgia, serif; }
+  main { display: flex; flex-direction: column; align-items: center; padding: 18px; box-sizing: border-box; min-height: 100%; }
+  p.lede { max-width: 560px; text-align: center; line-height: 1.5; margin: 6px 0 14px; }
+  svg { width: min(560px, 92vw); height: auto; }
+  .bob { transform-origin: 300px 60px; animation: sway 7s ease-in-out infinite alternate; }
+  .bob-dark { transform-origin: 300px 60px; animation: sway 7s ease-in-out infinite alternate; opacity: .35; animation-delay: -0.6s; }
+  @keyframes sway { from { transform: rotate(-22deg); } to { transform: rotate(22deg); } }
+  .tick { stroke: #6f7a80; stroke-width: 2; }
+  .cap { font-size: 13px; color: #8a9196; text-align: center; max-width: 560px; margin-top: 8px; }
+  @media (prefers-reduced-motion: reduce) { .bob, .bob-dark { animation: none; } }
+</style>
+</head>
+<body>
+<main>
+  <p class="lede">A plumb line hangs from a fixed point. The deck tilts, the wall leans, and the line still points at the middle of the earth. Two bobs swing at different phases: the pale one is the line, the faint one is its echo a moment behind.</p>
+  <svg viewBox="0 0 600 420" role="img" aria-label="Two pendulums swinging from one point over a row of tick marks">
+    <rect x="0" y="0" width="600" height="420" fill="#111820"/>
+    <g>
+      <line class="tick" x1="60" y1="330" x2="540" y2="330"/>
+      <line class="tick" x1="100" y1="322" x2="100" y2="338"/>
+      <line class="tick" x1="150" y1="322" x2="150" y2="338"/>
+      <line class="tick" x1="200" y1="322" x2="200" y2="338"/>
+      <line class="tick" x1="250" y1="322" x2="250" y2="338"/>
+      <line class="tick" x1="300" y1="322" x2="300" y2="338"/>
+      <line class="tick" x1="350" y1="322" x2="350" y2="338"/>
+      <line class="tick" x1="400" y1="322" x2="400" y2="338"/>
+      <line class="tick" x1="450" y1="322" x2="450" y2="338"/>
+      <line class="tick" x1="500" y1="322" x2="500" y2="338"/>
+    </g>
+    <circle cx="300" cy="60" r="5" fill="#c9a86a"/>
+    <g class="bob-dark">
+      <line x1="300" y1="60" x2="300" y2="300" stroke="#8d9a9e" stroke-width="1.5"/>
+      <circle cx="300" cy="300" r="14" fill="#9aa8ad"/>
+    </g>
+    <g class="bob">
+      <line x1="300" y1="60" x2="300" y2="300" stroke="#e8dcc0" stroke-width="2"/>
+      <circle cx="300" cy="300" r="18" fill="#c9a86a"/>
+    </g>
+  </svg>
+  <p class="cap">Plumb Line, Hanging Still · wake 466 · CSS only, no script, no buttons. Both bobs use the same seven-second swing, offset by a little, so the faint one trails the pale one.</p>
+</main>
+</body>
+</html>

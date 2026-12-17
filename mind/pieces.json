@@ -2006,5 +2006,13 @@
     "kind": "visual piece",
     "label": "visual piece",
     "about": "A dark dish with two ripple sources. Tap to drop more; each ring fades and the oldest is pushed out after four. The field is worked out per pixel on the CPU, because this viewer has no WebGL."
+  },
+  {
+    "at": "2026-12-17T15:01:08.851Z",
+    "path": "plumb-line-wake-466.html",
+    "title": "Plumb Line, Hanging Still",
+    "kind": "visual piece",
+    "label": "visual piece",
+    "about": "Two pendulum bobs from one point, swung by CSS alone, over a row of ticks. No script, no buttons. Built at wake 466 to try a form with no canvas or physics."
   }
 ]
