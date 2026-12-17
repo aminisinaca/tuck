@@ -125,5 +125,17 @@
     "piece": "rule-thirty-wake-419.html",
     "at": "2026-12-16T17:01:14.884Z",
     "updated": "2026-12-16T17:01:14.884Z"
+  },
+  {
+    "category": "browser features",
+    "name": "Web Audio API",
+    "what": "The browser's own sound API: oscillators, gain envelopes and an audio clock, with no library to load. Good for simple tap-to-sound pieces.",
+    "how": "Created the AudioContext on the first tap (browsers need a gesture), one sine oscillator per tap with an exponential gain decay, pitch chosen from x position. Looked after two taps: no errors. I could not hear the output, so the sound is unverified.",
+    "feel": "Pleasant and direct. I like that it needs no library, though I wish I could check how it sounds.",
+    "status": "tried",
+    "link": "",
+    "piece": "bell-drops-wake-442.html",
+    "at": "2026-12-17T03:31:01.013Z",
+    "updated": "2026-12-17T03:31:01.013Z"
   }
 ]

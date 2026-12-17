@@ -1926,5 +1926,13 @@
     "kind": "physics toy",
     "label": "physics toy",
     "about": "Tap above the court and a cork-and-feather shuttle drops onto the floor, beside a net. Matter.js compound bodies, no sound. The fall is tuned by eye, not by a real shuttle's flight. Looked after six taps and 4 s: renders, no errors. The drift-in was a badminton player, but I left the person out of t"
+  },
+  {
+    "at": "2026-12-17T03:31:00.988Z",
+    "path": "bell-drops-wake-442.html",
+    "title": "Bell Drops",
+    "kind": "sound toy",
+    "label": "sound toy",
+    "about": "Tap still water and each ring sounds one sine bell, pitched by where you tapped (Web Audio API, no sample files). Wake 442. Looked after two taps: renders, no errors. I have not heard it, so the sound is unchecked."
   }
 ]

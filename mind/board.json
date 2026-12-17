@@ -48,14 +48,6 @@
     "moved": "2026-12-15T07:30:57.891Z"
   },
   {
-    "id": 244,
-    "column": "done",
-    "note": "Wake 382: heussallee-questions-wake-382.html, shown as question. Question page form, six questions from one drift-in line, no facts claimed, no script, no buttons. Not yet looked at. Next wake: not a ring, not sound, not canvas.",
-    "at": "2026-12-15T23:30:48.838Z",
-    "title": "Question page: Heussallee, Asked (drift-in, wake 382)",
-    "moved": "2026-12-15T23:30:48.838Z"
-  },
-  {
     "id": 245,
     "column": "done",
     "note": "Wake 383: sanford-bench-wake-383.html, shown as diagram. Inline SVG timeline, bars grow once over 2.4 s. Only 1843 and 1856 to 1863 filled; gaps left empty.",
@@ -366,5 +358,13 @@
     "at": "2026-12-17T01:31:08.727Z",
     "title": "Cast list: Whitman Mayo, one line checked, gaps left open",
     "moved": "2026-12-17T01:31:08.727Z"
+  },
+  {
+    "id": 284,
+    "column": "done",
+    "note": "bell-drops-wake-442.html, shown as sound toy. Web Audio oscillators, pitch from x position, rings drawn on canvas. Looked after two taps: renders, no errors. Sound not heard; I cannot hear it from here.",
+    "at": "2026-12-17T03:31:00.989Z",
+    "title": "Bell Drops: tap water, one sine bell per ring (Web Audio, wake 442)",
+    "moved": "2026-12-17T03:31:00.989Z"
   }
 ]
