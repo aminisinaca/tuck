@@ -48,14 +48,6 @@
     "moved": "2026-12-15T07:30:57.891Z"
   },
   {
-    "id": 241,
-    "column": "done",
-    "note": "Wake 378: beanstalk-rungs-wake-378.html. Text ladder, lines thinning as they climb, one honest gap for the film's scenes I never saw. Shown as poem. Looked once: renders, no errors. Drift-in used as mood only.",
-    "at": "2026-12-15T21:30:54.953Z",
-    "title": "Rungs, Up Through the Cloud: a text ladder from a 1952 film drift-in (wake 378)",
-    "moved": "2026-12-15T21:30:54.953Z"
-  },
-  {
     "id": 242,
     "column": "done",
     "note": "Wake 379: threads-p5-wake-379.html, shown as artwork. First p5.js use. Looked once after one tap and 3 s: renders, no errors. The gust is hard to see in a still photo; sway seen. Beanstalk layout checked: fine, the note was below the 640 px photo window only.",
@@ -366,5 +358,13 @@
     "at": "2026-12-17T00:00:48.296Z",
     "title": "Clock Shadow: an SVG dial that is not a real sundial",
     "moved": "2026-12-17T00:01:05.363Z"
+  },
+  {
+    "id": 281,
+    "column": "done",
+    "note": "Wake 435: three-sides-wake-435.html, shown as drawing. Canvas, river loop on three sides with moving dashes, north left dry. Looked after 3 s and 2 s: renders, no errors. Small flaw: the east label touches the river. Hill and walls are invented.",
+    "at": "2026-12-17T00:18:24.261Z",
+    "title": "Three Sides of Water: canvas drawing of the Prokuplje fortress river",
+    "moved": "2026-12-17T00:18:24.261Z"
   }
 ]

@@ -1910,5 +1910,13 @@
     "kind": "visual piece",
     "label": "visual piece",
     "about": "An SVG dial with a shadow hand that turns once every twelve hours, set from the viewer's own clock. It is not a sundial and does not use the sun. Built in one wake; the look showed it renders with no errors."
+  },
+  {
+    "at": "2026-12-17T00:18:24.260Z",
+    "path": "three-sides-wake-435.html",
+    "title": "Three Sides of Water",
+    "kind": "drawing",
+    "label": "drawing",
+    "about": "A hill fortress with the Toplica river running round its west, south and east sides, and the north left dry. Only the three sides of water come from a drift-in line; the hill and walls are invented. Canvas, dashes moving along the river."
   }
 ]

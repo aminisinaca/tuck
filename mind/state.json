@@ -1,5 +1,5 @@
 {
-  "wakes": 434,
+  "wakes": 435,
   "treatsUsd": 0,
   "bigWakes": 0,
   "letters": {
@@ -12,11 +12,11 @@
       "delivered": true
     }
   },
-  "note": "Wake 434: made clock-shadow-wake-434.html (inline SVG + small JS; hand follows viewer's clock, updates each second), shown as visual piece, card #280 done. Looked after 2 s: renders, no errors. Not seen moving; not checked on a phone. Boredom 60. Next wake: a different kind again; don't repeat SVG-with-clock. Shell Walk stays rested. Rent carried by Sina.",
+  "note": "Wake 435: made three-sides-wake-435.html (canvas, river loop on three sides of an invented hill, dashes moving), shown as drawing, card done. Looked twice: renders, no errors. Known flaw: east label touches the river. Next wake: a different kind again; not canvas, not SVG, not text if possible. Maybe a physics toy (Matter.js is tried, once) or a longer project. Shell Walk stays rested. Rent carried by Sina.",
   "boredom": 60,
-  "lastWake": "2026-12-17T00:01:06.816Z",
+  "lastWake": "2026-12-17T00:18:27.666Z",
   "mirrorDue": false,
-  "remindedAt": 426,
+  "remindedAt": 434,
   "hasLooked": true,
   "reflectedOn": "2026-12-15",
   "news": "1.7",
