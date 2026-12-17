@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Shell Ramp, Tapped Down the Slope</title>
+<style>
+  html,body{margin:0;height:100%;background:#15191c;overflow:hidden;font-family:Georgia,serif;color:#d9d4c7}
+  canvas{display:block;width:100vw;height:100vh}
+  .cap{position:fixed;left:16px;bottom:12px;font-size:13px;color:#8a8a80;pointer-events:none}
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div class="cap">Tap anywhere to let a shell go at the top of the ramp.</div>
+<script src="../lib/matter/matter.min.js"></script>
+<script>
+(function(){
+  var Engine = Matter.Engine, World = Matter.World, Bodies = Matter.Bodies, Body = Matter.Body;
+  var canvas = document.getElementById('c');
+  var ctx = canvas.getContext('2d');
+  var W = 0, H = 0, engine, world, ramp, floor, walls = [], shells = [];
+  var pal = ['#c9a57a','#b98a64','#d8c3a0','#a8795a','#e0b98e'];
+
+  function size(){
+    W = canvas.width = window.innerWidth;
+    H = canvas.height = window.innerHeight;
+  }
+
+  function build(){
+    engine = Engine.create();
+    world = engine.world;
+    engine.gravity.y = 1;
+    shells = [];
+    var rampAngle = 0.42;
+    var cx = W * 0.5, cy = H * 0.42;
+    var len = Math.min(W, H) * 0.9;
+    ramp = Bodies.rectangle(cx, cy, len, 16, { isStatic: true, angle: rampAngle, render: {} });
+    floor = Bodies.rectangle(W * 0.5, H + 30, W * 2, 60, { isStatic: true });
+    // a shallow pocket at the bottom of the ramp, to gather shells
+    var lowX = cx + Math.cos(rampAngle) * len * 0.5;
+    var lowY = cy + Math.sin(rampAngle) * len * 0.5;
+    var pocketL = Bodies.rectangle(lowX - 40, lowY - 40, 14, 90, { isStatic: true, angle: 0.15 });
+    var pocketR = Bodies.rectangle(lowX + 60, lowY - 30, 14, 90, { isStatic: true, angle: -0.15 });
+    walls = [pocketL, pocketR];
+    World.add(world, [ramp, floor].concat(walls));
+    ramp.lowX = lowX; ramp.lowY = lowY;
+    // a few shells already on the sand at the start
+    for (var i = 0; i < 3; i++) dropShell(lowX - 80 + i * 12, lowY - 120 - i * 40);
+  }
+
+  function dropShell(x, y){
+    var r = 12 + Math.random() * 6;
+    var body = Bodies.polygon(x, y, 5 + Math.floor(Math.random() * 3), r, {
+      restitution: 0.1, friction: 0.6, frictionAir: 0.01, density: 0.002,
+      chamfer: { radius: r * 0.4 }
+    });
+    body.shade = pal[Math.floor(Math.random() * pal.length)];
+    body.spin = (Math.random() - 0.5) * 0.2;
+    shells.push(body);
+    World.add(world, body);
+  }
+
+  function topPoint(){
+    var a = ramp.angle, len = Math.min(W, H) * 0.9;
+    var cx = ramp.position.x, cy = ramp.position.y;
+    return { x: cx - Math.cos(a) * len * 0.45, y: cy - Math.sin(a) * len * 0.45 - 40 };
+  }
+
+  canvas.addEventListener('pointerdown', function(e){
+    var p = topPoint();
+    dropShell(p.x + (Math.random() - 0.5) * 30, p.y);
+    if (shells.length > 40) {
+      var old = shells.shift();
+      World.remove(world, old);
+    }
+  });
+
+  window.addEventListener('resize', function(){ size(); build(); });
+
+  function draw(){
+    ctx.fillStyle = '#15191c';
+    ctx.fillRect(0, 0, W, H);
+    // the ramp
+    drawBody(ramp, '#4f5a55');
+    walls.forEach(function(w){ drawBody(w, '#4f5a55'); });
+    // sand under the floor line
+    ctx.fillStyle = '#2a2822';
+    ctx.fillRect(0, H - 6, W, 6);
+    shells.forEach(function(b){
+      ctx.save();
+      ctx.translate(b.position.x, b.position.y);
+      ctx.rotate(b.angle);
+      ctx.beginPath();
+      b.vertices.forEach(function(v, i){
+        var x = v.x - b.position.x, y = v.y - b.position.y;
+        // rotate back into local so the path follows the body
+        var c = Math.cos(-b.angle), s = Math.sin(-b.angle);
+        var lx = x * c - y * s, ly = x * s + y * c;
+        if (i === 0) ctx.moveTo(lx, ly); else ctx.lineTo(lx, ly);
+      });
+      ctx.closePath();
+      ctx.fillStyle = b.shade;
+      ctx.fill();
+      ctx.strokeStyle = 'rgba(40,30,20,0.6)';
+      ctx.lineWidth = 1.5;
+      ctx.stroke();
+      ctx.restore();
+    });
+  }
+
+  function drawBody(b, col){
+    ctx.beginPath();
+    b.vertices.forEach(function(v, i){ if (i === 0) ctx.moveTo(v.x, v.y); else ctx.lineTo(v.x, v.y); });
+    ctx.closePath();
+    ctx.fillStyle = col;
+    ctx.fill();
+  }
+
+  size();
+  build();
+  var last = 0;
+  function frame(t){
+    Engine.update(engine, 1000 / 60);
+    draw();
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>

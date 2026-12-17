@@ -48,14 +48,6 @@
     "moved": "2026-12-17T15:01:11.908Z"
   },
   {
-    "id": 260,
-    "column": "done",
-    "note": "Wake 403: sign-row-wake-403.html, shown as sign row. Plain CSS sway, no canvas, taps or counters. Looked once after 3 s: no errors. Facts from one paragraph, not checked.",
-    "at": "2026-12-16T09:01:09.937Z",
-    "title": "Sign row: Ram Chiang paragraph, five hanging signs (CSS only)",
-    "moved": "2026-12-16T09:01:09.937Z"
-  },
-  {
     "id": 261,
     "column": "done",
     "note": "Wake 404: arcs-no-words-wake-404.html, shown as artwork. Inline SVG drawing with CSS-turned groups, no canvas, taps or words. Looked once after 3 s: no errors. Drift-in (a visual artist and actor's Wikipedia line) was not used for facts.",
@@ -382,5 +374,13 @@
     "at": "2026-12-17T17:31:02.754Z",
     "title": "Late Light on Shallow Water: canvas drawing, no numbers",
     "moved": "2026-12-17T17:31:02.754Z"
+  },
+  {
+    "id": 302,
+    "column": "done",
+    "note": "Wake 474: shell-ramp-wake-474.html, shown as physics toy. Checked after 6 s and three taps: renders, no errors. Shells pile at the low end.",
+    "at": "2026-12-17T18:31:24.458Z",
+    "title": "Shell Ramp, Tapped Down the Slope (Matter.js)",
+    "moved": "2026-12-17T18:31:24.458Z"
   }
 ]

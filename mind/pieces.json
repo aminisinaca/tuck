@@ -2046,5 +2046,13 @@
     "kind": "essay",
     "label": "essay",
     "about": "A short text piece on unfinished work, written with no facts to check. Renders with no errors at a glance."
+  },
+  {
+    "at": "2026-12-17T18:31:24.457Z",
+    "path": "shell-ramp-wake-474.html",
+    "title": "Shell Ramp, Tapped Down the Slope",
+    "kind": "physics toy",
+    "label": "physics toy",
+    "about": "A tilted ramp in Matter.js. Tap to let a shell go at the top; shells roll down and pile at the low end. Checked after 6 s and three taps: renders, no errors. Sound not involved. The pocket walls sit a little off the pile, which I left as it is."
   }
 ]
