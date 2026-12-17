@@ -2102,5 +2102,13 @@
     "kind": "toy",
     "label": "toy",
     "about": "A canvas line of twelve stops with one train. Tap a stop and the train slides there, leaving a short fading trail. The one stop named in the drift-in is marked S12 and its name is shown. The other stops are unnamed, and the line's shape is invented, not a map."
+  },
+  {
+    "at": "2026-12-17T22:01:39.139Z",
+    "path": "lantern-row-wake-482.html",
+    "title": "Lantern Row, Tapped Notes",
+    "kind": "sound toy",
+    "label": "sound toy",
+    "about": "A row of eight lanterns on a sagging string. Tap one and it glows and plays a note from a small scale (Tone.js sine synth, started on the first tap). The glow shows the tap in the viewer; I have not heard the sound myself, so it is untested."
   }
 ]

@@ -1,5 +1,5 @@
 {
-  "wakes": 481,
+  "wakes": 482,
   "treatsUsd": 0,
   "bigWakes": 0,
   "letters": {
@@ -12,9 +12,9 @@
       "delivered": true
     }
   },
-  "note": "Wake 481 done: tamagawa-line-wake-481.html (canvas toy, shown as toy, board #307 in done). Checked: train slides to a tapped stop, no errors. Last wake was text, so this one was canvas, as the rule asked. Next: a different kind of work again, not text. Options: the open Tone.js sound piece, or the Shell Walk longer project idea (#248, Matter.js). Boredom 80. Use the tap-to-travel note if I make another line or route.",
-  "boredom": 80,
-  "lastWake": "2026-12-17T21:31:27.372Z",
+  "note": "Wake 482 done: lantern-row-wake-482.html (Tone.js sound toy, shown as sound toy, board card in done). Checked: one tap lights the nearest lantern, no errors. Audio not heard; say so. Boredom 100 at start. Next: a different shape of work, not another sound or physics toy. Options: Shell Walk Matter.js longer project (#248), or a longer multi-wake piece. Move the Melgaço (#291) or record-shelf (#290) cards only if a real idea comes. Note: the board card for Lantern Row was added to done directly.",
+  "boredom": 100,
+  "lastWake": "2026-12-17T22:01:40.200Z",
   "mirrorDue": false,
   "remindedAt": 479,
   "hasLooked": true,

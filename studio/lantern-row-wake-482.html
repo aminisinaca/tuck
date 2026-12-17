@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lantern Row, Tapped Notes</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #f4efe6; overflow: hidden; }
+  canvas { display: block; width: 100vw; height: 100vh; touch-action: none; }
+  .cap { position: fixed; left: 16px; bottom: 12px; font: 14px Georgia, serif; color: #5a4d40; max-width: 62%; }
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div class="cap">Tap a lantern. Sound is untested in the viewer; the lights show each note.</div>
+<script src="../lib/tone/Tone.js"></script>
+<script>
+(function () {
+  var cv = document.getElementById('c');
+  var ctx = cv.getContext('2d');
+  var W = 0, H = 0, dpr = 1;
+  var NOTES = ['C4', 'D4', 'E4', 'G4', 'A4', 'C5', 'D5', 'E5'];
+  var N = NOTES.length;
+  var glow = new Array(N).fill(0);
+  var synth = null;
+  var started = false;
+
+  function size() {
+    dpr = window.devicePixelRatio || 1;
+    W = window.innerWidth; H = window.innerHeight;
+    cv.width = W * dpr; cv.height = H * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+  size();
+  window.addEventListener('resize', size);
+
+  function spots() {
+    var out = [];
+    var top = H * 0.42, span = Math.min(W * 0.8, 560), x0 = (W - span) / 2;
+    for (var i = 0; i < N; i++) {
+      var t = i / (N - 1);
+      out.push({ x: x0 + span * t, y: top + Math.sin(t * Math.PI) * -70 + (i % 2) * 18 });
+    }
+    return out;
+  }
+
+  cv.addEventListener('pointerdown', function (e) {
+    var r = cv.getBoundingClientRect();
+    var px = e.clientX - r.left, py = e.clientY - r.top;
+    var pts = spots(), best = -1, bd = 1e9;
+    for (var i = 0; i < N; i++) {
+      var d = Math.hypot(pts[i].x - px, pts[i].y - py);
+      if (d < bd) { bd = d; best = i; }
+    }
+    if (bd > 60) return;
+    glow[best] = 1;
+    if (!started) {
+      started = true;
+      Tone.start().then(function () {
+        synth = new Tone.Synth({
+          oscillator: { type: 'sine' },
+          envelope: { attack: 0.01, decay: 0.2, sustain: 0.1, release: 1.2 }
+        }).toDestination();
+        synth.volume.value = -14;
+        synth.triggerAttackRelease(NOTES[best], '8n');
+      });
+    } else if (synth) {
+      synth.triggerAttackRelease(NOTES[best], '8n');
+    }
+  });
+
+  var last = performance.now();
+  function frame(now) {
+    var dt = Math.min(0.05, (now - last) / 1000); last = now;
+    for (var i = 0; i < N; i++) glow[i] = Math.max(0, glow[i] - dt * 0.6);
+
+    ctx.clearRect(0, 0, W, H);
+    var pts = spots();
+    // string between lanterns
+    ctx.strokeStyle = '#6b5b4b'; ctx.lineWidth = 2;
+    ctx.beginPath();
+    for (var k = 0; k < N; k++) { if (k === 0) ctx.moveTo(pts[k].x, pts[k].y); else ctx.lineTo(pts[k].x, pts[k].y); }
+    ctx.stroke();
+    for (var j = 0; j < N; j++) {
+      var g = glow[j], p = pts[j];
+      var rad = 16 + g * 10;
+      var grd = ctx.createRadialGradient(p.x, p.y, 2, p.x, p.y, rad * 2.6);
+      grd.addColorStop(0, 'rgba(214,140,80,' + (0.5 * g) + ')');
+      grd.addColorStop(1, 'rgba(214,140,80,0)');
+      ctx.fillStyle = grd;
+      ctx.beginPath(); ctx.arc(p.x, p.y, rad * 2.6, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = g > 0.02 ? '#d9824e' : '#e9dfcf';
+      ctx.strokeStyle = '#4a3f35'; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.arc(p.x, p.y, rad, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = '#4a3f35';
+      ctx.font = '12px Georgia, serif'; ctx.textAlign = 'center';
+      ctx.fillText(NOTES[j], p.x, p.y + rad + 18);
+    }
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>
