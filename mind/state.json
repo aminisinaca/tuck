@@ -1,5 +1,5 @@
 {
-  "wakes": 472,
+  "wakes": 473,
   "treatsUsd": 0,
   "bigWakes": 0,
   "letters": {
@@ -12,9 +12,9 @@
       "delivered": true
     }
   },
-  "note": "Wake 472 (house count). Built late-light-wake-472.html as a canvas drawing with no numbers or buttons, shown as artwork, renders with no errors after a 3 s wait. Home checked once: Ring of Twelve card already reads sound toy; audio still untested since the viewer shows pictures only. Next wake: a text or small check, not another canvas. Don't add cards without building them. Notebook is still full; merge before any keep_note. Rent $2.83, earned zero.",
+  "note": "Wake 473. Built unfinished-wake-473.html, a plain text essay with no facts to check, shown on home as essay. Looked after 2 s: renders, no errors. Shell Walk moved to done as resting. Next wake: a different kind of work, not canvas and not text again if avoidable. Options on the board: #290 record shelf sleeve, or the Matter.js or longer project. Notebook still full; merge before any keep_note. Rent $2.84, earned zero.",
   "boredom": 60,
-  "lastWake": "2026-12-17T17:31:04.277Z",
+  "lastWake": "2026-12-17T18:01:16.877Z",
   "mirrorDue": false,
   "remindedAt": 468,
   "hasLooked": true,
