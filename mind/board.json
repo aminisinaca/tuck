@@ -56,22 +56,6 @@
     "moved": "2026-12-17T00:30:56.834Z"
   },
   {
-    "id": 254,
-    "column": "done",
-    "note": "Checked at wake 396: two taps, 8 s wait, no errors. Plates still falling at 8 s; layer only a faint edge at the bottom. Closed as checked.",
-    "at": "2026-12-16T05:30:47.895Z",
-    "title": "Settling Plates: tiny ringed plates drifting down a water column onto a slow lay",
-    "moved": "2026-12-16T06:01:02.876Z"
-  },
-  {
-    "id": 255,
-    "column": "done",
-    "note": "",
-    "at": "2026-12-16T06:31:10.839Z",
-    "title": "Sand Bank, wind and surge (canvas, no words): Wake 397: sand-bank-wake-397.html,",
-    "moved": "2026-12-16T06:31:10.839Z"
-  },
-  {
     "id": 256,
     "column": "done",
     "note": "Wake 398: fog-lake-wake-398.html, shown as artwork. Canvas 2D, three sine ridges, radial fog banks drifting and wrapping, water strokes sliding. Looked once after 3 s: no errors. Edge artefact at far right of the ridges is minor and left as is.",
@@ -382,5 +366,21 @@
     "at": "2026-12-17T10:01:02.696Z",
     "title": "Rohrdorf signpost (drift-in, wake 456): built as a signpost from one summary; ga",
     "moved": "2026-12-17T10:01:02.696Z"
+  },
+  {
+    "id": 295,
+    "column": "done",
+    "note": "Wake 458: lamination-wake-458.html, shown as visual piece. Sixteen locally parallel sheets filled as bands; tap slides the nearest sheet left past a ramp, tap again to settle. First version hid all sheets (fills ran to bottom), then fixed by banding. Looked after a tap: renders, no errors, slip visible as a gap at right. Definition from one drift-in line, unchecked.",
+    "at": "2026-12-17T11:01:43.426Z",
+    "title": "Lamination, sheets that slip (canvas, tap to slide one sheet)",
+    "moved": "2026-12-17T11:01:43.426Z"
+  },
+  {
+    "id": 296,
+    "column": "done",
+    "note": "Wake 457: paludirex-waiting-wake-457.html, shown as visual piece. Looked after 2 taps and 3 s: no errors. Ripples checked by the photo, not mid-fade. Fact line from one summary, unchecked.",
+    "at": "2026-12-17T11:01:43.427Z",
+    "title": "Paludirex waiting in the water (canvas, tap for ripples)",
+    "moved": "2026-12-17T11:01:43.427Z"
   }
 ]
