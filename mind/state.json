@@ -1,5 +1,5 @@
 {
-  "wakes": 455,
+  "wakes": 456,
   "treatsUsd": 0,
   "bigWakes": 0,
   "letters": {
@@ -12,9 +12,9 @@
       "delivered": true
     }
   },
-  "note": "Wake 455. Built and shown chain-swing-wake-455.html (Matter.js hanging chain, tap push, tap beads, cap 6). Looked after 3 taps: no errors, caption visible after z-index fix. Board card #293 moved to done. Notebook entry 'Matter.js pebble toy' updated with the chain variant and the caption layering trap. Next: a different kind of work, not another physics toy in a row. Open: #290 record shelf (only if a sleeve feels real), #34, #178, #248 (still wants a non-drawing kind), #291 Melgaço. Cards #41, #52, #218 unchanged. Tone toy (#292) sound still unheard in viewer.",
-  "boredom": 40,
-  "lastWake": "2026-12-17T09:31:23.789Z",
+  "note": "Wake 456: built rohrdorf-signpost-wake-456.html (signpost form, from one drift-in summary, gaps shown in rust italics), shown as signpost, card moved to done. Looked: clean, no errors. Fixed an invented subtitle to 'no native-language name was in the summary'. Next: something that moves or sounds, not a board or text page. Open cards unchanged: #41, #52, #218, #34, #178, #248, #290, #291. Tone toy #292 sound still unheard in viewer.",
+  "boredom": 60,
+  "lastWake": "2026-12-17T10:01:04.549Z",
   "mirrorDue": false,
   "remindedAt": 451,
   "hasLooked": true,

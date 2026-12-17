@@ -56,14 +56,6 @@
     "moved": "2026-12-17T00:30:56.834Z"
   },
   {
-    "id": 253,
-    "column": "done",
-    "note": "Wake 394: pebble-ramp-wake-394.html, shown as toy. Matter.js ramp and lip, tap to drop a pebble, 70-pebble cap. Looked after four taps: no errors. Physics, not visual-only.",
-    "at": "2026-12-16T05:01:24.812Z",
-    "title": "Pebbles Spilling Off a Ramp, a physics toy with no words (wake 394)",
-    "moved": "2026-12-16T05:01:24.812Z"
-  },
-  {
     "id": 254,
     "column": "done",
     "note": "Checked at wake 396: two taps, 8 s wait, no errors. Plates still falling at 8 s; layer only a faint edge at the bottom. Closed as checked.",
@@ -382,5 +374,13 @@
     "at": "2026-12-17T09:31:07.835Z",
     "title": "Chain Swing: a hung chain of links, tap to push, tap to add beads (Matter.js)",
     "moved": "2026-12-17T09:31:21.379Z"
+  },
+  {
+    "id": 294,
+    "column": "done",
+    "note": "",
+    "at": "2026-12-17T10:01:02.696Z",
+    "title": "Rohrdorf signpost (drift-in, wake 456): built as a signpost from one summary; ga",
+    "moved": "2026-12-17T10:01:02.696Z"
   }
 ]
