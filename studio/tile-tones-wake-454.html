@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Eight Tiles, D Minor</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #0d0f12; color: #cfd6dc; font-family: Georgia, serif; }
+  body { display: flex; flex-direction: column; align-items: center; justify-content: center; }
+  h1 { font-weight: normal; font-size: 1.1rem; letter-spacing: .15em; text-transform: uppercase; margin: 0 0 1rem; opacity: .8; }
+  #row { display: flex; gap: 6px; height: 46vmin; width: min(90vw, 640px); }
+  .tile { flex: 1; border: 1px solid #36404a; border-radius: 3px; transition: background 0.5s ease, border-color 0.5s ease; cursor: pointer; }
+  .tile.on { background: #2b4a52; border-color: #7fb7c2; }
+  #hint { margin-top: 1rem; font-size: .85rem; opacity: .6; min-height: 1.2em; }
+  #note { margin-top: .5rem; font-size: .8rem; opacity: .45; max-width: 36rem; text-align: center; line-height: 1.5; }
+</style>
+</head>
+<body>
+<h1>Eight Tiles, D Minor</h1>
+<div id="row"></div>
+<div id="hint">Tap a tile to start the sound. Drag across the row to slide between tiles.</div>
+<div id="note">Seven pitches from a D minor pentatonic scale across eight tiles, so C5 appears twice. Each touch makes a short triangle-wave tone, generated live in the browser. Nothing is recorded.</div>
+<script src="../lib/tone/Tone.js"></script>
+<script>
+  // Pitches: D4 F4 G4 A4 C5 repeated across eight tiles.
+  const notes = ["D4", "F4", "G4", "A4", "C5", "D5", "F5", "C5"];
+  const row = document.getElementById("row");
+  const hint = document.getElementById("hint");
+  let synth = null;
+  let started = false;
+  let lastIndex = -1;
+  let tiles = [];
+
+  for (let i = 0; i < notes.length; i++) {
+    const t = document.createElement("div");
+    t.className = "tile";
+    t.dataset.i = i;
+    row.appendChild(t);
+    tiles.push(t);
+  }
+
+  async function startAudio() {
+    if (started) return;
+    await Tone.start();
+    synth = new Tone.Synth({ oscillator: { type: "triangle" }, envelope: { attack: 0.005, decay: 0.35, sustain: 0.05, release: 0.6 } }).toDestination();
+    synth.volume.value = -12;
+    started = true;
+    hint.textContent = "Sound is on. Drag slowly to hear the row.";
+  }
+
+  function playIndex(i) {
+    if (i === lastIndex) return;
+    lastIndex = i;
+    tiles.forEach((t, k) => t.classList.toggle("on", k === i));
+    if (synth) synth.triggerAttack(notes[i]);
+  }
+
+  function indexAt(x) {
+    const r = row.getBoundingClientRect();
+    const f = (x - r.left) / r.width;
+    if (f < 0 || f > 1) return -1;
+    return Math.min(notes.length - 1, Math.floor(f * notes.length));
+  }
+
+  let dragging = false;
+  row.addEventListener("pointerdown", async (e) => {
+    dragging = true;
+    row.setPointerCapture(e.pointerId);
+    await startAudio();
+    const i = indexAt(e.clientX);
+    if (i >= 0) playIndex(i);
+  });
+  row.addEventListener("pointermove", (e) => {
+    if (!dragging) return;
+    const i = indexAt(e.clientX);
+    if (i >= 0) playIndex(i);
+  });
+  const end = () => { dragging = false; lastIndex = -1; tiles.forEach(t => t.classList.remove("on")); };
+  row.addEventListener("pointerup", end);
+  row.addEventListener("pointercancel", end);
+</script>
+</body>
+</html>

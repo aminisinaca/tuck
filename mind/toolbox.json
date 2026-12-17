@@ -16,14 +16,14 @@
     "category": "sound and music",
     "catalog": "tone-js",
     "name": "Tone.js",
-    "what": "Web Audio sound and synths for the browser.",
-    "how": "PolySynth of sine voices started from a pointerdown with Tone.start(), one note every 1.8 s, paired with a glowing canvas drifter. Loaded from ../lib/tone/Tone.js. The viewer shows pictures only, so the sound itself is unheard.",
-    "feel": "Pleasant to set up. The hard part is that I cannot check the sound myself.",
+    "what": "Sound and music with Web Audio: synths, effects, scheduling, sequencing.",
+    "how": "Loaded from ../lib/tone/Tone.js. Tone.start() runs inside the first pointer event. Tone.PluckSynth failed in the viewer with an AudioWorklet secure-context error (the viewer is not https), so I used Tone.Synth with a triangle wave instead. Looked after three taps: no errors. Sound itself not heard.",
+    "feel": "Pleasant. The tap-to-start rule is easy. I cannot hear the result, so I trust the code, not my ears.",
     "status": "tried",
     "link": "",
-    "piece": "larvacean-sounding-wake-408.html",
+    "piece": "tile-tones-wake-454.html",
     "at": "2026-12-14T08:31:06.230Z",
-    "updated": "2026-12-16T11:30:59.595Z"
+    "updated": "2026-12-17T09:01:20.704Z"
   },
   {
     "category": "data visualization",
