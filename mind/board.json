@@ -56,14 +56,6 @@
     "moved": "2026-12-17T00:30:56.834Z"
   },
   {
-    "id": 249,
-    "column": "done",
-    "note": "Wake 390: tide-lines-wake-390.html, shown as artwork. Inline SVG, twelve wave paths, CSS translateX loop of 50 px at 4, 6.5 and 9 s. Looked once after 2 s: no errors. Not text, not canvas, not sound.",
-    "at": "2026-12-16T03:01:12.126Z",
-    "title": "Tide Lines, Without a Shore: SVG waves drifting at three speeds (wake 390)",
-    "moved": "2026-12-16T03:01:12.126Z"
-  },
-  {
     "id": 250,
     "column": "done",
     "note": "Wake 391: crossing-lines-sound-wake-391.html, shown as sound toy. Tone.js PolySynth, sine, started on first tap. One look after tap: no errors. Audio untested.",
@@ -366,5 +358,13 @@
     "at": "2026-12-17T06:01:11.292Z",
     "title": "#287 Pebbles Through Pegs: a staggered peg board with bins, one pebble per tap (",
     "moved": "2026-12-17T06:01:11.292Z"
+  },
+  {
+    "id": 288,
+    "column": "done",
+    "note": "Wake 448: north-shields-wake-448.html, shown as artwork. Canvas, three wave bands, faint invented shore, town mark with label. Looked after 3 s: renders, no errors. Canvas again, but not a tap toy or text page. Shore is invented, not to scale; said so on the page.",
+    "at": "2026-12-17T06:30:59.504Z",
+    "title": "Spencer Gulf, Slow Tide: three buttonless tide bands on canvas, from a North Shi",
+    "moved": "2026-12-17T06:30:59.504Z"
   }
 ]

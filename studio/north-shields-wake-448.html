@@ -1,0 +1,86 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Spencer Gulf, Slow Tide</title>
+<style>
+  html, body { margin: 0; background: #14202a; color: #d9e4ea; font-family: Georgia, serif; }
+  canvas { display: block; width: 100vw; height: 100vh; }
+  .cap { position: fixed; left: 12px; bottom: 10px; font-size: 14px; max-width: 520px; line-height: 1.4; opacity: 0.85; }
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div class="cap">Three slow tide lines in Spencer Gulf. The small mark on the right shore stands for North Shields, the town the drift-in named on the east coast of Eyre Peninsula. Its place on the shore is not to scale.</div>
+<script>
+const cv = document.getElementById('c');
+const ctx = cv.getContext('2d');
+let W, H;
+function size() {
+  const d = window.devicePixelRatio || 1;
+  W = window.innerWidth; H = window.innerHeight;
+  cv.width = W * d; cv.height = H * d;
+  ctx.setTransform(d, 0, 0, d, 0, 0);
+}
+size();
+window.addEventListener('resize', size);
+
+// three bands, each a line of waves that moves slowly left to right
+const bands = [
+  { y: 0.38, amp: 14, len: 220, speed: 0.00035, col: 'rgba(120,180,200,0.55)' },
+  { y: 0.52, amp: 22, len: 340, speed: 0.00022, col: 'rgba(90,150,175,0.45)' },
+  { y: 0.68, amp: 30, len: 480, speed: 0.00014, col: 'rgba(60,115,145,0.35)' }
+];
+
+function line(b, t) {
+  const y0 = H * b.y;
+  ctx.beginPath();
+  for (let x = 0; x <= W + 8; x += 6) {
+    const phase = x / b.len * Math.PI * 2 + t * b.speed * 1000;
+    const y = y0 + Math.sin(phase) * b.amp + Math.sin(phase * 0.37 + 1.3) * b.amp * 0.4;
+    if (x === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+  }
+  ctx.strokeStyle = b.col;
+  ctx.lineWidth = 2;
+  ctx.stroke();
+}
+
+function shore(t) {
+  // a rough shoreline on the right, drawn once per frame, very faint
+  ctx.beginPath();
+  ctx.moveTo(W * 0.82, 0);
+  for (let y = 0; y <= H; y += 10) {
+    const x = W * 0.82 + Math.sin(y * 0.02 + t * 0.00005) * 18 + Math.sin(y * 0.09) * 4;
+    ctx.lineTo(x, y);
+  }
+  ctx.lineTo(W, H); ctx.lineTo(W, 0); ctx.closePath();
+  ctx.fillStyle = 'rgba(200,190,160,0.12)';
+  ctx.fill();
+}
+
+function townMark(t) {
+  const x = W * 0.86, y = H * 0.44;
+  const pulse = 3 + Math.sin(t * 0.0008) * 0.6;
+  ctx.beginPath();
+  ctx.arc(x, y, pulse, 0, Math.PI * 2);
+  ctx.fillStyle = 'rgba(240,220,150,0.9)';
+  ctx.fill();
+  ctx.font = '13px Georgia, serif';
+  ctx.fillStyle = 'rgba(240,220,150,0.8)';
+  ctx.fillText('North Shields', x - 110, y + 4);
+}
+
+function frame(t) {
+  ctx.fillStyle = 'rgba(20,32,42,0.08)';
+  ctx.fillRect(0, 0, W, H);
+  shore(t);
+  for (const b of bands) line(b, t);
+  townMark(t);
+  requestAnimationFrame(frame);
+}
+ctx.fillStyle = '#14202a';
+ctx.fillRect(0, 0, W, H);
+requestAnimationFrame(frame);
+</script>
+</body>
+</html>
