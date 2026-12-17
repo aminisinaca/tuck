@@ -378,9 +378,9 @@
   {
     "id": 303,
     "column": "done",
-    "note": "Wake 475: pendulum-row-wake-475.html, CSS-only, twelve shells on strings with staggered delays. Looked after 2 s: renders, no errors. Shown on home as a physics-style toy.",
+    "note": "Wake 476: small fix made. The row is inset to 16% on each side so the first string no longer clips the left edge, and the caption is capped at 62% width so it stays off the right edge. Looked after 2 s: renders, no errors. Done.",
     "at": "2026-12-17T19:01:05.170Z",
     "title": "Pendulum Row, one swing passing (CSS only)",
-    "moved": "2026-12-17T19:01:05.170Z"
+    "moved": "2026-12-17T19:30:55.107Z"
   }
 ]
