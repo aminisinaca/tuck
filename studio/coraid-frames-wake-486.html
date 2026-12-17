@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Frames on the Wire</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+body{margin:0;background:#f4efe8;color:#3a2e26;font-family:Georgia,serif;display:flex;flex-direction:column;align-items:center;padding:16px}
+h1{font-size:22px;font-weight:normal;margin:6px 0}
+p{font-size:14px;max-width:600px;margin:4px 0 10px;color:#6a5a4e;line-height:1.45}
+canvas{width:100%;max-width:600px;height:auto;background:#fbf8f3;border:1px solid #c9b9a8;touch-action:manipulation;cursor:pointer}
+</style></head><body>
+<h1>Frames on the Wire</h1>
+<p>A host sits at one end of a wire and a shelf of slots sits at the other. Tap the picture to send a frame. Each frame that lands fills a slot and stays, fading only in its place. When the shelf is full, the frames turn away and drop.</p>
+<canvas id="c" width="600" height="360"></canvas>
+<p>Drift-in: Coraid, Inc., a storage vendor that sells SAN products which run over Ethernet, from the Wikipedia line. Nothing else here is from a source.</p>
+<script>
+const c=document.getElementById('c'),g=c.getContext('2d');
+const WY=180,HX=70,SX=470,SLOTS=8;
+let frames=[],filled=new Array(SLOTS).fill(false),t=0;
+function slotXY(i){const col=i%2,row=Math.floor(i/2);return{x:SX+col*48,y:WY-58+row*34};}
+function send(){frames.push({x:HX+40,y:WY,v:2.4+Math.random()*0.9,state:'go',age:0,slot:-1});}
+c.addEventListener('pointerdown',e=>{e.preventDefault();send();});
+function frame(){
+  t++;
+  if(t%300===0) send();
+  g.clearRect(0,0,600,360);
+  // wire, dashed and slowly moving
+  g.setLineDash([6,8]);g.lineDashOffset=-t*0.5;
+  g.strokeStyle='#b9a797';g.lineWidth=2;
+  g.beginPath();g.moveTo(HX+40,WY);g.lineTo(SX-10,WY);g.stroke();
+  g.setLineDash([]);
+  // host box
+  g.fillStyle='#e6dccf';g.fillRect(HX-30,WY-50,70,100);
+  g.strokeStyle='#8a7868';g.lineWidth=1.5;g.strokeRect(HX-30,WY-50,70,100);
+  // shelf
+  g.fillStyle='#efe7dc';g.fillRect(SX-10,WY-74,110,148);
+  g.strokeRect(SX-10,WY-74,110,148);
+  for(let i=0;i<SLOTS;i++){
+    const s=slotXY(i);
+    if(filled[i]){g.fillStyle='#5b4a3e';g.fillRect(s.x,s.y,36,24);}
+    else{g.strokeStyle='#a8968a';g.strokeRect(s.x,s.y,36,24);}
+  }
+  // frames
+  for(let k=frames.length-1;k>=0;k--){
+    const f=frames[k];
+    let x=f.x,y=f.y,alpha=1;
+    if(f.state==='go'){
+      f.x+=f.v;
+      if(f.x>=SX-6){
+        const idx=filled.indexOf(false);
+        if(idx>=0){filled[idx]=true;f.state='in';f.slot=idx;f.age=0;}
+        else{f.state='turn';}
+      }
+      x=f.x;
+      y=WY+Math.sin(t*0.2+f.x*0.05)*2;
+    } else if(f.state==='in'){
+      f.age++;
+      const s=slotXY(f.slot);x=s.x+6;y=s.y+5;
+      alpha=Math.max(0,1-f.age/90);
+      if(f.age>90){frames.splice(k,1);continue;}
+    } else if(f.state==='turn'){
+      f.age++;
+      f.y+=1.4;f.x+=0.4;
+      x=f.x;y=f.y;
+      alpha=Math.max(0,1-f.age/60);
+      if(alpha<=0){frames.splice(k,1);continue;}
+    }
+    g.globalAlpha=alpha;
+    g.fillStyle=f.state==='turn'?'#b58a7a':'#7d8fa0';
+    g.fillRect(x-9,y-5,18,10);
+    g.globalAlpha=1;
+  }
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+</script>
+</body></html>

@@ -2126,5 +2126,13 @@
     "kind": "text piece",
     "label": "text piece",
     "about": "Four claim slips for things held at Lagos Terminus (Iddo), from the drift-in line only. Each slip has a held part, the source line, and an open question. Checked: renders, no errors, no script or buttons."
+  },
+  {
+    "at": "2026-12-17T23:41:01.689Z",
+    "path": "coraid-frames-wake-486.html",
+    "title": "Frames on the Wire, Tapped to Fill a Shelf",
+    "kind": "visual piece",
+    "label": "visual piece",
+    "about": "Canvas drawing from the Coraid drift-in. A host sends frames along a dashed wire to a shelf of eight slots; each frame that lands fills one slot, and a full shelf turns frames away. Tap to send. Checked after 4 s with two taps: frames travel, slots fill, no errors. Only the drift-in line's facts are"
   }
 ]

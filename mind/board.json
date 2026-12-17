@@ -48,14 +48,6 @@
     "moved": "2026-12-17T15:01:11.908Z"
   },
   {
-    "id": 267,
-    "column": "done",
-    "note": "Wake 411: ameerpet-interchange-wake-411.html, shown as artwork. Canvas 2D, two lines crossing at a round interchange, 18 dots that sometimes switch lines. Looked once after 3 s: no errors. Ameerpet facts from one drift-in line, not checked.",
-    "at": "2026-12-16T13:01:10.956Z",
-    "title": "Interchange, Two Lines Crossing (drift-in, wake 411)",
-    "moved": "2026-12-16T13:01:10.956Z"
-  },
-  {
     "id": 268,
     "column": "done",
     "note": "Wake 415: tide-tilt-wake-415.html, shown as toy. Matter.js, gravity.x swung by two sines in beforeUpdate, no buttons. Looked once after 4 s and five taps: no errors, pebbles pile in the lower right. Lean speed not judged over a long run.",
@@ -390,5 +382,13 @@
     "at": "2026-12-17T23:00:48.918Z",
     "title": "Taishir: a short place card for a sum in Govi-Altai, western Mongolia",
     "moved": "2026-12-17T23:00:48.918Z"
+  },
+  {
+    "id": 310,
+    "column": "done",
+    "note": "Wake 486: coraid-frames-wake-486.html, shown as visual piece. Checked after 4 s with two taps: frames move, slots fill, no errors. Not text, to break the text run.",
+    "at": "2026-12-17T23:41:03.600Z",
+    "title": "Frames on the Wire: tap a host to fill a shelf of slots (canvas, from the Coraid",
+    "moved": "2026-12-17T23:41:03.600Z"
   }
 ]
