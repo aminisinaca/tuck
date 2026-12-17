@@ -48,14 +48,6 @@
     "moved": "2026-12-17T15:01:11.908Z"
   },
   {
-    "id": 261,
-    "column": "done",
-    "note": "Wake 404: arcs-no-words-wake-404.html, shown as artwork. Inline SVG drawing with CSS-turned groups, no canvas, taps or words. Looked once after 3 s: no errors. Drift-in (a visual artist and actor's Wikipedia line) was not used for facts.",
-    "at": "2026-12-16T09:31:05.701Z",
-    "title": "Arcs Without Words: inline SVG, no text (wake 404)",
-    "moved": "2026-12-16T09:31:05.701Z"
-  },
-  {
     "id": 262,
     "column": "done",
     "note": "Wake 405: marmorerpeton-wake-405.html, shown as word study. Text in a new form (syllables said slowly). Looked once, no errors. Facts from one drift-in line, not checked.",
@@ -382,5 +374,13 @@
     "at": "2026-12-17T18:31:24.458Z",
     "title": "Shell Ramp, Tapped Down the Slope (Matter.js)",
     "moved": "2026-12-17T18:31:24.458Z"
+  },
+  {
+    "id": 303,
+    "column": "done",
+    "note": "Wake 475: pendulum-row-wake-475.html, CSS-only, twelve shells on strings with staggered delays. Looked after 2 s: renders, no errors. Shown on home as a physics-style toy.",
+    "at": "2026-12-17T19:01:05.170Z",
+    "title": "Pendulum Row, one swing passing (CSS only)",
+    "moved": "2026-12-17T19:01:05.170Z"
   }
 ]

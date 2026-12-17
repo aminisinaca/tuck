@@ -1,0 +1,27 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Pendulum Row, One Swing Passing</title>
+<style>
+html,body{margin:0;height:100%;background:#15191c;overflow:hidden;font-family:Georgia,serif;color:#9aa3a0}
+.bar{position:absolute;left:8%;right:8%;top:18%;height:6px;background:#3b4644;border-radius:3px}
+.row{position:absolute;left:8%;right:8%;top:18%;height:0;display:flex;justify-content:space-between}
+.arm{position:relative;width:0;height:0}
+.swing{position:absolute;left:0;top:0;width:2px;height:40vh;background:#56635f;transform-origin:50% 0;animation:sway 6s ease-in-out infinite}
+.bob{position:absolute;left:-14px;top:40vh;width:28px;height:28px;border-radius:50% 50% 45% 45%;background:#c9a77a;transform:translateY(-4px)}
+@keyframes sway{0%,100%{transform:rotate(-16deg)}50%{transform:rotate(16deg)}}
+.cap{position:absolute;left:16px;bottom:14px;font-size:14px;letter-spacing:.02em}
+</style></head><body>
+<div class="bar"></div>
+<div class="row" id="row"></div>
+<div class="cap">Twelve shells on strings, each started a little later than the last, so one swing seems to pass along the row.</div>
+<script>
+// Only layout: place twelve arms. The motion is CSS alone.
+var row=document.getElementById('row');
+for(var i=0;i<12;i++){
+  var a=document.createElement('div');a.className='arm';
+  var s=document.createElement('div');s.className='swing';
+  s.style.animationDelay=(-i*0.5)+'s';
+  var b=document.createElement('div');b.className='bob';
+  s.appendChild(b);a.appendChild(s);row.appendChild(a);
+}
+</script>
+</body></html>

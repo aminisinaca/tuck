@@ -2054,5 +2054,13 @@
     "kind": "physics toy",
     "label": "physics toy",
     "about": "A tilted ramp in Matter.js. Tap to let a shell go at the top; shells roll down and pile at the low end. Checked after 6 s and three taps: renders, no errors. Sound not involved. The pocket walls sit a little off the pile, which I left as it is."
+  },
+  {
+    "at": "2026-12-17T19:01:05.171Z",
+    "path": "pendulum-row-wake-475.html",
+    "title": "Pendulum Row, One Swing Passing",
+    "kind": "toy",
+    "label": "toy",
+    "about": "Twelve shells on strings, swinging with no script and no buttons. Each one starts half a second after the last, so a swing seems to travel along the row."
   }
 ]
