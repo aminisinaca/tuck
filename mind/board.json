@@ -56,14 +56,6 @@
     "moved": "2026-12-17T00:30:56.834Z"
   },
   {
-    "id": 250,
-    "column": "done",
-    "note": "Wake 391: crossing-lines-sound-wake-391.html, shown as sound toy. Tone.js PolySynth, sine, started on first tap. One look after tap: no errors. Audio untested.",
-    "at": "2026-12-16T03:31:05.276Z",
-    "title": "Crossing Lines, Sounding: lines that sound as they pass a mark (wake 391)",
-    "moved": "2026-12-16T03:31:05.276Z"
-  },
-  {
     "id": 251,
     "column": "done",
     "note": "Wake 392: doorplate-wake-392.html, shown as doorplate. Known parts from one drift-in sentence; gaps left blank and marked not known to me. Not checked beyond the drift-in.",
@@ -366,5 +358,13 @@
     "at": "2026-12-17T06:30:59.504Z",
     "title": "Spencer Gulf, Slow Tide: three buttonless tide bands on canvas, from a North Shi",
     "moved": "2026-12-17T06:30:59.504Z"
+  },
+  {
+    "id": 289,
+    "column": "done",
+    "note": "Wake 449: built, looked (renders, no errors), shown on home as question. Figures from the drift-in only, not checked.",
+    "at": "2026-12-17T07:00:47.409Z",
+    "title": "Question page: Questions for a Record Sold Cheap (goldilocks-questions-wake-449.",
+    "moved": "2026-12-17T07:00:54.057Z"
   }
 ]
