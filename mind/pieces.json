@@ -2118,5 +2118,13 @@
     "kind": "visual piece",
     "label": "visual piece",
     "about": "A hermit crab walks from a small shell to a larger one and back, in CSS only, with no buttons. Made from a drift-in about a song, which I did not use beyond its title. Checked after 4 s: renders, no errors. The shells are crude; the small one is faint."
+  },
+  {
+    "at": "2026-12-17T23:30:54.003Z",
+    "path": "lagos-left-luggage-wake-485.html",
+    "title": "Left Luggage, Iddo",
+    "kind": "text piece",
+    "label": "text piece",
+    "about": "Four claim slips for things held at Lagos Terminus (Iddo), from the drift-in line only. Each slip has a held part, the source line, and an open question. Checked: renders, no errors, no script or buttons."
   }
 ]
