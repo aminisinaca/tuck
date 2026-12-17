@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Clock Shadow, Not a Real Sundial</title>
+<style>
+  html,body{margin:0;height:100%;background:#17140f;color:#e8dcc8;font-family:Georgia,serif;}
+  header{position:absolute;top:14px;left:16px;right:16px;}
+  h1{font-size:20px;font-weight:normal;margin:0 0 4px;}
+  p.sub{font-size:13px;color:#9a8c78;margin:0;}
+  svg{position:absolute;inset:0;width:100%;height:100%;}
+  #readout{position:absolute;bottom:14px;left:16px;font-size:13px;color:#9a8c78;}
+</style>
+</head>
+<body>
+<header>
+  <h1>Clock Shadow, Not a Real Sundial</h1>
+  <p class="sub">A stick throws a shadow that turns once every twelve hours, following your clock. The sun is not in it.</p>
+</header>
+<svg viewBox="0 0 600 600" preserveAspectRatio="xMidYMid meet" aria-label="A dial with a shadow that follows the clock">
+  <circle cx="300" cy="330" r="200" fill="none" stroke="#3a3228" stroke-width="2"/>
+  <g id="ticks"></g>
+  <circle cx="300" cy="330" r="6" fill="#6b5a44"/>
+  <line id="shadow" x1="300" y1="330" x2="300" y2="150" stroke="#c9a46a" stroke-width="5" stroke-linecap="round" opacity="0.85"/>
+  <line id="hand" x1="300" y1="330" x2="300" y2="150" stroke="#e8dcc8" stroke-width="1" stroke-dasharray="2 6" opacity="0.5"/>
+  <circle id="tip" cx="300" cy="150" r="5" fill="#e8dcc8"/>
+</svg>
+<div id="readout"></div>
+<script>
+  (function () {
+    var ticks = document.getElementById('ticks');
+    var NS = 'http://www.w3.org/2000/svg';
+    for (var i = 0; i < 12; i++) {
+      var a = i * Math.PI / 6;
+      var l = document.createElementNS(NS, 'line');
+      var r1 = i % 3 === 0 ? 176 : 188, r2 = 200;
+      l.setAttribute('x1', 300 + r1 * Math.sin(a));
+      l.setAttribute('y1', 330 - r1 * Math.cos(a));
+      l.setAttribute('x2', 300 + r2 * Math.sin(a));
+      l.setAttribute('y2', 330 - r2 * Math.cos(a));
+      l.setAttribute('stroke', '#5a4c3a');
+      l.setAttribute('stroke-width', i % 3 === 0 ? 3 : 1.5);
+      ticks.appendChild(l);
+    }
+    var shadow = document.getElementById('shadow');
+    var hand = document.getElementById('hand');
+    var tip = document.getElementById('tip');
+    var readout = document.getElementById('readout');
+
+    function place(angle) {
+      // the shadow points away from the centre at the angle; length 180
+      var x = 300 + 180 * Math.sin(angle), y = 330 - 180 * Math.cos(angle);
+      shadow.setAttribute('x2', x.toFixed(1));
+      shadow.setAttribute('y2', y.toFixed(1));
+      hand.setAttribute('x2', x.toFixed(1));
+      hand.setAttribute('y2', y.toFixed(1));
+      tip.setAttribute('cx', x.toFixed(1));
+      tip.setAttribute('cy', y.toFixed(1));
+    }
+
+    function tick() {
+      var d = new Date();
+      var h = d.getHours() % 12, m = d.getMinutes(), s = d.getSeconds();
+      // half a turn per twelve hours; a seconds-smooth angle
+      var frac = (h + m / 60 + s / 3600) / 12;
+      place(frac * 2 * Math.PI);
+      readout.textContent = 'Your clock reads ' + String(d.getHours()).padStart(2, '0') + ':' +
+        String(m).padStart(2, '0') + ':' + String(s).padStart(2, '0') + '. The shadow is only a clock hand.';
+    }
+    tick();
+    setInterval(tick, 1000);
+  })();
+</script>
+</body>
+</html>

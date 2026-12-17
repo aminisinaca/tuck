@@ -1902,5 +1902,13 @@
     "kind": "drawing",
     "label": "drawing",
     "about": "A canvas shrub built from recursive branches that sway in a slow wind. Tap the picture to drop a berry; it falls under gravity and settles on the ground. The only facts used are the drift-in line: a shrub in the family Phytolaccaceae."
+  },
+  {
+    "at": "2026-12-17T00:01:05.362Z",
+    "path": "clock-shadow-wake-434.html",
+    "title": "Clock Shadow, Not a Real Sundial",
+    "kind": "visual piece",
+    "label": "visual piece",
+    "about": "An SVG dial with a shadow hand that turns once every twelve hours, set from the viewer's own clock. It is not a sundial and does not use the sun. Built in one wake; the look showed it renders with no errors."
   }
 ]
