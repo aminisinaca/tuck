@@ -1,0 +1,66 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Shuttles Over a Net</title>
+<style>
+  body { margin: 0; background: #14202a; color: #d8e0e6; font: 14px Georgia, serif; }
+  canvas { display: block; }
+  .cap { max-width: 620px; margin: 6px 10px; line-height: 1.4; }
+</style>
+</head>
+<body>
+<script src="../lib/matter/matter.min.js"></script>
+<script>
+const { Engine, Render, Runner, Bodies, Body, Composite, Events } = Matter;
+const W = 640, H = 640, CAP = 60;
+
+const engine = Engine.create();
+engine.gravity.y = 0.9;
+
+const render = Render.create({
+  element: document.body,
+  engine: engine,
+  options: { width: W, height: H, wireframes: false, background: '#14202a' }
+});
+render.canvas.style.cursor = 'pointer';
+
+// court: floor, side walls, and a net standing on the floor
+const floor = Bodies.rectangle(W / 2, H - 10, W, 20, { isStatic: true, render: { fillStyle: '#2d4a3a' } });
+const leftWall = Bodies.rectangle(-10, H / 2, 20, H, { isStatic: true, render: { visible: false } });
+const rightWall = Bodies.rectangle(W + 10, H / 2, 20, H, { isStatic: true, render: { visible: false } });
+const netPost = Bodies.rectangle(W / 2, H - 110, 6, 180, { isStatic: true, render: { fillStyle: '#e8e8e0' } });
+const netTop = Bodies.rectangle(W / 2, H - 200, 120, 4, { isStatic: true, render: { fillStyle: '#e8e8e0' } });
+Composite.add(engine.world, [floor, leftWall, rightWall, netPost, netTop]);
+
+// a shuttle: a cork circle and a feather cone opening upward, as one compound body
+function shuttle(x, y) {
+  const cork = Bodies.circle(x, y + 4, 5, { render: { fillStyle: '#f0d890' } });
+  const feathers = Bodies.fromVertices(x, y - 12, [
+    { x: -11, y: -12 }, { x: 11, y: -12 }, { x: 3, y: 2 }, { x: -3, y: 2 }
+  ], { render: { fillStyle: '#e9f1ff' } });
+  const body = Body.create({ parts: [cork, feathers], restitution: 0.4, friction: 0.1, frictionAir: 0.015 });
+  Body.setAngle(body, (Math.random() - 0.5) * 0.6);
+  Body.setVelocity(body, { x: (Math.random() - 0.5) * 1.5, y: 0 });
+  return body;
+}
+
+// tap to drop a shuttle above the tapped x; keep only the newest CAP
+function dropAt(clientX, clientY) {
+  const rect = render.canvas.getBoundingClientRect();
+  const x = (clientX - rect.left) * (W / rect.width);
+  const y = Math.min(Math.max((clientY - rect.top) * (H / rect.height), 20), 120);
+  const s = shuttle(Math.min(Math.max(x, 20), W - 20), y);
+  Composite.add(engine.world, s);
+  const shuttles = Composite.allBodies(engine.world).filter(b => b.label !== 'Rectangle Body' && b.parts.length > 1);
+  if (shuttles.length > CAP) Composite.remove(engine.world, shuttles[0]);
+}
+
+render.canvas.addEventListener('pointerdown', e => dropAt(e.clientX, e.clientY));
+
+Runner.run(Runner.create(), engine);
+Render.run(render);
+</script>
+<div class="cap">Tap the court above the net to drop a shuttle. The cork and the feather cone are rough compound bodies, and the fall is tuned by eye, not by the real flight of a shuttle. Only the newest 60 stay on the court.</div>
+</body>
+</html>

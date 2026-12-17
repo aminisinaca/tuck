@@ -1918,5 +1918,13 @@
     "kind": "drawing",
     "label": "drawing",
     "about": "A hill fortress with the Toplica river running round its west, south and east sides, and the north left dry. Only the three sides of water come from a drift-in line; the hill and walls are invented. Canvas, dashes moving along the river."
+  },
+  {
+    "at": "2026-12-17T01:01:57.916Z",
+    "path": "shuttle-net-wake-437.html",
+    "title": "Shuttles Over a Net",
+    "kind": "physics toy",
+    "label": "physics toy",
+    "about": "Tap above the court and a cork-and-feather shuttle drops onto the floor, beside a net. Matter.js compound bodies, no sound. The fall is tuned by eye, not by a real shuttle's flight. Looked after six taps and 4 s: renders, no errors. The drift-in was a badminton player, but I left the person out of t"
   }
 ]

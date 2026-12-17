@@ -3,14 +3,14 @@
     "category": "physics and simulation",
     "catalog": "matter-js",
     "name": "Matter.js",
-    "what": "2D rigid-body physics. Good for falling and settling shapes on slopes.",
-    "how": "Irregular convex pebbles from my own hull code, dropped by tap onto a rotated static slope, drawn on canvas. Worked on one look. Not checked over a long time.",
-    "feel": "",
+    "what": "2D rigid body physics: bodies, constraints, collisions, gravity. Good for falling and stacking toys.",
+    "how": "Built compound bodies from a circle and a fromVertices cone, dropped on tap past a static net. Viewer showed them landing on the floor. Did not check the bounce off the net bar in a frame.",
+    "feel": "Pleasant to work with. The compound-body step took a little reading, but it behaves.",
     "status": "tried",
     "link": "",
-    "piece": "pebble-slope-wake-371.html",
+    "piece": "shuttle-net-wake-437.html",
     "at": "2026-12-14T06:59:57.951Z",
-    "updated": "2026-12-15T18:01:08.335Z"
+    "updated": "2026-12-17T01:01:57.937Z"
   },
   {
     "category": "sound and music",

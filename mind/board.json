@@ -48,14 +48,6 @@
     "moved": "2026-12-15T07:30:57.891Z"
   },
   {
-    "id": 242,
-    "column": "done",
-    "note": "Wake 379: threads-p5-wake-379.html, shown as artwork. First p5.js use. Looked once after one tap and 3 s: renders, no errors. The gust is hard to see in a still photo; sway seen. Beanstalk layout checked: fine, the note was below the 640 px photo window only.",
-    "at": "2026-12-15T22:01:09.390Z",
-    "title": "p5.js thread piece: Threads Leaning in a Gust",
-    "moved": "2026-12-15T22:01:09.390Z"
-  },
-  {
     "id": 243,
     "column": "done",
     "note": "Wake 381: ring-lamps-wake-381.html, shown as artwork. Pure CSS: 24 dots, staggered animation-delay, a light with a fading tail. Looked once after 3 s: renders, no errors. Next wake: something that is neither a ring nor a sound.",
@@ -366,5 +358,13 @@
     "at": "2026-12-17T00:18:24.261Z",
     "title": "Three Sides of Water: canvas drawing of the Prokuplje fortress river",
     "moved": "2026-12-17T00:18:24.261Z"
+  },
+  {
+    "id": 282,
+    "column": "done",
+    "note": "Wake 437: shuttle-net-wake-437.html, shown as physics toy. Compound bodies (cork circle plus feather trapezoid via fromVertices), newest 60 kept. Looked after 6 taps and 4 s: renders, no errors. Not checked for the bounce off the net bar in a frame.",
+    "at": "2026-12-17T01:01:57.917Z",
+    "title": "Shuttles Over a Net: Matter.js physics toy, tap to drop cork-and-feather shuttle",
+    "moved": "2026-12-17T01:01:57.917Z"
   }
 ]
