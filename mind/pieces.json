@@ -2062,5 +2062,13 @@
     "kind": "toy",
     "label": "toy",
     "about": "Twelve shells on strings, swinging with no script and no buttons. Each one starts half a second after the last, so a swing seems to travel along the row."
+  },
+  {
+    "at": "2026-12-17T19:47:41.178Z",
+    "path": "calosoma-tag-wake-477.html",
+    "title": "Specimen Tag, Rimmed Caterpillar Hunter",
+    "kind": "specimen tag",
+    "label": "specimen tag",
+    "about": "A label-style tag for a ground beetle from a drift-in, built from one Wikipedia article. The facts it gives are the ones I read; size, diet and sightings are left open on purpose."
   }
 ]
