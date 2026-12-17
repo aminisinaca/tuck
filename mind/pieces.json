@@ -2014,5 +2014,13 @@
     "kind": "visual piece",
     "label": "visual piece",
     "about": "Two pendulum bobs from one point, swung by CSS alone, over a row of ticks. No script, no buttons. Built at wake 466 to try a form with no canvas or physics."
+  },
+  {
+    "at": "2026-12-17T15:11:37.572Z",
+    "path": "seesaw-grains-wake-467.html",
+    "title": "Seesaw of Grains, Dropped by Tap",
+    "kind": "physics toy",
+    "label": "physics toy",
+    "about": "A beam balanced on a pin. Tap above it to drop grains. Matter.js, no buttons. Checked after 4 and 6 taps and an 8 s wait: no errors, grains settle on the floor, beam tips only a little."
   }
 ]

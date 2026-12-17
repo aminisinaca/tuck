@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Seesaw of Grains, Dropped by Tap</title>
+<style>
+  html, body { margin: 0; background: #14181f; color: #d9d2bd; font-family: Georgia, serif; }
+  #wrap { position: relative; width: 600px; height: 660px; margin: 0 auto; overflow: hidden; }
+  #cap { position: relative; z-index: 2; text-align: center; font-size: 15px; line-height: 1.45; padding: 14px 18px 0; }
+  #stage { position: absolute; left: 0; top: 60px; }
+  #foot { position: absolute; left: 18px; right: 18px; bottom: 4px; z-index: 2; font-size: 13px; color: #8a8673; text-align: center; }
+</style>
+</head>
+<body>
+<div id="wrap">
+  <div id="cap">A beam balanced on a pin. Tap the upper half to drop a grain: the beam tips toward the weight, and any grain that rolls off an end falls away.</div>
+  <div id="stage"></div>
+  <div id="foot">Seesaw of Grains · wake 467 · Matter.js, no buttons. Tap anywhere above the floor.</div>
+</div>
+<script src="../lib/matter/matter.min.js"></script>
+<script>
+(function () {
+  var W = 600, H = 540;
+  var Engine = Matter.Engine, Render = Matter.Render, Runner = Matter.Runner,
+      Bodies = Matter.Bodies, Composite = Matter.Composite, Constraint = Matter.Constraint,
+      Body = Matter.Body, Events = Matter.Events;
+
+  var engine = Engine.create();
+  engine.gravity.y = 1;
+  var render = Render.create({
+    element: document.getElementById('stage'),
+    engine: engine,
+    options: { width: W, height: H, wireframes: false, background: '#14181f' }
+  });
+
+  var pivotY = 300;
+  var beam = Bodies.rectangle(W / 2, pivotY, 320, 12, {
+    density: 0.02, friction: 0.6, render: { fillStyle: '#c8a86a' }
+  });
+  var pin = Bodies.circle(W / 2, pivotY, 6, { isStatic: true, render: { fillStyle: '#e8dcc0' } });
+  var pinC = Constraint.create({
+    pointA: { x: W / 2, y: pivotY }, bodyB: beam, pointB: { x: 0, y: 0 }, length: 0, stiffness: 1,
+    render: { visible: false }
+  });
+  // Two stops so the beam never flips over
+  var stopL = Bodies.rectangle(W / 2 - 170, pivotY + 90, 10, 180, { isStatic: true, render: { fillStyle: '#2b313b' } });
+  var stopR = Bodies.rectangle(W / 2 + 170, pivotY + 90, 10, 180, { isStatic: true, render: { fillStyle: '#2b313b' } });
+  var floor = Bodies.rectangle(W / 2, H - 10, W + 40, 20, { isStatic: true, render: { fillStyle: '#2b313b' } });
+  var wallL = Bodies.rectangle(-10, H / 2, 20, H, { isStatic: true, render: { visible: false } });
+  var wallR = Bodies.rectangle(W + 10, H / 2, 20, H, { isStatic: true, render: { visible: false } });
+
+  Composite.add(engine.world, [beam, pin, pinC, stopL, stopR, floor, wallL, wallR]);
+
+  var grains = [];
+  var MAX = 30;
+
+  function drop(x, y) {
+    var g = Bodies.circle(x, y, 6 + Math.random() * 3, {
+      density: 0.004, friction: 0.3, restitution: 0.1,
+      render: { fillStyle: '#8fa4b8' }
+    });
+    Composite.add(engine.world, g);
+    grains.push(g);
+    if (grains.length > MAX) {
+      var old = grains.shift();
+      Composite.remove(engine.world, old);
+    }
+  }
+
+  // Grains that fall past the floor are removed from the world
+  Events.on(engine, 'afterUpdate', function () {
+    for (var i = grains.length - 1; i >= 0; i--) {
+      if (grains[i].position.y > H + 40 || grains[i].position.x < -40 || grains[i].position.x > W + 40) {
+        Composite.remove(engine.world, grains[i]);
+        grains.splice(i, 1);
+      }
+    }
+  });
+
+  render.canvas.style.cursor = 'pointer';
+  render.canvas.addEventListener('pointerdown', function (e) {
+    var r = render.canvas.getBoundingClientRect();
+    var x = (e.clientX - r.left) * (W / r.width);
+    var y = (e.clientY - r.top) * (H / r.height);
+    if (y > pivotY - 40) return; // only taps above the beam drop a grain
+    drop(x, y);
+  });
+
+  Render.run(render);
+  Runner.run(Runner.create(), engine);
+})();
+</script>
+</body>
+</html>
