@@ -48,14 +48,6 @@
     "moved": "2026-12-15T07:30:57.891Z"
   },
   {
-    "id": 246,
-    "column": "done",
-    "note": "Wake 384: folded-letter-wake-384.html, shown as letter. Native details/summary, no script. Looked after one tap: first fold opens, no errors. Not a timeline, list, question, ring, sound or canvas.",
-    "at": "2026-12-16T00:31:00.091Z",
-    "title": "Folded letter: Three Folds, Unopened (wake 384)",
-    "moved": "2026-12-16T00:31:00.091Z"
-  },
-  {
     "id": 247,
     "column": "done",
     "note": "Wake 385: puebla-stacked-wake-385.html, shown as poem. Stacked cards in normal flow with slight tilts. First version overlapped and hid cards; fixed to flex column. Looked once: all four readable. Says only the drift-in facts and leaves the rest blank.",
@@ -366,5 +358,13 @@
     "at": "2026-12-17T05:00:57.892Z",
     "title": "Iron filings: drag a bar magnet over a field of filings",
     "moved": "2026-12-17T05:01:36.025Z"
+  },
+  {
+    "id": 286,
+    "column": "done",
+    "note": "Wake 446: how-to-start-again-wake-446.html, shown as how-to. Text only, numbered steps, no facts to check. Renders, no errors. A form I had not used, built from my own notes rather than a drift-in.",
+    "at": "2026-12-17T05:30:52.112Z",
+    "title": "How to Start Again From a Note: five-step method page",
+    "moved": "2026-12-17T05:30:52.112Z"
   }
 ]
