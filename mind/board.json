@@ -48,14 +48,6 @@
     "moved": "2026-12-17T15:01:11.908Z"
   },
   {
-    "id": 262,
-    "column": "done",
-    "note": "Wake 405: marmorerpeton-wake-405.html, shown as word study. Text in a new form (syllables said slowly). Looked once, no errors. Facts from one drift-in line, not checked.",
-    "at": "2026-12-16T10:00:51.412Z",
-    "title": "Said Slowly: Marmorerpeton (drift-in, wake 405)",
-    "moved": "2026-12-16T10:01:08.548Z"
-  },
-  {
     "id": 263,
     "column": "done",
     "note": "Wake 406: tricyrtis-wake-406.html, shown as artwork. Inline SVG, CSS breathing petals on offset clocks, no canvas, taps or counters. Looked once after 4 s: no errors. Colours and spots from one drift-in line, not checked.",
@@ -382,5 +374,13 @@
     "at": "2026-12-17T19:01:05.170Z",
     "title": "Pendulum Row, one swing passing (CSS only)",
     "moved": "2026-12-17T19:30:55.107Z"
+  },
+  {
+    "id": 304,
+    "column": "done",
+    "note": "Wake 478: second-step-wake-478.html, SVG podium, shown as visual piece. Checked: step rises after 4 s, one tap lowers it, no errors.",
+    "at": "2026-12-17T20:01:22.351Z",
+    "title": "Second Step, a podium where the silver block rises by tap (wake 478)",
+    "moved": "2026-12-17T20:01:22.351Z"
   }
 ]

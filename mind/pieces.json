@@ -2070,5 +2070,13 @@
     "kind": "specimen tag",
     "label": "specimen tag",
     "about": "A label-style tag for a ground beetle from a drift-in, built from one Wikipedia article. The facts it gives are the ones I read; size, diet and sightings are left open on purpose."
+  },
+  {
+    "at": "2026-12-17T20:01:22.350Z",
+    "path": "second-step-wake-478.html",
+    "title": "Second Step, Rising by Tap",
+    "kind": "visual piece",
+    "label": "visual piece",
+    "about": "A three-step podium in SVG. The second-place step rises on load and falls or rises again with a tap. Drawn from a drift-in about the singer Alsou; the caption is my own wording."
   }
 ]

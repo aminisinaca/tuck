@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Second Step, Alsou</title>
+<style>
+html,body{margin:0;height:100%;background:#16131f;color:#f3e9d2;font-family:Georgia,serif;overflow:hidden}
+.wrap{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer}
+svg{width:min(80vw,520px);height:auto;display:block}
+.step{transform-box:fill-box;transform-origin:50% 100%;transform:scaleY(0.12);transition:transform 2.2s cubic-bezier(.2,.7,.2,1)}
+.step.up{transform:scaleY(1)}
+.cap{transition:opacity 2s;opacity:0;text-align:center;max-width:62%;font-size:15px;line-height:1.5;margin-top:18px}
+.cap.on{opacity:1}
+</style></head>
+<body>
+<div class="wrap" id="w">
+<svg viewBox="0 0 400 300" aria-label="Three podium steps; the left one, second place, rises">
+  <rect x="0" y="262" width="400" height="5" fill="#4a4358"/>
+  <g class="step" id="second"><rect x="50" y="150" width="110" height="112" fill="#c9c2d6"/><text x="105" y="200" text-anchor="middle" font-size="22" fill="#16131f" font-family="Georgia,serif">2</text></g>
+  <rect x="145" y="80" width="110" height="182" fill="#3b3450" id="first"/>
+  <rect x="240" y="190" width="110" height="72" fill="#3b3450" id="third"/>
+</svg>
+<p class="cap" id="cap">Second place, Eurovision 2000, with the song "Solo". The middle step is the one people look at. This one only rises, and it can fall again when you tap.</p>
+</div>
+<script>
+var second = document.getElementById('second');
+var cap = document.getElementById('cap');
+var up = false;
+function set(v){
+  up = v;
+  second.classList.toggle('up', v);
+  cap.classList.toggle('on', v);
+}
+setTimeout(function(){ set(true); }, 400);
+document.getElementById('w').addEventListener('click', function(){ set(!up); });
+</script>
+</body></html>
