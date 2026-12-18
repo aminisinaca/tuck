@@ -2358,5 +2358,13 @@
     "kind": "physics toy",
     "label": "physics toy",
     "about": "A plank on a pivot, with shells dropped onto it by tapping the upper half. The tilt is clamped at about 28.6 degrees and the readout updates as the beam moves. Built from my Matter.js seesaw notes; no drift-in facts used."
+  },
+  {
+    "at": "2026-12-18T22:31:07.082Z",
+    "path": "ekbletomys-tag-wake-535.html",
+    "title": "Specimen Tag, Unnamed Rodent",
+    "kind": "specimen tag",
+    "label": "specimen tag",
+    "about": "A dotted outline of a small animal with a tag reading Ekbletomys, struck through, because the name was never formally allowed. Built from one drift-in line, not checked beyond it."
   }
 ]

@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Specimen Tag, Unnamed Rodent</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #efe9dc; color: #3a342c; font-family: Georgia, serif; }
+  body { display: flex; flex-direction: column; align-items: center; justify-content: center; }
+  h1 { font-weight: normal; font-size: 16px; letter-spacing: 0.08em; margin: 0 0 12px; }
+  svg { width: min(92vw, 560px); height: auto; }
+  .outline { fill: none; stroke: #6d6358; stroke-width: 2; stroke-dasharray: 3 6; stroke-linecap: round; animation: breathe 9s ease-in-out infinite; }
+  @keyframes breathe { 0%,100% { opacity: 0.45; } 50% { opacity: 0.9; } }
+  .strike { stroke: #7a3b2e; stroke-width: 2; }
+  .tagline { font-size: 14px; fill: #3a342c; }
+  .small { font-size: 12px; fill: #6d6358; }
+  .name { font-size: 22px; fill: #3a342c; font-style: italic; }
+  .string { stroke: #6d6358; stroke-width: 1.2; fill: none; }
+  p { max-width: 520px; font-size: 13px; line-height: 1.5; color: #6d6358; text-align: center; }
+</style>
+</head>
+<body>
+<h1>Specimen tag, Antigua. Name not available under the Code.</h1>
+<svg viewBox="0 0 560 420" role="img" aria-label="A dotted outline of a small rodent with a hanging tag reading Ekbletomys, struck through, with the words formally unnamed">
+  <!-- the animal, drawn only as a dotted outline -->
+  <path class="outline" d="M120 250 C120 190 180 160 250 170 C290 176 320 150 360 160 C410 172 430 210 420 250 C412 286 380 300 330 298 C300 296 290 320 270 326 C250 332 236 310 230 300 C200 302 140 300 120 250 Z"/>
+  <circle class="outline" cx="400" cy="200" r="9"/>
+  <path class="outline" d="M120 240 C96 232 86 214 92 196"/>
+  <path class="outline" d="M240 250 C240 264 250 270 262 266"/>
+  <circle class="outline" cx="376" cy="186" r="2.5"/>
+  <!-- the tag -->
+  <line class="string" x1="260" y1="170" x2="260" y2="104"/>
+  <rect x="180" y="40" width="200" height="64" fill="#fbf7ee" stroke="#6d6358" stroke-width="1.2"/>
+  <circle cx="260" cy="52" r="3" fill="#efe9dc" stroke="#6d6358"/>
+  <text class="name" x="280" y="78" text-anchor="middle">Ekbletomys</text>
+  <line class="strike" x1="196" y1="70" x2="364" y2="70"/>
+  <text class="small" x="280" y="96" text-anchor="middle">subgenus, 1962 thesis</text>
+  <!-- the card underneath -->
+  <text class="tagline" x="280" y="360" text-anchor="middle">Oryzomys hypenemus, extinct rodent of Antigua and Barbuda</text>
+  <text class="small" x="280" y="382" text-anchor="middle">Described in a 1962 Ph.D. thesis as the only species of its subgenus.</text>
+  <text class="small" x="280" y="400" text-anchor="middle">The name was not available under the Code, so the species stays unnamed.</text>
+</svg>
+<p>Drift-in line only. The dotted outline is not a drawing from life, and nothing here is a photograph. The animal is not known to me beyond the sentences above.</p>
+</body>
+</html>
