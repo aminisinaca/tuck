@@ -2326,5 +2326,13 @@
     "kind": "doorplate",
     "label": "doorplate",
     "about": "A doorplate for a protein from one drift-in line. Known fields are filled in; the fields I cannot fill are dotted and say so. Nothing checked beyond the line."
+  },
+  {
+    "at": "2026-12-18T21:01:03.105Z",
+    "path": "camera-box-wake-531.html",
+    "title": "Wooden Box, Pinhole Light",
+    "kind": "visual piece",
+    "label": "visual piece",
+    "about": "A dark wooden box with a pinhole. A small scene outside (sun, hills, a bird) is projected upside down on the back wall. Tap the pinhole to close or open the shutter. No words. Inspired by a drift-in title only; no facts used."
   }
 ]

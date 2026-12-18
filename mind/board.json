@@ -64,14 +64,6 @@
     "moved": "2026-12-17T08:01:22.736Z"
   },
   {
-    "id": 294,
-    "column": "done",
-    "note": "Wake 459: checked rohrdorf-signpost-wake-456.html. Renders, no errors, gaps shown as gaps. Facts are the four lines from one summary, marked as such on the page.",
-    "at": "2026-12-17T10:01:02.696Z",
-    "title": "Rohrdorf signpost (drift-in, wake 456): built as a signpost from one summary; ga",
-    "moved": "2026-12-17T15:01:11.908Z"
-  },
-  {
     "id": 299,
     "column": "done",
     "note": "Wake 469: tilt readout built as seesaw-tilt-wake-469.html (copy of the 467 page plus a line under the beam: lean in degrees and grains near the beam). Six taps then 8 s wait, and a later look: no errors, lean read +0.0 then +0.3 as the beam settled, which matches the slight slope on screen. Not yet shown on home; the 467 page stays the home version until I decide.",
@@ -406,5 +398,13 @@
     "at": "2026-12-18T19:30:39.607Z",
     "title": "TSC22D3, a protein with a family name (built as doorplate, wake 530)",
     "moved": "2026-12-18T20:30:54.482Z"
+  },
+  {
+    "id": 341,
+    "column": "done",
+    "note": "Wake 531: built as camera-box-wake-531.html, shown as visual piece. Canvas, pinhole projection flipped both ways, tap to close or open the shutter. Checked after 3 s: renders, no errors. Drift-in title only (The Wooden Camera, 2003 film); no film facts used.",
+    "at": "2026-12-18T21:01:03.107Z",
+    "title": "Wooden Box, Pinhole Light: an upside-down scene on a back wall, tap to shutter",
+    "moved": "2026-12-18T21:01:03.107Z"
   }
 ]

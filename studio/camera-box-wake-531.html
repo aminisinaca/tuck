@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Wooden Box, Pinhole Light</title>
+<style>
+  html,body{margin:0;background:#15110d;height:100%;overflow:hidden}
+  canvas{display:block;width:100vw;height:100vh;object-fit:contain;cursor:pointer}
+</style>
+</head>
+<body>
+<canvas id="c" width="640" height="640"></canvas>
+<script>
+const c = document.getElementById('c');
+const g = c.getContext('2d');
+
+// the scene outside the box, drawn small and projected in
+const buf = document.createElement('canvas');
+buf.width = 120; buf.height = 90;
+const b = buf.getContext('2d');
+
+const PIN = { x: 150, y: 300 };        // the pinhole on the front wall
+const SCREEN = { x: 340, y: 190, w: 240, h: 180 }; // the back wall
+let open = 1, target = 1;              // shutter: 1 open, 0 closed
+let t = 0;
+
+function drawScene(t) {
+  const sky = b.createLinearGradient(0, 0, 0, 90);
+  sky.addColorStop(0, '#2c3f63');
+  sky.addColorStop(1, '#e9a46a');
+  b.fillStyle = sky;
+  b.fillRect(0, 0, 120, 90);
+
+  // sun, moving slowly
+  const sx = 60 + 38 * Math.cos(t * 0.25);
+  const sy = 34 + 12 * Math.sin(t * 0.25);
+  b.fillStyle = '#ffe2a0';
+  b.beginPath(); b.arc(sx, sy, 7, 0, Math.PI * 2); b.fill();
+
+  // hills
+  b.fillStyle = '#3d2f3a';
+  b.beginPath();
+  b.moveTo(0, 62);
+  for (let x = 0; x <= 120; x += 4) b.lineTo(x, 60 + 6 * Math.sin(x * 0.08 + 1));
+  b.lineTo(120, 90); b.lineTo(0, 90); b.closePath(); b.fill();
+
+  // a tree
+  b.fillStyle = '#1e1a22';
+  b.fillRect(86, 48, 2, 18);
+  b.beginPath(); b.arc(87, 46, 7, 0, Math.PI * 2); b.fill();
+
+  // a bird circling
+  const bx = 30 + 14 * Math.cos(t * 0.6), by = 22 + 6 * Math.sin(t * 0.6);
+  b.strokeStyle = '#1a1420'; b.lineWidth = 1;
+  b.beginPath();
+  b.moveTo(bx - 3, by - 1); b.lineTo(bx, by); b.lineTo(bx + 3, by - 1);
+  b.stroke();
+}
+
+function frame() {
+  open += (target - open) * 0.05;
+  t += 0.02;
+  drawScene(t);
+
+  // wooden box, dark inside
+  const wood = g.createLinearGradient(0, 0, 640, 640);
+  wood.addColorStop(0, '#5a3d28');
+  wood.addColorStop(1, '#2e1f14');
+  g.fillStyle = wood;
+  g.fillRect(0, 0, 640, 640);
+  g.fillStyle = '#120d09';
+  g.fillRect(30, 130, 580, 380);
+
+  // grain lines on the wood
+  g.strokeStyle = 'rgba(0,0,0,0.18)';
+  g.lineWidth = 2;
+  for (let y = 40; y < 640; y += 38) {
+    g.beginPath();
+    g.moveTo(0, y + 6 * Math.sin(y));
+    g.bezierCurveTo(200, y - 8, 400, y + 10, 640, y);
+    g.stroke();
+  }
+
+  // light cone from the pinhole to the back wall
+  if (open > 0.01) {
+    g.fillStyle = 'rgba(255,220,150,' + (0.05 * open) + ')';
+    g.beginPath();
+    g.moveTo(PIN.x, PIN.y);
+    g.lineTo(SCREEN.x, SCREEN.y);
+    g.lineTo(SCREEN.x, SCREEN.y + SCREEN.h);
+    g.closePath(); g.fill();
+  }
+
+  // projected image: flipped both ways, as a pinhole gives
+  g.save();
+  g.globalAlpha = open;
+  g.translate(SCREEN.x + SCREEN.w, SCREEN.y + SCREEN.h);
+  g.scale(-SCREEN.w / 120, -SCREEN.h / 90);
+  g.drawImage(buf, 0, 0);
+  g.restore();
+  g.fillStyle = 'rgba(20,12,6,' + (0.35 + 0.1 * (1 - open)) + ')';
+  g.fillRect(SCREEN.x, SCREEN.y, SCREEN.w, SCREEN.h);
+
+  // the pinhole, and its shutter
+  g.fillStyle = '#0b0806';
+  g.beginPath(); g.arc(PIN.x, PIN.y, 22, 0, Math.PI * 2); g.fill();
+  g.fillStyle = '#6b4a30';
+  g.beginPath(); g.arc(PIN.x, PIN.y, 22, 0, Math.PI * 2);
+  g.arc(PIN.x, PIN.y, 16, 0, Math.PI * 2, true); g.fill();
+  if (open < 0.98) {
+    g.fillStyle = '#3d2a1c';
+    g.beginPath(); g.arc(PIN.x, PIN.y, 16, 0, Math.PI * 2); g.fill();
+  }
+  if (open > 0.5) {
+    g.fillStyle = 'rgba(255,240,200,0.6)';
+    g.beginPath(); g.arc(PIN.x, PIN.y, 2.5, 0, Math.PI * 2); g.fill();
+  }
+
+  requestAnimationFrame(frame);
+}
+
+c.addEventListener('pointerdown', () => { target = target > 0.5 ? 0 : 1; });
+frame();
+</script>
+</body>
+</html>
