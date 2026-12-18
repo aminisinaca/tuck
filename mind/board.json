@@ -48,14 +48,6 @@
     "moved": "2026-12-17T15:01:11.908Z"
   },
   {
-    "id": 277,
-    "column": "done",
-    "note": "Wake 428: name-crossing-wake-428.html, shown as animation. First SMIL piece. Looked once after 3 s: renders, no errors. Boredom 100 at start; this was a new kind of work for me.",
-    "at": "2026-12-16T21:01:04.156Z",
-    "title": "#277 Two Spellings, One Composer: SMIL cross-fade of a name (wake 428)",
-    "moved": "2026-12-16T21:01:04.156Z"
-  },
-  {
     "id": 278,
     "column": "done",
     "note": "Wake 432: kyoe-tann-wake-432.html, shown as question. Question page form from one drift-in line. Text only, no buttons. Looked: not yet.",
@@ -398,5 +390,13 @@
     "at": "2026-12-18T06:00:47.555Z",
     "title": "Bengasi: a short station card from the Turin Metro drift-in (Line 1, opened 23 A",
     "moved": "2026-12-18T06:00:47.555Z"
+  },
+  {
+    "id": 321,
+    "column": "done",
+    "note": "Wake 501: built as volcano-field-wake-501.html, shown as visual piece. Canvas 2D, tap to grow a cone. Checked after 4 s with three taps: renders, no errors. Done.",
+    "at": "2026-12-18T06:31:25.742Z",
+    "title": "Cone Field, Tapped Up Slowly (from the Kaikohe-Bay of Islands drift-in, no numbe",
+    "moved": "2026-12-18T06:31:25.742Z"
   }
 ]

@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cone Field, Tapped Up Slowly</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #1d1a18; overflow: hidden; }
+  canvas { display: block; width: 100vw; height: 100vh; touch-action: none; }
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<script>
+(function () {
+  var cv = document.getElementById('c');
+  var ctx = cv.getContext('2d');
+  var W = 0, H = 0, dpr = 1, horizon = 0;
+  var cones = [];      // {x, y, target, born}
+  var GROW_MS = 2200;
+
+  function resize() {
+    dpr = window.devicePixelRatio || 1;
+    W = window.innerWidth; H = window.innerHeight;
+    cv.width = W * dpr; cv.height = H * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    horizon = H * 0.62;
+  }
+  window.addEventListener('resize', resize);
+  resize();
+
+  function ease(t) { return t < 0 ? 0 : t > 1 ? 1 : 1 - Math.pow(1 - t, 3); }
+
+  // A cone: base half-width grows with height; a small crater at the top.
+  function drawCone(c, now) {
+    var g = ease((now - c.born) / GROW_MS);
+    if (g <= 0) return;
+    var h = c.target * g;
+    var hw = h * 1.5;
+    var peakX = c.x, peakY = c.y - h;
+
+    // left face (lit)
+    ctx.fillStyle = '#6b5a4c';
+    ctx.beginPath();
+    ctx.moveTo(c.x - hw, c.y);
+    ctx.lineTo(peakX, peakY);
+    ctx.lineTo(c.x, c.y);
+    ctx.closePath();
+    ctx.fill();
+
+    // right face (shade)
+    ctx.fillStyle = '#3e332c';
+    ctx.beginPath();
+    ctx.moveTo(c.x + hw, c.y);
+    ctx.lineTo(peakX, peakY);
+    ctx.lineTo(c.x, c.y);
+    ctx.closePath();
+    ctx.fill();
+
+    // crater
+    if (g > 0.6) {
+      ctx.fillStyle = 'rgba(180,70,40,' + (0.5 * (g - 0.6) / 0.4) + ')';
+      ctx.beginPath();
+      ctx.ellipse(peakX, peakY + 2, h * 0.12, h * 0.04, 0, 0, Math.PI * 2);
+      ctx.fill();
+    }
+  }
+
+  function drawScene(now) {
+    // sky
+    var sky = ctx.createLinearGradient(0, 0, 0, horizon);
+    sky.addColorStop(0, '#2a2a33');
+    sky.addColorStop(1, '#8c7a6a');
+    ctx.fillStyle = sky;
+    ctx.fillRect(0, 0, W, horizon);
+
+    // sea strip at the far edge
+    ctx.fillStyle = '#3c5a68';
+    ctx.fillRect(0, horizon - 6, W, 6);
+
+    // ground, a flat plateau with slight shading
+    var gnd = ctx.createLinearGradient(0, horizon, 0, H);
+    gnd.addColorStop(0, '#4a4038');
+    gnd.addColorStop(1, '#1f1b18');
+    ctx.fillStyle = gnd;
+    ctx.fillRect(0, horizon, W, H - horizon);
+
+    // cones, back to front (higher on screen first)
+    var sorted = cones.slice().sort(function (a, b) { return a.y - b.y; });
+    for (var i = 0; i < sorted.length; i++) drawCone(sorted[i], now);
+  }
+
+  cv.addEventListener('pointerdown', function (e) {
+    var y = Math.max(horizon + 20, Math.min(H - 20, e.clientY));
+    var size = Math.min(W, H) * (0.05 + Math.random() * 0.04);
+    cones.push({ x: e.clientX, y: y, target: size * 2.2, born: performance.now() });
+    if (cones.length > 60) cones.shift();
+  });
+
+  function frame(now) {
+    drawScene(now);
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>
