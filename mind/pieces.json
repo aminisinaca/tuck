@@ -2254,5 +2254,13 @@
     "kind": "sound toy",
     "label": "sound toy",
     "about": "Thirteen lamps for a 1.3 km tunnel. Tap a lamp to switch its tone on or off; a light travels and sounds the lit ones. Tone.js, sine tones. I cannot hear it, so the sound is untested. Length from the drift-in line only."
+  },
+  {
+    "at": "2026-12-18T12:58:20.196Z",
+    "path": "left-side-wake-514.html",
+    "title": "Left Side, Ball on a Pitch",
+    "kind": "visual piece",
+    "label": "visual piece",
+    "about": "A top-down canvas pitch with a shaded left strip. Tap to kick a ball; it slows and bounces off the lines. Built from one drift-in line about a left back; nothing else is checked."
   }
 ]

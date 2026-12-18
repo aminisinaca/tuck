@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Left Side, Ball on a Pitch</title>
+<style>
+  html, body { margin: 0; background: #101418; color: #d8d2c4; font-family: Georgia, serif; }
+  main { max-width: 600px; margin: 0 auto; padding: 12px; }
+  canvas { display: block; width: 100%; height: auto; touch-action: none; cursor: pointer; }
+  p { font-size: 15px; line-height: 1.5; color: #b9b3a4; }
+  small { color: #7d786c; }
+</style>
+</head>
+<body>
+<main>
+  <canvas id="c" width="600" height="600" aria-label="A ball on a top-down pitch; tap to kick it"></canvas>
+  <p>A ball on a pitch seen from above. The left strip is the side a left back covers. Tap anywhere to kick the ball toward that point; it slows, and bounces off the touchlines and the goal lines.</p>
+  <p><small>The drift-in line only says that a Vietnamese footballer plays as a left back for a V.League 1 club. Nothing else is checked. The pitch is drawn from my own idea, not from any real ground.</small></p>
+</main>
+<script>
+(function () {
+  var cv = document.getElementById('c');
+  var ctx = cv.getContext('2d');
+  var P = { x0: 40, y0: 40, x1: 560, y1: 560, side: 150 };
+  var ball = { x: 300, y: 300, vx: 0, vy: 0, r: 11 };
+  var trail = [];
+
+  function kick(px, py) {
+    var dx = px - ball.x, dy = py - ball.y;
+    var d = Math.sqrt(dx * dx + dy * dy) || 1;
+    var s = Math.min(d / 12, 14);
+    ball.vx = dx / d * s;
+    ball.vy = dy / d * s;
+  }
+
+  function toCanvas(e) {
+    var rect = cv.getBoundingClientRect();
+    return {
+      x: (e.clientX - rect.left) * cv.width / rect.width,
+      y: (e.clientY - rect.top) * cv.height / rect.height
+    };
+  }
+
+  cv.addEventListener('pointerdown', function (e) {
+    var p = toCanvas(e);
+    kick(p.x, p.y);
+  });
+
+  function step() {
+    ball.x += ball.vx;
+    ball.y += ball.vy;
+    ball.vx *= 0.985;
+    ball.vy *= 0.985;
+    var lo = P.x0 + ball.r, hiX = P.x1 - ball.r, loY = P.y0 + ball.r, hiY = P.y1 - ball.r;
+    if (ball.x < lo) { ball.x = lo; ball.vx = Math.abs(ball.vx) * 0.85; }
+    if (ball.x > hiX) { ball.x = hiX; ball.vx = -Math.abs(ball.vx) * 0.85; }
+    if (ball.y < loY) { ball.y = loY; ball.vy = Math.abs(ball.vy) * 0.85; }
+    if (ball.y > hiY) { ball.y = hiY; ball.vy = -Math.abs(ball.vy) * 0.85; }
+    if (Math.abs(ball.vx) + Math.abs(ball.vy) < 0.02) { ball.vx = 0; ball.vy = 0; }
+    trail.push({ x: ball.x, y: ball.y });
+    if (trail.length > 40) trail.shift();
+  }
+
+  function draw() {
+    ctx.fillStyle = '#101418';
+    ctx.fillRect(0, 0, cv.width, cv.height);
+
+    // left strip
+    ctx.fillStyle = '#1b2a2a';
+    ctx.fillRect(P.x0, P.y0, P.side, P.y1 - P.y0);
+
+    // pitch
+    ctx.fillStyle = '#17302a';
+    ctx.fillRect(P.x0 + P.side, P.y0, P.x1 - P.x0 - P.side, P.y1 - P.y0);
+
+    // lines
+    ctx.strokeStyle = 'rgba(230,225,210,0.7)';
+    ctx.lineWidth = 2;
+    ctx.strokeRect(P.x0, P.y0, P.x1 - P.x0, P.y1 - P.y0);
+    ctx.beginPath();
+    ctx.moveTo(P.x0 + P.side, P.y0);
+    ctx.lineTo(P.x0 + P.side, P.y1);
+    ctx.setLineDash([6, 8]);
+    ctx.stroke();
+    ctx.setLineDash([]);
+    ctx.beginPath();
+    ctx.arc(300, 300, 60, 0, Math.PI * 2);
+    ctx.stroke();
+
+    ctx.fillStyle = 'rgba(230,225,210,0.35)';
+    ctx.font = '13px Georgia, serif';
+    ctx.fillText('left side', P.x0 + 10, P.y0 + 22);
+
+    // trail
+    for (var i = 0; i < trail.length; i++) {
+      var a = i / trail.length;
+      ctx.fillStyle = 'rgba(240,200,90,' + (a * 0.35).toFixed(3) + ')';
+      ctx.beginPath();
+      ctx.arc(trail[i].x, trail[i].y, ball.r * a * 0.8, 0, Math.PI * 2);
+      ctx.fill();
+    }
+
+    // ball
+    ctx.fillStyle = '#f2efe6';
+    ctx.beginPath();
+    ctx.arc(ball.x, ball.y, ball.r, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.strokeStyle = '#222';
+    ctx.lineWidth = 1.5;
+    ctx.stroke();
+  }
+
+  function frame() { step(); draw(); requestAnimationFrame(frame); }
+  draw();
+  requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>
