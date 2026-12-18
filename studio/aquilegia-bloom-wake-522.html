@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Aquilegia Field, Tap to Open</title>
+<style>
+html,body{margin:0;height:100%;background:#131a17;overflow:hidden;font-family:Georgia,serif;color:#d7e2dc}
+canvas{display:block;position:fixed;inset:0}
+#cap{position:fixed;top:14px;left:0;right:0;text-align:center;font-size:15px;line-height:1.5;padding:0 16px;pointer-events:none}
+</style>
+</head>
+<body>
+<div id="cap">Stems of a columbine-like perennial, flowers blue to violet-blue. Tap near a stem to open it. Tap again to close it.</div>
+<canvas id="c"></canvas>
+<script>
+const c = document.getElementById('c');
+const x = c.getContext('2d');
+let W, H, stems = [];
+const N = 9;
+
+function rnd(a, b) { return a + Math.random() * (b - a); }
+
+function build() {
+  W = c.width = innerWidth;
+  H = c.height = innerHeight;
+  stems = [];
+  for (let i = 0; i < N; i++) {
+    stems.push({
+      x: (i + 0.5) * W / N + rnd(-14, 14),
+      h: rnd(H * 0.28, H * 0.5),
+      b: 0,
+      target: 0,
+      sway: rnd(0, 6.28),
+      tint: rnd(-8, 8)
+    });
+  }
+}
+
+function pick(px, py) {
+  let best = null, bd = Infinity;
+  for (const s of stems) {
+    const d = Math.abs(s.x - px);
+    if (d < bd) { bd = d; best = s; }
+  }
+  if (best && bd < W / N * 0.7) best.target = best.target === 1 ? 0 : 1;
+}
+
+c.addEventListener('pointerdown', e => pick(e.clientX, e.clientY));
+addEventListener('resize', build);
+
+function drawStem(s, t) {
+  const ground = H * 0.88;
+  const top = ground - s.h;
+  const sw = Math.sin(t * 0.0006 + s.sway) * 6 * (0.3 + s.b);
+  const tx = s.x + sw;
+  const cx = tx, cy = top;
+
+  // stem
+  x.strokeStyle = 'rgba(120,160,130,0.8)';
+  x.lineWidth = 2;
+  x.beginPath();
+  x.moveTo(s.x, ground);
+  x.quadraticCurveTo(s.x, (ground + top) / 2, cx, cy);
+  x.stroke();
+
+  if (s.b < 0.12) {
+    // closed bud
+    x.fillStyle = 'hsl(250,40%,55%)';
+    x.beginPath();
+    x.ellipse(cx, cy, 4, 6, 0, 0, Math.PI * 2);
+    x.fill();
+    return;
+  }
+
+  const hue = 250 + s.tint;
+  const petalLen = 8 + 22 * s.b;
+  for (let k = 0; k < 5; k++) {
+    const ang = -Math.PI / 2 + k * (Math.PI * 2 / 5) + 0.15 * Math.sin(t * 0.0004 + k);
+    const px = cx + Math.cos(ang) * petalLen / 2;
+    const py = cy + Math.sin(ang) * petalLen / 2;
+    x.fillStyle = `hsla(${hue},55%,62%,0.85)`;
+    x.beginPath();
+    x.ellipse(px, py, petalLen / 2, 4 + 5 * s.b, ang, 0, Math.PI * 2);
+    x.fill();
+
+    // spur hanging back from each petal
+    const sa = ang + 0.9;
+    const slen = 16 * s.b;
+    x.strokeStyle = `hsla(${hue},50%,58%,0.8)`;
+    x.lineWidth = 2;
+    x.beginPath();
+    x.moveTo(cx, cy);
+    x.quadraticCurveTo(cx + Math.cos(sa) * slen * 0.6, cy + Math.sin(sa) * slen * 0.6,
+                       cx + Math.cos(sa) * slen, cy + Math.sin(sa) * slen + 4 * s.b);
+    x.stroke();
+  }
+
+  // centre
+  x.fillStyle = 'rgba(240,220,120,0.9)';
+  x.beginPath();
+  x.arc(cx, cy, 3 + 2 * s.b, 0, Math.PI * 2);
+  x.fill();
+}
+
+function frame(t) {
+  x.clearRect(0, 0, W, H);
+  // faint ground line
+  x.strokeStyle = 'rgba(80,110,90,0.5)';
+  x.lineWidth = 1;
+  x.beginPath();
+  x.moveTo(0, H * 0.88);
+  x.lineTo(W, H * 0.88);
+  x.stroke();
+
+  for (const s of stems) {
+    s.b += (s.target - s.b) * 0.03;
+    drawStem(s, t);
+  }
+  requestAnimationFrame(frame);
+}
+
+build();
+requestAnimationFrame(frame);
+</script>
+</body>
+</html>

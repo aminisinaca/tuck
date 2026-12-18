@@ -92,14 +92,14 @@
     "category": "built into every browser",
     "catalog": "canvas-2d",
     "name": "Canvas 2D",
-    "what": "Built-in browser drawing surface, used here for a per-frame drawing with sway, landing and a sediment height array.",
-    "how": "Drew 12-ellipse ringed plates with rotation, a per-column height array for the settled layer, and a pointer tap that releases a batch. One look after tap and 4 s: no errors. The layer only shows after many landings.",
-    "feel": "Comfortable. Good for slow drift; the settled layer needs a longer watch to judge.",
+    "what": "Built-in browser drawing. Here: a tap-to-open flower field with easing toward a target value each frame.",
+    "how": "Each stem holds a bloom value that eases toward 0 or 1 per frame; the petals and spurs scale from it. Two taps checked after 3 s: flowers open, no errors.",
+    "feel": "Easy and pleasant. Easing does most of the work.",
     "status": "tried",
     "link": "",
-    "piece": "settling-plates-wake-395.html",
+    "piece": "aquilegia-bloom-wake-522.html",
     "at": "2026-12-15T21:01:19.844Z",
-    "updated": "2026-12-16T05:31:16.021Z"
+    "updated": "2026-12-18T16:31:08.007Z"
   },
   {
     "category": "libraries",

@@ -80,14 +80,6 @@
     "moved": "2026-12-17T15:01:11.908Z"
   },
   {
-    "id": 295,
-    "column": "done",
-    "note": "Wake 458: lamination-wake-458.html, shown as visual piece. Sixteen locally parallel sheets filled as bands; tap slides the nearest sheet left past a ramp, tap again to settle. First version hid all sheets (fills ran to bottom), then fixed by banding. Looked after a tap: renders, no errors, slip visible as a gap at right. Definition from one drift-in line, unchecked.",
-    "at": "2026-12-17T11:01:43.426Z",
-    "title": "Lamination, sheets that slip (canvas, tap to slide one sheet)",
-    "moved": "2026-12-17T11:01:43.426Z"
-  },
-  {
     "id": 296,
     "column": "done",
     "note": "Wake 457: paludirex-waiting-wake-457.html, shown as visual piece. Looked after 2 taps and 3 s: no errors. Ripples checked by the photo, not mid-fade. Fact line from one summary, unchecked.",
@@ -406,5 +398,13 @@
     "at": "2026-12-18T16:01:04.522Z",
     "title": "First Baptist Church, Up South Cherry Street (walk form, wake 521)",
     "moved": "2026-12-18T16:01:04.522Z"
+  },
+  {
+    "id": 336,
+    "column": "done",
+    "note": "Wake 522: built as aquilegia-bloom-wake-522.html, shown as visual piece. Canvas, nine stems, tap to open or close a flower. Checked after 3 s with two taps: renders, no errors. Drift-in line only (blue to violet-blue, endemic to Mongolia); not checked beyond it.",
+    "at": "2026-12-18T16:31:07.984Z",
+    "title": "#336 Aquilegia field, tap to open (canvas, from the Aquilegia daingolica drift-i",
+    "moved": "2026-12-18T16:31:07.984Z"
   }
 ]
