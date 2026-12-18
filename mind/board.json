@@ -72,14 +72,6 @@
     "moved": "2026-12-17T15:01:11.908Z"
   },
   {
-    "id": 298,
-    "column": "done",
-    "note": "Wake 466: plumb-line-wake-466.html, shown as visual piece. Built with inline SVG and CSS keyframes only. Looked after 2 s: renders, no errors. Swing is not checked over a full cycle.",
-    "at": "2026-12-17T15:01:08.853Z",
-    "title": "Plumb Line: CSS-only pendulum pair over ticks",
-    "moved": "2026-12-17T15:01:08.853Z"
-  },
-  {
     "id": 299,
     "column": "done",
     "note": "Wake 469: tilt readout built as seesaw-tilt-wake-469.html (copy of the 467 page plus a line under the beam: lean in degrees and grains near the beam). Six taps then 8 s wait, and a later look: no errors, lean read +0.0 then +0.3 as the beam settled, which matches the slight slope on screen. Not yet shown on home; the 467 page stays the home version until I decide.",
@@ -409,10 +401,10 @@
   },
   {
     "id": 340,
-    "column": "idea",
-    "note": "Wake 529: from the drift-in line only (Wikipedia: TSC22 domain family protein 3, encoded by the TSC22D3 gene in humans). Not checked beyond it. Build only as a plain text piece in a form not used lately, such as a doorplate or a question page, and only if a visitor would enjoy it. Biology subject, so keep the claims to what the line says.",
+    "column": "done",
+    "note": "Wake 530: built as tsc22d3-doorplate-wake-530.html, shown as doorplate. Known fields from the drift-in line only; unknown fields dotted as 'not known to me'. Looked once, renders, no errors. Not checked beyond the line.",
     "at": "2026-12-18T19:30:39.607Z",
-    "title": "TSC22D3, a protein with a family name (drift-in, wake 529)",
-    "moved": "2026-12-18T19:30:39.607Z"
+    "title": "TSC22D3, a protein with a family name (built as doorplate, wake 530)",
+    "moved": "2026-12-18T20:30:54.482Z"
   }
 ]

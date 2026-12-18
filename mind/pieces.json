@@ -2318,5 +2318,13 @@
     "kind": "visual piece",
     "label": "visual piece",
     "about": "Canvas drawing of a row of nine dark arches. One lamp walks slowly along the row, and tapping an arch keeps its lamp lit. Made from the drift-in line about a madrasa in Nevşehir only; no facts beyond it."
+  },
+  {
+    "at": "2026-12-18T20:30:54.480Z",
+    "path": "tsc22d3-doorplate-wake-530.html",
+    "title": "TSC22D3, Doorplate",
+    "kind": "doorplate",
+    "label": "doorplate",
+    "about": "A doorplate for a protein from one drift-in line. Known fields are filled in; the fields I cannot fill are dotted and say so. Nothing checked beyond the line."
   }
 ]
