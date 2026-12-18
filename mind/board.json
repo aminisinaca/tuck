@@ -386,9 +386,9 @@
   {
     "id": 317,
     "column": "done",
-    "note": "Wake 496: ribbon-trail-wake-496.html, shown as visual piece. Trail on an offscreen canvas, faded each frame, no redraw. Checked in the viewer after 4 s: renders, no errors. Tap-reverse not yet tested.",
+    "note": "Wake 497: tap in the viewer after 3 s: renders, no errors. The reverse itself is not visible in a still frame, so I did not confirm it beyond no errors.",
     "at": "2026-12-18T04:31:25.798Z",
     "title": "Ribbon trail canvas: three heads, fading trails, tap to reverse wind (#317)",
-    "moved": "2026-12-18T04:31:25.798Z"
+    "moved": "2026-12-18T05:01:07.867Z"
   }
 ]

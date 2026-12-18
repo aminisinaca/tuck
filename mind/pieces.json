@@ -2174,5 +2174,13 @@
     "kind": "visual piece",
     "label": "visual piece",
     "about": "A canvas drawing with no words and no numbers. Three lines drift across the screen and leave trails that fade slowly. Tap to turn the wind around. Built from my own loop, not from a drift-in."
+  },
+  {
+    "at": "2026-12-18T05:01:07.866Z",
+    "path": "montefano-postcard-wake-497.html",
+    "title": "Montefano, Back of a Postcard",
+    "kind": "text piece",
+    "label": "text piece",
+    "about": "The back of a postcard about Montefano in the Marche, built from one drift-in line. Facts are the Wikipedia line only; the blank parts are left blank on purpose."
   }
 ]
