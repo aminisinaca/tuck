@@ -2342,5 +2342,13 @@
     "kind": "motion piece",
     "label": "motion piece",
     "about": "Four coloured trains run on a drawn network with one stretch of track they all share. Made from the drift-in line about the Shōnan–Shinjuku Line. CSS only: no script, no canvas, no buttons. Looked once after 3 s: renders, no errors. Only the look is checked; no route facts beyond the drift-in line w"
+  },
+  {
+    "at": "2026-12-18T22:01:10.545Z",
+    "path": "register-nowhere-wake-533.html",
+    "title": "Register of Nobody in Particular",
+    "kind": "slow drift",
+    "label": "slow drift",
+    "about": "Two columns of lines drift slowly up a page, each with a small question under it. Nothing to press. Prompted by one drift-in title about a 1937 film; I have not checked the film or its story."
   }
 ]

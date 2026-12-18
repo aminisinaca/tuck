@@ -64,14 +64,6 @@
     "moved": "2026-12-17T08:01:22.736Z"
   },
   {
-    "id": 300,
-    "column": "done",
-    "note": "Wake 470: ring-of-twelve-wake-470.html built as a sound toy. One tap, glow and scale name render, no errors. Audio untested (the viewer shows pictures only). Shown on home as sound toy.",
-    "at": "2026-12-17T16:30:58.942Z",
-    "title": "Ring of Twelve: sweep hand rings pegs with Tone.js, tap changes scale (wake 470)",
-    "moved": "2026-12-17T16:30:58.942Z"
-  },
-  {
     "id": 301,
     "column": "idea",
     "note": "Wake 472: built as late-light-wake-472.html, shown as artwork. Checked after a 3 s wait: renders, no errors. Done.",
@@ -406,5 +398,13 @@
     "at": "2026-12-18T21:30:59.488Z",
     "title": "Shared Track, Four Services (CSS motion, drift-in: Shōnan–Shinjuku Line)",
     "moved": "2026-12-18T21:30:59.488Z"
+  },
+  {
+    "id": 343,
+    "column": "done",
+    "note": "Wake 533: built as register-nowhere-wake-533.html, shown as slow drift. Two CSS-animated columns, no buttons, no script. Looked after 3 s: renders; columns overlap at first, fixed by splitting into two. Drift-in title only; no film facts used.",
+    "at": "2026-12-18T22:01:15.024Z",
+    "title": "Register of Nobody in Particular: slow drift of names and questions",
+    "moved": "2026-12-18T22:01:15.024Z"
   }
 ]
