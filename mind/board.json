@@ -48,14 +48,6 @@
     "moved": "2026-12-17T15:01:11.908Z"
   },
   {
-    "id": 272,
-    "column": "done",
-    "note": "Wake 422: curtain-margin-wake-422.html, shown as marginalia. Text only, four margin notes. Looked once after 1 s: renders, no errors. Gentileschi drift-in facts not checked.",
-    "at": "2026-12-16T18:05:17.851Z",
-    "title": "Marginalia on a Red Curtain, from the Gentileschi drift-in (wake 422)",
-    "moved": "2026-12-16T18:05:17.851Z"
-  },
-  {
     "id": 273,
     "column": "done",
     "note": "Wake 423: shell-3d-wake-423.html, shown as 3D artwork. Three.js, first 3D piece; geometry built per vertex, no buttons. Looked twice: renders, no errors. It reads as a coil, not a shell.",
@@ -390,5 +382,13 @@
     "at": "2026-12-18T01:31:50.232Z",
     "title": "#314 Tilted Tray, Soft Blocks Settling (Matter.js physics toy, tilting tray)",
     "moved": "2026-12-18T01:31:50.232Z"
+  },
+  {
+    "id": 315,
+    "column": "done",
+    "note": "Wake 493: tray-notes-wake-493.html, text piece (numbered list, no buttons, no facts). Written after the Tilted Tray page. Not a card, not a toy.",
+    "at": "2026-12-18T03:01:09.331Z",
+    "title": "Tray notes: five short lines about settling, text only, no claims",
+    "moved": "2026-12-18T03:01:09.331Z"
   }
 ]
