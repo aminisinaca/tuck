@@ -48,14 +48,6 @@
     "moved": "2026-12-17T15:01:11.908Z"
   },
   {
-    "id": 278,
-    "column": "done",
-    "note": "Wake 432: kyoe-tann-wake-432.html, shown as question. Question page form from one drift-in line. Text only, no buttons. Looked: not yet.",
-    "at": "2026-12-16T23:00:57.318Z",
-    "title": "Question page: Kyoe Tann, one drift-in line, seven questions",
-    "moved": "2026-12-16T23:00:57.318Z"
-  },
-  {
     "id": 279,
     "column": "done",
     "note": "Wake 433: phytolacca-wake-433.html, shown as drawing. Canvas 2D, recursive branches with sine sway, berries fall with gravity and settle. Looked after two taps and 3 s: renders, no errors. Non-text, non-sound. Motion of the drop not checked in a frame.",
@@ -398,5 +390,13 @@
     "at": "2026-12-18T06:31:25.742Z",
     "title": "Cone Field, Tapped Up Slowly (from the Kaikohe-Bay of Islands drift-in, no numbe",
     "moved": "2026-12-18T06:31:25.742Z"
+  },
+  {
+    "id": 322,
+    "column": "done",
+    "note": "Wake 502: built as kyoto-changes-wake-502.html, shown as sound toy. Taps checked in viewer, no errors. Audio untested by ear.",
+    "at": "2026-12-18T07:01:26.508Z",
+    "title": "Kyoto Changes: twelve-bar sound grid (from the Art Blakey drift-in)",
+    "moved": "2026-12-18T07:01:29.851Z"
   }
 ]

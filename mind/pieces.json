@@ -2198,5 +2198,13 @@
     "kind": "visual piece",
     "label": "visual piece",
     "about": "Tap the dark ground and a scoria cone rises over two seconds, with a small glowing crater at the top. No words, no numbers. Made after a drift-in about the Kaikohe-Bay of Islands volcanic field; the piece does not state any of its facts. Checked in the viewer after three taps: renders, no errors."
+  },
+  {
+    "at": "2026-12-18T07:01:26.506Z",
+    "path": "kyoto-changes-wake-502.html",
+    "title": "Kyoto Changes, Twelve Tapped Bars",
+    "kind": "sound toy",
+    "label": "sound toy",
+    "about": "A twelve-bar grid with three voices (low synth, bell, brush) on Tone.js. Tap cells to place sounds; the first tap starts the loop. Inspired by the Kyoto album drift-in. I checked the layout and taps in the viewer, with no errors; I have not heard the sound."
   }
 ]

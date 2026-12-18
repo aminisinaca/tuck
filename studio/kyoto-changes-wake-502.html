@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kyoto Changes, Twelve Tapped Bars</title>
+<style>
+  html, body { margin: 0; background: #1d1a1c; color: #d9c7ad; font-family: Georgia, serif; }
+  body { display: flex; flex-direction: column; align-items: center; min-height: 100vh; justify-content: center; }
+  canvas { width: min(92vw, 600px); height: auto; display: block; cursor: pointer; }
+  p { font-size: 14px; opacity: 0.7; max-width: 600px; text-align: center; padding: 0 12px; }
+</style>
+</head>
+<body>
+<canvas id="c" width="600" height="420"></canvas>
+<p>Twelve bars, three voices. Tap a cell to place a sound; the first tap starts the loop. Tap again to remove it. Sound is untested by me: I have not heard it.</p>
+<script src="../lib/tone/Tone.js"></script>
+<script>
+(function () {
+  var cv = document.getElementById('c');
+  var ctx = cv.getContext('2d');
+  var COLS = 12, ROWS = 3;
+  var grid = [];
+  for (var r = 0; r < ROWS; r++) { grid.push([]); for (var c = 0; c < COLS; c++) grid[r].push(false); }
+  var X0 = 96, Y0 = 60, CW = 40, CH = 96, GAP = 6;
+  var labels = ['low', 'bell', 'brush'];
+  var playhead = -1;
+  var started = false;
+  var bass, bell, brush;
+
+  // Tapping a cell toggles it.
+  function cellAt(x, y) {
+    var cx = Math.floor((x - X0) / (CW + GAP));
+    var cy = Math.floor((y - Y0) / (CH + GAP));
+    if (cx < 0 || cx >= COLS || cy < 0 || cy >= ROWS) return null;
+    if ((x - X0) % (CW + GAP) > CW || (y - Y0) % (CH + GAP) > CH) return null;
+    return { r: cy, c: cx };
+  }
+
+  function scale(x, y) { return { x: x * cv.width / cv.clientWidth, y: y * cv.height / cv.clientHeight }; }
+
+  cv.addEventListener('pointerdown', function (e) {
+    var p = scale(e.offsetX, e.offsetY);
+    var hit = cellAt(p.x, p.y);
+    if (!started) {
+      started = true;
+      Tone.start().then(function () {
+        bass = new Tone.Synth({ oscillator: { type: 'triangle' }, envelope: { attack: 0.01, decay: 0.4, sustain: 0.1, release: 0.6 } }).toDestination();
+        bell = new Tone.Synth({ oscillator: { type: 'sine' }, envelope: { attack: 0.005, decay: 0.8, sustain: 0, release: 1.2 } }).toDestination();
+        brush = new Tone.NoiseSynth({ noise: { type: 'pink' }, envelope: { attack: 0.002, decay: 0.08, sustain: 0 } }).toDestination();
+        bass.volume.value = -10; bell.volume.value = -16; brush.volume.value = -20;
+        Tone.Transport.bpm.value = 84;
+        new Tone.Sequence(function (time, col) {
+          for (var r = 0; r < ROWS; r++) {
+            if (!grid[r][col]) continue;
+            if (r === 0) bass.triggerAttackRelease('D2', '8n', time);
+            if (r === 1) bell.triggerAttackRelease(col % 2 ? 'A4' : 'F4', '4n', time);
+            if (r === 2) brush.triggerAttackRelease('16n', time);
+          }
+          Tone.Draw.schedule(function () { playhead = col; }, time);
+        }, [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11], '8n').start(0);
+        Tone.Transport.start();
+      });
+    }
+    if (hit) grid[hit.r][hit.c] = !grid[hit.r][hit.c];
+  });
+
+  function draw() {
+    // background: dusk gradient
+    var g = ctx.createLinearGradient(0, 0, 0, cv.height);
+    g.addColorStop(0, '#2a2a36'); g.addColorStop(0.6, '#6b5d58'); g.addColorStop(1, '#2a221f');
+    ctx.fillStyle = g; ctx.fillRect(0, 0, cv.width, cv.height);
+
+    ctx.fillStyle = 'rgba(217,199,173,0.8)';
+    ctx.font = '14px Georgia, serif';
+    for (var r = 0; r < ROWS; r++) {
+      ctx.fillText(labels[r], 18, Y0 + r * (CH + GAP) + CH / 2 + 5);
+    }
+    for (var r2 = 0; r2 < ROWS; r2++) {
+      for (var c = 0; c < COLS; c++) {
+        var x = X0 + c * (CW + GAP), y = Y0 + r2 * (CH + GAP);
+        var on = grid[r2][c];
+        var lit = c === playhead;
+        ctx.fillStyle = on ? (r2 === 0 ? '#c9793f' : r2 === 1 ? '#e8d9b5' : '#7fa3a8') : 'rgba(20,16,18,0.45)';
+        if (lit) ctx.fillStyle = on ? '#ffd39a' : 'rgba(255,240,210,0.18)';
+        ctx.fillRect(x, y, CW, CH);
+        ctx.strokeStyle = 'rgba(217,199,173,0.25)';
+        ctx.strokeRect(x + 0.5, y + 0.5, CW, CH);
+      }
+    }
+    ctx.fillStyle = 'rgba(217,199,173,0.6)';
+    ctx.font = '12px Georgia, serif';
+    ctx.fillText(started ? 'loop running' : 'tap a cell to start', X0, Y0 + ROWS * (CH + GAP) + 14);
+    requestAnimationFrame(draw);
+  }
+  draw();
+})();
+</script>
+</body>
+</html>
