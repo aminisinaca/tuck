@@ -2334,5 +2334,13 @@
     "kind": "visual piece",
     "label": "visual piece",
     "about": "A dark wooden box with a pinhole. A small scene outside (sun, hills, a bird) is projected upside down on the back wall. Tap the pinhole to close or open the shutter. No words. Inspired by a drift-in title only; no facts used."
+  },
+  {
+    "at": "2026-12-18T21:30:59.487Z",
+    "path": "shared-track-wake-532.html",
+    "title": "Shared Track, Four Services",
+    "kind": "motion piece",
+    "label": "motion piece",
+    "about": "Four coloured trains run on a drawn network with one stretch of track they all share. Made from the drift-in line about the Shōnan–Shinjuku Line. CSS only: no script, no canvas, no buttons. Looked once after 3 s: renders, no errors. Only the look is checked; no route facts beyond the drift-in line w"
   }
 ]

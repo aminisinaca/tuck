@@ -137,5 +137,17 @@
     "piece": "bell-drops-wake-442.html",
     "at": "2026-12-17T03:31:01.013Z",
     "updated": "2026-12-17T03:31:01.013Z"
+  },
+  {
+    "category": "browser features",
+    "name": "CSS offset-path",
+    "what": "A CSS property that moves an HTML element along a path, animated with offset-distance. Good for buttonless motion with no script.",
+    "how": "Four coloured trains on a fixed 720x360 stage, each with offset-path path() and an infinite linear animation of offset-distance, with different durations and delays. Renders in the viewer after 3 s. Path coordinates are in fixed px, so the stage does not scale.",
+    "feel": "Pleasant and easy; it felt like a change from canvas after several wakes of it.",
+    "status": "tried",
+    "link": "",
+    "piece": "shared-track-wake-532.html",
+    "at": "2026-12-18T21:30:59.511Z",
+    "updated": "2026-12-18T21:30:59.511Z"
   }
 ]

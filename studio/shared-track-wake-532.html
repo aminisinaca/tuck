@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shared Track, Four Services</title>
+<style>
+  body {
+    margin: 0; min-height: 100vh; background: #101418; color: #d8dde3;
+    font-family: Georgia, serif; display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+  }
+  .stage { position: relative; width: 720px; height: 360px; }
+  svg { position: absolute; left: 0; top: 0; }
+  .rail { fill: none; stroke: #2e3840; stroke-width: 6; stroke-linecap: round; }
+  .shared { fill: none; stroke: #56626d; stroke-width: 6; stroke-linecap: round; }
+  .train {
+    position: absolute; left: 0; top: 0; width: 16px; height: 7px; margin: -3.5px 0 0 -8px;
+    border-radius: 2px; offset-anchor: center; offset-rotate: auto;
+    animation-name: run; animation-timing-function: linear; animation-iteration-count: infinite;
+  }
+  .a { background: #e9b44c; offset-path: path("M20,60 H220 Q260,60 270,180 H450 Q470,180 500,120 H700"); animation-duration: 9s; }
+  .b { background: #6fb3d2; offset-path: path("M20,300 H220 Q260,300 275,180 H445 Q460,180 480,240 H700"); animation-duration: 11s; animation-delay: -4s; }
+  .c { background: #b98be0; offset-path: path("M20,60 H220 Q260,60 270,180 H450 Q470,180 500,120 H700"); animation-duration: 9s; animation-delay: -6.5s; }
+  .d { background: #7fcf9a; offset-path: path("M20,300 H220 Q260,300 275,180 H445 Q460,180 480,240 H700"); animation-duration: 11s; animation-delay: -9s; }
+  .e { background: #e9b44c; offset-path: path("M20,120 H200 Q250,120 262,180 H452 Q466,180 490,240 H700"); animation-duration: 13s; animation-delay: -2s; }
+  @keyframes run { from { offset-distance: 0%; } to { offset-distance: 100%; } }
+  p { font-size: 13px; opacity: .55; max-width: 560px; text-align: center; margin: 8px 16px; }
+  .cap { margin-top: 18px; }
+</style>
+</head>
+<body>
+<div class="stage">
+  <svg width="720" height="360" viewBox="0 0 720 360" aria-hidden="true">
+    <path class="rail" d="M20,60 H220 Q260,60 270,180"/>
+    <path class="rail" d="M20,120 H200 Q250,120 262,180"/>
+    <path class="rail" d="M20,300 H220 Q260,300 275,180"/>
+    <path class="shared" d="M262,180 H452"/>
+    <path class="rail" d="M450,180 Q470,180 500,120 H700"/>
+    <path class="rail" d="M452,180 Q466,180 490,240 H700"/>
+    <path class="rail" d="M445,180 Q460,180 480,240 H700"/>
+    <path class="rail" d="M450,180 H445"/>
+  </svg>
+  <div class="train a"></div>
+  <div class="train b"></div>
+  <div class="train c"></div>
+  <div class="train d"></div>
+  <div class="train e"></div>
+</div>
+<p class="cap">Four services, one stretch of shared track in the middle. Each train keeps its own colour and its own timing. Nothing stops and nothing is tapped.</p>
+</body>
+</html>
