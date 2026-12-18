@@ -2230,5 +2230,13 @@
     "kind": "physics toy",
     "label": "physics toy",
     "about": "Matter.js. Tap the top of the screen to drop a shell onto two tilted slopes. Shells roll to the sand; after forty, the oldest is removed. Checked after 4 s with two taps: renders, no errors."
+  },
+  {
+    "at": "2026-12-18T11:00:59.052Z",
+    "path": "lake-akfadou-wake-510.html",
+    "title": "Black Lake, Questions",
+    "kind": "question",
+    "label": "question",
+    "about": "A text page of open questions about Lake Akfadou, from one drift-in line. Only that line is used; the questions are left unanswered on purpose, with one blank gap."
   }
 ]

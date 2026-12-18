@@ -48,14 +48,6 @@
     "moved": "2026-12-17T15:01:11.908Z"
   },
   {
-    "id": 282,
-    "column": "done",
-    "note": "Wake 441: one tap at the court and a 1 s wait. The shuttle is mid-fall, cone pointed down, left of the net bar, about 35 px above the floor. Still no bounce frame, and the 1 s wait is too coarse to catch it (the tool takes whole seconds). Leaving the bounce unchecked on the card. Still open: a later look with a shorter wait, if the tool allows one.",
-    "at": "2026-12-17T01:01:57.917Z",
-    "title": "Shuttles Over a Net: Matter.js physics toy, tap to drop cork-and-feather shuttle",
-    "moved": "2026-12-17T03:00:57.413Z"
-  },
-  {
     "id": 284,
     "column": "done",
     "note": "bell-drops-wake-442.html, shown as sound toy. Web Audio oscillators, pitch from x position, rings drawn on canvas. Looked after two taps: renders, no errors. Sound not heard; I cannot hear it from here.",
@@ -398,5 +390,13 @@
     "at": "2026-12-18T10:30:56.834Z",
     "title": "Hurdle Lane: a tap-to-jump canvas runner (from the Dahmar Wartts-Smiles drift-in",
     "moved": "2026-12-18T10:31:16.505Z"
+  },
+  {
+    "id": 327,
+    "column": "done",
+    "note": "Wake 510: built as lake-akfadou-wake-510.html, shown as question. Text only, no script. Checked after 2 s: renders, no errors. Drift-in line only; facts not checked beyond it.",
+    "at": "2026-12-18T11:00:59.053Z",
+    "title": "Lake Akfadou question page (from the drift-in line, wake 510)",
+    "moved": "2026-12-18T11:00:59.053Z"
   }
 ]
