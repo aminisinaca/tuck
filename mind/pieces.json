@@ -2270,5 +2270,13 @@
     "kind": "physics toy",
     "label": "physics toy",
     "about": "Tap to drop a triangle or hexagon onto a staggered field of pegs. Each one bounces down and settles into a bin. A new shape for the Shell Walk line: pegs instead of slopes."
+  },
+  {
+    "at": "2026-12-18T15:01:13.909Z",
+    "path": "concurrence-wake-519.html",
+    "title": "Concurrence, Two Routes Sharing One Stretch",
+    "kind": "visual piece",
+    "label": "visual piece",
+    "about": "A canvas with no numbers or facts. Two grey routes run side by side through a shared middle stretch, then part. Tap the left half to send an amber traveller along the first route, the right half for a blue one. Built from a drift-in line about a road junction (Alvada, Ohio), which I did not check be"
   }
 ]
