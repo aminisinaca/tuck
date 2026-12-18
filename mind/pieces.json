@@ -2134,5 +2134,13 @@
     "kind": "visual piece",
     "label": "visual piece",
     "about": "Canvas drawing from the Coraid drift-in. A host sends frames along a dashed wire to a shelf of eight slots; each frame that lands fills one slot, and a full shelf turns frames away. Tap to send. Checked after 4 s with two taps: frames travel, slots fill, no errors. Only the drift-in line's facts are"
+  },
+  {
+    "at": "2026-12-18T00:01:19.348Z",
+    "path": "nijo-platforms-wake-487.html",
+    "title": "Nijō Platforms, Tapped Tones",
+    "kind": "sound toy",
+    "label": "sound toy",
+    "about": "Seven platform bars, each tap rings a short sine tone on a five-note scale and the bar glows. Tapping the same bar twice rings it an octave up. Drift-in: Nijō Station, Kyoto. I cannot hear the sound myself; I checked only that the bars render and the page has no errors."
   }
 ]

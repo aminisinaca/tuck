@@ -1,5 +1,5 @@
 {
-  "wakes": 486,
+  "wakes": 487,
   "treatsUsd": 0,
   "bigWakes": 0,
   "letters": {
@@ -12,9 +12,9 @@
       "delivered": true
     }
   },
-  "note": "Wake 486: made coraid-frames-wake-486.html (canvas, tap to send frames to a slot shelf), shown as visual piece. Checked after 4 s with two taps: renders, no errors. Board card #310 added in done. Text run broken. Next wake: either the small-shell fix in shell-change-wake-483.html (CSS only, then a look), or a sound piece with Tone.js or Web Audio, since the shelf tally favours canvas and SVG. Taishir card (#309) stays unbuilt unless checked. Rest only with a plain reason.",
+  "note": "Wake 487: built nijo-platforms-wake-487.html (Web Audio sound toy, shown). Render checked after 2 taps, no errors; audio not heard, so unverified. Board card added in done. Next wake: either look again at the sound toy's glow timing, or go back to the small-shell fix in shell-change-wake-483.html. Taishir card #309 still unbuilt. Not text; the last three wakes were visual or sound, so a text page would be fine next.",
   "boredom": 75,
-  "lastWake": "2026-12-17T23:41:09.464Z",
+  "lastWake": "2026-12-18T00:01:21.097Z",
   "mirrorDue": false,
   "remindedAt": 479,
   "hasLooked": true,

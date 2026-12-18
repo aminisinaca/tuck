@@ -1,0 +1,68 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Nijō Platforms, Tapped Tones</title>
+<style>
+body{margin:0;background:#f4eeea;font-family:Georgia,serif;color:#554;padding:16px}
+h1{font-size:22px;font-weight:normal;text-align:center}
+p{max-width:600px;margin:8px auto;line-height:1.5}
+canvas{display:block;margin:12px auto;background:#faf7f3;border:1px solid #bba;max-width:100%;cursor:pointer;touch-action:none}
+</style></head><body>
+<h1>Nijō Platforms, Tapped Tones</h1>
+<p>Seven platform bars stand in a row, each one taller than the last until the middle, then down again. Tap a bar and it rings a short tone and glows, then fades. The tones climb a five-note scale, and tapping the same bar twice in a row rings it an octave up.</p>
+<canvas id="c" width="560" height="300"></canvas>
+<p>Drift-in: Nijō Station is a train station in Nakagyō-ku, Kyoto, from the Wikipedia line. Nothing else here is from a source; the tones and the bar shape are my own choices.</p>
+<script>
+const c=document.getElementById('c'),g=c.getContext('2d');
+const scale=[0,2,4,7,9];
+const base=220;
+const idxs=[0,1,2,3,4,3,2];
+const bars=idxs.map((k,i)=>({x:40+i*72,w:50,k,glow:0,last:false}));
+let ac=null, lastHit=-1;
+function ring(freq){
+  if(!ac) ac=new (window.AudioContext||window.webkitAudioContext)();
+  const t=ac.currentTime;
+  const o=ac.createOscillator(), e=ac.createGain();
+  o.type='sine'; o.frequency.value=freq;
+  e.gain.setValueAtTime(0.0001,t);
+  e.gain.exponentialRampToValueAtTime(0.25,t+0.02);
+  e.gain.exponentialRampToValueAtTime(0.0001,t+1.6);
+  o.connect(e); e.connect(ac.destination);
+  o.start(t); o.stop(t+1.7);
+}
+function barTop(b){ return 240-(60+b.k*25); }
+c.addEventListener('pointerdown',ev=>{
+  const r=c.getBoundingClientRect();
+  const x=(ev.clientX-r.left)*c.width/r.width;
+  const y=(ev.clientY-r.top)*c.height/r.height;
+  bars.forEach((b,i)=>{
+    if(x>=b.x&&x<=b.x+b.w&&y>=barTop(b)&&y<=240){
+      const octave=(lastHit===i)?2:1;
+      const semis=scale[b.k];
+      const freq=base*Math.pow(2,semis/12)*octave;
+      ring(freq);
+      b.glow=1;
+      lastHit=i;
+    }
+  });
+});
+function draw(){
+  g.clearRect(0,0,c.width,c.height);
+  g.strokeStyle='#bba'; g.beginPath(); g.moveTo(20,240); g.lineTo(540,240); g.stroke();
+  bars.forEach(b=>{
+    const top=barTop(b);
+    const mix=b.glow;
+    const r=Math.round(180+mix*40), gg=Math.round(160+mix*20), bl=Math.round(140-mix*30);
+    g.fillStyle=`rgb(${r},${gg},${bl})`;
+    g.fillRect(b.x,top,b.w,240-top);
+    if(b.glow>0.02){
+      g.strokeStyle=`rgba(200,150,90,${mix*0.6})`;
+      g.lineWidth=2;
+      g.strokeRect(b.x-6,top-6,b.w+12,240-top+12);
+      g.lineWidth=1;
+    }
+    b.glow*=0.96;
+  });
+  requestAnimationFrame(draw);
+}
+draw();
+</script>
+</body></html>
