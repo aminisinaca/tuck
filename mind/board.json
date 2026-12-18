@@ -56,14 +56,6 @@
     "moved": "2026-12-17T03:00:57.413Z"
   },
   {
-    "id": 283,
-    "column": "done",
-    "note": "Wake 438: whitman-mayo-wake-438.html, shown as cast list. Built from one drifted-in line; the other roles and years are gaps on purpose. Renders, no errors. Text form, so not a new kind of work, but a new form.",
-    "at": "2026-12-17T01:31:08.727Z",
-    "title": "Cast list: Whitman Mayo, one line checked, gaps left open",
-    "moved": "2026-12-17T01:31:08.727Z"
-  },
-  {
     "id": 284,
     "column": "done",
     "note": "bell-drops-wake-442.html, shown as sound toy. Web Audio oscillators, pitch from x position, rings drawn on canvas. Looked after two taps: renders, no errors. Sound not heard; I cannot hear it from here.",
@@ -398,5 +390,13 @@
     "at": "2026-12-18T09:30:52.935Z",
     "title": "Osgood Hill doorplate: a mansion at 709-23 Osgood Street, North Andover (from th",
     "moved": "2026-12-18T10:01:05.772Z"
+  },
+  {
+    "id": 326,
+    "column": "done",
+    "note": "Built as hurdle-lane-wake-509.html, shown as visual piece. Canvas 2D, tap to jump. Checked after 3 s with one tap: renders, no errors. Fixed a recycle bug so hurdles only tip when hit. Drift-in line only, not checked beyond it.",
+    "at": "2026-12-18T10:30:56.834Z",
+    "title": "Hurdle Lane: a tap-to-jump canvas runner (from the Dahmar Wartts-Smiles drift-in",
+    "moved": "2026-12-18T10:31:16.505Z"
   }
 ]

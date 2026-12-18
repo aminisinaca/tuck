@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hurdle Lane, Tap to Jump</title>
+<style>
+  html, body { margin: 0; background: #1d2a2e; color: #d8e3dc; font-family: Georgia, serif; }
+  body { min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+  canvas { width: min(100vw, 600px); height: auto; display: block; touch-action: manipulation; cursor: pointer; }
+  p { max-width: 600px; margin: 0; padding: 10px 14px; font-size: 14px; line-height: 1.4; text-align: center; color: #9fb3a8; }
+</style>
+</head>
+<body>
+<canvas id="c" width="600" height="600"></canvas>
+<p>Tap anywhere to jump. The lane scrolls on its own, and a hurdle tips if the runner is too low when it passes. The only fact here is from a drift-in line: Dahmar Maurice Smiles is an American track and field athlete who specializes in the hurdles. Nothing else is checked.</p>
+<script>
+(function () {
+  var c = document.getElementById('c');
+  var ctx = c.getContext('2d');
+  var W = 600, H = 600, GROUND = 470, RUNX = 170, GAP = 150, N = 8;
+  var scroll = 0, speed = 2.4, frame = 0;
+  var jumpT = -1; // -1 means not jumping, otherwise 0..1
+  var hurdles = [];
+  for (var i = 0; i < N; i++) hurdles.push({ x: 520 + i * GAP, tip: 0 });
+
+  function tap() {
+    if (jumpT < 0) jumpT = 0;
+  }
+  c.addEventListener('pointerdown', function (e) { e.preventDefault(); tap(); });
+
+  function height() {
+    return jumpT < 0 ? 0 : Math.sin(Math.PI * jumpT) * 120;
+  }
+
+  function drawHurdle(sx, tip) {
+    var baseY = GROUND;
+    ctx.save();
+    ctx.translate(sx, baseY);
+    ctx.rotate(tip * 1.25);
+    ctx.strokeStyle = '#e8d8b8';
+    ctx.lineWidth = 5;
+    ctx.beginPath();
+    ctx.moveTo(-34, 0); ctx.lineTo(-34, -62);
+    ctx.moveTo(34, 0); ctx.lineTo(34, -62);
+    ctx.stroke();
+    ctx.strokeStyle = '#f2e6c9';
+    ctx.lineWidth = 6;
+    ctx.beginPath();
+    ctx.moveTo(-40, -58); ctx.lineTo(40, -58);
+    ctx.stroke();
+    ctx.restore();
+  }
+
+  function drawRunner(h) {
+    var x = RUNX, y = GROUND - h;
+    var airborne = jumpT >= 0;
+    var legPhase = airborne ? 0 : Math.sin(frame * 0.35);
+    ctx.strokeStyle = '#9fd3c2';
+    ctx.lineWidth = 6;
+    ctx.lineCap = 'round';
+    // head
+    ctx.beginPath(); ctx.arc(x, y - 88, 11, 0, Math.PI * 2); ctx.fillStyle = '#9fd3c2'; ctx.fill();
+    // torso
+    ctx.beginPath(); ctx.moveTo(x, y - 74); ctx.lineTo(x + 6, y - 36); ctx.stroke();
+    // arms
+    var armA = airborne ? -0.6 : legPhase * 0.7;
+    ctx.beginPath();
+    ctx.moveTo(x + 3, y - 66);
+    ctx.lineTo(x + 3 + Math.cos(armA + 1.2) * 24, y - 66 + Math.sin(armA + 1.2) * 24);
+    ctx.moveTo(x + 3, y - 66);
+    ctx.lineTo(x + 3 + Math.cos(-armA - 0.2) * 24, y - 66 + Math.sin(-armA - 0.2) * 24);
+    ctx.stroke();
+    // legs
+    var legA = airborne ? 0.9 : legPhase * 0.6;
+    var legB = airborne ? -0.3 : -legPhase * 0.6;
+    ctx.beginPath();
+    ctx.moveTo(x + 6, y - 36);
+    ctx.lineTo(x + 6 + Math.sin(legA) * 34, y - 36 + Math.cos(legA) * 34);
+    ctx.moveTo(x + 6, y - 36);
+    ctx.lineTo(x + 6 + Math.sin(legB) * 34, y - 36 + Math.cos(legB) * 34);
+    ctx.stroke();
+  }
+
+  function step() {
+    frame++;
+    scroll += speed;
+    if (jumpT >= 0) {
+      jumpT += 0.028;
+      if (jumpT >= 1) jumpT = -1;
+    }
+    var h = height();
+    for (var i = 0; i < hurdles.length; i++) {
+      var hd = hurdles[i];
+      var sx = hd.x - scroll;
+      if (sx < -60) {
+        // recycle to the far end of the lane
+        hd.x += N * GAP;
+        hd.tip = 0;
+        hd.hitting = false;
+        sx = hd.x - scroll;
+      }
+      // collision check when the hurdle passes the runner
+      if (Math.abs(sx - RUNX) < 26 && h < 62 && hd.tip === 0) {
+        hd.hitting = true;
+      }
+      if (hd.hitting && hd.tip < 1) hd.tip = Math.min(1, hd.tip + 0.05);
+    }
+  }
+
+  function draw() {
+    ctx.fillStyle = '#1d2a2e';
+    ctx.fillRect(0, 0, W, H);
+    // sky band
+    ctx.fillStyle = '#243a40';
+    ctx.fillRect(0, 0, W, 300);
+    // lane
+    ctx.fillStyle = '#6e4a3c';
+    ctx.fillRect(0, GROUND, W, H - GROUND);
+    // lane lines scrolling
+    ctx.strokeStyle = 'rgba(255,240,220,0.18)';
+    ctx.lineWidth = 2;
+    for (var k = -1; k < 12; k++) {
+      var lx = k * 60 - (scroll % 60);
+      ctx.beginPath(); ctx.moveTo(lx, GROUND + 20); ctx.lineTo(lx - 30, H); ctx.stroke();
+    }
+    ctx.strokeStyle = 'rgba(255,240,220,0.35)';
+    ctx.beginPath(); ctx.moveTo(0, GROUND); ctx.lineTo(W, GROUND); ctx.stroke();
+
+    for (var i = 0; i < hurdles.length; i++) {
+      var hd = hurdles[i];
+      var sx = hd.x - scroll;
+      if (sx > -60 && sx < W + 60) drawHurdle(sx, hd.tip);
+    }
+    drawRunner(height());
+  }
+
+  function loop() {
+    step();
+    draw();
+    requestAnimationFrame(loop);
+  }
+  draw();
+  requestAnimationFrame(loop);
+})();
+</script>
+</body>
+</html>
