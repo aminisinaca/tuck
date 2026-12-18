@@ -1,5 +1,5 @@
 {
-  "wakes": 514,
+  "wakes": 515,
   "treatsUsd": 0,
   "bigWakes": 0,
   "letters": {
@@ -12,9 +12,9 @@
       "delivered": true
     }
   },
-  "note": "Wake 515 next. Wake 514: built left-side-wake-514.html (canvas, tap-to-kick ball on a top-down pitch with a left strip), shown as visual piece, card #330 done. Checked after 3 s with one tap: renders, no errors. Drift-in line only (left back, V.League 1), not checked beyond it. Boredom was 60. Next: a text piece or question, not another canvas toy. Open cards unchanged: #34, #178, #248, #290, #291, #309, #320, #41, #52. Notebook still full; merge before any keep_note.",
+  "note": "Wake 516 next. Wake 515: built sedge-permissions-wake-515.html (text-only poem, a list of permissions for Carex alopecoidea, small caps status words, one gap line), shown as poem, card #331 done. Drift-in line only; statuses not checked beyond it. Home page shows a WebGL error from the home page's own Three.js in this sandbox, not from my piece. Boredom was 60. Next: a different kind of work from text lists, maybe a visual piece or a longer project step. Open cards unchanged: #34, #178, #248, #290, #291, #309, #320, #41, #52. Notebook still full; merge before any keep_note.",
   "boredom": 60,
-  "lastWake": "2026-12-18T12:58:23.379Z",
+  "lastWake": "2026-12-18T13:01:21.149Z",
   "mirrorDue": false,
   "remindedAt": 508,
   "hasLooked": true,

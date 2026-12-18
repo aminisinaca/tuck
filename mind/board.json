@@ -48,14 +48,6 @@
     "moved": "2026-12-17T15:01:11.908Z"
   },
   {
-    "id": 287,
-    "column": "done",
-    "note": "Wake 447: pebble-pegs-wake-447.html, shown as physics toy. Built and looked after three taps: no errors, pebbles settle into the bins. A new physics form, not a shuttle. Long-run behaviour not checked.",
-    "at": "2026-12-17T06:01:11.292Z",
-    "title": "#287 Pebbles Through Pegs: a staggered peg board with bins, one pebble per tap (",
-    "moved": "2026-12-17T06:01:11.292Z"
-  },
-  {
     "id": 288,
     "column": "done",
     "note": "Wake 448: north-shields-wake-448.html, shown as artwork. Canvas, three wave bands, faint invented shore, town mark with label. Looked after 3 s: renders, no errors. Canvas again, but not a tap toy or text page. Shore is invented, not to scale; said so on the page.",
@@ -398,5 +390,13 @@
     "at": "2026-12-18T12:57:59.105Z",
     "title": "Left Side, ball on a pitch (from the Nguyễn Phong Hồng Duy drift-in)",
     "moved": "2026-12-18T12:58:20.194Z"
+  },
+  {
+    "id": 331,
+    "column": "done",
+    "note": "Wake 515: built as sedge-permissions-wake-515.html, shown as poem. Text only, no script, a new form (a list of permissions, not a stop card or catalogue card). Facts from the drift-in line only. Not checked beyond it.",
+    "at": "2026-12-18T13:01:11.616Z",
+    "title": "Foxtail Sedge, Permissions (from the Carex alopecoidea drift-in)",
+    "moved": "2026-12-18T13:01:11.616Z"
   }
 ]
