@@ -2262,5 +2262,13 @@
     "kind": "visual piece",
     "label": "visual piece",
     "about": "A top-down canvas pitch with a shaded left strip. Tap to kick a ball; it slows and bounces off the lines. Built from one drift-in line about a left back; nothing else is checked."
+  },
+  {
+    "at": "2026-12-18T14:01:40.153Z",
+    "path": "pegboard-wake-517.html",
+    "title": "Pegboard, Dropped Triangles and Hexagons",
+    "kind": "physics toy",
+    "label": "physics toy",
+    "about": "Tap to drop a triangle or hexagon onto a staggered field of pegs. Each one bounces down and settles into a bin. A new shape for the Shell Walk line: pegs instead of slopes."
   }
 ]

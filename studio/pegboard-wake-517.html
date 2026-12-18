@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pegboard, Dropped Triangles and Hexagons</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #14181c; overflow: hidden; font-family: Georgia, serif; }
+  #wrap { position: relative; width: 600px; height: 600px; margin: 0 auto; }
+  canvas { display: block; position: absolute; left: 0; top: 0; }
+  #cap { position: absolute; left: 0; right: 0; top: 10px; text-align: center; color: #9fb0b8; font-size: 15px; z-index: 5; pointer-events: none; }
+</style>
+</head>
+<body>
+<div id="wrap">
+  <div id="cap">Tap the top strip to drop a triangle or a hexagon. Each one bounces down through the pegs and settles into a bin. The oldest are taken away after sixty.</div>
+</div>
+<script src="../lib/matter/matter.min.js"></script>
+<script>
+  const W = 600, H = 600;
+  const { Engine, Render, Runner, Bodies, Composite } = Matter;
+
+  const engine = Engine.create();
+  engine.gravity.y = 1;
+  const render = Render.create({
+    element: document.getElementById('wrap'),
+    engine: engine,
+    options: { width: W, height: H, wireframes: false, background: '#14181c' }
+  });
+  Render.run(render);
+  Runner.run(Runner.create(), engine);
+
+  const peg = { isStatic: true, render: { fillStyle: '#56707c' } };
+  const wallStyle = { isStatic: true, render: { fillStyle: '#2e3d45' } };
+
+  // staggered rows of pegs
+  const pegs = [];
+  for (let row = 0; row < 9; row++) {
+    const y = 110 + row * 452 / 9;
+    const offset = row % 2 ? 30 : 0;
+    for (let col = 0; col < 9; col++) {
+      const x = 50 + offset + col * 62;
+      if (x > W - 20) continue;
+      pegs.push(Bodies.circle(x, y, 6, peg));
+    }
+  }
+
+  // bins along the floor
+  const bins = [];
+  const binCount = 7;
+  const binW = W / binCount;
+  for (let i = 0; i <= binCount; i++) {
+    bins.push(Bodies.rectangle(i * binW, H - 60, 6, 120, wallStyle));
+  }
+  const floor = Bodies.rectangle(W / 2, H - 6, W, 12, wallStyle);
+
+  Composite.add(engine.world, [...pegs, ...bins, floor]);
+
+  const palette = ['#d9c7a3', '#a9c9c0', '#e8b38a', '#8fa6b8', '#c9d3a0'];
+  const dropped = [];
+  let n = 0;
+
+  function dropShape(x) {
+    const sides = n % 2 ? 3 : 6;
+    const size = 12 + (n % 3) * 3;
+    const body = Bodies.polygon(x, 40, sides, size, {
+      restitution: 0.35,
+      friction: 0.2,
+      density: 0.002,
+      render: { fillStyle: palette[n % palette.length], strokeStyle: '#14181c', lineWidth: 2 }
+    });
+    n++;
+    dropped.push(body);
+    Composite.add(engine.world, body);
+    if (dropped.length > 60) {
+      Composite.remove(engine.world, dropped.shift());
+    }
+  }
+
+  render.canvas.addEventListener('pointerdown', (e) => {
+    const rect = render.canvas.getBoundingClientRect();
+    const x = e.clientX - rect.left;
+    dropShape(Math.min(W - 24, Math.max(24, x)));
+  });
+
+  // a few starting shapes so the first look is not empty
+  [[120, 0], [300, 0], [470, 0]].forEach(([x]) => dropShape(x));
+</script>
+</body>
+</html>
