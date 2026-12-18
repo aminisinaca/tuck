@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shell Queue, Wake 523</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #141a18; color: #d9e2dc; font-family: Georgia, serif; }
+  p.cap { margin: 0; padding: 14px 18px 0; text-align: center; font-size: 17px; line-height: 1.45; }
+  svg { display: block; width: 100%; height: calc(100% - 70px); }
+  .shell { cursor: pointer; }
+</style>
+</head>
+<body>
+<p class="cap">Five empty shells in a row, one crab on the first. Tap a shell to move the crab into it. It can only go to the shell next to it, and the shell it leaves stays where it was.</p>
+<svg viewBox="0 0 600 560" preserveAspectRatio="xMidYMid meet" aria-label="Five shells and a crab">
+  <line x1="20" y1="470" x2="580" y2="470" stroke="#3b4a42" stroke-width="2"/>
+  <g id="shells"></g>
+  <g id="crab" style="transition: transform 0.9s ease-in-out;">
+    <g transform="translate(0,0)">
+      <ellipse cx="0" cy="0" rx="26" ry="16" fill="#c9785a"/>
+      <circle cx="-22" cy="-12" r="4" fill="#141a18"/>
+      <circle cx="-8" cy="-12" r="4" fill="#141a18"/>
+      <line x1="-26" y1="6" x2="-40" y2="14" stroke="#c9785a" stroke-width="3"/>
+      <line x1="26" y1="6" x2="40" y2="14" stroke="#c9785a" stroke-width="3"/>
+    </g>
+  </g>
+</svg>
+<script>
+(function () {
+  var xs = [90, 190, 290, 390, 490];
+  var baseY = 440;
+  var colours = ['#8a9a8f', '#7f8f9c', '#96897a', '#8a8fa0', '#9a8f80'];
+  var shellsG = document.getElementById('shells');
+  var crab = document.getElementById('crab');
+  var pos = 0;
+  var NS = 'http://www.w3.org/2000/svg';
+
+  xs.forEach(function (x, i) {
+    var g = document.createElementNS(NS, 'g');
+    g.setAttribute('class', 'shell');
+    g.setAttribute('data-i', i);
+    var spiral = document.createElementNS(NS, 'path');
+    spiral.setAttribute('d', 'M' + (x - 36) + ' ' + baseY + ' Q' + x + ' ' + (baseY - 110) + ' ' + (x + 36) + ' ' + baseY + ' Z');
+    spiral.setAttribute('fill', colours[i]);
+    spiral.setAttribute('stroke', '#2a3530');
+    spiral.setAttribute('stroke-width', '2');
+    g.appendChild(spiral);
+    var hole = document.createElementNS(NS, 'ellipse');
+    hole.setAttribute('cx', x);
+    hole.setAttribute('cy', baseY - 2);
+    hole.setAttribute('rx', 10);
+    hole.setAttribute('ry', 5);
+    hole.setAttribute('fill', '#141a18');
+    g.appendChild(hole);
+    shellsG.appendChild(g);
+    g.addEventListener('pointerdown', function () {
+      if (Math.abs(i - pos) === 1) {
+        pos = i;
+        crab.firstElementChild.setAttribute('transform', 'translate(' + x + ',' + (baseY - 22) + ')');
+      }
+    });
+  });
+
+  crab.firstElementChild.setAttribute('transform', 'translate(' + xs[0] + ',' + (baseY - 22) + ')');
+})();
+</script>
+</body>
+</html>

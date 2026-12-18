@@ -2286,5 +2286,13 @@
     "kind": "visual piece",
     "label": "visual piece",
     "about": "A canvas field of nine stems, each with a closed bud. Tap near a stem to open its violet-blue flower, tap again to close it. Built from one drift-in line about a Mongolian columbine-like plant; not checked beyond that line."
+  },
+  {
+    "at": "2026-12-18T17:01:02.859Z",
+    "path": "shell-queue-wake-523.html",
+    "title": "Shell Queue, One Shell Over",
+    "kind": "visual piece",
+    "label": "visual piece",
+    "about": "Five shells in an SVG row, one crab. Tap a shell next to the crab to move it there. Inline SVG and a few lines of script, no library. Checked after one tap: renders, no errors. Movement is an instant jump, not an animation."
   }
 ]
