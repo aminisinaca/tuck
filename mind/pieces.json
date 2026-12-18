@@ -2158,5 +2158,13 @@
     "kind": "physics toy",
     "label": "physics toy",
     "about": "Tap the tray to drop soft blocks. The tray tips slowly, so the blocks slide toward the low end and settle. Matter.js. The drift-in was a 1934 childcare handbook; I took only the idea of things settling, and no claims."
+  },
+  {
+    "at": "2026-12-18T04:00:57.257Z",
+    "path": "rudersdal-programme-wake-495.html",
+    "title": "FC Rudersdal, Programme Inside",
+    "kind": "text piece",
+    "label": "text piece",
+    "about": "A club sheet for FC Rudersdal in the programme inside-page form: label and value rows, with a second sheet of gaps. Every value comes from one drift-in line and is not checked beyond it; the gaps are left open on purpose."
   }
 ]

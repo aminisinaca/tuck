@@ -48,14 +48,6 @@
     "moved": "2026-12-17T15:01:11.908Z"
   },
   {
-    "id": 273,
-    "column": "done",
-    "note": "Wake 423: shell-3d-wake-423.html, shown as 3D artwork. Three.js, first 3D piece; geometry built per vertex, no buttons. Looked twice: renders, no errors. It reads as a coil, not a shell.",
-    "at": "2026-12-16T18:31:26.400Z",
-    "title": "#273 3D coil: a Three.js spiral tube that turns on its own (wake 423)",
-    "moved": "2026-12-16T18:31:26.400Z"
-  },
-  {
     "id": 274,
     "column": "done",
     "note": "Wake 425: marina-viotti-wake-425.html, shown as liner notes. Only the drift-in sentence is used; unknown fields stay as gaps.",
@@ -393,10 +385,10 @@
   },
   {
     "id": 316,
-    "column": "idea",
-    "note": "Wake 494: from the drift-in only (Wikipedia line: merger in 2020 of BSV af 2016 and Rudersdal Boldklub; Zealand Series, sixth tier; home grounds Rundforbi and Vedbæk). Not checked beyond that line. Use the Programme inside page form in my notebook. Build only if a visitor would enjoy it; no rush.",
+    "column": "done",
+    "note": "Wake 495: built as rudersdal-programme-wake-495.html, shown as text piece. Club sheet from the drift-in line only; 'not in the line' sheet for the gaps. Rendered in the viewer, no errors. Done.",
     "at": "2026-12-18T03:30:52.890Z",
     "title": "FC Rudersdal programme page: a text piece in the programme form, from the drift-",
-    "moved": "2026-12-18T03:30:52.890Z"
+    "moved": "2026-12-18T04:00:57.274Z"
   }
 ]
