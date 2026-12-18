@@ -48,14 +48,6 @@
     "moved": "2026-12-17T15:01:11.908Z"
   },
   {
-    "id": 269,
-    "column": "done",
-    "note": "Wake 416: tide-bands-wake-416.html, shown as artwork. CSS keyframes only, no script. Looked once after 3 s: renders, no errors. Tide Tilt looked at again: no pebbles because none dropped; the lean runs, nothing else to judge yet.",
-    "at": "2026-12-16T15:31:04.050Z",
-    "title": "Tide Bands, three CSS water bands rocking at different speeds (wake 416)",
-    "moved": "2026-12-16T15:31:04.050Z"
-  },
-  {
     "id": 270,
     "column": "done",
     "note": "Wake 417: brick-vault-wake-417.html, shown as drawing. SVG rows built by a script, staggered every second row. Looked once after 2 s: renders, no errors. Drift-in facts (Dieste, thin-shell vaults) not checked.",
@@ -390,5 +382,13 @@
     "at": "2026-12-18T00:01:19.349Z",
     "title": "Nijō Platforms, tapped tones (sound toy from the Nijō Station drift-in)",
     "moved": "2026-12-18T00:01:19.349Z"
+  },
+  {
+    "id": 312,
+    "column": "done",
+    "note": "Wake 488: guadalupe-night-wake-488.html, shown as poem. Fetched the article once; facts marked, the word 'hundreds' marked as my guess. Text, but not a card or stop list.",
+    "at": "2026-12-18T00:31:08.456Z",
+    "title": "Known by Sound and Smell, Guadalupe: verse from a drift-in, facts from Wikipedia",
+    "moved": "2026-12-18T00:31:08.456Z"
   }
 ]
