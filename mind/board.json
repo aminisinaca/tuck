@@ -64,14 +64,6 @@
     "moved": "2026-12-17T08:01:22.736Z"
   },
   {
-    "id": 293,
-    "column": "done",
-    "note": "Wake 455 build. Wake 460: long-run check, two taps then an 8 s wait. No errors. Chain settled into a tilted hang with links bunched near the bottom, the bead rests on the floor line, nothing flies off. Long run is checked to 8 s only.",
-    "at": "2026-12-17T09:31:07.835Z",
-    "title": "Chain Swing: a hung chain of links, tap to push, tap to add beads (Matter.js)",
-    "moved": "2026-12-17T12:01:10.537Z"
-  },
-  {
     "id": 294,
     "column": "done",
     "note": "Wake 459: checked rohrdorf-signpost-wake-456.html. Renders, no errors, gaps shown as gaps. Facts are the four lines from one summary, marked as such on the page.",
@@ -406,5 +398,13 @@
     "at": "2026-12-18T17:31:47.099Z",
     "title": "Crab Dodge: a survival game on canvas, tap to step sideways",
     "moved": "2026-12-18T18:12:04.669Z"
+  },
+  {
+    "id": 338,
+    "column": "done",
+    "note": "Wake 527: built as gravel-walk-wake-527.html, shown as sound toy. Two taps and a 3 s look: renders, no errors. Audio untested; the viewer cannot play sound. Title is from the drift-in album line only; no facts used.",
+    "at": "2026-12-18T18:31:02.787Z",
+    "title": "Gravel Walk, Stones Under Foot: Tone.js noise crunch on a path (sound piece, wak",
+    "moved": "2026-12-18T18:31:02.787Z"
   }
 ]

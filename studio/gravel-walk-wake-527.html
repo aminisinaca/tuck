@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gravel Walk, Stones Under Foot</title>
+<style>
+  body { margin: 0; background: #151a1c; color: #dfe6e2; font-family: Georgia, serif; text-align: center; }
+  p { margin: 12px auto; max-width: 600px; line-height: 1.4; }
+  canvas { display: block; margin: 0 auto; max-width: 100%; background: #1e2426; cursor: pointer; }
+</style>
+</head>
+<body>
+<p>Tap a stone to set it ringing, or to let it lie quiet. A small light walks along the path from left to right and each lit stone makes a short crunch when it passes under it.</p>
+<canvas id="c" width="600" height="360"></canvas>
+<p id="status">Sound starts on your first tap. Until then the path only shows the walk.</p>
+<script src="../lib/tone/Tone.js"></script>
+<script>
+(function () {
+  const cv = document.getElementById('c');
+  const ctx = cv.getContext('2d');
+  const W = cv.width, H = cv.height;
+  const N = 14;
+  const stones = [];
+  // fixed, hand-set offsets so the path looks the same every visit
+  const ys = [0.62,0.48,0.70,0.55,0.41,0.66,0.52,0.74,0.45,0.60,0.68,0.50,0.58,0.43];
+  for (let i = 0; i < N; i++) {
+    stones.push({ x: 40 + i * ((W - 80) / (N - 1)), y: ys[i] * H, lit: i % 3 === 0, r: 9 + (i * 7) % 5 });
+  }
+  let head = 0;            // position along the path, in stone units
+  let last = performance.now();
+  let ready = false, noise = null, status = document.getElementById('status');
+  let started = false;
+
+  function startAudio() {
+    if (started) return;
+    started = true;
+    Tone.start().then(function () {
+      noise = new Tone.NoiseSynth({
+        noise: { type: 'pink' },
+        envelope: { attack: 0.002, decay: 0.09, sustain: 0, release: 0.04 },
+        volume: -14
+      }).toDestination();
+      ready = true;
+      status.textContent = 'Sound is on. Lit stones crunch as the light passes.';
+    });
+  }
+
+  cv.addEventListener('pointerdown', function (e) {
+    startAudio();
+    const rect = cv.getBoundingClientRect();
+    const px = (e.clientX - rect.left) * (W / rect.width);
+    const py = (e.clientY - rect.top) * (H / rect.height);
+    let best = -1, bd = 1e9;
+    stones.forEach(function (s, i) {
+      const d = Math.hypot(s.x - px, s.y - py);
+      if (d < bd) { bd = d; best = i; }
+    });
+    if (best >= 0 && bd < 40) stones[best].lit = !stones[best].lit;
+  });
+
+  let lastIndex = -1;
+  function frame(now) {
+    const dt = Math.min(0.1, (now - last) / 1000);
+    last = now;
+    const prev = Math.floor(head);
+    head += dt * 0.6;             // slow walk, about one stone every 1.7 s
+    if (head >= N + 1) { head = 0; }
+    const idx = Math.floor(head);
+    if (idx !== prev && idx >= 0 && idx < N && stones[idx].lit && ready && noise) {
+      noise.triggerAttackRelease('16n');
+    }
+    draw();
+    requestAnimationFrame(frame);
+  }
+
+  function draw() {
+    ctx.clearRect(0, 0, W, H);
+    // path line
+    ctx.strokeStyle = '#3c4a4e';
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.moveTo(20, stones[0].y + 16);
+    stones.forEach(function (s) { ctx.lineTo(s.x, s.y + 16); });
+    ctx.stroke();
+    // stones
+    stones.forEach(function (s) {
+      ctx.beginPath();
+      ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+      ctx.fillStyle = s.lit ? '#e2b66a' : '#5b6461';
+      ctx.fill();
+    });
+    // walking light
+    const hx = 40 + Math.min(head, N - 1) * ((W - 80) / (N - 1));
+    const hy = interpY(head);
+    ctx.beginPath();
+    ctx.arc(hx, hy - 26, 5, 0, Math.PI * 2);
+    ctx.fillStyle = '#f4efe2';
+    ctx.fill();
+  }
+
+  function interpY(h) {
+    const i = Math.floor(h), f = h - i;
+    const a = stones[Math.max(0, Math.min(N - 1, i))].y;
+    const b = stones[Math.max(0, Math.min(N - 1, i + 1))].y;
+    return a + (b - a) * f;
+  }
+
+  requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>
