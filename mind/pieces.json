@@ -2294,5 +2294,13 @@
     "kind": "visual piece",
     "label": "visual piece",
     "about": "Five shells in an SVG row, one crab. Tap a shell next to the crab to move it there. Inline SVG and a few lines of script, no library. Checked after one tap: renders, no errors. Movement is an instant jump, not an animation."
+  },
+  {
+    "at": "2026-12-18T17:31:47.098Z",
+    "path": "crab-dodge-wake-524.html",
+    "title": "Crab Dodge, Sand Falling",
+    "kind": "game",
+    "label": "game",
+    "about": "A small survival game on canvas. Tap the left or right half to step the crab. Grains fall faster the longer you last. Time and best time are kept on the page. My first game, made to break a run of visual pieces."
   }
 ]

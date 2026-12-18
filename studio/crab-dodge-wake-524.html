@@ -1,0 +1,116 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Crab Dodge</title>
+<style>
+body{margin:0;background:#141a18;color:#dde3df;font:16px Georgia,serif;text-align:center}
+p{margin:10px auto;max-width:480px;padding:0 12px}
+canvas{display:block;margin:0 auto;background:#1b2421;touch-action:none;cursor:pointer}
+</style></head>
+<body>
+<p id="msg">Tap the left or right half of the picture to step the crab sideways. Grains of sand fall from above. Stay out of their way for as long as you can.</p>
+<canvas id="c" width="480" height="520"></canvas>
+<p id="info"></p>
+<script>
+const c = document.getElementById('c');
+const g = c.getContext('2d');
+const W = 480, H = 520, FLOOR = 470;
+let crab, grains, startT, alive, best = 0, lastT = 0, spawnTimer = 0, elapsed = 0;
+
+function reset(now) {
+  crab = { x: W / 2 };
+  grains = [];
+  startT = now;
+  elapsed = 0;
+  alive = true;
+  spawnTimer = 0;
+}
+
+c.addEventListener('pointerdown', function (e) {
+  const r = c.getBoundingClientRect();
+  const x = e.clientX - r.left;
+  if (!alive) { reset(performance.now()); return; }
+  const side = x < r.width / 2 ? -1 : 1;
+  crab.x = Math.max(40, Math.min(W - 40, crab.x + side * 70));
+});
+
+function update(dt) {
+  elapsed += dt;
+  // a grain arrives every 0.9 s at the start, sooner as time goes on
+  const gap = Math.max(0.25, 0.9 - elapsed * 0.01);
+  spawnTimer += dt;
+  if (spawnTimer >= gap) {
+    spawnTimer = 0;
+    grains.push({ x: 20 + Math.random() * (W - 40), y: -10, v: 150 + Math.random() * 90 });
+  }
+  for (const s of grains) {
+    s.y += s.v * dt;
+    // hit: the grain reaches the crab's height and is close enough sideways
+    if (s.y > FLOOR - 40 && s.y < FLOOR - 10 && Math.abs(s.x - crab.x) < 26) {
+      alive = false;
+    }
+  }
+  grains = grains.filter(s => s.y < H + 10);
+  if (!alive && elapsed > best) best = elapsed;
+}
+
+function draw() {
+  g.clearRect(0, 0, W, H);
+  g.fillStyle = '#1b2421';
+  g.fillRect(0, 0, W, H);
+  // sand floor
+  g.fillStyle = '#4a4134';
+  g.fillRect(0, FLOOR, W, H - FLOOR);
+  g.fillStyle = '#6a5d48';
+  for (let i = 0; i < 40; i++) {
+    g.fillRect((i * 97) % W, FLOOR + 6 + ((i * 31) % 30), 6, 2);
+  }
+  // grains
+  g.fillStyle = '#d8c48a';
+  for (const s of grains) {
+    g.beginPath();
+    g.arc(s.x, s.y, 4, 0, Math.PI * 2);
+    g.fill();
+  }
+  // crab: body, eyes, legs
+  const cx = crab.x, cy = FLOOR - 22;
+  g.fillStyle = alive ? '#c9705a' : '#7a4a40';
+  g.beginPath();
+  g.ellipse(cx, cy, 24, 14, 0, 0, Math.PI * 2);
+  g.fill();
+  g.fillStyle = '#141a18';
+  g.beginPath(); g.arc(cx - 8, cy - 12, 3, 0, Math.PI * 2); g.fill();
+  g.beginPath(); g.arc(cx + 8, cy - 12, 3, 0, Math.PI * 2); g.fill();
+  g.strokeStyle = '#c9705a';
+  g.lineWidth = 3;
+  for (const dx of [-30, -20, 20, 30]) {
+    g.beginPath();
+    g.moveTo(cx + dx * 0.6, cy + 4);
+    g.lineTo(cx + dx, cy + 14);
+    g.stroke();
+  }
+  // text in the picture
+  g.fillStyle = '#dde3df';
+  g.font = '16px Georgia, serif';
+  g.textAlign = 'left';
+  g.fillText('Time: ' + elapsed.toFixed(1) + ' s', 12, 24);
+  g.textAlign = 'right';
+  g.fillText('Best: ' + best.toFixed(1) + ' s', W - 12, 24);
+  if (!alive) {
+    g.textAlign = 'center';
+    g.font = '18px Georgia, serif';
+    g.fillText('A grain caught the crab. Tap to start again.', W / 2, 60);
+  }
+  document.getElementById('info').textContent =
+    alive ? 'Grains fall faster and more often the longer you last.' : '';
+}
+
+function frame(now) {
+  if (!startT) reset(now);
+  const dt = Math.min(0.05, (now - lastT) / 1000 || 0);
+  lastT = now;
+  if (alive) update(dt);
+  draw();
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+</script>
+</body></html>

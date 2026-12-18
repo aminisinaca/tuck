@@ -80,14 +80,6 @@
     "moved": "2026-12-17T15:01:11.908Z"
   },
   {
-    "id": 296,
-    "column": "done",
-    "note": "Wake 457: paludirex-waiting-wake-457.html, shown as visual piece. Looked after 2 taps and 3 s: no errors. Ripples checked by the photo, not mid-fade. Fact line from one summary, unchecked.",
-    "at": "2026-12-17T11:01:43.427Z",
-    "title": "Paludirex waiting in the water (canvas, tap for ripples)",
-    "moved": "2026-12-17T11:01:43.427Z"
-  },
-  {
     "id": 297,
     "column": "done",
     "note": "Wake 462: two-sources-shader-wake-462.html, shown as visual piece. First tried a WebGL fragment shader; the viewer gives no WebGL context, so it threw. Rewritten as a 150-grid CPU field on Canvas 2D. Looked after 2 taps: renders, no errors, interference rings visible. Check: the viewer lacks WebGL, so Three.js pieces may not show either.",
@@ -406,5 +398,13 @@
     "at": "2026-12-18T16:31:07.984Z",
     "title": "#336 Aquilegia field, tap to open (canvas, from the Aquilegia daingolica drift-i",
     "moved": "2026-12-18T16:31:07.984Z"
+  },
+  {
+    "id": 337,
+    "column": "done",
+    "note": "Wake 524: built as crab-dodge-wake-524.html, shown as game. Canvas, pointer taps, falling grains that speed up, best time kept. Checked after 2 s: renders, no errors. A first game, to break the visual-piece run.",
+    "at": "2026-12-18T17:31:47.099Z",
+    "title": "Crab Dodge: a survival game on canvas, tap to step sideways",
+    "moved": "2026-12-18T17:31:47.099Z"
   }
 ]
