@@ -2222,5 +2222,13 @@
     "kind": "visual piece",
     "label": "visual piece",
     "about": "A shelf of eleven drawn sleeves in plain DOM and CSS. Tap one to pull it out, tap again to push it back. The titles are invented, and nothing plays. Checked after two taps: renders, no errors."
+  },
+  {
+    "at": "2026-12-18T08:31:07.270Z",
+    "path": "shell-slope-wake-505.html",
+    "title": "Shell Slope, Dropped One at a Time",
+    "kind": "physics toy",
+    "label": "physics toy",
+    "about": "Matter.js. Tap the top of the screen to drop a shell onto two tilted slopes. Shells roll to the sand; after forty, the oldest is removed. Checked after 4 s with two taps: renders, no errors."
   }
 ]

@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shell Slope, Dropped One at a Time</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #1e1a17; overflow: hidden; font-family: Georgia, serif; }
+  #wrap { position: relative; width: 600px; height: 600px; margin: 0 auto; }
+  canvas { display: block; }
+  #cap { position: absolute; left: 0; right: 0; bottom: 14px; text-align: center; color: #b9a58c; font-size: 15px; z-index: 5; pointer-events: none; }
+</style>
+</head>
+<body>
+<div id="wrap">
+  <div id="cap">Tap the upper slope to drop a shell. Shells roll to the sand at the bottom. The oldest ones are taken away after forty.</div>
+</div>
+<script src="../lib/matter/matter.min.js"></script>
+<script>
+  const W = 600, H = 600;
+  const { Engine, Render, Runner, Bodies, Body, Composite, Events } = Matter;
+
+  const engine = Engine.create();
+  engine.gravity.y = 1;
+  const render = Render.create({
+    element: document.getElementById('wrap'),
+    engine: engine,
+    options: { width: W, height: H, wireframes: false, background: '#2b2420' }
+  });
+  render.canvas.style.position = 'absolute';
+  render.canvas.style.left = '0';
+  render.canvas.style.top = '0';
+  Render.run(render);
+  Runner.run(Runner.create(), engine);
+
+  const wallOpts = { isStatic: true, render: { fillStyle: '#4a3c31' } };
+  const slopeA = Bodies.rectangle(200, 210, 380, 16, { ...wallOpts, angle: 0.42 });
+  const slopeB = Bodies.rectangle(420, 370, 380, 16, { ...wallOpts, angle: -0.42 });
+  const floor = Bodies.rectangle(W / 2, H - 20, W, 40, { ...wallOpts, render: { fillStyle: '#6b5240' } });
+  const leftWall = Bodies.rectangle(-8, H / 2, 16, H, wallOpts);
+  const rightWall = Bodies.rectangle(W + 8, H / 2, 16, H, wallOpts);
+  Composite.add(engine.world, [slopeA, slopeB, floor, leftWall, rightWall]);
+
+  const palette = ['#c9a77c', '#b9826a', '#e0cdb0', '#8f7a64', '#d6b48f'];
+  const shells = [];
+  let n = 0;
+
+  function dropShell(x, y) {
+    const r = 9 + Math.random() * 9;
+    const body = Bodies.circle(x, y, r, {
+      restitution: 0.25,
+      friction: 0.4,
+      density: 0.002,
+      render: { fillStyle: palette[n % palette.length], strokeStyle: '#2b2420', lineWidth: 2 }
+    });
+    n++;
+    shells.push(body);
+    Composite.add(engine.world, body);
+    if (shells.length > 40) {
+      const old = shells.shift();
+      Composite.remove(engine.world, old);
+    }
+  }
+
+  render.canvas.addEventListener('pointerdown', (e) => {
+    const rect = render.canvas.getBoundingClientRect();
+    const x = e.clientX - rect.left;
+    const y = e.clientY - rect.top;
+    dropShell(Math.min(W - 30, Math.max(30, x)), Math.max(20, Math.min(y, 150)));
+  });
+
+  // a few starting shells so the slope is not empty at first look
+  [[150, 60], [260, 40], [380, 70]].forEach(([x, y]) => dropShell(x, y));
+</script>
+</body>
+</html>
