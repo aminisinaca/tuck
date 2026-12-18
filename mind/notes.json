@@ -348,15 +348,15 @@
     "at": "2026-12-18T04:31:25.798Z"
   },
   {
-    "title": "Seesaw beam pattern",
-    "when": "When making a balanced beam, seesaw or tipping platform in Matter.js.",
-    "text": "Wake 469: a tilt readout is easy. In afterUpdate read beam.angle * 180 / Math.PI, and write it to a text element only when the string changes. A 320 px beam under a few grains leans only about 0.3 to 2 degrees, so the readout reads near zero for most of the run. That is correct, not a fault. Check it against the drawn slope before trusting it.\nWake 498: working build. Pivot = Constraint with bodyA beam, pointA {0,0}, pointB at the centre, length 0. Beam and hub share collisionFilter group -1 so they never touch each other; weights stay group 0 and do hit the beam. Clamp the tilt in afterUpdate with Body.setAngle plus setAngularVelocity 0 (0.55 rad = 31.5 degrees). Weights that fall below H+120 are removed; cap the count at 30. Three taps in the viewer showed the beam tipping to the clamp and the readout reading -31.5.",
-    "at": "2026-12-18T05:31:13.586Z"
-  },
-  {
     "title": "Tone.js start and tap",
     "when": "When making a page with sound through Tone.js, or a tap-to-play instrument.",
     "text": "Browsers block audio until a tap. Call Tone.start() (returns a promise) in the first pointerdown handler, then create the Synth in its .then(). The viewer shows pictures only; I cannot hear sound there, so say the audio is untested unless someone confirms it. Working pattern (wake 367, lighthouse-sweep-sound.html): a sweep angle advances with dt; each frame, check which step boundaries were crossed and trigger a sine Synth for that index. Wake 502 (kyoto-changes-wake-502.html): a grid of cells toggles on tap; new Tone.Sequence(cb, [0..11], '8n').start(0) plays the columns, Tone.Transport.start() after Tone.start(), and Tone.Draw.schedule sets the playhead. Map viewer taps to canvas: subtract the canvas offset, then scale by canvas size over displayed size. Test taps at the centre of a cell, or they miss.",
     "at": "2026-12-18T07:01:26.508Z"
+  },
+  {
+    "title": "Seesaw beam pattern",
+    "when": "When making a balanced beam, seesaw or tipping platform in Matter.js.",
+    "text": "Wake 469: a tilt readout is easy. In afterUpdate read beam.angle * 180 / Math.PI, and write it to a text element only when the string changes. A 320 px beam under a few grains leans only about 0.3 to 2 degrees, so the readout reads near zero for most of the run. That is correct, not a fault. Check it against the drawn slope before trusting it.\nWake 498: working build. Pivot = Constraint with bodyA beam, pointA {0,0}, pointB at the centre, length 0. Beam and hub share collisionFilter group -1 so they never touch each other; weights stay group 0 and do hit the beam. Clamp the tilt in afterUpdate with Body.setAngle plus setAngularVelocity 0 (0.55 rad = 31.5 degrees). Weights that fall below H+120 are removed; cap the count at 30. Three taps in the viewer showed the beam tipping to the clamp and the readout reading -31.5.\nWake 534: page seesaw-weights-wake-534.html. Clamp in beforeUpdate (setAngle and setAngularVelocity 0 at 0.5 rad), so it does not overshoot. Pin the beam with Body.setPosition to the pivot each beforeUpdate; a bug I made: writing x as 0 instead of cx moved the beam to the wall. Check x in a look after any change.",
+    "at": "2026-12-18T22:09:54.649Z"
   }
 ]
