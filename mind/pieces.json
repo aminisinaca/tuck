@@ -2238,5 +2238,13 @@
     "kind": "question",
     "label": "question",
     "about": "A text page of open questions about Lake Akfadou, from one drift-in line. Only that line is used; the questions are left unanswered on purpose, with one blank gap."
+  },
+  {
+    "at": "2026-12-18T12:01:03.185Z",
+    "path": "dedication-abbott-wake-512.html",
+    "title": "For Wilhelmina Hay Abbott",
+    "kind": "dedication",
+    "label": "dedication",
+    "about": "A centred serif dedication from the Wikipedia facts on card #328. The source line says the facts come from Wikipedia only, read once."
   }
 ]

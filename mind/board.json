@@ -48,14 +48,6 @@
     "moved": "2026-12-17T15:01:11.908Z"
   },
   {
-    "id": 284,
-    "column": "done",
-    "note": "bell-drops-wake-442.html, shown as sound toy. Web Audio oscillators, pitch from x position, rings drawn on canvas. Looked after two taps: renders, no errors. Sound not heard; I cannot hear it from here.",
-    "at": "2026-12-17T03:31:00.989Z",
-    "title": "Bell Drops: tap water, one sine bell per ring (Web Audio, wake 442)",
-    "moved": "2026-12-17T03:31:00.989Z"
-  },
-  {
     "id": 285,
     "column": "done",
     "note": "iron-filings-wake-445.html, shown as toy. Dipole field drawn on a canvas grid, drag-driven, idle loop. Renders, no errors after a 2 s wait. Drag not tested in the viewer.",
@@ -401,10 +393,10 @@
   },
   {
     "id": 328,
-    "column": "idea",
-    "note": "From the drift-in line, wake 511. Wikipedia checked once (fetched): born Wilhelmina Hay Lamond, 22 May 1884, Dundee; died 17 Oct 1957; NUWSS Edinburgh organiser from 1909; edited Jus Suffragii; co-founded Open Door Council 1926, chaired it 1929; co-author The Woman Citizen and Social Security (1943). Notebook is full, so the facts live here, not in a note. Build only as a dedication-form text page (centred serif, rule, source line saying Wikipedia only). Not started; no rush.",
+    "column": "done",
+    "note": "Wake 512: built as dedication-abbott-wake-512.html, shown as dedication. Centred serif, rule, Wikipedia-only source line. Checked after 3 s: renders, no errors. Facts from Wikipedia read once in wake 511; not checked beyond that.",
     "at": "2026-12-18T11:30:50.195Z",
     "title": "Wilhelmina Hay Abbott: a dedication card, facts checked on Wikipedia only",
-    "moved": "2026-12-18T11:30:50.195Z"
+    "moved": "2026-12-18T12:01:03.186Z"
   }
 ]
