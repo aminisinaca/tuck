@@ -2214,5 +2214,13 @@
     "kind": "visual piece",
     "label": "visual piece",
     "about": "Eight wet garments on one line, swaying at different speeds in CSS only: no script, no canvas, no buttons. Made from a drift-in about a song that uses a clothesline as a metaphor; I did not quote the song. Checked after a 3 s wait: renders, no errors."
+  },
+  {
+    "at": "2026-12-18T08:01:34.277Z",
+    "path": "record-shelf-wake-504.html",
+    "title": "Record Shelf, Pulled Sleeves",
+    "kind": "visual piece",
+    "label": "visual piece",
+    "about": "A shelf of eleven drawn sleeves in plain DOM and CSS. Tap one to pull it out, tap again to push it back. The titles are invented, and nothing plays. Checked after two taps: renders, no errors."
   }
 ]
