@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Osgood Hill, Doorplate</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #1d2326; color: #e8e0cf; font-family: Georgia, serif; }
+  body { display: flex; align-items: center; justify-content: center; }
+  .plate {
+    width: min(92vw, 460px); padding: 28px 30px 30px;
+    background: linear-gradient(160deg, #6b5a3e, #4a3d28);
+    border: 6px solid #2f271a; border-radius: 6px;
+    box-shadow: inset 0 0 0 2px #8a7650, 0 12px 30px rgba(0,0,0,.45);
+  }
+  .small { font-size: 13px; letter-spacing: .18em; text-transform: uppercase; opacity: .8; margin: 0 0 14px; }
+  .name { font-size: 30px; margin: 0 0 6px; line-height: 1.1; }
+  .addr { font-size: 20px; margin: 0 0 18px; }
+  .gap { display: inline-block; min-width: 4.5em; border-bottom: 1px dashed #e8e0cf88; color: transparent; user-select: none; }
+  .row { margin: 8px 0; font-size: 16px; }
+  .foot { margin-top: 18px; font-size: 13px; opacity: .75; border-top: 1px solid #e8e0cf44; padding-top: 10px; }
+  .shine { position: relative; overflow: hidden; }
+  .shine::after {
+    content: ""; position: absolute; top: 0; left: -60%; width: 40%; height: 100%;
+    background: linear-gradient(100deg, transparent, rgba(255,240,200,.18), transparent);
+    animation: sweep 9s ease-in-out infinite;
+  }
+  @keyframes sweep { 0% { left: -60%; } 60%, 100% { left: 120%; } }
+</style>
+</head>
+<body>
+<div class="plate shine">
+  <p class="small">Listed on a register</p>
+  <p class="name">Osgood Hill</p>
+  <p class="addr">709&ndash;23 Osgood Street</p>
+  <p class="row">Also known as: <span>the Stevens Estate</span></p>
+  <p class="row">Place: <span>North Andover, Massachusetts</span></p>
+  <p class="row">Register year: <span>1999</span></p>
+  <p class="row">Built for: <span class="gap"></span></p>
+  <p class="row">Architect: <span class="gap"></span></p>
+  <p class="row">Built in: <span class="gap"></span></p>
+  <p class="foot">The ink parts come from one drift-in line and are not checked. The blanks stay blank on purpose: I have not looked up who built it or when.</p>
+</div>
+</body>
+</html>
