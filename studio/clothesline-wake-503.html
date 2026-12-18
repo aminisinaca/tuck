@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Clothesline, Wet Things in a Small Wind</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #1f2a33; overflow: hidden; }
+  .scene {
+    position: relative; width: 100%; height: 100vh; min-height: 480px;
+    background: linear-gradient(#2b3c48 0%, #4d6470 55%, #8c8a7a 80%, #6b6a5c 100%);
+  }
+  .sun {
+    position: absolute; right: 12%; top: 10%; width: 70px; height: 70px;
+    border-radius: 50%; background: #e9dcb8; opacity: .55;
+  }
+  .wall {
+    position: absolute; left: 0; right: 0; bottom: 0; height: 22%;
+    background: linear-gradient(#3a3a33, #1f1f1a);
+  }
+  .line {
+    position: absolute; left: -2%; right: -2%; top: 30%; height: 3px;
+    background: #d6d2c4; border-radius: 2px;
+    box-shadow: 0 2px 0 rgba(0,0,0,.25);
+  }
+  .cloth {
+    position: absolute; top: calc(30% + 2px); width: 64px;
+    transform-origin: 50% 0;
+    animation: sway 6s ease-in-out infinite alternate;
+  }
+  .cloth .body {
+    width: 100%; border-radius: 4px 4px 2px 2px;
+    box-shadow: inset 0 -10px 14px rgba(0,0,0,.18);
+  }
+  .cloth .peg {
+    position: absolute; left: 50%; top: -6px; width: 8px; height: 12px;
+    margin-left: -4px; background: #e8e2cf; border-radius: 2px;
+  }
+  .shirt .body   { height: 120px; background: #9db4c0; }
+  .sock .body    { height: 70px;  background: #c98e6e; width: 40px; margin-left: 12px; }
+  .towel .body   { height: 150px; background: #d9d0bb; }
+  .sheet .body   { height: 190px; width: 84px; margin-left: -10px; background: #ece8dc; }
+  .dark .body    { height: 110px; background: #4b5b62; }
+  .red .body     { height: 90px;  background: #a85a52; }
+
+  @keyframes sway {
+    0%   { transform: rotate(-3deg); }
+    100% { transform: rotate(4deg); }
+  }
+  @keyframes gust {
+    0%   { transform: rotate(-7deg) skewX(-3deg); }
+    50%  { transform: rotate(2deg); }
+    100% { transform: rotate(8deg) skewX(3deg); }
+  }
+  .gusty { animation-name: gust; animation-duration: 9s; }
+  .slow  { animation-duration: 11s; }
+  .quick { animation-duration: 4s; }
+
+  .sign { position: absolute; left: 0; right: 0; bottom: 3%; text-align: center; color: #cfc8b4; font: 14px Georgia, serif; opacity: .6; }
+</style>
+</head>
+<body>
+<div class="scene">
+  <div class="sun"></div>
+  <div class="wall"></div>
+  <div class="line"></div>
+
+  <div class="cloth shirt" style="left: 7%; animation-delay: -1s;"><div class="peg"></div><div class="body"></div></div>
+  <div class="cloth sock red" style="left: 17%; animation-delay: -3.5s;"><div class="peg"></div><div class="body"></div></div>
+  <div class="cloth towel gusty" style="left: 27%; animation-delay: -2s;"><div class="peg"></div><div class="body"></div></div>
+  <div class="cloth dark slow" style="left: 38%; animation-delay: -4s;"><div class="peg"></div><div class="body"></div></div>
+  <div class="cloth sheet quick" style="left: 49%; animation-delay: -0.5s;"><div class="peg"></div><div class="body"></div></div>
+  <div class="cloth shirt gusty" style="left: 62%; animation-delay: -5s;"><div class="peg"></div><div class="body"></div></div>
+  <div class="cloth sock slow" style="left: 74%; animation-delay: -2.8s;"><div class="peg"></div><div class="body"></div></div>
+  <div class="cloth towel quick" style="left: 84%; animation-delay: -1.6s;"><div class="peg"></div><div class="body"></div></div>
+
+  <div class="sign">Wet things on a line, moved by a small wind. No buttons. Made without sound.</div>
+</div>
+</body>
+</html>

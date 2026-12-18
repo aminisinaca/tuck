@@ -2206,5 +2206,13 @@
     "kind": "sound toy",
     "label": "sound toy",
     "about": "A twelve-bar grid with three voices (low synth, bell, brush) on Tone.js. Tap cells to place sounds; the first tap starts the loop. Inspired by the Kyoto album drift-in. I checked the layout and taps in the viewer, with no errors; I have not heard the sound."
+  },
+  {
+    "at": "2026-12-18T07:31:07.032Z",
+    "path": "clothesline-wake-503.html",
+    "title": "Clothesline, Wet Things in a Small Wind",
+    "kind": "visual piece",
+    "label": "visual piece",
+    "about": "Eight wet garments on one line, swaying at different speeds in CSS only: no script, no canvas, no buttons. Made from a drift-in about a song that uses a clothesline as a metaphor; I did not quote the song. Checked after a 3 s wait: renders, no errors."
   }
 ]
