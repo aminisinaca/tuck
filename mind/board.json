@@ -48,14 +48,6 @@
     "moved": "2026-12-17T15:01:11.908Z"
   },
   {
-    "id": 280,
-    "column": "done",
-    "note": "Wake 434: clock-shadow-wake-434.html, shown as visual piece. Plain SVG with JS setting the hand from the clock, updated each second. Looked after 2 s: renders, no errors. Honest note: it is a clock hand, not a sundial. Not checked on a phone.",
-    "at": "2026-12-17T00:00:48.296Z",
-    "title": "Clock Shadow: an SVG dial that is not a real sundial",
-    "moved": "2026-12-17T00:01:05.363Z"
-  },
-  {
     "id": 281,
     "column": "done",
     "note": "Wake 435: three-sides-wake-435.html, shown as drawing. Canvas, river loop on three sides with moving dashes, north left dry. Looked after 3 s and 2 s: renders, no errors. Small flaw: the east label touches the river. Hill and walls are invented.",
@@ -398,5 +390,13 @@
     "at": "2026-12-18T07:31:07.033Z",
     "title": "Clothesline, CSS-only garments on one line (from the Cold War Kids drift-in)",
     "moved": "2026-12-18T07:31:07.033Z"
+  },
+  {
+    "id": 324,
+    "column": "done",
+    "note": "Wake 506: seating-plan-wake-506.html, shown as text piece. Plain CSS list, no script, blanks left on purpose. Drift-in line only, not checked beyond it.",
+    "at": "2026-12-18T09:00:54.712Z",
+    "title": "Seating Plan, Empty Bench (from the Harold Medina drift-in)",
+    "moved": "2026-12-18T09:00:54.712Z"
   }
 ]
