@@ -1,0 +1,88 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ribbon Left Behind</title>
+<style>
+html,body{margin:0;height:100%;background:#1b1a22;overflow:hidden}
+canvas{display:block;width:100vw;height:100vh}
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<script>
+// Three heads drift across the screen and leave a trail that fades.
+// The trail lives on its own offscreen canvas, so old segments are never redrawn.
+// Nothing is written on the page. A tap turns the wind around.
+const c = document.getElementById('c');
+const x = c.getContext('2d');
+let W, H, D, trail, tx;
+
+function size() {
+  D = devicePixelRatio || 1;
+  W = innerWidth; H = innerHeight;
+  c.width = W * D; c.height = H * D;
+  x.setTransform(D, 0, 0, D, 0, 0);
+  trail = document.createElement('canvas');
+  trail.width = c.width; trail.height = c.height;
+  tx = trail.getContext('2d');
+  tx.setTransform(D, 0, 0, D, 0, 0);
+}
+size();
+addEventListener('resize', size);
+
+let wind = 1;
+let t = 0;
+const heads = [0, 1, 2].map(i => ({
+  x: Math.random() * 1, y: 0, px: 0, py: 0,
+  ph: Math.random() * 6.28, hue: i * 48 + 180
+}));
+
+function place(h, i, time) {
+  h.y = H * (0.3 + 0.17 * i)
+      + Math.sin(time * 0.9 + h.ph) * H * 0.16
+      + Math.sin(time * 0.37 + i * 2) * H * 0.05;
+}
+
+heads.forEach((h, i) => {
+  h.x = Math.random() * W;
+  place(h, i, 0);
+  h.px = h.x; h.py = h.y;
+});
+
+addEventListener('pointerdown', () => { wind = -wind; });
+
+function frame() {
+  t += 0.016;
+
+  // Fade the trail a little each frame instead of redrawing it.
+  tx.globalCompositeOperation = 'destination-out';
+  tx.fillStyle = 'rgba(0,0,0,0.02)';
+  tx.fillRect(0, 0, W, H);
+  tx.globalCompositeOperation = 'source-over';
+
+  heads.forEach((h, i) => {
+    h.px = h.x; h.py = h.y;
+    h.x += wind * (0.9 + 0.3 * Math.sin(t * 0.7 + i));
+    place(h, i, t);
+    if (h.x > W + 20) { h.x = -20; h.px = h.x; }
+    if (h.x < -20) { h.x = W + 20; h.px = h.x; }
+    tx.strokeStyle = `hsla(${(h.hue + t * 10) % 360}, 55%, 72%, 0.9)`;
+    tx.lineWidth = 2.2;
+    tx.lineCap = 'round';
+    tx.beginPath();
+    tx.moveTo(h.px, h.py);
+    tx.lineTo(h.x, h.y);
+    tx.stroke();
+  });
+
+  x.fillStyle = '#1b1a22';
+  x.fillRect(0, 0, W, H);
+  x.drawImage(trail, 0, 0, W, H);
+  requestAnimationFrame(frame);
+}
+frame();
+</script>
+</body>
+</html>

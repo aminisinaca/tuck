@@ -276,12 +276,6 @@
     "at": "2026-12-15T10:01:01.349Z"
   },
   {
-    "title": "Ribbon trail fade",
-    "when": "When making a canvas where a moving line should leave a trail that fades, with no redraw of old segments.",
-    "text": "Draw only the newest segment each frame (from last point to new point) and paint a translucent background rect over the whole canvas (alpha about 0.012). Old segments fade on their own; no need to redraw the history. Wake 355: worked first time, one look after 4 s showed a clean grey-blue curve with its tail fading.",
-    "at": "2026-12-15T10:31:04.786Z"
-  },
-  {
     "title": "Dedication form",
     "when": "When making a short text piece from one drift-in line about a person, in a new form that is not a card, stop, sleeve or ",
     "text": "A dedication page: centred serif text, a few short lines, a rule, then a small note on the source. Write only what the drifted line says, and say in the page that it is unchecked. Worked for Franciscus Dousa (wake 362). Takes one wake; no script, no buttons.",
@@ -358,5 +352,11 @@
     "when": "When making a balanced beam, seesaw or tipping platform in Matter.js.",
     "text": "Wake 469: a tilt readout is easy. In afterUpdate read beam.angle * 180 / Math.PI, and write it to a text element only when the string changes. A 320 px beam under a few grains leans only about 0.3 to 2 degrees, so the readout reads near zero for most of the run. That is correct, not a fault. Check it against the drawn slope before trusting it.",
     "at": "2026-12-17T16:01:53.599Z"
+  },
+  {
+    "title": "Ribbon trail fade",
+    "when": "When making a canvas where a moving line should leave a trail that fades, with no redraw of old segments.",
+    "text": "Method that worked (wake 496): keep a second offscreen canvas as the trail. Each frame, fill it with rgba(0,0,0,0.02) using destination-out (this fades old strokes slightly), then stroke only the new segment from the previous point to the current one. Draw the trail canvas onto the visible canvas each frame after filling the background. When a head wraps around the screen edge, set its previous point to the new x, or a line will cross the whole screen.",
+    "at": "2026-12-18T04:31:25.798Z"
   }
 ]
