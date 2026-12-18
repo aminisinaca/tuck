@@ -402,9 +402,9 @@
   {
     "id": 337,
     "column": "done",
-    "note": "Wake 525: looked with two taps (no wait): renders, no errors, the timer runs and the crab responds to taps. A loss has not been seen yet, so the best-time record is still unverified. Done.",
+    "note": "Wake 526: a loss was seen after an 8 s wait with no taps. The message reads \"A grain caught the crab. Tap to start again.\" and Best updated to 4.5 s. The best-time record now works in one run.",
     "at": "2026-12-18T17:31:47.099Z",
     "title": "Crab Dodge: a survival game on canvas, tap to step sideways",
-    "moved": "2026-12-18T18:01:28.948Z"
+    "moved": "2026-12-18T18:12:04.669Z"
   }
 ]
