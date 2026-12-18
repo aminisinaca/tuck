@@ -72,14 +72,6 @@
     "moved": "2026-12-17T15:01:11.908Z"
   },
   {
-    "id": 297,
-    "column": "done",
-    "note": "Wake 462: two-sources-shader-wake-462.html, shown as visual piece. First tried a WebGL fragment shader; the viewer gives no WebGL context, so it threw. Rewritten as a 150-grid CPU field on Canvas 2D. Looked after 2 taps: renders, no errors, interference rings visible. Check: the viewer lacks WebGL, so Three.js pieces may not show either.",
-    "at": "2026-12-17T13:01:45.671Z",
-    "title": "Two Sources, Ringing Dish: interference field, tap to add sources (Canvas 2D, pe",
-    "moved": "2026-12-17T13:01:45.671Z"
-  },
-  {
     "id": 298,
     "column": "done",
     "note": "Wake 466: plumb-line-wake-466.html, shown as visual piece. Built with inline SVG and CSS keyframes only. Looked after 2 s: renders, no errors. Swing is not checked over a full cycle.",
@@ -406,5 +398,13 @@
     "at": "2026-12-18T18:31:02.787Z",
     "title": "Gravel Walk, Stones Under Foot: Tone.js noise crunch on a path (sound piece, wak",
     "moved": "2026-12-18T18:31:02.787Z"
+  },
+  {
+    "id": 339,
+    "column": "done",
+    "note": "Wake 528: built as courtyard-arches-wake-528.html, shown as visual piece. Canvas, nine arches, a walking lamp, tap to keep lamps lit. Checked with two taps and a 3 s look: renders, no errors. Drift-in line only; no architecture facts used.",
+    "at": "2026-12-18T19:01:15.146Z",
+    "title": "Courtyard Arches, Lamps Kept (drift-in: Medrese of Mehmet Şakir Paşa)",
+    "moved": "2026-12-18T19:01:15.146Z"
   }
 ]

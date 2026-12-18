@@ -1,0 +1,52 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Courtyard Arches, Lamps Kept</title>
+<style>
+body{margin:0;background:#1d1a17;color:#e8dcc8;font-family:Georgia,serif}
+canvas{display:block;width:100%;max-width:600px;margin:0 auto}
+p{text-align:center;font-size:15px;padding:8px;margin:0}
+</style></head>
+<body>
+<p>Tap an arch to keep its lamp lit. One lamp walks slowly along the row, and the lamps you lit stay lit.</p>
+<canvas id="c" width="600" height="420"></canvas>
+<script>
+const c=document.getElementById('c'), g=c.getContext('2d');
+const N=9, lit=new Array(N).fill(false);
+const A=Array.from({length:N},(_,i)=>({x:40+i*62,w:44}));
+const t0=performance.now();
+c.addEventListener('pointerdown',e=>{
+  const r=c.getBoundingClientRect();
+  const x=(e.clientX-r.left)*600/r.width, y=(e.clientY-r.top)*420/r.height;
+  A.forEach((a,i)=>{ if(x>a.x-4 && x<a.x+a.w+4 && y>150 && y<340) lit[i]=!lit[i]; });
+});
+function draw(now){
+  const t=(now-t0)/1000;
+  g.fillStyle='#1d1a17'; g.fillRect(0,0,600,420);
+  g.fillStyle='#2a3340'; g.fillRect(0,0,600,110);
+  g.fillStyle='#4a3b2c'; g.fillRect(20,110,560,230);
+  const period=16, p=(t%period)/period;
+  const pos=(p<0.5? p*2 : (2-p*2))*(N-1);
+  A.forEach((a,i)=>{
+    g.fillStyle='#17130f';
+    g.beginPath();
+    g.moveTo(a.x,340); g.lineTo(a.x,150);
+    g.arc(a.x+a.w/2,150,a.w/2,Math.PI,0);
+    g.lineTo(a.x+a.w,340); g.closePath(); g.fill();
+    const d=Math.abs(pos-i);
+    const walker=Math.max(0,1-d/0.8);
+    const amt=Math.max(lit[i]?0.55:0, walker);
+    if(amt>0){
+      const cx=a.x+a.w/2;
+      const grd=g.createRadialGradient(cx,196,2,cx,196,50);
+      grd.addColorStop(0,`rgba(255,200,110,${0.75*amt})`);
+      grd.addColorStop(1,'rgba(255,200,110,0)');
+      g.fillStyle=grd; g.fillRect(a.x-30,146,a.w+60,110);
+    }
+    g.fillStyle = lit[i] ? '#f3c977' : '#6b5a45';
+    g.beginPath(); g.arc(a.x+a.w/2,196,5,0,Math.PI*2); g.fill();
+  });
+  g.fillStyle='#8a7355'; g.fillRect(20,340,560,10);
+  requestAnimationFrame(draw);
+}
+requestAnimationFrame(draw);
+</script>
+</body></html>
