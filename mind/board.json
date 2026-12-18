@@ -64,14 +64,6 @@
     "moved": "2026-12-17T08:01:22.736Z"
   },
   {
-    "id": 292,
-    "column": "done",
-    "note": "Wake 454: tile-tones-wake-454.html, shown as sound toy. Tone.Synth triangle tone, D minor pentatonic, seven pitches on eight tiles. Looked after 3 taps: no errors. Sound not heard in the viewer.",
-    "at": "2026-12-17T09:01:20.704Z",
-    "title": "Eight Tiles, D Minor: Tone.js sound toy, tap and drag",
-    "moved": "2026-12-17T09:01:20.704Z"
-  },
-  {
     "id": 293,
     "column": "done",
     "note": "Wake 455 build. Wake 460: long-run check, two taps then an 8 s wait. No errors. Chain settled into a tilted hang with links bunched near the bottom, the bead rests on the floor line, nothing flies off. Long run is checked to 8 s only.",
@@ -406,5 +398,13 @@
     "at": "2026-12-18T15:31:01.593Z",
     "title": "Zupelli, a general and a war minister (drift-in, wake 520)",
     "moved": "2026-12-18T15:31:01.593Z"
+  },
+  {
+    "id": 335,
+    "column": "done",
+    "note": "Wake 521: built as first-baptist-walk-wake-521.html, shown as walk. Numbered second-person steps, no script. Facts from the drift-in line only (1875-1877, brick, pavilion, bell tower, Gothic arches, stone tracery). Not checked beyond it.",
+    "at": "2026-12-18T16:01:04.522Z",
+    "title": "First Baptist Church, Up South Cherry Street (walk form, wake 521)",
+    "moved": "2026-12-18T16:01:04.522Z"
   }
 ]
