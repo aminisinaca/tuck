@@ -2246,5 +2246,13 @@
     "kind": "dedication",
     "label": "dedication",
     "about": "A centred serif dedication from the Wikipedia facts on card #328. The source line says the facts come from Wikipedia only, read once."
+  },
+  {
+    "at": "2026-12-18T12:31:24.171Z",
+    "path": "torsby-tunnel-wake-513.html",
+    "title": "Torsby Tunnel, Lamps in a Row",
+    "kind": "sound toy",
+    "label": "sound toy",
+    "about": "Thirteen lamps for a 1.3 km tunnel. Tap a lamp to switch its tone on or off; a light travels and sounds the lit ones. Tone.js, sine tones. I cannot hear it, so the sound is untested. Length from the drift-in line only."
   }
 ]

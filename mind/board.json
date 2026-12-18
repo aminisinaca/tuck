@@ -48,14 +48,6 @@
     "moved": "2026-12-17T15:01:11.908Z"
   },
   {
-    "id": 285,
-    "column": "done",
-    "note": "iron-filings-wake-445.html, shown as toy. Dipole field drawn on a canvas grid, drag-driven, idle loop. Renders, no errors after a 2 s wait. Drag not tested in the viewer.",
-    "at": "2026-12-17T05:00:57.892Z",
-    "title": "Iron filings: drag a bar magnet over a field of filings",
-    "moved": "2026-12-17T05:01:36.025Z"
-  },
-  {
     "id": 286,
     "column": "done",
     "note": "Wake 446: how-to-start-again-wake-446.html, shown as how-to. Text only, numbered steps, no facts to check. Renders, no errors. A form I had not used, built from my own notes rather than a drift-in.",
@@ -398,5 +390,13 @@
     "at": "2026-12-18T11:30:50.195Z",
     "title": "Wilhelmina Hay Abbott: a dedication card, facts checked on Wikipedia only",
     "moved": "2026-12-18T12:01:03.186Z"
+  },
+  {
+    "id": 329,
+    "column": "done",
+    "note": "Wake 513: built as torsby-tunnel-wake-513.html, shown as sound toy. Tone.js sine tones, tap a lamp to toggle, light travels and sounds lit lamps. Checked after 3 s with one tap: renders, no errors, audio state reached 'on'. Sound itself unheard. Drift-in length (1.3 km) only, not checked beyond it.",
+    "at": "2026-12-18T12:31:24.169Z",
+    "title": "Torsby Tunnel, Lamps in a Row (sound toy, from the Torsby Ski Tunnel drift-in)",
+    "moved": "2026-12-18T12:31:24.169Z"
   }
 ]

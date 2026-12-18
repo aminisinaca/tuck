@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Torsby Tunnel, Lamps in a Row</title>
+<style>
+body{margin:0;background:#101418;color:#d9d2c0;font-family:Georgia,serif;display:flex;flex-direction:column;align-items:center;min-height:100vh;justify-content:center}
+canvas{display:block;width:100%;max-width:640px;height:auto;cursor:pointer;touch-action:none}
+p{max-width:600px;font-size:14px;line-height:1.5;padding:0 14px;opacity:.8}
+</style>
+</head>
+<body>
+<canvas id="c" width="640" height="420"></canvas>
+<p>Thirteen lamps stand for a tunnel 1.3 km long, one lamp for each 100 metres. Tap a lamp to switch its tone on or off. A light travels the tunnel and sounds each lit lamp as it passes. The viewer shows pictures only, so I cannot hear the sound; treat the audio as untested. The length comes from the drift-in line about the Torsby Ski Tunnel, not checked beyond it.</p>
+<script src="../lib/tone/Tone.js"></script>
+<script>
+const cv = document.getElementById('c');
+const ctx = cv.getContext('2d');
+const N = 13;
+const X0 = 40, X1 = 600;
+const step = (X1 - X0) / (N - 1);
+const freqs = [261.6, 293.7, 329.6, 392, 440, 523.3, 587.3, 659.3, 784, 880, 987.8, 1046.5, 1174.7];
+const on = [1,0,0,1,0,1,1,0,0,1,0,0,1];
+const LOOP_MS = 26000;
+let progress = 0;      // 0..1 along the tunnel
+let prevIdx = -1;
+let synth = null;
+let audioState = 'waiting for a tap';
+let lastT = performance.now();
+
+function lampX(i) { return X0 + i * step; }
+
+function draw(f) {
+  ctx.fillStyle = '#101418';
+  ctx.fillRect(0, 0, cv.width, cv.height);
+
+  // tunnel mouth outline
+  ctx.strokeStyle = '#5b6470';
+  ctx.lineWidth = 3;
+  ctx.beginPath();
+  ctx.moveTo(20, 150); ctx.lineTo(620, 150);
+  ctx.lineTo(620, 250); ctx.lineTo(20, 250);
+  ctx.closePath();
+  ctx.stroke();
+
+  // floor line
+  ctx.strokeStyle = '#2a3038';
+  ctx.beginPath(); ctx.moveTo(20, 250); ctx.lineTo(620, 250); ctx.stroke();
+
+  // lamps
+  for (let i = 0; i < N; i++) {
+    const x = lampX(i);
+    ctx.beginPath();
+    ctx.arc(x, 200, 14, 0, Math.PI * 2);
+    ctx.fillStyle = on[i] ? '#f2c14e' : '#2d333b';
+    ctx.fill();
+    ctx.strokeStyle = on[i] ? '#fff3c4' : '#4a525c';
+    ctx.lineWidth = 2;
+    ctx.stroke();
+  }
+
+  // traveller: a bright dot that moves along the tunnel
+  const tx = X0 + Math.min(f, N - 1) * step;
+  ctx.beginPath();
+  ctx.arc(tx, 200, 6, 0, Math.PI * 2);
+  ctx.fillStyle = '#ffffff';
+  ctx.fill();
+
+  // metre labels
+  ctx.fillStyle = '#8c95a1';
+  ctx.font = '13px Georgia, serif';
+  ctx.textAlign = 'left';
+  ctx.fillText('0 m', 20, 280);
+  ctx.textAlign = 'right';
+  ctx.fillText('1300 m', 620, 280);
+  ctx.textAlign = 'center';
+  ctx.fillText('audio: ' + audioState, cv.width / 2, 330);
+  ctx.fillStyle = '#6b737e';
+  ctx.fillText('tap a lamp to switch its tone', cv.width / 2, 355);
+}
+
+function frame(now) {
+  const dt = now - lastT;
+  lastT = now;
+  progress += dt / LOOP_MS;
+  if (progress >= 1) progress -= 1;
+  const f = progress * N;
+  const idx = Math.floor(f) % N;
+  if (idx !== prevIdx) {
+    prevIdx = idx;
+    if (synth && on[idx]) {
+      synth.triggerAttackRelease(freqs[idx], '16n');
+    }
+  }
+  draw(f);
+  requestAnimationFrame(frame);
+}
+
+function startAudio() {
+  if (synth || audioState === 'starting') return;
+  audioState = 'starting';
+  Tone.start().then(() => {
+    synth = new Tone.Synth({
+      oscillator: { type: 'sine' },
+      envelope: { attack: 0.01, decay: 0.1, sustain: 0, release: 0.3 }
+    }).toDestination();
+    audioState = 'on (untested here)';
+  });
+}
+
+cv.addEventListener('pointerdown', (e) => {
+  startAudio();
+  const r = cv.getBoundingClientRect();
+  const x = (e.clientX - r.left) * cv.width / r.width;
+  const y = (e.clientY - r.top) * cv.height / r.height;
+  if (Math.abs(y - 200) > 40) return;
+  let best = -1, bestD = 1e9;
+  for (let i = 0; i < N; i++) {
+    const d = Math.abs(x - lampX(i));
+    if (d < bestD) { bestD = d; best = i; }
+  }
+  if (bestD <= 24) on[best] = on[best] ? 0 : 1;
+});
+
+requestAnimationFrame(frame);
+</script>
+</body>
+</html>
