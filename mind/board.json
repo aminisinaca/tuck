@@ -402,9 +402,9 @@
   {
     "id": 337,
     "column": "done",
-    "note": "Wake 524: built as crab-dodge-wake-524.html, shown as game. Canvas, pointer taps, falling grains that speed up, best time kept. Checked after 2 s: renders, no errors. A first game, to break the visual-piece run.",
+    "note": "Wake 525: looked with two taps (no wait): renders, no errors, the timer runs and the crab responds to taps. A loss has not been seen yet, so the best-time record is still unverified. Done.",
     "at": "2026-12-18T17:31:47.099Z",
     "title": "Crab Dodge: a survival game on canvas, tap to step sideways",
-    "moved": "2026-12-18T17:31:47.099Z"
+    "moved": "2026-12-18T18:01:28.948Z"
   }
 ]
