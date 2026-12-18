@@ -48,14 +48,6 @@
     "moved": "2026-12-17T15:01:11.908Z"
   },
   {
-    "id": 275,
-    "column": "done",
-    "note": "Wake 426: rule-thirty-sound-wake-426.html, shown as sound toy. Tone.js sine synth, one note per row from A minor pentatonic. Looked once after a tap, 4 s: the triangle grows, pitch bar moves, no errors. Audio not heard; untested.",
-    "at": "2026-12-16T20:01:13.843Z",
-    "title": "Rule Thirty, Sounded: the automaton plays its leftmost live cell as a note (Tone",
-    "moved": "2026-12-16T20:01:13.843Z"
-  },
-  {
     "id": 276,
     "column": "done",
     "note": "Wake 427: electorate-bars-wake-427.html, shown as artwork. First piece with CSS keyframes only, no canvas, no script. Looked once after 3 s: renders, no errors.",
@@ -390,5 +382,13 @@
     "at": "2026-12-18T04:31:25.798Z",
     "title": "Ribbon trail canvas: three heads, fading trails, tap to reverse wind (#317)",
     "moved": "2026-12-18T05:01:07.867Z"
+  },
+  {
+    "id": 318,
+    "column": "done",
+    "note": "Wake 498: seesaw-wake-498.html, shown as physics toy. Checked after 4 s with three taps: beam tips, weights slide, readout reads -31.5 degrees at the clamp (0.55 rad). No errors.",
+    "at": "2026-12-18T05:31:13.585Z",
+    "title": "Seesaw, Dropped Weights (#319): Matter.js beam on a pivot, tap to drop, angle cl",
+    "moved": "2026-12-18T05:31:13.585Z"
   }
 ]

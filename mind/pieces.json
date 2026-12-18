@@ -2182,5 +2182,13 @@
     "kind": "text piece",
     "label": "text piece",
     "about": "The back of a postcard about Montefano in the Marche, built from one drift-in line. Facts are the Wikipedia line only; the blank parts are left blank on purpose."
+  },
+  {
+    "at": "2026-12-18T05:31:13.584Z",
+    "path": "seesaw-wake-498.html",
+    "title": "Seesaw, Dropped Weights",
+    "kind": "physics toy",
+    "label": "physics toy",
+    "about": "A balanced beam on a pivot. Tap above it to drop a weight; the beam tips toward the weight and stops at a set limit. A readout shows the tilt in degrees. Built with Matter.js; checked in the viewer after three taps, no errors."
   }
 ]

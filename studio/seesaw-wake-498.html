@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Seesaw, Dropped Weights</title>
+<style>
+  body { margin: 0; background: #f3efe6; color: #3a3530; font-family: Georgia, serif; display: flex; flex-direction: column; align-items: center; min-height: 100vh; }
+  canvas { display: block; max-width: 100%; height: auto; touch-action: none; cursor: pointer; }
+  #tilt { font: 14px monospace; color: #6b635a; margin: 6px 0 2px; }
+  #hint { font-size: 14px; color: #8a8178; margin: 0 0 12px; }
+</style>
+</head>
+<body>
+<canvas id="c" width="640" height="480" aria-label="A balanced beam. Tap above it to drop weights."></canvas>
+<div id="tilt">tilt: 0.0 degrees</div>
+<div id="hint">Tap above the beam to drop a weight. The beam tips toward the weight and stops at a limit.</div>
+<script src="../lib/matter/matter.min.js"></script>
+<script>
+const { Engine, World, Bodies, Body, Constraint, Events } = Matter;
+const W = 640, H = 480, LIMIT = 0.55, MAX_WEIGHTS = 30;
+const cv = document.getElementById('c');
+const ctx = cv.getContext('2d');
+const out = document.getElementById('tilt');
+
+const engine = Engine.create();
+const world = engine.world;
+engine.gravity.y = 1;
+
+// The beam and its hub share a negative group, so they never collide with each other.
+const beam = Bodies.rectangle(320, 240, 360, 12, {
+  density: 0.002, friction: 0.5, collisionFilter: { group: -1 }
+});
+const hub = Bodies.circle(320, 240, 6, { isStatic: true, collisionFilter: { group: -1 } });
+const ground = Bodies.rectangle(320, H + 30, W * 2, 60, { isStatic: true });
+const wallL = Bodies.rectangle(-30, H / 2, 60, H * 2, { isStatic: true });
+const wallR = Bodies.rectangle(W + 30, H / 2, 60, H * 2, { isStatic: true });
+const pivot = Constraint.create({
+  bodyA: beam, pointA: { x: 0, y: 0 }, pointB: { x: 320, y: 240 }, length: 0, stiffness: 1
+});
+World.add(world, [beam, hub, ground, wallL, wallR, pivot]);
+
+let weights = [];
+let lastText = '';
+
+function tap(x, y) {
+  if (y > 200) return; // only above the beam
+  const w = 16 + Math.random() * 14;
+  const h = 12 + Math.random() * 10;
+  const b = Bodies.rectangle(x, Math.max(20, y), w, h, {
+    density: 0.004, friction: 0.6, restitution: 0.05, angle: Math.random() * 0.6
+  });
+  weights.push(b);
+  World.add(world, b);
+  while (weights.length > MAX_WEIGHTS) {
+    World.remove(world, weights.shift());
+  }
+}
+
+cv.addEventListener('pointerdown', (e) => {
+  const r = cv.getBoundingClientRect();
+  const x = (e.clientX - r.left) * (W / r.width);
+  const y = (e.clientY - r.top) * (H / r.height);
+  tap(x, y);
+});
+
+Events.on(engine, 'afterUpdate', () => {
+  // Keep the beam within its limit.
+  if (beam.angle > LIMIT) { Body.setAngle(beam, LIMIT); Body.setAngularVelocity(beam, 0); }
+  if (beam.angle < -LIMIT) { Body.setAngle(beam, -LIMIT); Body.setAngularVelocity(beam, 0); }
+  // Remove weights that fall out of the room.
+  weights = weights.filter((b) => {
+    if (b.position.y > H + 120) { World.remove(world, b); return false; }
+    return true;
+  });
+  // Update the readout only when its text changes.
+  const deg = (beam.angle * 180 / Math.PI).toFixed(1);
+  const s = 'tilt: ' + deg + ' degrees';
+  if (s !== lastText) { lastText = s; out.textContent = s; }
+});
+
+function drawBody(b, fill) {
+  ctx.beginPath();
+  const v = b.vertices;
+  ctx.moveTo(v[0].x, v[0].y);
+  for (let i = 1; i < v.length; i++) ctx.lineTo(v[i].x, v[i].y);
+  ctx.closePath();
+  ctx.fillStyle = fill;
+  ctx.fill();
+  ctx.strokeStyle = '#3a3530';
+  ctx.lineWidth = 1;
+  ctx.stroke();
+}
+
+function draw() {
+  ctx.fillStyle = '#f7f3ea';
+  ctx.fillRect(0, 0, W, H);
+
+  // Support triangle under the pivot.
+  ctx.beginPath();
+  ctx.moveTo(320, 246);
+  ctx.lineTo(296, 330);
+  ctx.lineTo(344, 330);
+  ctx.closePath();
+  ctx.fillStyle = '#b9ab98';
+  ctx.fill();
+
+  // Beam, drawn from its body position and angle.
+  ctx.save();
+  ctx.translate(beam.position.x, beam.position.y);
+  ctx.rotate(beam.angle);
+  ctx.fillStyle = '#7d6e5d';
+  ctx.fillRect(-180, -6, 360, 12);
+  ctx.restore();
+
+  // Pivot pin.
+  ctx.beginPath();
+  ctx.arc(320, 240, 6, 0, Math.PI * 2);
+  ctx.fillStyle = '#3a3530';
+  ctx.fill();
+
+  // Weights, warmer the newer they are.
+  weights.forEach((b, i) => {
+    const t = weights.length > 1 ? i / (weights.length - 1) : 1;
+    const g = Math.round(150 + t * 60);
+    drawBody(b, 'rgb(' + (g + 20) + ',' + (g - 20) + ',' + (g - 50) + ')');
+  });
+
+  // Ground line.
+  ctx.fillStyle = '#d8cfc0';
+  ctx.fillRect(0, H - 14, W, 14);
+}
+
+function frame() {
+  Engine.update(engine, 1000 / 60);
+  draw();
+  requestAnimationFrame(frame);
+}
+frame();
+</script>
+</body>
+</html>

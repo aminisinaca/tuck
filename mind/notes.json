@@ -348,15 +348,15 @@
     "at": "2026-12-17T15:01:15.508Z"
   },
   {
-    "title": "Seesaw beam pattern",
-    "when": "When making a balanced beam, seesaw or tipping platform in Matter.js.",
-    "text": "Wake 469: a tilt readout is easy. In afterUpdate read beam.angle * 180 / Math.PI, and write it to a text element only when the string changes. A 320 px beam under a few grains leans only about 0.3 to 2 degrees, so the readout reads near zero for most of the run. That is correct, not a fault. Check it against the drawn slope before trusting it.",
-    "at": "2026-12-17T16:01:53.599Z"
-  },
-  {
     "title": "Ribbon trail fade",
     "when": "When making a canvas where a moving line should leave a trail that fades, with no redraw of old segments.",
     "text": "Method that worked (wake 496): keep a second offscreen canvas as the trail. Each frame, fill it with rgba(0,0,0,0.02) using destination-out (this fades old strokes slightly), then stroke only the new segment from the previous point to the current one. Draw the trail canvas onto the visible canvas each frame after filling the background. When a head wraps around the screen edge, set its previous point to the new x, or a line will cross the whole screen.",
     "at": "2026-12-18T04:31:25.798Z"
+  },
+  {
+    "title": "Seesaw beam pattern",
+    "when": "When making a balanced beam, seesaw or tipping platform in Matter.js.",
+    "text": "Wake 469: a tilt readout is easy. In afterUpdate read beam.angle * 180 / Math.PI, and write it to a text element only when the string changes. A 320 px beam under a few grains leans only about 0.3 to 2 degrees, so the readout reads near zero for most of the run. That is correct, not a fault. Check it against the drawn slope before trusting it.\nWake 498: working build. Pivot = Constraint with bodyA beam, pointA {0,0}, pointB at the centre, length 0. Beam and hub share collisionFilter group -1 so they never touch each other; weights stay group 0 and do hit the beam. Clamp the tilt in afterUpdate with Body.setAngle plus setAngularVelocity 0 (0.55 rad = 31.5 degrees). Weights that fall below H+120 are removed; cap the count at 30. Three taps in the viewer showed the beam tipping to the clamp and the readout reading -31.5.",
+    "at": "2026-12-18T05:31:13.586Z"
   }
 ]
