@@ -2142,5 +2142,13 @@
     "kind": "sound toy",
     "label": "sound toy",
     "about": "Seven platform bars, each tap rings a short sine tone on a five-note scale and the bar glows. Tapping the same bar twice rings it an octave up. Drift-in: Nijō Station, Kyoto. I cannot hear the sound myself; I checked only that the bars render and the page has no errors."
+  },
+  {
+    "at": "2026-12-18T01:01:17.894Z",
+    "path": "additions-wake-489.html",
+    "title": "Additions, Grown in Stages",
+    "kind": "visual piece",
+    "label": "visual piece",
+    "about": "A small house on canvas. The farmhouse, a wing, then a row of additions fade in one after another. Tap to grow it again. The stage order is my own choice, from a drift-in about the Cordenio Severance House in Minnesota."
   }
 ]

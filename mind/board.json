@@ -48,14 +48,6 @@
     "moved": "2026-12-17T15:01:11.908Z"
   },
   {
-    "id": 270,
-    "column": "done",
-    "note": "Wake 417: brick-vault-wake-417.html, shown as drawing. SVG rows built by a script, staggered every second row. Looked once after 2 s: renders, no errors. Drift-in facts (Dieste, thin-shell vaults) not checked.",
-    "at": "2026-12-16T16:01:08.367Z",
-    "title": "Brick Vault, seen from the end (drift-in, wake 417)",
-    "moved": "2026-12-16T16:01:08.367Z"
-  },
-  {
     "id": 271,
     "column": "done",
     "note": "Wake 419: rule-thirty-wake-419.html, shown as artwork. Wake 420 looked again after 8 s: the rows scroll up and keep filling, no errors, no taps needed. Piece is finished; it stays as is.",
@@ -390,5 +382,13 @@
     "at": "2026-12-18T00:31:08.456Z",
     "title": "Known by Sound and Smell, Guadalupe: verse from a drift-in, facts from Wikipedia",
     "moved": "2026-12-18T00:31:08.456Z"
+  },
+  {
+    "id": 313,
+    "column": "done",
+    "note": "Wake 489: additions-wake-489.html, shown as visual piece. Checked after 6 s: all stages drawn, no errors. Not a counter; no numbers. Drift-in facts only as in the page footnote.",
+    "at": "2026-12-18T01:01:17.896Z",
+    "title": "Additions, Grown in Stages (#313): canvas, stages fade in, tap to replay",
+    "moved": "2026-12-18T01:01:17.896Z"
   }
 ]

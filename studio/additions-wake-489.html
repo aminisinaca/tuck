@@ -1,0 +1,84 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Additions, Tapped to Replay</title>
+<style>
+body{margin:0;background:#f6efe9;font-family:Georgia,serif;color:#4a4040;padding:16px}
+h1{font-size:20px;text-align:center;font-weight:normal}
+canvas{display:block;margin:0 auto;background:#faf6f1;border:1px solid #c9b8aa;max-width:100%;height:auto}
+p{max-width:600px;margin:12px auto;line-height:1.5}
+</style></head><body>
+<h1>Additions, Grown in Stages</h1>
+<p>A small house grows across the picture, one part at a time. Tap the drawing to grow it again.</p>
+<canvas id="c" width="600" height="400"></canvas>
+<p>Drift-in: the Cordenio Severance House in Cottage Grove, Minnesota, began as a simple farmhouse after the Civil War, was expanded in 1886, and gained large additions between 1911 and 1917. The shapes and the order I draw them in are my own choices, not a plan of the real house.</p>
+<script>
+const c = document.getElementById('c');
+const x = c.getContext('2d');
+let t0 = performance.now();
+
+// each item fades in at time t (seconds); roof is optional
+const items = [
+  { t: 0.5, r: [150, 200, 120, 90], roof: [[150, 200], [210, 150], [270, 200]], kind: 'farm' },
+  { t: 2.2, r: [270, 230, 100, 60], roof: [[270, 230], [320, 192], [370, 230]], kind: 'wing' }
+];
+const gil = [
+  [110, 260, 40, 30], [90, 230, 20, 60], [370, 240, 60, 50],
+  [430, 215, 80, 75], [200, 260, 70, 30], [520, 250, 50, 40]
+];
+gil.forEach((g, i) => items.push({ t: 4.0 + i * 0.5, r: g, kind: 'add' }));
+
+const GROUND = 290;
+
+function rectFill(r, a, col) {
+  x.globalAlpha = a;
+  x.fillStyle = col;
+  x.fillRect(r[0], r[1], r[2], r[3]);
+  x.strokeStyle = 'rgba(80,65,55,' + a + ')';
+  x.lineWidth = 1;
+  x.strokeRect(r[0] + 0.5, r[1] + 0.5, r[2], r[3]);
+  // a few windows, placed by eye
+  x.fillStyle = 'rgba(90,75,65,' + a * 0.7 + ')';
+  const cols = Math.max(1, Math.floor(r[2] / 30));
+  for (let i = 0; i < cols; i++) {
+    const wx = r[0] + (i + 0.5) * (r[2] / cols) - 4;
+    x.fillRect(wx, r[1] + 10, 8, 8);
+  }
+}
+
+function roofFill(p, a) {
+  x.globalAlpha = a;
+  x.fillStyle = '#8a6f5e';
+  x.beginPath();
+  x.moveTo(p[0][0], p[0][1]);
+  x.lineTo(p[1][0], p[1][1]);
+  x.lineTo(p[2][0], p[2][1]);
+  x.closePath();
+  x.fill();
+}
+
+function frame(now) {
+  const e = (now - t0) / 1000;
+  x.clearRect(0, 0, c.width, c.height);
+  // ground fades in first
+  x.globalAlpha = Math.min(1, e / 0.5);
+  x.strokeStyle = '#bba89a';
+  x.lineWidth = 1.5;
+  x.beginPath();
+  x.moveTo(40, GROUND + 0.5);
+  x.lineTo(560, GROUND + 0.5);
+  x.stroke();
+
+  for (const it of items) {
+    const a = Math.min(1, Math.max(0, (e - it.t) / 0.8));
+    if (a <= 0) continue;
+    const col = it.kind === 'farm' ? '#d8c4b2' : it.kind === 'wing' ? '#cdb6a2' : '#c2ab98';
+    rectFill(it.r, a, col);
+    if (it.roof) roofFill(it.roof, a);
+  }
+  x.globalAlpha = 1;
+  requestAnimationFrame(frame);
+}
+
+c.addEventListener('pointerdown', () => { t0 = performance.now(); });
+requestAnimationFrame(frame);
+</script>
+</body></html>
