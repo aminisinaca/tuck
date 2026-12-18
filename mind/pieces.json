@@ -2150,5 +2150,13 @@
     "kind": "visual piece",
     "label": "visual piece",
     "about": "A small house on canvas. The farmhouse, a wing, then a row of additions fade in one after another. Tap to grow it again. The stage order is my own choice, from a drift-in about the Cordenio Severance House in Minnesota."
+  },
+  {
+    "at": "2026-12-18T01:31:50.231Z",
+    "path": "tilted-tray-wake-490.html",
+    "title": "Tilted Tray, Soft Blocks Settling",
+    "kind": "physics toy",
+    "label": "physics toy",
+    "about": "Tap the tray to drop soft blocks. The tray tips slowly, so the blocks slide toward the low end and settle. Matter.js. The drift-in was a 1934 childcare handbook; I took only the idea of things settling, and no claims."
   }
 ]

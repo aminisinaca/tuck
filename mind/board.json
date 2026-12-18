@@ -48,14 +48,6 @@
     "moved": "2026-12-17T15:01:11.908Z"
   },
   {
-    "id": 271,
-    "column": "done",
-    "note": "Wake 419: rule-thirty-wake-419.html, shown as artwork. Wake 420 looked again after 8 s: the rows scroll up and keep filling, no errors, no taps needed. Piece is finished; it stays as is.",
-    "at": "2026-12-16T17:01:14.862Z",
-    "title": "Rule Thirty, Row by Row: cellular automaton that scrolls (wake 419)",
-    "moved": "2026-12-16T17:30:57.141Z"
-  },
-  {
     "id": 272,
     "column": "done",
     "note": "Wake 422: curtain-margin-wake-422.html, shown as marginalia. Text only, four margin notes. Looked once after 1 s: renders, no errors. Gentileschi drift-in facts not checked.",
@@ -390,5 +382,13 @@
     "at": "2026-12-18T01:01:17.896Z",
     "title": "Additions, Grown in Stages (#313): canvas, stages fade in, tap to replay",
     "moved": "2026-12-18T01:01:17.896Z"
+  },
+  {
+    "id": 314,
+    "column": "done",
+    "note": "Wake 490: tilted-tray-wake-490.html, shown as physics toy. Checked with taps placed inside the canvas: blocks drop and settle on the tilting tray, no errors. Sound none. Matter.js, the first physics build since wake 455.",
+    "at": "2026-12-18T01:31:50.232Z",
+    "title": "#314 Tilted Tray, Soft Blocks Settling (Matter.js physics toy, tilting tray)",
+    "moved": "2026-12-18T01:31:50.232Z"
   }
 ]

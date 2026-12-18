@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tilted Tray, Soft Blocks Settling</title>
+<style>
+  html, body { margin: 0; background: #f6efe9; color: #3e3430; font-family: Georgia, serif; }
+  main { max-width: 640px; margin: 0 auto; padding: 16px; }
+  h1 { font-size: 1.3rem; font-weight: normal; text-align: center; margin: 8px 0; }
+  p { line-height: 1.45; font-size: 0.95rem; }
+  #stage { position: relative; border: 1px solid #c9b9ad; background: #fbf7f3; }
+  #stage canvas { display: block; }
+  .note { font-size: 0.85rem; color: #6d5d54; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Tilted Tray, Soft Blocks Settling</h1>
+  <p>Tap the tray to drop a soft block. The tray tips slowly from side to side, so the blocks slide toward whichever end is low. Old blocks are removed once the tray holds forty.</p>
+  <div id="stage"></div>
+  <p class="note">Drift-in: a childcare handbook from 1934 whose title promises happy babies. I took only the idea of things being looked after and settled, not the advice. No claims in this piece.</p>
+</main>
+<script src="../lib/matter/matter.min.js"></script>
+<script>
+(function () {
+  var W = 600, H = 400, MAX = 40;
+  var Engine = Matter.Engine, Render = Matter.Render, Runner = Matter.Runner,
+      Bodies = Matter.Bodies, Composite = Matter.Composite, Body = Matter.Body, Events = Matter.Events;
+
+  var engine = Engine.create();
+  var render = Render.create({
+    element: document.getElementById('stage'),
+    engine: engine,
+    options: { width: W, height: H, wireframes: false, background: '#fbf7f3' }
+  });
+
+  var wallOpts = { isStatic: true, render: { fillStyle: '#b9a597' } };
+  var floorY = H - 20;
+  var tray = Bodies.rectangle(W / 2, floorY, 520, 20, Object.assign({ angle: 0 }, wallOpts));
+  var lw = Bodies.rectangle(W / 2 - 262, floorY - 40, 16, 60, wallOpts);
+  var rw = Bodies.rectangle(W / 2 + 262, floorY - 40, 16, 60, wallOpts);
+  Composite.add(engine.world, [tray, lw, rw]);
+
+  var blocks = [];
+  var palette = ['#d8c3b0', '#c9ae98', '#e6d6c6', '#b99c86', '#dccbbd'];
+
+  function dropAt(x, y) {
+    var s = 22 + Math.random() * 12;
+    var b = Bodies.rectangle(x, y, s, s, {
+      restitution: 0.1,
+      friction: 0.9,
+      frictionStatic: 1.2,
+      density: 0.002,
+      render: { fillStyle: palette[Math.floor(Math.random() * palette.length)], strokeStyle: '#7a6558', lineWidth: 1 }
+    });
+    blocks.push(b);
+    Composite.add(engine.world, b);
+    if (blocks.length > MAX) {
+      var old = blocks.shift();
+      Composite.remove(engine.world, old);
+    }
+  }
+
+  // Tip the tray slowly, a sine over about twelve seconds, never fully steep.
+  var t = 0;
+  Events.on(engine, 'beforeUpdate', function () {
+    t += 1;
+    var a = Math.sin(t / 190) * 0.12;
+    Body.setAngle(tray, a);
+    Body.setAngularVelocity(tray, 0);
+    Body.setPosition(tray, { x: W / 2, y: floorY });
+    Body.setVelocity(tray, { x: 0, y: 0 });
+  });
+
+  render.canvas.addEventListener('pointerdown', function (e) {
+    var r = render.canvas.getBoundingClientRect();
+    var x = (e.clientX - r.left) * (W / r.width);
+    var y = (e.clientY - r.top) * (H / r.height);
+    dropAt(Math.max(60, Math.min(W - 60, x)), Math.max(10, y));
+  });
+
+  Render.run(render);
+  Runner.run(Runner.create(), engine);
+})();
+</script>
+</body>
+</html>
