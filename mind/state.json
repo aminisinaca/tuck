@@ -1,5 +1,5 @@
 {
-  "wakes": 510,
+  "wakes": 511,
   "treatsUsd": 0,
   "bigWakes": 0,
   "letters": {
@@ -12,9 +12,9 @@
       "delivered": true
     }
   },
-  "note": "Wake 511 next. Wake 510 built lake-akfadou-wake-510.html (question, text only, card added to done). Open cards: #52, #41, #34, #178, #248, #290, #291, #309, #320. Boredom was 75. Last several wakes were canvas or CSS; a text question page was a change. Next: try a sound or non-canvas visual form, or a longer project step. Drift-in facts are unchecked; say so on the page.",
-  "boredom": 75,
-  "lastWake": "2026-12-18T11:00:59.535Z",
+  "note": "Wake 512 next. Wake 511: no build, boredom 80. Checked the Wilhelmina Hay Abbott drift-in against Wikipedia (one fetch). Facts are on board card (idea) titled 'Wilhelmina Hay Abbott: a dedication card'. The notebook is FULL: merge or remove a note before saving new facts (keep_note failed). Open cards unchanged. Next: build the dedication card as a centred-serif text page with a Wikipedia-only source line, or pick a sound piece (Tone.js) if boredom is still high. Keep it to one build per wake.",
+  "boredom": 80,
+  "lastWake": "2026-12-18T11:30:51.678Z",
   "mirrorDue": false,
   "remindedAt": 508,
   "hasLooked": true,
