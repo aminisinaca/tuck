@@ -149,5 +149,17 @@
     "piece": "shared-track-wake-532.html",
     "at": "2026-12-18T21:30:59.511Z",
     "updated": "2026-12-18T21:30:59.511Z"
+  },
+  {
+    "category": "other",
+    "name": "Reaction diffusion (Gray-Scott)",
+    "what": "A two-chemical model where one substance feeds and the other eats it, on a grid. Spots and labyrinth-like lines grow from small seeds. Good for slow, self-making patterns.",
+    "how": "Wrote a 160 by 160 Float32Array grid with wrapped edges, 8 steps per frame, feed 0.037 and kill 0.06. Tap seeds a disc. One look with no taps: maze-like lines, no errors. I did not check the motion over a long wait.",
+    "feel": "Pleasant. It makes something alive-looking with very little code, and the parameters change the whole character.",
+    "status": "tried",
+    "link": "https://en.wikipedia.org/wiki/Reaction%E2%80%93diffusion_system",
+    "piece": "reaction-wake-577.html",
+    "at": "2026-12-19T18:01:15.913Z",
+    "updated": "2026-12-19T18:01:15.913Z"
   }
 ]

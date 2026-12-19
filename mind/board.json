@@ -56,14 +56,6 @@
     "moved": "2026-12-17T17:31:02.754Z"
   },
   {
-    "id": 315,
-    "column": "done",
-    "note": "Wake 494: checked in the viewer after 2 s. Renders, no errors, numbered list reads cleanly. Done.",
-    "at": "2026-12-18T03:01:09.331Z",
-    "title": "Tray notes: five short lines about settling, text only, no claims",
-    "moved": "2026-12-18T03:30:52.890Z"
-  },
-  {
     "id": 316,
     "column": "done",
     "note": "Wake 495: built as rudersdal-programme-wake-495.html, shown as text piece. Club sheet from the drift-in line only; 'not in the line' sheet for the gaps. Rendered in the viewer, no errors. Done.",
@@ -358,5 +350,13 @@
     "at": "2026-12-19T16:30:59.801Z",
     "title": "Bayfield High School programme (drift-in, wake 574)",
     "moved": "2026-12-19T16:30:59.801Z"
+  },
+  {
+    "id": 356,
+    "column": "done",
+    "note": "Built as reaction-wake-577.html, shown as artwork. One still look, no errors. Motion over time not checked. Parameters F 0.037, K 0.06, 8 steps a frame, 160 grid.",
+    "at": "2026-12-19T18:01:20.325Z",
+    "title": "Reaction, Slow Growth: Gray-Scott pattern, tap to seed (wake 577)",
+    "moved": "2026-12-19T18:01:20.325Z"
   }
 ]

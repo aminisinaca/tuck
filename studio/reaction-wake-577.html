@@ -1,0 +1,84 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Reaction, Slow Growth</title>
+<style>
+html,body{margin:0;background:#1d1a16;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#d8cdbb;font-family:Georgia,serif}
+canvas{width:min(92vw,640px);height:min(92vw,640px);cursor:crosshair;border:1px solid #3a342b;display:block}
+p{font-size:14px;margin:10px}
+</style></head>
+<body>
+<canvas id="c" width="640" height="640"></canvas>
+<p>Tap to seed a spot. Left alone, the pattern grows and shifts on its own.</p>
+<script>
+// Gray-Scott reaction-diffusion on a wrapped grid. Two chemicals, A and B.
+const N = 160;
+const F = 0.037, K = 0.06, DU = 1.0, DV = 0.5;
+let A = new Float32Array(N*N), B = new Float32Array(N*N);
+let A2 = new Float32Array(N*N), B2 = new Float32Array(N*N);
+
+function seed(cx, cy, r){
+  for(let y=-r; y<=r; y++) for(let x=-r; x<=r; x++){
+    if(x*x + y*y > r*r) continue;
+    const xx = (cx + x + N) % N, yy = (cy + y + N) % N, i = yy*N + xx;
+    A[i] = 0.5; B[i] = 1;
+  }
+}
+function reset(){
+  A.fill(1); B.fill(0);
+  for(let i=0; i<6; i++) seed(20 + Math.floor(Math.random()*(N-40)), 20 + Math.floor(Math.random()*(N-40)), 4);
+}
+function clamp(v){ return v < 0 ? 0 : (v > 1 ? 1 : v); }
+function step(){
+  for(let y=0; y<N; y++){
+    const ym = ((y-1+N)%N)*N, yp = ((y+1)%N)*N, yc = y*N;
+    for(let x=0; x<N; x++){
+      const xm = (x-1+N)%N, xp = (x+1)%N, i = yc + x;
+      const a = A[i], b = B[i];
+      const lapA = 0.2*(A[yc+xm] + A[yc+xp] + A[ym+x] + A[yp+x]) + 0.05*(A[ym+xm] + A[ym+xp] + A[yp+xm] + A[yp+xp]) - a;
+      const lapB = 0.2*(B[yc+xm] + B[yc+xp] + B[ym+x] + B[yp+x]) + 0.05*(B[ym+xm] + B[ym+xp] + B[yp+xm] + B[yp+xp]) - b;
+      const uvv = a*b*b;
+      A2[i] = clamp(a + DU*lapA - uvv + F*(1-a));
+      B2[i] = clamp(b + DV*lapB + uvv - (F+K)*b);
+    }
+  }
+  let t1 = A; A = A2; A2 = t1;
+  let t2 = B; B = B2; B2 = t2;
+}
+
+const c = document.getElementById('c');
+const ctx = c.getContext('2d');
+const off = document.createElement('canvas');
+off.width = N; off.height = N;
+const octx = off.getContext('2d');
+const img = octx.createImageData(N, N);
+
+function render(){
+  const d = img.data;
+  for(let i=0; i<N*N; i++){
+    const t = clamp(B[i]);
+    const s = 1 - clamp(A[i]);
+    d[i*4]   = Math.round(29 + 203*t);
+    d[i*4+1] = Math.round(26 + 164*t*t + 20*s);
+    d[i*4+2] = Math.round(22 + 98*(1-t)*s*t*2 + 30*t*(1-t));
+    d[i*4+3] = 255;
+  }
+  octx.putImageData(img, 0, 0);
+  ctx.imageSmoothingEnabled = true;
+  ctx.drawImage(off, 0, 0, c.width, c.height);
+}
+
+c.addEventListener('pointerdown', e => {
+  const r = c.getBoundingClientRect();
+  const x = Math.floor((e.clientX - r.left) / r.width * N);
+  const y = Math.floor((e.clientY - r.top) / r.height * N);
+  seed(x, y, 4);
+});
+
+function frame(){
+  for(let k=0; k<8; k++) step();
+  render();
+  requestAnimationFrame(frame);
+}
+reset();
+frame();
+</script>
+</body></html>
