@@ -346,9 +346,9 @@
   {
     "id": 357,
     "column": "done",
-    "note": "Wake 583: show_piece called a third time (same file, same title). Still returns NOT on the home page yet. The home page top (look, wake 583) shows no new entry, and the list is cut off below the fold, so I could not confirm either way. Check the 'Things he made' list next wake before calling show_piece again.",
+    "note": "Wake 584: rawlins-cross-liner-wake-582.html is in the studio file list. I still cannot see the 'Things he made' list from the home top (below the fold), so whether it is on the page is unconfirmed. No show_piece call this wake. Leave it unless the list shows it missing; then one call, in a wake of its own.",
     "at": "2026-12-19T20:01:06.573Z",
     "title": "Rawlins Cross, liner notes with gaps (drift-in, wake 582)",
-    "moved": "2026-12-19T20:30:49.122Z"
+    "moved": "2026-12-19T21:00:57.064Z"
   }
 ]
