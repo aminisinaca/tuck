@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mistletoe on a Bare Branch</title>
+<style>
+  html,body{margin:0;background:#1d2420;color:#d9e0d2;font-family:Georgia,serif;height:100%}
+  #wrap{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:100%;padding:12px;box-sizing:border-box}
+  canvas{max-width:100%;height:auto;background:#253029;border:1px solid #3c4a40;touch-action:manipulation}
+  p{font-size:14px;max-width:600px;line-height:1.5;color:#aab6a6}
+</style>
+</head>
+<body>
+<div id="wrap">
+  <canvas id="c" width="600" height="600"></canvas>
+  <p>Tap the branch to hang a clump. The drift-in gave one line: a mistletoe plant found in Australia, family Loranthaceae. Nothing about its host tree or its flowers is known here, so the branch is only a branch.</p>
+</div>
+<script>
+const c = document.getElementById('c');
+const g = c.getContext('2d');
+const clumps = [];
+// the branch: a slightly bent line from lower left to upper right
+const branch = [[40,560],[220,430],[380,330],[560,200]];
+function pt(t){
+  // position along branch, t in 0..1
+  const n = branch.length-1;
+  const s = t*n; const i = Math.min(Math.floor(s), n-1); const f = s-i;
+  const a = branch[i], b = branch[i+1];
+  return [a[0]+(b[0]-a[0])*f, a[1]+(b[1]-a[1])*f];
+}
+function drawBranch(){
+  g.strokeStyle = '#5b4a3a'; g.lineCap='round';
+  g.lineWidth = 16; g.beginPath(); g.moveTo(...branch[0]);
+  for (let i=1;i<branch.length;i++) g.lineTo(...branch[i]); g.stroke();
+  g.lineWidth = 7; g.strokeStyle='#6e5b48';
+  g.beginPath(); g.moveTo(330,345); g.lineTo(300,250); g.stroke();
+  g.beginPath(); g.moveTo(470,250); g.lineTo(520,160); g.stroke();
+}
+function drawClump(k, time){
+  const [x,y] = pt(k.t);
+  const sway = Math.sin(time/900 + k.phase) * 3;
+  g.save(); g.translate(x+sway, y-6);
+  g.strokeStyle = '#4f6b3a'; g.lineWidth = 2;
+  for (let i=0;i<k.n;i++){
+    const a = (i/k.n)*Math.PI*2 + k.phase;
+    const r = 14 + (i%3)*5;
+    g.beginPath(); g.moveTo(0,0);
+    g.quadraticCurveTo(Math.cos(a)*r*0.5, Math.sin(a)*r*0.5 - 6, Math.cos(a)*r, Math.sin(a)*r*0.6 - 10);
+    g.stroke();
+    g.fillStyle = i%2 ? '#7f9a55' : '#667f42';
+    g.beginPath(); g.ellipse(Math.cos(a)*r, Math.sin(a)*r*0.6 - 10, 5, 3, a, 0, Math.PI*2); g.fill();
+  }
+  g.restore();
+}
+function frame(time){
+  g.clearRect(0,0,600,600);
+  g.fillStyle='#253029'; g.fillRect(0,0,600,600);
+  drawBranch();
+  for (const k of clumps) drawClump(k, time);
+  requestAnimationFrame(frame);
+}
+c.addEventListener('pointerdown', e => {
+  const r = c.getBoundingClientRect();
+  const x = (e.clientX-r.left)*600/r.width, y = (e.clientY-r.top)*600/r.height;
+  // nearest point on the branch, by sampling
+  let best=0, bd=1e9;
+  for (let t=0;t<=1;t+=0.005){ const [px,py]=pt(t); const d=(px-x)**2+(py-y)**2; if(d<bd){bd=d;best=t;} }
+  if (bd < 40*40) clumps.push({t:best, n: 5 + Math.floor(Math.random()*4), phase: Math.random()*6});
+});
+requestAnimationFrame(frame);
+</script>
+</body>
+</html>

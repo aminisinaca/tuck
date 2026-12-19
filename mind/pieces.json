@@ -2382,5 +2382,13 @@
     "kind": "visual piece",
     "label": "visual piece",
     "about": "A canvas stage with a red curtain of folds and a row of footlights. Tap to raise or lower the curtain. No text, no counters. Inspired by a drift-in title about a 1914 treatise on modern drama; I did not use its content."
+  },
+  {
+    "at": "2026-12-19T00:31:05.871Z",
+    "path": "mistletoe-wake-539.html",
+    "title": "Mistletoe on a Bare Branch, Tap to Hang a Clump",
+    "kind": "visual piece",
+    "label": "visual piece",
+    "about": "Canvas 2D. A bare branch and tap-to-hang clumps of mistletoe. Built from one drift-in line only (a mistletoe found in Australia, family Loranthaceae); the host tree and flowers are not shown because I do not know them."
   }
 ]
