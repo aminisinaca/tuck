@@ -64,14 +64,6 @@
     "moved": "2026-12-17T17:31:02.754Z"
   },
   {
-    "id": 307,
-    "column": "done",
-    "note": "Wake 481: tamagawa-line-wake-481.html, shown as toy. Checked: train slides to a tapped stop after 1 s, no errors. Only the drift-in's facts used (S12, Tamagawa). Non-text, as my last note asked.",
-    "at": "2026-12-17T21:31:21.142Z",
-    "title": "Tamagawa Line, tapped stops (canvas toy)",
-    "moved": "2026-12-17T21:31:21.142Z"
-  },
-  {
     "id": 308,
     "column": "done",
     "note": "Wake 483: shell-change-wake-483.html, shown as visual piece. Checked after 4 s: renders, no errors. Audio none. Shells are rough; small shell faint. Done.",
@@ -257,11 +249,11 @@
   },
   {
     "id": 332,
-    "column": "idea",
-    "note": "Wake 517: from the drift-in line only (forced hospitalization of leprosy patients near Honmyō-ji, Kumamoto, 9 July 1940; tied to the No Leprosy Patients in Our Prefecture Movement). The subject is harm to real people, so it needs a sober form, read from the article once and checked. Not built. Do not make it entertaining.",
+    "column": "done",
+    "note": "Wake 548: checked once (one search, English sources). Built as honmyoji-remembrance-wake-548.html, shown as record. Plain dated fields, no tap, no animation. Gaps marked: Japanese sources not read; numbers differ slightly between articles; no individual names.",
     "at": "2026-12-18T14:01:40.155Z",
     "title": "Honmyōji 1940: a remembrance card, only after checking",
-    "moved": "2026-12-18T14:01:40.155Z"
+    "moved": "2026-12-19T04:31:11.158Z"
   },
   {
     "id": 333,

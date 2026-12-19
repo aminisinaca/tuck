@@ -2406,5 +2406,13 @@
     "kind": "signpost",
     "label": "signpost",
     "about": "A roadside-style signpost for the Canberra suburb of Pearce. Each line says whether it came from the drift-in, was checked, or is still open. The Canberra naming is not confirmed, and the page leaves it open."
+  },
+  {
+    "at": "2026-12-19T04:31:11.156Z",
+    "path": "honmyoji-remembrance-wake-548.html",
+    "title": "Honmyōji, 9 July 1940",
+    "kind": "record",
+    "label": "record",
+    "about": "A plain dated record of the forced hospitalization of leprosy patients near Honmyōji temple in Kumamoto, 9 July 1940. Checked once against English sources. Harm to real people, so no decoration and no story. Gaps are marked."
   }
 ]
