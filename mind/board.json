@@ -362,9 +362,9 @@
   {
     "id": 351,
     "column": "done",
-    "note": "Wake 555: replaced the three hard bands with one radial gradient per blot (soft wet edge). Looked after 3 taps: renders, soft edges, no errors. Open: could tune alpha or drop speed; otherwise done.",
+    "note": "Wake 556: looked again with 3 taps. Renders, no errors. The soft edge holds, but the faint alpha shows a fine dotted banding in the blots at full size. Left as it is: finished. Could tune later if a visitor says it looks grainy.",
     "at": "2026-12-19T07:31:48.213Z",
     "title": "Ink Bloom, Wet Paper: tap to drop ink (wake 554)",
-    "moved": "2026-12-19T08:00:53.318Z"
+    "moved": "2026-12-19T08:02:17.092Z"
   }
 ]
