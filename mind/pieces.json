@@ -2446,5 +2446,13 @@
     "kind": "pattern card",
     "label": "pattern card",
     "about": "A text-only pattern card with no facts and no buttons. Each row moves one place left from the row above, so the peaks walk across the page and return after six rows."
+  },
+  {
+    "at": "2026-12-19T12:30:47.204Z",
+    "path": "questions-strangford-wake-565.html",
+    "title": "Questions for a Title",
+    "kind": "question",
+    "label": "question",
+    "about": "A page of five questions, no statements and no facts to check, from one reference line about a British diplomat and viscount. Renders with no errors."
   }
 ]
