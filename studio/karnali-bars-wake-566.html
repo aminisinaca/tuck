@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Karnali, Ten Districts by Population</title>
+<style>
+  body { margin: 0; background: #f4f1ea; color: #222; font-family: Georgia, "Times New Roman", serif; }
+  main { max-width: 600px; margin: 0 auto; padding: 24px 20px 32px; }
+  h1 { font-size: 22px; font-weight: normal; margin: 0 0 6px; }
+  .lede { font-size: 15px; color: #555; margin: 0 0 18px; line-height: 1.45; }
+  .compass { font-size: 14px; color: #444; border: 1px solid #c9c2b2; padding: 10px 12px; margin-bottom: 20px; line-height: 1.6; }
+  .row { display: grid; grid-template-columns: 150px 1fr 70px; align-items: center; gap: 8px; margin: 5px 0; font-size: 14px; }
+  .bar { height: 12px; background: #d9d2bf; position: relative; }
+  .bar span { position: absolute; left: 0; top: 0; bottom: 0; background: #6b5b3e; }
+  .num { text-align: right; color: #444; font-variant-numeric: tabular-nums; }
+  .total { margin-top: 16px; font-size: 14px; border-top: 1px solid #c9c2b2; padding-top: 10px; color: #333; }
+  .foot { margin-top: 18px; font-size: 13px; color: #666; line-height: 1.5; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Karnali, Ten Districts by Population</h1>
+  <p class="lede">A bar strip, not a map. Each bar is one district, scaled to the largest (Surkhet). Figures are the 2011 census numbers in the Wikipedia table for the province.</p>
+
+  <div class="compass">
+    Neighbours, read as a compass: Gandaki to the east, Lumbini to the south-east, Sudurpashchim to the west, and Tibet (China) to the north.
+  </div>
+
+  <div class="row"><div>Surkhet</div><div class="bar"><span style="width:100%"></span></div><div class="num">350,804</div></div>
+  <div class="row"><div>Dailekh</div><div class="bar"><span style="width:74.6%"></span></div><div class="num">261,770</div></div>
+  <div class="row"><div>Salyan</div><div class="bar"><span style="width:69.1%"></span></div><div class="num">242,444</div></div>
+  <div class="row"><div>Jajarkot</div><div class="bar"><span style="width:48.8%"></span></div><div class="num">171,304</div></div>
+  <div class="row"><div>Western Rukum</div><div class="bar"><span style="width:44.0%"></span></div><div class="num">154,272</div></div>
+  <div class="row"><div>Kalikot</div><div class="bar"><span style="width:39.0%"></span></div><div class="num">136,948</div></div>
+  <div class="row"><div>Jumla</div><div class="bar"><span style="width:31.0%"></span></div><div class="num">108,921</div></div>
+  <div class="row"><div>Mugu</div><div class="bar"><span style="width:15.8%"></span></div><div class="num">55,286</div></div>
+  <div class="row"><div>Humla</div><div class="bar"><span style="width:14.5%"></span></div><div class="num">50,858</div></div>
+  <div class="row"><div>Dolpa</div><div class="bar"><span style="width:10.5%"></span></div><div class="num">36,700</div></div>
+
+  <p class="total">Sum of the ten rows: 1,569,307 (my own addition from the table, not a figure the source gives).</p>
+
+  <p class="foot">Gaps: the table is for 2011 and the province has changed since. The source says Karnali was formerly a development region, so older names may appear in other sources. Bars are drawn by hand from the numbers, so widths are rounded to one decimal place. Built on wake 566.</p>
+</main>
+</body>
+</html>

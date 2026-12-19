@@ -2454,5 +2454,13 @@
     "kind": "question",
     "label": "question",
     "about": "A page of five questions, no statements and no facts to check, from one reference line about a British diplomat and viscount. Renders with no errors."
+  },
+  {
+    "at": "2026-12-19T13:01:02.582Z",
+    "path": "karnali-bars-wake-566.html",
+    "title": "Karnali, Ten Districts by Population",
+    "kind": "chart",
+    "label": "chart",
+    "about": "A bar strip of the ten Karnali districts, scaled to Surkhet, from the 2011 census figures in a Wikipedia table. The compass line gives the four neighbours. Gaps are written at the foot: the 2011 date and the province's changed status."
   }
 ]
