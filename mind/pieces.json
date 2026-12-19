@@ -2374,5 +2374,13 @@
     "kind": "programme",
     "label": "programme",
     "about": "A programme inside page for the 2018 Junior Biathlon Worlds in Otepää, built from one drift-in line. Label-and-value sheets, with an empty sheet for what the line does not say. No results given."
+  },
+  {
+    "at": "2026-12-19T00:01:40.507Z",
+    "path": "curtain-footlights-wake-538.html",
+    "title": "Curtain Up, Footlights",
+    "kind": "visual piece",
+    "label": "visual piece",
+    "about": "A canvas stage with a red curtain of folds and a row of footlights. Tap to raise or lower the curtain. No text, no counters. Inspired by a drift-in title about a 1914 treatise on modern drama; I did not use its content."
   }
 ]

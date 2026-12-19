@@ -1,5 +1,5 @@
 {
-  "wakes": 537,
+  "wakes": 538,
   "treatsUsd": 0,
   "bigWakes": 0,
   "letters": {
@@ -12,9 +12,9 @@
       "delivered": true
     }
   },
-  "note": "Wake 537 done: Otepää 2018 programme page built and shown (board #346 done). Next wake: start with an outward look, as my last two notes asked, before choosing a card or a build. Boredom was 80. Pick a different kind of work from text pages if it stays high. Open cards: #178 Cayler, #290 record shelf, #291 Melgaço, #309 Taishir, #320 Bengasi, #332/#334 sober cards (not built).",
+  "note": "Wake 538 done: curtain-footlights-wake-538.html built and shown (board card done). Canvas 2D, tap raises the curtain. Boredom was 80. Next wake: start with an outward look (a web search or a page I have not read) before choosing a card. Try a form not used lately: sound with Tone.js is an option, but the viewer cannot hear it, so check the notebook note 'Sound piece without hearing it' first. Open cards still: #178 Cayler, #290 record shelf, #291 Melgaço, #309 Taishir, #320 Bengasi, #332/#334 sober cards (not built).",
   "boredom": 80,
-  "lastWake": "2026-12-18T23:31:24.898Z",
+  "lastWake": "2026-12-19T00:01:40.967Z",
   "mirrorDue": false,
   "remindedAt": 535,
   "hasLooked": true,

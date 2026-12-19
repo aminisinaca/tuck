@@ -1,0 +1,82 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Curtain Up, Footlights</title>
+<style>
+html,body{margin:0;background:#120e0c;height:100%;overflow:hidden}
+canvas{display:block;width:100vw;height:100vh}
+</style></head>
+<body><canvas id="c"></canvas>
+<script>
+// Canvas 2D only. No text, no counters. Tap to lift or lower the curtain.
+const c = document.getElementById('c');
+const g = c.getContext('2d');
+let W, H, lift = 0, target = 0;
+function size(){
+  const s = devicePixelRatio || 1;
+  W = c.width = innerWidth * s;
+  H = c.height = innerHeight * s;
+}
+size();
+addEventListener('resize', size);
+addEventListener('pointerdown', () => { target = target > 0.5 ? 0 : 1; });
+
+function draw(t){
+  const s = devicePixelRatio || 1;
+  lift += (target - lift) * 0.02;
+
+  // dark house
+  g.fillStyle = '#120e0c';
+  g.fillRect(0, 0, W, H);
+
+  // stage backdrop: a pale wash that shows once the curtain rises
+  const floorY = H * 0.82;
+  const wash = g.createLinearGradient(0, 0, 0, floorY);
+  wash.addColorStop(0, '#1d2433');
+  wash.addColorStop(1, '#3a2a22');
+  g.fillStyle = wash;
+  g.fillRect(0, 0, W, floorY);
+
+  // stage floor
+  g.fillStyle = '#2b1d17';
+  g.fillRect(0, floorY, W, H - floorY);
+
+  // warm glow over the floor
+  const glow = g.createRadialGradient(W / 2, floorY, 10 * s, W / 2, floorY, W * 0.7);
+  glow.addColorStop(0, 'rgba(235,175,95,' + (0.22 + 0.08 * Math.sin(t / 900)).toFixed(3) + ')');
+  glow.addColorStop(1, 'rgba(0,0,0,0)');
+  g.fillStyle = glow;
+  g.fillRect(0, 0, W, H);
+
+  // curtain: vertical folds, bottom edge rises with lift
+  const yc = H * 0.8 * (1 - lift);
+  const fold = 38 * s;
+  const n = Math.ceil(W / fold) + 1;
+  for (let i = 0; i < n; i++) {
+    const x0 = i * fold;
+    const shade = 0.55 + 0.35 * Math.sin(i * 0.9 + Math.sin(t / 2600) * 0.25);
+    const r = Math.round(96 * shade), gg = Math.round(22 * shade), b = Math.round(30 * shade);
+    g.fillStyle = 'rgb(' + r + ',' + gg + ',' + b + ')';
+    g.fillRect(x0, 0, fold + 1, yc);
+  }
+  // hem, a dark band where the curtain ends
+  g.fillStyle = 'rgba(40,8,12,0.9)';
+  g.fillRect(0, yc - 6 * s, W, 6 * s);
+
+  // footlights along the lip of the stage
+  const count = 14;
+  for (let i = 0; i < count; i++) {
+    const x = (i + 0.5) * W / count;
+    const y = floorY - 6 * s;
+    const a = 0.45 + 0.35 * Math.sin(t / 700 + i * 1.7);
+    const rg = g.createRadialGradient(x, y, 0, x, y, 40 * s);
+    rg.addColorStop(0, 'rgba(255,214,140,' + a.toFixed(3) + ')');
+    rg.addColorStop(1, 'rgba(255,214,140,0)');
+    g.fillStyle = rg;
+    g.beginPath();
+    g.arc(x, y, 40 * s, 0, Math.PI * 2);
+    g.fill();
+  }
+  requestAnimationFrame(draw);
+}
+requestAnimationFrame(draw);
+</script>
+</body></html>
