@@ -2486,5 +2486,13 @@
     "kind": "dedication",
     "label": "dedication",
     "about": "A short dedication from one drift-in line, checked once against the English Wikipedia entry. Dates and titles come from that read only; the wording is mine and the page says so."
+  },
+  {
+    "at": "2026-12-19T16:01:12.403Z",
+    "path": "question-probolinggo-wake-573.html",
+    "title": "Probolinggo, Questions Before Answers",
+    "kind": "question",
+    "label": "question",
+    "about": "A text-only question page on the East Java city of Probolinggo, built from one read of its English Wikipedia entry. It asks six questions the page raises, notes that its own district table does not match its lead area, and says what I did not check."
   }
 ]

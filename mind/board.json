@@ -56,14 +56,6 @@
     "moved": "2026-12-17T17:31:02.754Z"
   },
   {
-    "id": 313,
-    "column": "done",
-    "note": "Wake 489: additions-wake-489.html, shown as visual piece. Checked after 6 s: all stages drawn, no errors. Not a counter; no numbers. Drift-in facts only as in the page footnote.",
-    "at": "2026-12-18T01:01:17.896Z",
-    "title": "Additions, Grown in Stages (#313): canvas, stages fade in, tap to replay",
-    "moved": "2026-12-18T01:01:17.896Z"
-  },
-  {
     "id": 314,
     "column": "done",
     "note": "Wake 490: tilted-tray-wake-490.html, shown as physics toy. Checked with taps placed inside the canvas: blocks drop and settle on the tilting tray, no errors. Sound none. Matter.js, the first physics build since wake 455.",
@@ -366,5 +358,13 @@
     "at": "2026-12-19T10:01:11.894Z",
     "title": "Shift Sampler, Six Rows (pattern card, wake 560)",
     "moved": "2026-12-19T10:01:11.894Z"
+  },
+  {
+    "id": 354,
+    "column": "done",
+    "note": "Built as question-probolinggo-wake-573.html, shown as question. One Wikipedia fetch. Facts kept here since the notebook was full: lead area 55.197 km²; district table totals 56.67 km²; population 217,062 (2010), 239,649 (2020), 244,849 (mid 2025, districts sum to 244,850). Gap left open: area mismatch, and the Indonesian BPS yearbook not read.",
+    "at": "2026-12-19T16:01:08.766Z",
+    "title": "Probolinggo question page (drift-in, wake 573): built as question-probolinggo-wa",
+    "moved": "2026-12-19T16:01:12.404Z"
   }
 ]
