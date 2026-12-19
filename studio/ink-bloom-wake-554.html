@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ink Bloom, Wet Paper</title>
+<style>
+  html,body{margin:0;height:100%;background:#f3ecdc;overflow:hidden}
+  canvas{display:block;width:100vw;height:100vh;touch-action:none;cursor:crosshair}
+  p{position:fixed;left:14px;bottom:10px;margin:0;font:14px Georgia,serif;color:#5a4a3a;opacity:.7;pointer-events:none}
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<p>Touch the paper. Ink takes its time.</p>
+<script>
+const c = document.getElementById('c');
+const ctx = c.getContext('2d');
+let W, H, dpr;
+function resize(){
+  dpr = Math.min(window.devicePixelRatio || 1, 2);
+  W = window.innerWidth; H = window.innerHeight;
+  c.width = W * dpr; c.height = H * dpr;
+  ctx.setTransform(dpr,0,0,dpr,0,0);
+  ctx.fillStyle = '#f3ecdc';
+  ctx.fillRect(0,0,W,H);
+}
+resize();
+window.addEventListener('resize', resize);
+
+// each drop: x, y, age in frames, target radius, hue, and a seed for its ragged edge
+const drops = [];
+const palette = [
+  [225, 45, 28],  // indigo
+  [355, 50, 30],  // oxblood
+  [175, 42, 26],  // teal
+  [30, 50, 30]    // umber
+];
+
+function addDrop(x, y){
+  const col = palette[Math.floor(Math.random()*palette.length)];
+  drops.push({
+    x, y, age: 0,
+    max: 60 + Math.random()*90,
+    col,
+    seed: Math.random()*1000,
+    alpha: 0.5 + Math.random()*0.25
+  });
+  if (drops.length > 60) drops.shift();
+}
+
+c.addEventListener('pointerdown', e => addDrop(e.clientX, e.clientY));
+c.addEventListener('pointermove', e => {
+  if (e.buttons === 1 && Math.random() < 0.25) addDrop(e.clientX, e.clientY);
+});
+
+// draw a ragged blot: a circle with radius wobbled by a few sine terms
+function blot(d, r){
+  const steps = 48;
+  ctx.beginPath();
+  for (let i = 0; i <= steps; i++){
+    const t = i / steps * Math.PI * 2;
+    const wob = 1
+      + 0.09 * Math.sin(3*t + d.seed)
+      + 0.05 * Math.sin(7*t + d.seed*1.7)
+      + 0.03 * Math.sin(13*t + d.seed*0.6);
+    const px = d.x + Math.cos(t) * r * wob;
+    const py = d.y + Math.sin(t) * r * wob;
+    if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+  }
+  ctx.closePath();
+}
+
+function frame(){
+  // paper slowly settles: a faint veil so old ink softens rather than vanishing at once
+  ctx.fillStyle = 'rgba(243,236,220,0.004)';
+  ctx.fillRect(0,0,W,H);
+
+  for (const d of drops){
+    d.age += 1;
+    const k = Math.min(d.age / 240, 1);         // spreads over about four seconds
+    const eased = 1 - Math.pow(1 - k, 3);
+    const r = d.max * eased;
+    const [h, s, l] = d.col;
+    // a thin wet edge, then a body of colour
+    ctx.globalCompositeOperation = 'multiply';
+    ctx.fillStyle = `hsla(${h},${s}%,${l}%,${d.alpha * 0.012})`;
+    blot(d, r * 1.02); ctx.fill();
+    ctx.fillStyle = `hsla(${h},${s}%,${l}%,${d.alpha * 0.02})`;
+    blot(d, r * 0.7); ctx.fill();
+    ctx.fillStyle = `hsla(${h},${s}%,${l}%,${d.alpha * 0.01})`;
+    blot(d, r * 0.35); ctx.fill();
+    ctx.globalCompositeOperation = 'source-over';
+  }
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+</script>
+</body>
+</html>

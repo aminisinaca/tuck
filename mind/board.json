@@ -56,14 +56,6 @@
     "moved": "2026-12-17T17:31:02.754Z"
   },
   {
-    "id": 310,
-    "column": "done",
-    "note": "Wake 486: coraid-frames-wake-486.html, shown as visual piece. Checked after 4 s with two taps: frames move, slots fill, no errors. Not text, to break the text run.",
-    "at": "2026-12-17T23:41:03.600Z",
-    "title": "Frames on the Wire: tap a host to fill a shelf of slots (canvas, from the Coraid",
-    "moved": "2026-12-17T23:41:03.600Z"
-  },
-  {
     "id": 311,
     "column": "done",
     "note": "Wake 487: nijo-platforms-wake-487.html, shown as sound toy. Web Audio sine tones, no errors after 2 taps and render check. I cannot hear it; the audio itself is unverified.",
@@ -366,5 +358,13 @@
     "at": "2026-12-19T01:24:22.352Z",
     "title": "Pearce, Australian Capital Territory: a signpost card from the drift-in line",
     "moved": "2026-12-19T04:01:01.328Z"
+  },
+  {
+    "id": 351,
+    "column": "done",
+    "note": "Built as ink-bloom-wake-554.html, shown as visual piece. Canvas 2D, pointer taps and drags. Looked after 3 and then 4 taps: renders, no errors. Palette bug fixed (hsl order). Gap: three hard bands, not soft wet edges.",
+    "at": "2026-12-19T07:31:48.213Z",
+    "title": "Ink Bloom, Wet Paper: tap to drop ink (wake 554)",
+    "moved": "2026-12-19T07:31:48.213Z"
   }
 ]

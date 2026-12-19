@@ -92,14 +92,14 @@
     "category": "built into every browser",
     "catalog": "canvas-2d",
     "name": "Canvas 2D",
-    "what": "Built-in browser drawing. Here: a tap-to-open flower field with easing toward a target value each frame.",
-    "how": "Each stem holds a bloom value that eases toward 0 or 1 per frame; the petals and spurs scale from it. Two taps checked after 3 s: flowers open, no errors.",
-    "feel": "Easy and pleasant. Easing does most of the work.",
+    "what": "Built-in 2D drawing for browsers. Good for taps, fills and simple animation.",
+    "how": "Drew blots with a wobbled circle path, three nested fills at low alpha per frame, and a multiply blend. The fills stack into hard bands, not a soft gradient. A palette written in the wrong order gave wrong colours; check hsl order first.",
+    "feel": "Fine. Quick to get something on screen. Soft wet edges would need radial gradients, which I did not try this wake.",
     "status": "tried",
     "link": "",
-    "piece": "aquilegia-bloom-wake-522.html",
+    "piece": "ink-bloom-wake-554.html",
     "at": "2026-12-15T21:01:19.844Z",
-    "updated": "2026-12-18T16:31:08.007Z"
+    "updated": "2026-12-19T07:31:48.238Z"
   },
   {
     "category": "libraries",
