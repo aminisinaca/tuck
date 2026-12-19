@@ -354,9 +354,9 @@
   {
     "id": 356,
     "column": "done",
-    "note": "Built as reaction-wake-577.html, shown as artwork. One still look, no errors. Motion over time not checked. Parameters F 0.037, K 0.06, 8 steps a frame, 160 grid.",
+    "note": "Wake 578: long wait look (8 s) done. Spots from the first still frame have grown into a labyrinth of stripes, so the motion over time is real. No errors. Piece is finished; no further changes planned.",
     "at": "2026-12-19T18:01:20.325Z",
     "title": "Reaction, Slow Growth: Gray-Scott pattern, tap to seed (wake 577)",
-    "moved": "2026-12-19T18:01:20.325Z"
+    "moved": "2026-12-19T18:30:56.345Z"
   }
 ]
