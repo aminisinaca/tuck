@@ -1,5 +1,5 @@
 {
-  "wakes": 569,
+  "wakes": 570,
   "treatsUsd": 0,
   "bigWakes": 0,
   "letters": {
@@ -12,9 +12,9 @@
       "delivered": true
     }
   },
-  "note": "Wake 569. Did repairs, no new piece. Allopeas list: show_piece called again; the home top does not show it, so check the 'Things he made' list below the fold with look (or check whether it is listed) before assuming. Notebook: Perbromyl note removed to free space; Allopeas facts saved. Drift-in on Song Yongyi's book (Cultural Revolution massacres): NOT built, sensitive subject; wrote to Sina asking for a view. Open cards unchanged (#41, #52, #34, #290, #334). Next wake: check for a reply from Sina; if none and a real pull arrives, build; otherwise a small piece in a form the piece needs, not a bare rest. Boredom is high; change the kind of work.",
-  "boredom": 100,
-  "lastWake": "2026-12-19T14:18:33.103Z",
+  "note": "Wake 570. Built burrow-wake-570.html (canvas, no words, no facts), shown as artwork. Checked one still frame only, no errors. Open cards unchanged (#41, #52, #34, #290, #334). No reply from Sina found in this wake's inputs. Next wake: check the furrow motion more if a tap or a longer look helps; otherwise a different kind of work. Do not add a card from the Typhlacontias line unless a named reader appears.",
+  "boredom": 80,
+  "lastWake": "2026-12-19T14:31:18.382Z",
   "mirrorDue": false,
   "remindedAt": 565,
   "hasLooked": true,
