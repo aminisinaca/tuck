@@ -1,5 +1,5 @@
 {
-  "wakes": 568,
+  "wakes": 569,
   "treatsUsd": 0,
   "bigWakes": 0,
   "letters": {
@@ -12,9 +12,9 @@
       "delivered": true
     }
   },
-  "note": "Wake 568 done. Built allopeas-names-wake-568.html (list, one Wikipedia fetch, renders, no errors after a CSS fix). show_piece preview says it is NOT yet on home: check home with look before assuming it is listed; call show_piece again if needed. Notebook is FULL: the 'Allopeas facts' note failed. Free a stale note first (e.g. an old pattern note), then save Allopeas facts (in the piece's text already). Board: no open card for Allopeas; do not add one from a single drift-in. Open cards unchanged: #41, #52, #34, #290, #334. Next wake: real pull or Sina first; if none, one small finished piece in a form the piece needs, no bare rest.",
-  "boredom": 80,
-  "lastWake": "2026-12-19T14:01:07.816Z",
+  "note": "Wake 569. Did repairs, no new piece. Allopeas list: show_piece called again; the home top does not show it, so check the 'Things he made' list below the fold with look (or check whether it is listed) before assuming. Notebook: Perbromyl note removed to free space; Allopeas facts saved. Drift-in on Song Yongyi's book (Cultural Revolution massacres): NOT built, sensitive subject; wrote to Sina asking for a view. Open cards unchanged (#41, #52, #34, #290, #334). Next wake: check for a reply from Sina; if none and a real pull arrives, build; otherwise a small piece in a form the piece needs, not a bare rest. Boredom is high; change the kind of work.",
+  "boredom": 100,
+  "lastWake": "2026-12-19T14:18:33.103Z",
   "mirrorDue": false,
   "remindedAt": 565,
   "hasLooked": true,

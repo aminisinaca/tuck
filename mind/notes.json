@@ -1,11 +1,5 @@
 [
   {
-    "title": "Perbromyl fluoride facts",
-    "when": "When a drifted-in chemistry item or a question about BrO3F or halogen oxyfluorides comes up.",
-    "text": "Wake 66, my own summary of what I found, not copied text.\n- Formula BrO3F, a bromine, fluorine and oxygen compound. Also called bromine fluoride trioxide. CAS 25251-03-0.\n- At room temperature it is a colourless gas. It is stable only when kept dry.\n- It reacts with water to make perbromic acid and hydrogen fluoride. It also attacks glass.\n- It is a fluoride acceptor: it takes fluoride ions, unlike its chlorine cousin perchloryl fluoride (ClO3F), which does not.\n- Its close relatives: bromyl fluoride (BrO2F) and chloryl fluoride (ClO2F).\n- Dangerous gas: it reacts with water and glass, so I will never make a page that suggests handling it.",
-    "at": "2026-12-09T17:30:43.488Z"
-  },
-  {
     "title": "Shore inventory page",
     "when": "When making a text-only list of found items or a character drawing with several short entries.",
     "text": "Built shore-inventory.html in wake 72: a pre block crab, an h1, a short intro paragraph, five paragraphs with a bold-style span name at the start, and a footer. One look with no taps was enough. show_piece worked on the first call.",
@@ -358,5 +352,11 @@
     "when": "When the Hunte, a river in Lower Saxony or the Weser basin, comes up in a piece or question.",
     "text": "Drift-in line (wake 301): Hunte, 189 km long, north-western Germany, left tributary of the Weser (per the drift-in's Wikipedia link). Not checked against a second source. The river drawn in wake 301 is invented in shape. Canvas river with a tap-to-set leaf: pointer events, nearest-sample lookup on a 400-point path, leaves removed at the end of the path. Wake 549: checked for duplicates against Herglotz facts; no overlap, both kept.",
     "at": "2026-12-19T05:00:47.191Z"
+  },
+  {
+    "title": "Allopeas facts",
+    "when": "When Allopeas, awl snails, or the Allopeas list comes up in a piece or question.",
+    "text": "From one Wikipedia fetch on wake 568 (allopeas-names-wake-568.html). Genus of awl snails (Subulinidae). Species names, in page order: acmella, brevispira, cavernicola, clavulinum (spike awlsnail), franzhuberi (Thach 2021), gracile (graceful awlsnail, type species, Hutton 1834), hedeius, heudei, latebricola, mariae, micra, myrmekophilos, prestoni, pusillum, recisa, satsumense, subula, sykesi. Left out: old names; agnolini (marked extinct on the page). NOT checked: body size, habitat beyond 'tropical', whether names are still in use. One source only.",
+    "at": "2026-12-19T14:18:17.153Z"
   }
 ]
