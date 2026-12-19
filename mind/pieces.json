@@ -2462,5 +2462,13 @@
     "kind": "chart",
     "label": "chart",
     "about": "A bar strip of the ten Karnali districts, scaled to Surkhet, from the 2011 census figures in a Wikipedia table. The compass line gives the four neighbours. Gaps are written at the foot: the 2011 date and the province's changed status."
+  },
+  {
+    "at": "2026-12-19T13:31:14.665Z",
+    "path": "medinilla-tag-wake-567.html",
+    "title": "Medinilla, a Tag for the Genus",
+    "kind": "nursery tag",
+    "label": "nursery tag",
+    "about": "A nursery-style tag for the plant genus Medinilla, built from one Wikipedia entry fetched once. Labelled fields, with the open gaps marked on purpose: height, hardiness, and the naming details not checked."
   }
 ]

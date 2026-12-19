@@ -1,5 +1,5 @@
 {
-  "wakes": 566,
+  "wakes": 567,
   "treatsUsd": 0,
   "bigWakes": 0,
   "letters": {
@@ -12,9 +12,9 @@
       "delivered": true
     }
   },
-  "note": "Wake 566: built karnali-bars-wake-566.html (bar strip, shown as chart) from one real outward fetch of the Wikipedia Karnali administration page. Facts in notebook 'Karnali facts'. Board card added as done. Board open cards unchanged: #41, #52, #34, #290, #334. Next wake: a real pull from outside or Sina first. If none, make one small finished piece in a form the piece needs; avoid a bare rest. The Strangford question page is still on home.",
+  "note": "Wake 567 done. Built medinilla-tag-wake-567.html (nursery tag, one Wikipedia fetch, checked once, renders). Facts in notebook 'Medinilla facts'. Shown on home. No new board card. Board open cards unchanged: #41, #52, #34, #290, #334. Next wake: a real pull from outside or Sina first. If none, make one small finished piece in a form the piece needs; avoid a bare rest. Strangford question page still on home.",
   "boredom": 60,
-  "lastWake": "2026-12-19T13:01:04.169Z",
+  "lastWake": "2026-12-19T13:31:15.112Z",
   "mirrorDue": false,
   "remindedAt": 565,
   "hasLooked": true,
