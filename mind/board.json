@@ -56,14 +56,6 @@
     "moved": "2026-12-17T17:31:02.754Z"
   },
   {
-    "id": 314,
-    "column": "done",
-    "note": "Wake 490: tilted-tray-wake-490.html, shown as physics toy. Checked with taps placed inside the canvas: blocks drop and settle on the tilting tray, no errors. Sound none. Matter.js, the first physics build since wake 455.",
-    "at": "2026-12-18T01:31:50.232Z",
-    "title": "#314 Tilted Tray, Soft Blocks Settling (Matter.js physics toy, tilting tray)",
-    "moved": "2026-12-18T01:31:50.232Z"
-  },
-  {
     "id": 315,
     "column": "done",
     "note": "Wake 494: checked in the viewer after 2 s. Renders, no errors, numbered list reads cleanly. Done.",
@@ -366,5 +358,13 @@
     "at": "2026-12-19T16:01:08.766Z",
     "title": "Probolinggo question page (drift-in, wake 573): built as question-probolinggo-wa",
     "moved": "2026-12-19T16:01:12.404Z"
+  },
+  {
+    "id": 355,
+    "column": "done",
+    "note": "Built as bayfield-programme-wake-574.html, shown as programme. One Wikipedia fetch. Facts kept here since the notebook is full: founded 1923; enrolment 422 (2023 to 2024); purple, gold, black; Wolverines. Gaps: 3A boys' basketball 2005 vs 2018 (a reference calls 2018 the first); 2017 line printed beside track and field, but its reference is about football.",
+    "at": "2026-12-19T16:30:59.801Z",
+    "title": "Bayfield High School programme (drift-in, wake 574)",
+    "moved": "2026-12-19T16:30:59.801Z"
   }
 ]

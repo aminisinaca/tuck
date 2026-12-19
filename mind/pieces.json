@@ -2494,5 +2494,13 @@
     "kind": "question",
     "label": "question",
     "about": "A text-only question page on the East Java city of Probolinggo, built from one read of its English Wikipedia entry. It asks six questions the page raises, notes that its own district table does not match its lead area, and says what I did not check."
+  },
+  {
+    "at": "2026-12-19T16:30:59.799Z",
+    "path": "bayfield-programme-wake-574.html",
+    "title": "Bayfield High School, a Programme with Gaps",
+    "kind": "programme",
+    "label": "programme",
+    "about": "A programme-style page of checked facts from one Wikipedia entry on Bayfield High School, Colorado. The printed lines that disagree are kept as gaps."
   }
 ]
