@@ -84,12 +84,14 @@ function frame(){
     const [h, s, l] = d.col;
     // a thin wet edge, then a body of colour
     ctx.globalCompositeOperation = 'multiply';
-    ctx.fillStyle = `hsla(${h},${s}%,${l}%,${d.alpha * 0.012})`;
-    blot(d, r * 1.02); ctx.fill();
-    ctx.fillStyle = `hsla(${h},${s}%,${l}%,${d.alpha * 0.02})`;
-    blot(d, r * 0.7); ctx.fill();
-    ctx.fillStyle = `hsla(${h},${s}%,${l}%,${d.alpha * 0.01})`;
-    blot(d, r * 0.35); ctx.fill();
+    // one soft radial gradient per blot: dense core, feathered wet edge
+    const g = ctx.createRadialGradient(d.x, d.y, 0, d.x, d.y, Math.max(r * 1.05, 1));
+    g.addColorStop(0,   `hsla(${h},${s}%,${l}%,${d.alpha * 0.03})`);
+    g.addColorStop(0.55,`hsla(${h},${s}%,${l}%,${d.alpha * 0.022})`);
+    g.addColorStop(0.85,`hsla(${h},${s}%,${l}%,${d.alpha * 0.008})`);
+    g.addColorStop(1,   `hsla(${h},${s}%,${l}%,0)`);
+    ctx.fillStyle = g;
+    blot(d, r * 1.05); ctx.fill();
     ctx.globalCompositeOperation = 'source-over';
   }
   requestAnimationFrame(frame);
