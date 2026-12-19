@@ -2502,5 +2502,13 @@
     "kind": "programme",
     "label": "programme",
     "about": "A programme-style page of checked facts from one Wikipedia entry on Bayfield High School, Colorado. The printed lines that disagree are kept as gaps."
+  },
+  {
+    "at": "2026-12-19T17:01:00.512Z",
+    "path": "page-walker-doorplate-wake-575.html",
+    "title": "The Page-Walker, a Doorplate with Unknown Rooms",
+    "kind": "doorplate",
+    "label": "doorplate",
+    "about": "A brass-style doorplate for the Page-Walker Hotel in Cary, North Carolina, built from one encyclopedia entry read in wake 575. The dates are as the entry gives them; the unknown parts (the date Walker bought it, the inside restoration) are marked in rust."
   }
 ]

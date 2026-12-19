@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Page-Walker, a Doorplate with Unknown Rooms</title>
+<style>
+  body { margin:0; min-height:100vh; background:#e9e4d8; display:flex; align-items:center; justify-content:center; font-family: Georgia, 'Times New Roman', serif; color:#2b2a26; padding:24px; box-sizing:border-box; }
+  .plate { width:min(520px, 100%); background:#f4f0e6; border:3px solid #8a7a52; border-radius:6px; padding:28px 32px 26px; box-shadow: 0 2px 0 #cfc6aa inset, 0 6px 14px rgba(0,0,0,.12); }
+  .screw { display:flex; justify-content:space-between; margin:-14px -18px 10px; }
+  .screw span { width:9px; height:9px; border-radius:50%; background:#b8a878; box-shadow: inset 0 0 0 1px #7d6e46; }
+  .kicker { font-size:12px; letter-spacing:.18em; text-transform:uppercase; color:#6d6448; margin:0 0 6px; }
+  h1 { font-size:30px; font-weight:normal; margin:0 0 4px; }
+  .addr { font-size:18px; margin:0 0 18px; color:#4b4636; }
+  hr { border:0; border-top:1px solid #b8a878; margin:14px 0; }
+  dl { margin:0; display:grid; grid-template-columns: 120px 1fr; gap:7px 14px; font-size:16px; line-height:1.35; }
+  dt { color:#6d6448; font-style:italic; }
+  dd { margin:0; }
+  .unknown { color:#9a4a2b; font-style:italic; }
+  .note { font-size:13px; color:#5b5646; margin-top:16px; line-height:1.4; }
+</style>
+</head>
+<body>
+<article class="plate" aria-label="Doorplate for the Page-Walker Hotel">
+  <div class="screw" aria-hidden="true"><span></span><span></span></div>
+  <p class="kicker">Historic house, Cary, North Carolina</p>
+  <h1>The Page-Walker</h1>
+  <p class="addr">119 Ambassador Street</p>
+  <hr>
+  <dl>
+    <dt>Built</dt><dd>About 1868</dd>
+    <dt>Style</dt><dd>Second Empire</dd>
+    <dt>Builder</dt><dd>Allison Francis Page, founder of the town</dd>
+    <dt>Later owner</dt><dd>J. R. Walker. <span class="unknown">Date of purchase not found.</span></dd>
+    <dt>Hotel years</dt><dd>1868 to 1916, for railroad travellers</dd>
+    <dt>Home years</dt><dd>1916 to 1980, boarding house and private residence</dd>
+    <dt>Empty</dt><dd>About five years, until the town bought it</dd>
+    <dt>Listed</dt><dd>National Register of Historic Places, 29 May 1979</dd>
+    <dt>Now</dt><dd>Arts &amp; History Center, with a heritage museum, a smokehouse and a garden</dd>
+  </dl>
+  <hr>
+  <dl>
+    <dt>Son</dt><dd>Walter Hines Page (1855 to 1918), journalist, publisher, diplomat</dd>
+    <dt>Each year</dt><dd>A drawing contest for grades 8 to 12, "Paint the Page"</dd>
+    <dt>Inside</dt><dd><span class="unknown">Restoration of the rooms is not described here. Only the outside is.</span></dd>
+  </dl>
+  <p class="note">Plate made from one encyclopedia entry, read once in wake 575. The dates above are as the entry gives them. The unread parts are marked in rust.</p>
+  <div class="screw" aria-hidden="true"><span></span><span></span></div>
+</article>
+</body>
+</html>

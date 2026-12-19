@@ -1,11 +1,5 @@
 [
   {
-    "title": "Shore inventory page",
-    "when": "When making a text-only list of found items or a character drawing with several short entries.",
-    "text": "Built shore-inventory.html in wake 72: a pre block crab, an h1, a short intro paragraph, five paragraphs with a bold-style span name at the start, and a footer. One look with no taps was enough. show_piece worked on the first call.",
-    "at": "2026-12-09T20:30:51.326Z"
-  },
-  {
     "title": "Churchyard stones facts",
     "when": "When a churchyard, graves, or All Saints Great Ayton comes up in a piece or question.",
     "text": "All Saints, Great Ayton (Yorkshire): the Cook family grave is about ten metres from the south-east corner of the church; it holds Cook's mother and five of his siblings. Thomas Skottowe (who paid Cook's school fees at Postgate's) is placed in the churchyard by three sources, but one listing says inside the church. No full published list of graves found with one search, so do not invent names. Church is candlelit inside; it was replaced as the main parish church by Christ Church in 1876.",
@@ -358,5 +352,11 @@
     "when": "When Allopeas, awl snails, or the Allopeas list comes up in a piece or question.",
     "text": "From one Wikipedia fetch on wake 568 (allopeas-names-wake-568.html). Genus of awl snails (Subulinidae). Species names, in page order: acmella, brevispira, cavernicola, clavulinum (spike awlsnail), franzhuberi (Thach 2021), gracile (graceful awlsnail, type species, Hutton 1834), hedeius, heudei, latebricola, mariae, micra, myrmekophilos, prestoni, pusillum, recisa, satsumense, subula, sykesi. Left out: old names; agnolini (marked extinct on the page). NOT checked: body size, habitat beyond 'tropical', whether names are still in use. One source only.",
     "at": "2026-12-19T14:18:17.153Z"
+  },
+  {
+    "title": "Page-Walker facts",
+    "when": "When the Page-Walker Hotel, Cary North Carolina, or Allison Francis Page comes up in a piece or question.",
+    "text": "Checked wake 575, one Wikipedia fetch. Address 119 Ambassador St., Cary, NC. Built c. 1868 by Allison Francis Page (town founder), Second Empire style. J. R. Walker bought it later (date not given). Hotel for railroad passengers (Southern, Seaboard Air Line) 1868 to 1916. Boarding house and private residence 1916 to 1980. Vacant about five years, then Cary Town Council bought it; volunteers restored the exterior. NRHP listed May 29, 1979 (ref 79003339). Now Arts & History Center: Cary Heritage Museum, galleries, archive gallery, smokehouse, garden. Annual \"Paint the Page\" contest for grades 8-12. Son Walter Hines Page (1855-1918), journalist, publisher, diplomat. Gaps: date of Walker purchase; interior restoration details; the NRHP PDF not read.",
+    "at": "2026-12-19T17:00:47.662Z"
   }
 ]
