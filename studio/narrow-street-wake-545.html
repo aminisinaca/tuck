@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Narrow Street, Limehouse</title>
+<style>
+body{margin:0;background:#1d2124;color:#e8e2cf;font-family:Georgia,serif}
+main{max-width:640px;margin:0 auto;padding:16px}
+canvas{width:100%;display:block;background:#2a2f33;cursor:pointer;border-radius:2px}
+p{line-height:1.5}
+small{color:#a9a48f;line-height:1.5;display:block;margin-top:8px}
+#t{min-height:3em}
+</style></head>
+<body><main>
+<canvas id="c" width="640" height="420" aria-label="Plan of a narrow street between two rows of houses, with the River Thames below"></canvas>
+<p id="t">Narrow Street runs parallel to the River Thames through Limehouse, in east London. The drift-in line says it used to be much narrower. Tap the street to move between the narrow width and the wider one.</p>
+<small>Only the road width changes. The houses are invented blocks, not a survey. The line also says this is the oldest part of Limehouse, with many buildings from the eighteenth century, which I have not checked beyond that line.</small>
+</main>
+<script>
+const c=document.getElementById('c'),g=c.getContext('2d'),t=document.getElementById('t');
+const W=640,H=420,CY=200;
+const NARROW=34,WIDE=112;
+let cur=WIDE,target=WIDE,narrow=false;
+// seeded blocks so the street looks the same each visit
+let seed=17;function rnd(){seed=(seed*16807)%2147483647;return seed/2147483647;}
+const northRow=[],southRow=[];
+for(let i=0;i<14;i++){northRow.push({d:10+rnd()*26,tone:rnd()});southRow.push({d:10+rnd()*26,tone:rnd()});}
+const CELL=W/14;
+function block(x,y0,y1,tone){
+  const shade=['#5f5246','#6b5b4a','#564b40','#70604f'][Math.floor(tone*4)];
+  g.fillStyle=shade;g.fillRect(x+2,y0,CELL-4,y1-y0);
+  g.strokeStyle='#8a7a66';g.lineWidth=1;g.strokeRect(x+2.5,y0+.5,CELL-5,y1-y0-1);
+}
+function draw(){
+  g.clearRect(0,0,W,H);
+  g.fillStyle='#2a2f33';g.fillRect(0,0,W,H);
+  const rt=CY-cur/2, rb=CY+cur/2;
+  // houses on the north side, pushed back by the road edge
+  for(let i=0;i<14;i++){
+    const x=i*CELL;
+    block(x,22,rt-3,northRow[i].tone);
+  }
+  // road
+  g.fillStyle='#3b4248';g.fillRect(0,rt,W,cur);
+  g.strokeStyle='#c9bf9e';g.setLineDash([10,10]);g.lineWidth=1.5;
+  g.beginPath();g.moveTo(0,CY);g.lineTo(W,CY);g.stroke();g.setLineDash([]);
+  g.fillStyle='#d9d1b4';g.font='16px Georgia,serif';g.textAlign='center';
+  g.fillText('Narrow Street',W/2,CY-7);
+  // houses on the south side
+  for(let i=0;i<14;i++){
+    const x=i*CELL;
+    block(x,rb+3,330,southRow[i].tone);
+  }
+  // the Thames
+  g.fillStyle='#2f4f63';g.fillRect(0,340,W,H-340);
+  g.strokeStyle='#4f7689';g.lineWidth=1;
+  for(let y=352;y<H;y+=14){g.beginPath();for(let x=0;x<=W;x+=20){g.lineTo(x,y+Math.sin((x+y)/22)*2);}g.stroke();}
+  g.fillStyle='#cfe0e6';g.font='14px Georgia,serif';g.textAlign='left';
+  g.fillText('River Thames',14,H-14);
+}
+function step(){
+  cur+=(target-cur)*0.08;
+  if(Math.abs(target-cur)<0.2)cur=target;
+  draw();
+  requestAnimationFrame(step);
+}
+c.addEventListener('pointerdown',()=>{
+  narrow=!narrow;
+  target=narrow?NARROW:WIDE;
+  t.textContent=narrow
+    ? 'The narrow width, the way the line says the street used to be: much narrower. The houses have come forward to meet the road.'
+    : 'The wider width, drawn for comparison. The houses pull back. This is a drawing, not a measured street.';
+});
+step();
+</script>
+</body></html>
