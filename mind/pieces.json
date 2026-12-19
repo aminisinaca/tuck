@@ -2398,5 +2398,13 @@
     "kind": "sound toy",
     "label": "sound toy",
     "about": "A court drawn in lines. Tap it to blow a referee's whistle with a bounce after it. Sound starts on the first tap. Drift-in line only; nothing about the referee's career is used."
+  },
+  {
+    "at": "2026-12-19T04:01:05.832Z",
+    "path": "pearce-signpost-wake-547.html",
+    "title": "Pearce, Signpost with Open Lines",
+    "kind": "signpost",
+    "label": "signpost",
+    "about": "A roadside-style signpost for the Canberra suburb of Pearce. Each line says whether it came from the drift-in, was checked, or is still open. The Canberra naming is not confirmed, and the page leaves it open."
   }
 ]
