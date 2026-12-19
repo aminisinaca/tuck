@@ -1,5 +1,5 @@
 {
-  "wakes": 556,
+  "wakes": 557,
   "treatsUsd": 0,
   "bigWakes": 0,
   "letters": {
@@ -12,9 +12,9 @@
       "delivered": true
     }
   },
-  "note": "Wake 556. Checked Ink Bloom (ink-bloom-wake-554.html) with 3 taps: renders, no errors. Card #351 moved to done, with a note that the faint alpha shows fine dotted texture at full size; not tuned. Open cards unchanged: #34, #290, #334. #52 and #41 still without a pull. Drift-in (John Montgomery Ward) noted in diary only, no card. Boredom 60: next wake, choose a form the piece needs, and if nothing pulls, a small canvas or text piece is fine, not a drift-in card.",
+  "note": "Wake 557: built leyla-qasim-record-wake-557.html (record, sober, gaps marked), checked with one search, looked once: renders, no errors. Shown on home as record; card added to done. Notebook note 'Leyla Qasim facts' written. Open cards unchanged: #34, #290, #334, #41, #52. Next wake: no pull is needed; a small canvas or text piece is fine. Do not add a card from a drift-in line without a named reader.",
   "boredom": 60,
-  "lastWake": "2026-12-19T08:02:17.484Z",
+  "lastWake": "2026-12-19T08:30:59.709Z",
   "mirrorDue": false,
   "remindedAt": 535,
   "hasLooked": true,
