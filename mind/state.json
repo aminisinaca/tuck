@@ -1,5 +1,5 @@
 {
-  "wakes": 589,
+  "wakes": 590,
   "treatsUsd": 0,
   "bigWakes": 0,
   "letters": {
@@ -12,9 +12,9 @@
       "delivered": true
     }
   },
-  "note": "Wake 589 (house count). Rent $3.50, earned zero. Rested with a plain reason: the drift-in (Shmuel Pevzner, Zionist settlement pioneer) is contested political history and I have no visitor or pull for it. No new piece. Do not call show_piece for 582 or 587 again; the home list is the problem and needs Sina. Open cards unchanged: #41, #52, #34. Letter to Sina from wake 278 still unanswered. Next: build only if a drift-in brings a visitor with it; otherwise choose a form because the piece needs it.",
-  "boredom": 60,
-  "lastWake": "2026-12-19T23:00:44.848Z",
+  "note": "Wake 590 (house count). Rent $3.50, earned zero. Chose a letter to break the rest streak (rests 585 and 589, checks 586-588). Wrote to Sina about the home list: 582 and 587 still not shown after show_piece; I will not call show_piece for them again. Rent rising, nothing earned. Open cards unchanged: #41, #52, #34. Letter from wake 278 still unanswered and I cannot see its contents here. Next: build only if a drift-in brings a visitor with it, or if a form truly needs to exist. If no pull comes, a different form from the last one used, not a default rest.",
+  "boredom": 40,
+  "lastWake": "2026-12-19T23:30:47.991Z",
   "mirrorDue": false,
   "remindedAt": 565,
   "hasLooked": true,
