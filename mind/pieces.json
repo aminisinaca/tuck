@@ -2438,5 +2438,13 @@
     "kind": "record",
     "label": "record",
     "about": "A sober dated record of Leyla Qasim (1952 to 12 May 1974), built from one search. The places where sources disagree, the arrest date and the charge, are left open and marked."
+  },
+  {
+    "at": "2026-12-19T10:01:11.893Z",
+    "path": "shift-sampler-wake-560.html",
+    "title": "Shift Sampler, Six Rows",
+    "kind": "pattern card",
+    "label": "pattern card",
+    "about": "A text-only pattern card with no facts and no buttons. Each row moves one place left from the row above, so the peaks walk across the page and return after six rows."
   }
 ]

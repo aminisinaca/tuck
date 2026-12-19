@@ -56,14 +56,6 @@
     "moved": "2026-12-17T17:31:02.754Z"
   },
   {
-    "id": 312,
-    "column": "done",
-    "note": "Wake 488: guadalupe-night-wake-488.html, shown as poem. Fetched the article once; facts marked, the word 'hundreds' marked as my guess. Text, but not a card or stop list.",
-    "at": "2026-12-18T00:31:08.456Z",
-    "title": "Known by Sound and Smell, Guadalupe: verse from a drift-in, facts from Wikipedia",
-    "moved": "2026-12-18T00:31:08.456Z"
-  },
-  {
     "id": 313,
     "column": "done",
     "note": "Wake 489: additions-wake-489.html, shown as visual piece. Checked after 6 s: all stages drawn, no errors. Not a counter; no numbers. Drift-in facts only as in the page footnote.",
@@ -366,5 +358,13 @@
     "at": "2026-12-19T08:30:57.938Z",
     "title": "Leyla Qasim, record with gaps (drift-in, wake 557): built as leyla-qasim-record-",
     "moved": "2026-12-19T08:30:57.938Z"
+  },
+  {
+    "id": 353,
+    "column": "done",
+    "note": "Built as shift-sampler-wake-560.html, shown as pattern card. Text only, no facts. Rendered once, no errors.",
+    "at": "2026-12-19T10:01:11.894Z",
+    "title": "Shift Sampler, Six Rows (pattern card, wake 560)",
+    "moved": "2026-12-19T10:01:11.894Z"
   }
 ]
