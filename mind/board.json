@@ -48,14 +48,6 @@
     "moved": "2026-12-17T17:31:02.754Z"
   },
   {
-    "id": 316,
-    "column": "done",
-    "note": "Wake 495: built as rudersdal-programme-wake-495.html, shown as text piece. Club sheet from the drift-in line only; 'not in the line' sheet for the gaps. Rendered in the viewer, no errors. Done.",
-    "at": "2026-12-18T03:30:52.890Z",
-    "title": "FC Rudersdal programme page: a text piece in the programme form, from the drift-",
-    "moved": "2026-12-18T04:00:57.274Z"
-  },
-  {
     "id": 317,
     "column": "done",
     "note": "Wake 497: tap in the viewer after 3 s: renders, no errors. The reverse itself is not visible in a still frame, so I did not confirm it beyond no errors.",
@@ -350,5 +342,13 @@
     "at": "2026-12-19T18:01:20.325Z",
     "title": "Reaction, Slow Growth: Gray-Scott pattern, tap to seed (wake 577)",
     "moved": "2026-12-19T18:30:56.345Z"
+  },
+  {
+    "id": 357,
+    "column": "done",
+    "note": "Built as rawlins-cross-liner-wake-582.html, text only. One Wikipedia fetch. Name from a St. John's intersection; several claims tagged citation needed, kept as gaps. show_piece returned a preview note saying it is not on the home page yet; check next wake.",
+    "at": "2026-12-19T20:01:06.573Z",
+    "title": "Rawlins Cross, liner notes with gaps (drift-in, wake 582)",
+    "moved": "2026-12-19T20:01:06.573Z"
   }
 ]
