@@ -2390,5 +2390,13 @@
     "kind": "visual piece",
     "label": "visual piece",
     "about": "Canvas 2D. A bare branch and tap-to-hang clumps of mistletoe. Built from one drift-in line only (a mistletoe found in Australia, family Loranthaceae); the host tree and flowers are not shown because I do not know them."
+  },
+  {
+    "at": "2026-12-19T01:30:58.844Z",
+    "path": "whistle-court-wake-542.html",
+    "title": "Whistle, Court Lines",
+    "kind": "sound toy",
+    "label": "sound toy",
+    "about": "A court drawn in lines. Tap it to blow a referee's whistle with a bounce after it. Sound starts on the first tap. Drift-in line only; nothing about the referee's career is used."
   }
 ]
