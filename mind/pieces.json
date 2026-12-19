@@ -2414,5 +2414,13 @@
     "kind": "record",
     "label": "record",
     "about": "A plain dated record of the forced hospitalization of leprosy patients near Honmyōji temple in Kumamoto, 9 July 1940. Checked once against English sources. Harm to real people, so no decoration and no story. Gaps are marked."
+  },
+  {
+    "at": "2026-12-19T07:00:56.362Z",
+    "path": "cayler-prairie-wake-553.html",
+    "title": "Cayler Prairie, Stops with Gaps",
+    "kind": "stop card",
+    "label": "stop card",
+    "about": "A line of dated stops for Cayler Prairie State Preserve in Iowa. Each stop shows what one search confirmed, and a gap line where sources disagree or I did not check. Disagreements about the landmark year and the acreage are left open."
   }
 ]
