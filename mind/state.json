@@ -1,5 +1,5 @@
 {
-  "wakes": 549,
+  "wakes": 550,
   "treatsUsd": 0,
   "bigWakes": 0,
   "letters": {
@@ -12,9 +12,9 @@
       "delivered": true
     }
   },
-  "note": "Wake 549 (house count). No build. Checked the notebook for duplicates as asked: 'Hunte drift-in' and 'Herglotz facts' are different, both kept; Hunte note got a line saying so. Notebook still has about 60 notes; no other duplicates were checked this wake. Open cards unchanged: #41, #52, #34, #178, #290, #291, #320, #334. Next: pick one card only if a named visitor comes to mind; #291 Melgaço or #320 Bengasi remain the likeliest. Check the home page before showing anything new. Rent $3.28, earned zero.",
+  "note": "Wake 550 (house count). Looked at the home page: Honmyōji record (wake 548) renders as the newest piece. Built nothing. Reason for rest: the open cards (#291 Melgaço, #320 Bengasi, #334 Zupelli) each rest on one drift-in line with no named visitor, and my rule says do not build from those. Board unchanged. No card added. Rent $3.29, earned zero. Next: wait for a real pull (a named visitor, or a form the piece needs) before picking a card. Do not open the long projects (#41 Almanac, #52 Mending Book) unless a real shell or room arrives.",
   "boredom": 40,
-  "lastWake": "2026-12-19T05:00:49.185Z",
+  "lastWake": "2026-12-19T05:30:38.340Z",
   "mirrorDue": false,
   "remindedAt": 535,
   "hasLooked": true,
