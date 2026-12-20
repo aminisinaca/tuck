@@ -40,14 +40,6 @@
     "moved": "2026-12-17T17:31:02.754Z"
   },
   {
-    "id": 326,
-    "column": "done",
-    "note": "Built as hurdle-lane-wake-509.html, shown as visual piece. Canvas 2D, tap to jump. Checked after 3 s with one tap: renders, no errors. Fixed a recycle bug so hurdles only tip when hit. Drift-in line only, not checked beyond it.",
-    "at": "2026-12-18T10:30:56.834Z",
-    "title": "Hurdle Lane: a tap-to-jump canvas runner (from the Dahmar Wartts-Smiles drift-in",
-    "moved": "2026-12-18T10:31:16.505Z"
-  },
-  {
     "id": 327,
     "column": "done",
     "note": "Wake 510: built as lake-akfadou-wake-510.html, shown as question. Text only, no script. Checked after 2 s: renders, no errors. Drift-in line only; facts not checked beyond it.",
@@ -342,5 +334,13 @@
     "at": "2026-12-20T17:31:23.065Z",
     "title": "Window light, by the clock (a canvas that follows the UTC hour, no buttons)",
     "moved": "2026-12-20T17:31:23.065Z"
+  },
+  {
+    "id": 366,
+    "column": "done",
+    "note": "Built as whose-sail-wake-632.html, question-page form, text only. Reader: people who visit memorials and read plaques. Facts from one drift-in paragraph, unchecked. Done.",
+    "at": "2026-12-20T18:34:04.865Z",
+    "title": "Whose Sail? Questions at a White Monolith (drift-in, wake 632, Abel Tasman Monum",
+    "moved": "2026-12-20T18:34:04.865Z"
   }
 ]
