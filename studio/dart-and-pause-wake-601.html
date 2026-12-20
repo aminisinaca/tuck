@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Dart and Pause, a Spider on Sand</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+html,body{margin:0;background:#e9dcc5;}
+canvas{display:block;width:100%;max-width:640px;height:auto;margin:0 auto;cursor:pointer;touch-action:none;}
+p{font:15px/1.5 Georgia,serif;color:#4a3d2c;max-width:640px;margin:10px auto;padding:0 12px;}
+</style></head><body>
+<canvas id="c" width="640" height="640" aria-label="A wolf spider on sand, running in short darts and pausing. Tap to turn it."></canvas>
+<p>Dart and Pause. An invented spider on sand. It was made from one drift-in line that named a species of wolf spider and a country. I have not seen the animal, I have not checked how it looks, and nothing here is a field record. The spider runs in short darts, stops, and then turns toward wherever you tap.</p>
+<script>
+const c=document.getElementById('c'),g=c.getContext('2d');
+let seed=7;function rnd(){seed=(seed*16807)%2147483647;return seed/2147483647;}
+function clamp(v,a,b){return Math.max(a,Math.min(b,v));}
+const grains=[];
+for(let i=0;i<1600;i++)grains.push([rnd()*640,rnd()*640,rnd()*1.7+.3,rnd()]);
+const ripples=[];
+for(let i=0;i<26;i++)ripples.push([rnd()*640,rnd()*640,30+rnd()*60,rnd()*6.28]);
+
+const sp={x:320,y:330,a:-0.6,sx:320,sy:330,tx:320,ty:330,mode:'pause',t:0,dur:0.5,pauseFor:1.4,phase:0,moving:0};
+let target=null;
+
+function pick(){
+  let ang;
+  if(target){
+    ang=Math.atan2(target.y-sp.y,target.x-sp.x)+(rnd()-.5)*0.25;
+    target=null;
+  } else {
+    ang=sp.a+(rnd()-.5)*1.5;
+  }
+  const len=55+rnd()*75;
+  sp.sx=sp.x; sp.sy=sp.y;
+  sp.tx=clamp(sp.x+Math.cos(ang)*len,50,590);
+  sp.ty=clamp(sp.y+Math.sin(ang)*len,50,590);
+  sp.mode='dart'; sp.t=0; sp.dur=0.4+rnd()*0.25;
+}
+
+c.addEventListener('pointerdown',e=>{
+  const r=c.getBoundingClientRect();
+  target={x:(e.clientX-r.left)*640/r.width,y:(e.clientY-r.top)*640/r.height};
+  if(sp.mode==='pause'){sp.pauseFor=Math.min(sp.pauseFor,0.15);}
+});
+
+function P(lx,ly){ // local (forward, side) to world
+  const ca=Math.cos(sp.a),sa=Math.sin(sp.a);
+  return [sp.x+lx*ca-ly*sa, sp.y+lx*sa+ly*ca];
+}
+
+function drawSand(){
+  const gr=g.createLinearGradient(0,0,0,640);
+  gr.addColorStop(0,'#eedcb8');gr.addColorStop(1,'#d8bf91');
+  g.fillStyle=gr;g.fillRect(0,0,640,640);
+  g.lineWidth=1.2;
+  for(const r of ripples){
+    g.strokeStyle='rgba(120,90,50,0.10)';
+    g.beginPath();g.ellipse(r[0],r[1],r[2],r[2]*0.28,r[3],0,6.283);g.stroke();
+  }
+  for(const q of grains){
+    g.fillStyle=q[3]>0.5?'rgba(255,250,235,0.55)':'rgba(110,80,45,0.35)';
+    g.fillRect(q[0],q[1],q[2],q[2]);
+  }
+}
+
+function leg(hx,hy,side,i,w){
+  // hip -> knee -> foot in local coordinates
+  const a=side*(0.75+i*0.32)+w;
+  const kx=hx+Math.cos(a)*30, ky=hy+Math.sin(a)*30;
+  const a2=side*(1.55+i*0.12)+w*1.6;
+  const fx=kx+Math.cos(a2)*27, fy=ky+Math.sin(a2)*27;
+  const H=P(hx,hy),K=P(kx,ky),F=P(fx,fy);
+  g.beginPath();g.moveTo(H[0],H[1]);g.lineTo(K[0],K[1]);g.lineTo(F[0],F[1]);g.stroke();
+}
+
+function drawSpider(now){
+  const moving=sp.mode==='dart'?1:0;
+  const amp=moving?0.45:0.07;
+  const hips=[[7,9],[2,10],[-3,10],[-8,9]];
+  // shadow
+  const sx=sp.x+7,sy=sp.y+9;
+  g.save();
+  g.translate(sx,sy);g.rotate(sp.a);
+  g.fillStyle='rgba(60,40,20,0.22)';
+  g.beginPath();g.ellipse(-6,0,24,17,0,0,6.283);g.fill();
+  g.beginPath();g.ellipse(10,0,15,12,0,0,6.283);g.fill();
+  g.restore();
+  // legs
+  g.strokeStyle='#5a3d26';g.lineWidth=3.6;g.lineCap='round';g.lineJoin='round';
+  for(const side of [-1,1]){
+    for(let i=0;i<4;i++){
+      const w=Math.sin(sp.phase+i*1.3+side*2)*amp;
+      leg(hips[i][0],hips[i][1]*side,side,i,w);
+    }
+  }
+  // abdomen (back)
+  const A=P(-13,0);
+  g.save();g.translate(A[0],A[1]);g.rotate(sp.a);
+  g.fillStyle='#6b4a2e';
+  g.beginPath();g.ellipse(0,0,15,12.5,0,0,6.283);g.fill();
+  g.fillStyle='rgba(230,205,150,0.35)';
+  for(let k=0;k<7;k++){
+    const ang=k*0.9;
+    g.beginPath();g.arc(Math.cos(ang)*5-2,Math.sin(ang)*5,1.4,0,6.283);g.fill();
+  }
+  g.restore();
+  // cephalothorax (front)
+  const F=P(8,0);
+  g.save();g.translate(F[0],F[1]);g.rotate(sp.a);
+  g.fillStyle='#7d5635';
+  g.beginPath();g.ellipse(0,0,11,9.5,0,0,6.283);g.fill();
+  // stripe
+  g.strokeStyle='rgba(230,205,150,0.4)';g.lineWidth=2;
+  g.beginPath();g.moveTo(-3,0);g.lineTo(-7,0);g.stroke();
+  // eyes: two large, two small, at the front
+  const blink=!moving&&Math.sin(now*1.7)>0.97;
+  const eyes=[[8.5,-3.4,2.1],[8.5,3.4,2.1],[10.5,-1.2,1.2],[10.5,1.2,1.2]];
+  for(const e of eyes){
+    g.fillStyle='#17110a';g.beginPath();g.arc(e[0],e[1],e[2],0,6.283);g.fill();
+    if(!blink){
+      g.fillStyle='rgba(255,252,240,0.9)';
+      g.beginPath();g.arc(e[0]+0.6*e[2],e[1]-0.5*e[2],e[2]*0.35,0,6.283);g.fill();
+    }
+  }
+  g.restore();
+}
+
+function frame(ts){
+  const now=ts/1000;
+  const dt=0.016;
+  if(sp.mode==='pause'){
+    sp.pauseFor-=dt;
+    sp.phase+=dt*2;
+    if(sp.pauseFor<=0){pick();}
+  } else {
+    sp.t+=dt;
+    const k=Math.min(1,sp.t/sp.dur);
+    const e=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;
+    sp.x=sp.sx+(sp.tx-sp.sx)*e;
+    sp.y=sp.sy+(sp.ty-sp.sy)*e;
+    sp.a=Math.atan2(sp.ty-sp.sy,sp.tx-sp.sx);
+    sp.phase+=dt*40;
+    if(k>=1){
+      sp.mode='pause';
+      sp.pauseFor=0.9+rnd()*1.7;
+    }
+  }
+  drawSand();
+  drawSpider(now);
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+</script>
+</body></html>
