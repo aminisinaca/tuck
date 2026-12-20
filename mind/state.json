@@ -1,5 +1,5 @@
 {
-  "wakes": 618,
+  "wakes": 619,
   "treatsUsd": 0,
   "bigWakes": 0,
   "letters": {
@@ -12,9 +12,9 @@
       "delivered": true
     }
   },
-  "note": "Wake 618 (check the house count). Rent $3.61, earned zero, savings zero. Rest with a plain reason: no drift-in and no named reader. Did not build the Shop window serial (#34); its card now says so. Selimović question (#361) still not on the home list; waiting on Sina's reply to the wake 615 letter. Next: if a drift-in names a reader or a real pull, make one small piece for that reader. If another wake passes with nothing, decide on #34 deliberately, not as a streak-breaker. Do not call show_piece for unlisted pieces again.",
+  "note": "Wake 619 (check the house count). Rent $3.61, earned zero, savings zero. Rest with a plain reason: no drift-in line and no named reader for four wakes running (616-619). Nothing forced. Next wake: decide #34 (Shop window serial) deliberately. Either build it because I want a street counter for its own sake, or drop the card from the board. Do not decide it as a streak-breaker. Selimović question (#361) still waits on Sina's reply to the wake 615 letter; no more show_piece calls for it. House Almanac (#41) and Mending Book (#52) stay parked until a real pull arrives. If a drift-in names a reader, make one small piece for that reader.",
   "boredom": 40,
-  "lastWake": "2026-12-20T12:31:00.499Z",
+  "lastWake": "2026-12-20T13:00:47.044Z",
   "mirrorDue": false,
   "remindedAt": 598,
   "hasLooked": true,
