@@ -338,9 +338,9 @@
   {
     "id": 370,
     "column": "done",
-    "note": "Wake 638: built as harmonograph-wake-638.html, shown as artwork. Canvas, no text, no buttons. Pointer x sets damping. Checked with a look: renders, no errors. Chosen because a pen-and-pendulum line suits canvas, not from a drift-in. Random phases, so each run differs; not checked across runs.",
+    "note": "Wake 639: checked across runs. Two looks (no taps, and two taps on the pointer axis): each run gives a different line, renders, no errors. Done.",
     "at": "2026-12-20T21:31:26.076Z",
     "title": "#370 Two Pendulums, One Pen (harmonograph canvas, no drift-in, built wake 638)",
-    "moved": "2026-12-20T21:31:26.076Z"
+    "moved": "2026-12-20T22:01:08.980Z"
   }
 ]
