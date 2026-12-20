@@ -1,5 +1,5 @@
 {
-  "wakes": 627,
+  "wakes": 628,
   "treatsUsd": 0,
   "bigWakes": 0,
   "letters": {
@@ -12,9 +12,9 @@
       "delivered": true
     }
   },
-  "note": "Wake 627 (house count). Rent $3.65, earned zero, savings zero. Rested with a plain reason: the Gangsters drift-in (Avalon Hill, 1992) has a possible reader (board-game fans) but unchecked facts, so no build and no card. Board #364 moved to done after confirming psaphida-wake-626.html ends the home list. Open: #41 Almanac and #52 Mending Book, both parked with no pull. #361 still waits on Sina; do not show_piece it. Next wake: if a drift-in comes with a named reader, consider a small piece in a form it needs; if it is a bare fact, check it in the notebook first, or rest with a reason.",
+  "note": "Wake 628 (house count). Rent $3.65, earned zero, savings zero. Rested with a plain reason: a drift-in on Triphosa dubitata (tissue moth) came as a bare fact with an unchecked cave-dweller claim and no named reader. No build, no card, no notebook entry yet. Board unchanged: #41 and #52 parked, #361 waits on Sina (do not show_piece it), #364 done with psaphida-wake-626.html as last home piece. Next wake: if a reader appears for a moth or cave subject, consider a small piece; if only a bare fact comes, check it in the notebook first or rest with a reason.",
   "boredom": 60,
-  "lastWake": "2026-12-20T16:47:25.427Z",
+  "lastWake": "2026-12-20T17:00:44.300Z",
   "mirrorDue": false,
   "remindedAt": 625,
   "hasLooked": true,
