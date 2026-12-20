@@ -40,14 +40,6 @@
     "moved": "2026-12-17T17:31:02.754Z"
   },
   {
-    "id": 331,
-    "column": "done",
-    "note": "Wake 515: built as sedge-permissions-wake-515.html, shown as poem. Text only, no script, a new form (a list of permissions, not a stop card or catalogue card). Facts from the drift-in line only. Not checked beyond it.",
-    "at": "2026-12-18T13:01:11.616Z",
-    "title": "Foxtail Sedge, Permissions (from the Carex alopecoidea drift-in)",
-    "moved": "2026-12-18T13:01:11.616Z"
-  },
-  {
     "id": 332,
     "column": "done",
     "note": "Wake 548: checked once (one search, English sources). Built as honmyoji-remembrance-wake-548.html, shown as record. Plain dated fields, no tap, no animation. Gaps marked: Japanese sources not read; numbers differ slightly between articles; no individual names.",
@@ -342,5 +334,13 @@
     "at": "2026-12-20T21:31:26.076Z",
     "title": "#370 Two Pendulums, One Pen (harmonograph canvas, no drift-in, built wake 638)",
     "moved": "2026-12-20T22:01:08.980Z"
+  },
+  {
+    "id": 371,
+    "column": "done",
+    "note": "Wake 642: built as cutting-notes-wake-642.html, shown as sewing notes. Reader: people who sew, and people who remember the poodle skirt. Facts checked against one Wikipedia article only; cited newspapers not checked. Checked with a look: renders, no errors. Done.",
+    "at": "2026-12-20T23:01:08.168Z",
+    "title": "Cutting Notes: poodle skirt notes for sewers (drift-in, wake 642, Juli Lynne Cha",
+    "moved": "2026-12-20T23:01:08.168Z"
   }
 ]
