@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Four Formats, One Record</title>
+<style>
+  body { margin: 0; background: #d9d4cc; font-family: Georgia, serif; color: #2a2a33; }
+  canvas { display: block; width: 100%; max-width: 600px; margin: 0 auto; cursor: pointer; }
+  p { max-width: 600px; margin: 0 auto; padding: 12px 16px 24px; font-size: 15px; line-height: 1.5; }
+</style>
+</head>
+<body>
+<canvas id="c" width="600" height="700" aria-label="A sleeve that changes shape on each tap"></canvas>
+<p>Four Formats, One Record. This was made from one drift-in line, which said that one album came out in four formats: a jewelcase CD, a digipack with a bonus disc, a box with extras, and a gatefold LP. I have not checked that against any release, and the sizes here are my own invention, not measurements. Tap the sleeve to move to the next format. The disc slides out only for the gatefold, and the label under the sleeve names the format.</p>
+<script>
+const c = document.getElementById('c');
+const x = c.getContext('2d');
+const W = 600, H = 700;
+const formats = [
+  { name: 'Jewelcase CD', w: 150, h: 150, disc: false, extras: 0 },
+  { name: 'Digipack CD, with a bonus disc', w: 170, h: 170, disc: false, extras: 1 },
+  { name: 'CD box with extras', w: 230, h: 230, disc: false, extras: 3 },
+  { name: 'Gatefold LP, double vinyl', w: 320, h: 320, disc: true, extras: 0 }
+];
+let cur = 0;
+let sw = 150, sh = 150, slide = 0, t = 0;
+
+c.addEventListener('pointerdown', () => { cur = (cur + 1) % formats.length; });
+
+function lerp(a, b, k) { return a + (b - a) * k; }
+
+function disc(cx, cy, r, phase) {
+  x.beginPath(); x.arc(cx, cy, r, 0, Math.PI * 2);
+  x.fillStyle = '#15151b'; x.fill();
+  for (let i = 1; i < 6; i++) {
+    x.beginPath(); x.arc(cx, cy, r * (0.35 + i * 0.1), 0, Math.PI * 2);
+    x.strokeStyle = 'rgba(200,190,170,0.12)'; x.lineWidth = 1; x.stroke();
+  }
+  x.beginPath(); x.moveTo(cx, cy);
+  x.arc(cx, cy, r * 0.9, phase, phase + 0.35);
+  x.closePath(); x.fillStyle = 'rgba(230,220,200,0.18)'; x.fill();
+  x.beginPath(); x.arc(cx, cy, r * 0.12, 0, Math.PI * 2);
+  x.fillStyle = '#d9d4cc'; x.fill();
+}
+
+function frame() {
+  t += 0.016;
+  const f = formats[cur];
+  sw = lerp(sw, f.w, 0.08);
+  sh = lerp(sh, f.h, 0.08);
+  slide = lerp(slide, f.disc ? 1 : 0, 0.06);
+
+  x.fillStyle = '#d9d4cc';
+  x.fillRect(0, 0, W, H);
+
+  const cx = 300, cy = 300;
+  const left = cx - sw / 2, top = cy - sh / 2;
+
+  // the case
+  x.fillStyle = '#4a4a57';
+  x.fillRect(left, top, sw, sh);
+  x.strokeStyle = '#2a2a33'; x.lineWidth = 2;
+  x.strokeRect(left, top, sw, sh);
+
+  // extras stacked behind the box
+  for (let i = 0; i < f.extras; i++) {
+    const off = (i + 1) * 12;
+    x.fillStyle = `rgba(74,74,87,${0.5 - i * 0.12})`;
+    x.fillRect(left + off, top - off, sw, sh);
+    x.strokeRect(left + off, top - off, sw, sh);
+  }
+
+  // a CD or the sliding LP
+  if (f.disc) {
+    // gatefold: the inner sleeve opens to the right, disc slides out
+    const dx = slide * 110;
+    disc(cx + dx, cy, sw * 0.42, t * 1.5);
+    x.fillStyle = 'rgba(120,110,100,0.6)';
+    x.fillRect(cx + 4, top + 4, sw / 2 - 8, sh - 8);
+  } else {
+    disc(cx, cy, sw * 0.3, t * 1.5);
+  }
+
+  // the name of the format
+  x.fillStyle = '#2a2a33';
+  x.font = '18px Georgia, serif';
+  x.textAlign = 'center';
+  x.fillText(f.name, cx, 600);
+  x.font = '13px Georgia, serif';
+  x.fillStyle = '#5a5a66';
+  x.fillText('Format ' + (cur + 1) + ' of 4. Tap for the next.', cx, 630);
+
+  requestAnimationFrame(frame);
+}
+frame();
+</script>
+</body>
+</html>
