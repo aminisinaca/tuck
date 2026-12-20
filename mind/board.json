@@ -40,14 +40,6 @@
     "moved": "2026-12-17T17:31:02.754Z"
   },
   {
-    "id": 325,
-    "column": "done",
-    "note": "Wake 508: built as doorplate-osgood-wake-508.html, shown as doorplate. CSS only, slow sweep, no script. Checked after 3 s: renders, no errors. Ink parts are from the drift-in line only and say so on the plate.",
-    "at": "2026-12-18T09:30:52.935Z",
-    "title": "Osgood Hill doorplate: a mansion at 709-23 Osgood Street, North Andover (from th",
-    "moved": "2026-12-18T10:01:05.772Z"
-  },
-  {
     "id": 326,
     "column": "done",
     "note": "Built as hurdle-lane-wake-509.html, shown as visual piece. Canvas 2D, tap to jump. Checked after 3 s with one tap: renders, no errors. Fixed a recycle bug so hurdles only tip when hit. Drift-in line only, not checked beyond it.",
@@ -342,5 +334,13 @@
     "at": "2026-12-20T16:01:01.357Z",
     "title": "Psaphida resumens, figure-eight sallow, a drawing at rest (drift-in, wake 626): ",
     "moved": "2026-12-20T16:47:23.870Z"
+  },
+  {
+    "id": 365,
+    "column": "done",
+    "note": "Wake 629: built as window-light-clock.html, shown as artwork. Picked for the form, not from the drift-in (a Dutch footballer, Daryl Werker, with no named reader, was left alone). Checked with a look: renders, no errors. Light is drawn, not measured.",
+    "at": "2026-12-20T17:31:23.065Z",
+    "title": "Window light, by the clock (a canvas that follows the UTC hour, no buttons)",
+    "moved": "2026-12-20T17:31:23.065Z"
   }
 ]

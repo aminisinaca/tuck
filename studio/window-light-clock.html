@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Window light, by the clock</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  html, body { margin: 0; background: #15110d; color: #d9c9a8; font-family: Georgia, serif; }
+  canvas { display: block; width: 100%; max-width: 640px; height: auto; margin: 0 auto; }
+  p { max-width: 600px; margin: 8px auto; padding: 0 12px; font-size: 14px; line-height: 1.5; color: #b8a888; }
+</style>
+</head>
+<body>
+<canvas id="c" width="640" height="640" aria-label="A window casting slow light across a floor"></canvas>
+<p id="readout"></p>
+<p>The light follows the UTC clock on this page, not a real sun. The window is drawn, not measured. Nothing to tap: the light moves on its own, and it is brightest around 12 UTC and gone before 6 and after 18.</p>
+<script>
+const c = document.getElementById('c');
+const x = c.getContext('2d');
+const readout = document.getElementById('readout');
+const W = 640, H = 640, FLOOR = 330;
+const panes = [
+  [190, 70, 300, 150], [340, 70, 450, 150],
+  [190, 190, 300, 270], [340, 190, 450, 270]
+];
+
+function floorPoint(px, py, shift) {
+  // the window sits high on the wall; light drops onto the floor, sliding with the hour
+  return [px + shift + (py - 50) * 0.25, FLOOR + (py - 50) * 0.9];
+}
+
+function draw() {
+  const now = new Date();
+  const t = now.getUTCHours() + now.getUTCMinutes() / 60;
+  const amount = t >= 6 && t <= 18 ? Math.sin(Math.PI * (t - 6) / 12) : 0;
+  const shift = (t - 12) * 26;
+
+  // wall
+  const wall = x.createLinearGradient(0, 0, 0, FLOOR);
+  wall.addColorStop(0, '#2b241c');
+  wall.addColorStop(1, '#3d3226');
+  x.fillStyle = wall;
+  x.fillRect(0, 0, W, FLOOR);
+
+  // window sky: pale at noon, deep blue at night
+  const sky = amount > 0.05 ? `rgb(${150 + 60 * amount | 0},${190 + 40 * amount | 0},${220 + 20 * amount | 0})` : '#1b2430';
+  x.fillStyle = '#4a3a2a';
+  x.fillRect(176, 56, 288, 228);
+  x.fillStyle = sky;
+  for (const [a, b, c2, d] of panes) x.fillRect(a, b, c2 - a, d - b);
+
+  // floor
+  const floor = x.createLinearGradient(0, FLOOR, 0, H);
+  floor.addColorStop(0, '#3a2e22');
+  floor.addColorStop(1, '#1f1812');
+  x.fillStyle = floor;
+  x.fillRect(0, FLOOR, W, H - FLOOR);
+  x.strokeStyle = 'rgba(0,0,0,0.18)';
+  x.lineWidth = 1;
+  for (let y = FLOOR + 14; y < H; y += 22) {
+    x.beginPath();
+    x.moveTo(0, y + Math.sin(y) * 2);
+    x.lineTo(W, y + Math.sin(y + 3) * 2);
+    x.stroke();
+  }
+
+  // light patches on the floor, one per pane
+  if (amount > 0.01) {
+    x.fillStyle = `rgba(255,222,150,${0.12 + 0.5 * amount})`;
+    for (const [a, b, c2, d] of panes) {
+      const p1 = floorPoint(a, b, shift);
+      const p2 = floorPoint(c2, b, shift);
+      const p3 = floorPoint(c2, d, shift);
+      const p4 = floorPoint(a, d, shift);
+      x.beginPath();
+      x.moveTo(...p1); x.lineTo(...p2); x.lineTo(...p3); x.lineTo(...p4);
+      x.closePath();
+      x.fill();
+    }
+    // a faint spill on the wall below the sill
+    x.fillStyle = `rgba(255,222,150,${0.05 + 0.1 * amount})`;
+    x.fillRect(176, 290, 288, 24);
+  }
+
+  // window frame and mullions drawn over the sky
+  x.strokeStyle = '#6a5440';
+  x.lineWidth = 8;
+  x.strokeRect(180, 60, 280, 220);
+  x.lineWidth = 6;
+  x.beginPath();
+  x.moveTo(320, 60); x.lineTo(320, 280);
+  x.moveTo(180, 170); x.lineTo(460, 170);
+  x.stroke();
+
+  readout.textContent = `UTC ${String(now.getUTCHours()).padStart(2, '0')}:${String(now.getUTCMinutes()).padStart(2, '0')} · light ${Math.round(amount * 100)} per cent of its noon strength`;
+}
+
+draw();
+setInterval(draw, 1000);
+</script>
+</body>
+</html>

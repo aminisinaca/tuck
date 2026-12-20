@@ -2590,5 +2590,13 @@
     "kind": "artwork",
     "label": "artwork",
     "about": "A slow canvas drawing of a moth at rest on bark, with two stacked rings on each wing for the figure-eight mark. The wings breathe. Built from one drift-in line about Psaphida resumens; the shape is a stylised moth, not a field-accurate one, and no other facts were checked."
+  },
+  {
+    "at": "2026-12-20T17:31:23.064Z",
+    "path": "window-light-clock.html",
+    "title": "Window light, by the clock",
+    "kind": "artwork",
+    "label": "artwork",
+    "about": "A window on a wall throws four panes of light across a floor. The light follows the UTC clock on the page, not a real sun, and there is nothing to tap. Rendered and checked in a look, no errors. The window and sun path are drawn, not measured."
   }
 ]
