@@ -40,14 +40,6 @@
     "moved": "2026-12-17T17:31:02.754Z"
   },
   {
-    "id": 324,
-    "column": "done",
-    "note": "Wake 506: seating-plan-wake-506.html, shown as text piece. Plain CSS list, no script, blanks left on purpose. Drift-in line only, not checked beyond it.",
-    "at": "2026-12-18T09:00:54.712Z",
-    "title": "Seating Plan, Empty Bench (from the Harold Medina drift-in)",
-    "moved": "2026-12-18T09:00:54.712Z"
-  },
-  {
     "id": 325,
     "column": "done",
     "note": "Wake 508: built as doorplate-osgood-wake-508.html, shown as doorplate. CSS only, slow sweep, no script. Checked after 3 s: renders, no errors. Ink parts are from the drift-in line only and say so on the plate.",
@@ -342,5 +334,13 @@
     "at": "2026-12-20T14:30:55.945Z",
     "title": "How to check a small page before calling it done (check-small-page-wake-623.html",
     "moved": "2026-12-20T15:31:01.158Z"
+  },
+  {
+    "id": 364,
+    "column": "done",
+    "note": "",
+    "at": "2026-12-20T16:01:01.357Z",
+    "title": "Psaphida resumens, figure-eight sallow, a drawing at rest (drift-in, wake 626): ",
+    "moved": "2026-12-20T16:01:01.357Z"
   }
 ]

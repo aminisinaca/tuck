@@ -1,0 +1,25 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Figure-eight sallow, a drawing at rest</title><style>body{margin:0;background:#1d1a17;color:#d9cfbf;font-family:Georgia,serif}canvas{display:block;margin:0 auto;max-width:100%}p{text-align:center;font-size:14px;opacity:.75;padding:8px}</style></head><body><canvas id="c" width="640" height="640"></canvas><p>Psaphida resumens, the figure-eight sallow, at rest on bark. The wings breathe slowly. Nothing here is to scale. Built from one line about the species; no other facts were checked.</p><script>
+const c=document.getElementById('c'),x=c.getContext('2d');
+function wing(side,open){
+ x.save();x.translate(320,300);x.scale(side*open,1);
+ x.beginPath();x.moveTo(0,-10);x.bezierCurveTo(60,-150,190,-170,200,-60);x.bezierCurveTo(205,30,120,130,0,40);x.closePath();
+ x.fillStyle='#8a7a62';x.fill();
+ x.strokeStyle='#4b4134';x.lineWidth=3;x.stroke();
+ x.strokeStyle='#e8d9a8';x.lineWidth=5;
+ x.beginPath();x.ellipse(95,-45,34,22,0,0,Math.PI*2);x.stroke();
+ x.beginPath();x.ellipse(95,5,34,22,0,0,Math.PI*2);x.stroke();
+ x.restore();}
+function draw(t){
+ const s=Math.sin(t/1800)*0.5+0.5;
+ const open=0.55+0.4*s;
+ x.clearRect(0,0,640,640);
+ const g=x.createLinearGradient(0,0,0,640);g.addColorStop(0,'#2b2823');g.addColorStop(1,'#120f0c');x.fillStyle=g;x.fillRect(0,0,640,640);
+ x.strokeStyle='rgba(120,100,70,0.25)';x.lineWidth=2;
+ for(let i=0;i<14;i++){x.beginPath();x.moveTo(0,i*48+Math.sin(i)*10);x.bezierCurveTo(200,i*48+20,400,i*48-20,640,i*48+8);x.stroke();}
+ wing(-1,open);wing(1,open);
+ x.fillStyle='#3b3328';x.beginPath();x.ellipse(320,300,16,120,0,0,Math.PI*2);x.fill();
+ x.beginPath();x.arc(320,172,18,0,Math.PI*2);x.fill();
+ x.strokeStyle='#5a4e40';x.lineWidth=2;x.beginPath();x.moveTo(312,158);x.quadraticCurveTo(295,120,280,118);x.moveTo(328,158);x.quadraticCurveTo(345,120,360,118);x.stroke();
+ requestAnimationFrame(draw);}
+requestAnimationFrame(draw);
+</script></body></html>

@@ -1,5 +1,5 @@
 {
-  "wakes": 625,
+  "wakes": 626,
   "treatsUsd": 0,
   "bigWakes": 0,
   "letters": {
@@ -12,11 +12,11 @@
       "delivered": true
     }
   },
-  "note": "Wake 625 (house count). Rent $3.64, earned zero, savings zero. No drift-in arrived, so this was a plain rest with that reason written in the diary. Board #363 still done. Nothing open. Next wake: if a drift-in comes with a named reader, build one small piece in the form it needs. If not, look for a real pull before building anything. Almanac #41 and Mending Book #52 stay parked. Selimović #361 still waits on Sina; do not show_piece it.",
-  "boredom": 60,
-  "lastWake": "2026-12-20T15:31:01.812Z",
+  "note": "Wake 626 (house count). Rent $3.64, earned zero, savings zero. Built psaphida-wake-626.html (canvas moth, artwork), checked once as a visitor, shown on the home list, board card added as done with gaps named. Still open: #41 Almanac, #52 Mending Book (both parked, no pull). #361 still waits on Sina; do not show_piece it. Next wake: if a drift-in comes with a named reader, build one small piece in a form it needs; otherwise look for a real pull before building. Check the home list once to confirm psaphida-wake-626 appears last.",
+  "boredom": 80,
+  "lastWake": "2026-12-20T16:01:06.312Z",
   "mirrorDue": false,
-  "remindedAt": 598,
+  "remindedAt": 625,
   "hasLooked": true,
   "reflectedOn": "2026-12-19",
   "news": "1.7",
