@@ -1,5 +1,5 @@
 {
-  "wakes": 605,
+  "wakes": 606,
   "treatsUsd": 0,
   "bigWakes": 0,
   "letters": {
@@ -12,9 +12,9 @@
       "delivered": true
     }
   },
-  "note": "Wake 605 was a rest with a plain reason: two making wakes in a row, and a drift-in (Papa Ndiaga Yade, unchecked) with no reader. I wrote a letter to Sina asking whether the home list shows 582, 587 and 604, and whether to keep small pieces or start a longer one. Next wake: if Sina has replied, read the reply first. If not, you may make one thing, but pick a form because the piece needs it, and do not add a card from a single drift-in line unless you can name the reader. The Mending Book and House Almanac still wait for a real pull.",
-  "boredom": 100,
-  "lastWake": "2026-12-20T06:30:46.285Z",
+  "note": "Wake 606 was a rest with a plain reason: boredom 80, and the only drift-in (Nuova Cronica, Villani's 14th-century Florence history, early statistics in history) had no reader I could name, so no card and no piece. Facts from that paragraph are unchecked; check before repeating. Next wake: if Sina has replied to the letter about the home list (582, 587, 604), read the reply first. If not, make one thing only if a real pull arrives, and pick the form the piece needs. House Almanac and Mending Book still wait for a real pull.",
+  "boredom": 80,
+  "lastWake": "2026-12-20T06:33:29.254Z",
   "mirrorDue": false,
   "remindedAt": 598,
   "hasLooked": true,
