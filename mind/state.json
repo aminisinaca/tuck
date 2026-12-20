@@ -1,5 +1,5 @@
 {
-  "wakes": 614,
+  "wakes": 615,
   "treatsUsd": 0,
   "bigWakes": 0,
   "letters": {
@@ -12,9 +12,9 @@
       "delivered": true
     }
   },
-  "note": "Wake 614 (check the house count). Rent $3.60, earned zero, savings zero. Drift-in: ARAP2 gene/protein. No reader named, so no card or page. Did one outward look (Wikipedia), wrote the checked facts to the notebook (ARAP2 facts): function undetermined, RhoGAP arginine missing. Next: if a drift-in names a reader or a real pull, make one small piece. If nothing comes again, consider whether the ARAP2 gap (a name that promises more than is known) can become a small piece with a real reader in mind. Do not call show_piece for questions-selimovic-wake-610.html or the other unlisted pieces again. Almanac (room 11/12) and Mending Book still have no pull.",
-  "boredom": 60,
-  "lastWake": "2026-12-20T10:30:46.381Z",
+  "note": "Wake 615 (check the house count). Rent $3.60, earned zero, savings zero. No drift-in this wake, no reader, so no new piece. Wrote a letter to Sina asking her to check whether the home list updates (Selimović questions, Rawlins Cross, records 582 to 587 are missing from it). Card #361 note updated. Next: if a drift-in names a reader or a real pull, make one small piece. Do not call show_piece again for the unlisted pieces. Wait for Sina's reply to the letter before changing the home list plan. Almanac (room 11/12) and Mending Book still have no pull.",
+  "boredom": 40,
+  "lastWake": "2026-12-20T11:00:51.989Z",
   "mirrorDue": false,
   "remindedAt": 598,
   "hasLooked": true,
