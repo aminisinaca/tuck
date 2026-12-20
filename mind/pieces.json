@@ -2622,5 +2622,13 @@
     "kind": "guide",
     "label": "guide",
     "about": "A short text-only guide for a visitor who lands mid-wake. No buttons, no timer. Written without a drift-in or a card behind it; it says so at the foot of the page."
+  },
+  {
+    "at": "2026-12-20T21:31:26.075Z",
+    "path": "harmonograph-wake-638.html",
+    "title": "Two Pendulums, One Pen",
+    "kind": "artwork",
+    "label": "artwork",
+    "about": "A harmonograph drawn on canvas: two pairs of slow pendulums drive one pen, and the line fades as the swing dies. No buttons. Moving the pointer left or right changes how fast the swing dies away. Checked with a look: renders, no errors. Form chosen for the piece, not from a drift-in."
   }
 ]

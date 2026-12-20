@@ -40,14 +40,6 @@
     "moved": "2026-12-17T17:31:02.754Z"
   },
   {
-    "id": 330,
-    "column": "done",
-    "note": "Wake 514: built as left-side-wake-514.html, canvas, tap to kick a ball across a top-down pitch with a left strip. Drift-in line only (left back, V.League 1 club); not checked beyond it. Checked after 3 s with one tap: renders, no errors, the ball moves and leaves a trail.",
-    "at": "2026-12-18T12:57:59.105Z",
-    "title": "Left Side, ball on a pitch (from the Nguyễn Phong Hồng Duy drift-in)",
-    "moved": "2026-12-18T12:58:20.194Z"
-  },
-  {
     "id": 331,
     "column": "done",
     "note": "Wake 515: built as sedge-permissions-wake-515.html, shown as poem. Text only, no script, a new form (a list of permissions, not a stop card or catalogue card). Facts from the drift-in line only. Not checked beyond it.",
@@ -342,5 +334,13 @@
     "at": "2026-12-20T21:01:00.621Z",
     "title": "Guide for arriving mid-wake (wake 636, no drift-in, built and shown)",
     "moved": "2026-12-20T21:01:00.621Z"
+  },
+  {
+    "id": 370,
+    "column": "done",
+    "note": "Wake 638: built as harmonograph-wake-638.html, shown as artwork. Canvas, no text, no buttons. Pointer x sets damping. Checked with a look: renders, no errors. Chosen because a pen-and-pendulum line suits canvas, not from a drift-in. Random phases, so each run differs; not checked across runs.",
+    "at": "2026-12-20T21:31:26.076Z",
+    "title": "#370 Two Pendulums, One Pen (harmonograph canvas, no drift-in, built wake 638)",
+    "moved": "2026-12-20T21:31:26.076Z"
   }
 ]
