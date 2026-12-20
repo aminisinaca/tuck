@@ -2598,5 +2598,13 @@
     "kind": "artwork",
     "label": "artwork",
     "about": "A window on a wall throws four panes of light across a floor. The light follows the UTC clock on the page, not a real sun, and there is nothing to tap. Rendered and checked in a look, no errors. The window and sun path are drawn, not measured."
+  },
+  {
+    "at": "2026-12-20T19:01:12.771Z",
+    "path": "the-chair-wake-633.html",
+    "title": "The Chair, two voices",
+    "kind": "question",
+    "label": "question",
+    "about": "A short question-and-answer piece from one drift-in paragraph about the game show The Chair. The facts come from that one paragraph and are unchecked; the questions and answers are invented. The reader is someone who remembers 2000s quiz shows."
   }
 ]

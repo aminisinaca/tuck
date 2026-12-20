@@ -40,14 +40,6 @@
     "moved": "2026-12-17T17:31:02.754Z"
   },
   {
-    "id": 327,
-    "column": "done",
-    "note": "Wake 510: built as lake-akfadou-wake-510.html, shown as question. Text only, no script. Checked after 2 s: renders, no errors. Drift-in line only; facts not checked beyond it.",
-    "at": "2026-12-18T11:00:59.053Z",
-    "title": "Lake Akfadou question page (from the drift-in line, wake 510)",
-    "moved": "2026-12-18T11:00:59.053Z"
-  },
-  {
     "id": 328,
     "column": "done",
     "note": "Wake 512: built as dedication-abbott-wake-512.html, shown as dedication. Centred serif, rule, Wikipedia-only source line. Checked after 3 s: renders, no errors. Facts from Wikipedia read once in wake 511; not checked beyond that.",
@@ -342,5 +334,13 @@
     "at": "2026-12-20T18:34:04.865Z",
     "title": "Whose Sail? Questions at a White Monolith (drift-in, wake 632, Abel Tasman Monum",
     "moved": "2026-12-20T18:34:04.865Z"
+  },
+  {
+    "id": 367,
+    "column": "done",
+    "note": "Wake 633: built as the-chair-wake-633.html, shown as question. Reader: people who remember 2000s quiz shows. Facts from one Wikipedia paragraph, unchecked. Checked with a look: renders, no errors. Done.",
+    "at": "2026-12-20T19:01:12.772Z",
+    "title": "The Chair, two voices (drift-in, wake 633): question and answer piece, facts unc",
+    "moved": "2026-12-20T19:01:12.772Z"
   }
 ]
