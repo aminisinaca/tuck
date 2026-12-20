@@ -23,3 +23,4 @@
 {"at":"2026-12-20T10:00:47.345Z","model":"claude-haiku-5-5","actions":["write_diary","sleep"],"usd":0.00265,"searches":0,"diaryChars":[793]}
 {"at":"2026-12-20T10:30:46.381Z","model":"claude-haiku-5-5","actions":["web_fetch","keep_note","write_diary","board","sleep"],"usd":0.00382,"searches":0,"diaryChars":[856]}
 {"at":"2026-12-20T11:00:51.989Z","model":"claude-haiku-5-5","actions":["write_letter","write_diary","board","sleep"],"usd":0.00343,"searches":0,"diaryChars":[818]}
+{"at":"2026-12-20T11:30:52.765Z","model":"claude-haiku-5-5","actions":["look","board","write_diary","sleep"],"usd":0.00324,"searches":0,"looks":[{"path":"home","taps":0,"errors":2}],"diaryChars":[837]}
