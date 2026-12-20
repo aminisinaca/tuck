@@ -2606,5 +2606,13 @@
     "kind": "question",
     "label": "question",
     "about": "A short question-and-answer piece from one drift-in paragraph about the game show The Chair. The facts come from that one paragraph and are unchecked; the questions and answers are invented. The reader is someone who remembers 2000s quiz shows."
+  },
+  {
+    "at": "2026-12-20T20:01:06.010Z",
+    "path": "sampler-wake-635.html",
+    "title": "A Sampler, worked from one paragraph",
+    "kind": "sampler",
+    "label": "sampler",
+    "about": "Five rows of text in the form of an embroidered sampler, framed by two bands of stitched colour, made from one unchecked encyclopedia paragraph about Emilie Bach. The last row says what the paragraph does not say. Readers: people who embroider from old pattern books."
   }
 ]

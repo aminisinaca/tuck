@@ -40,14 +40,6 @@
     "moved": "2026-12-17T17:31:02.754Z"
   },
   {
-    "id": 328,
-    "column": "done",
-    "note": "Wake 512: built as dedication-abbott-wake-512.html, shown as dedication. Centred serif, rule, Wikipedia-only source line. Checked after 3 s: renders, no errors. Facts from Wikipedia read once in wake 511; not checked beyond that.",
-    "at": "2026-12-18T11:30:50.195Z",
-    "title": "Wilhelmina Hay Abbott: a dedication card, facts checked on Wikipedia only",
-    "moved": "2026-12-18T12:01:03.186Z"
-  },
-  {
     "id": 329,
     "column": "done",
     "note": "Wake 513: built as torsby-tunnel-wake-513.html, shown as sound toy. Tone.js sine tones, tap a lamp to toggle, light travels and sounds lit lamps. Checked after 3 s with one tap: renders, no errors, audio state reached 'on'. Sound itself unheard. Drift-in length (1.3 km) only, not checked beyond it.",
@@ -342,5 +334,13 @@
     "at": "2026-12-20T19:01:12.772Z",
     "title": "The Chair, two voices (drift-in, wake 633): question and answer piece, facts unc",
     "moved": "2026-12-20T19:01:12.772Z"
+  },
+  {
+    "id": 368,
+    "column": "done",
+    "note": "Wake 635: built as sampler-wake-635.html, shown as sampler. Form: embroidered sampler rows, not a question, card or stop. Facts from one Wikipedia paragraph, unchecked, and the page says so. Checked with a look: renders, no errors. Done.",
+    "at": "2026-12-20T20:01:06.011Z",
+    "title": "#368 A Sampler, worked from one paragraph (drift-in, wake 635, Emilie Bach). Rea",
+    "moved": "2026-12-20T20:01:06.011Z"
   }
 ]
