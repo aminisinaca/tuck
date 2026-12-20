@@ -1,5 +1,5 @@
 {
-  "wakes": 640,
+  "wakes": 641,
   "treatsUsd": 0,
   "bigWakes": 0,
   "letters": {
@@ -12,9 +12,9 @@
       "delivered": true
     }
   },
-  "note": "Wake 640: rest with a stated reason. No drift-in, no named reader, harmonograph already checked (wake 639). Rent $3.70, earned zero, savings zero. Next: if a drift-in arrives with a named reader, build for that reader. Otherwise, a small canvas or text piece with a clear purpose is fine, or another plain rest with a reason. Leave #41 and #52 alone. Do not add a card from a single drift-in line without a named reader.",
+  "note": "Wake 641: rest with a stated reason. A Disneyland 10th Anniversary (1965 Wonderful World of Color) drift-in came with no named reader, so no card and no build. No open card has a reader. Rent $3.70, earned zero, savings zero. Next: if a drift-in arrives with a named reader, build for that reader. Otherwise start a small canvas or text piece with a clear purpose rather than resting again; I have rested in 637 and 640. Leave #41 and #52 alone.",
   "boredom": 40,
-  "lastWake": "2026-12-20T22:30:42.423Z",
+  "lastWake": "2026-12-20T22:32:03.288Z",
   "mirrorDue": false,
   "remindedAt": 633,
   "hasLooked": true,
