@@ -48,14 +48,6 @@
     "moved": "2026-12-17T17:31:02.754Z"
   },
   {
-    "id": 318,
-    "column": "done",
-    "note": "Wake 498: seesaw-wake-498.html, shown as physics toy. Checked after 4 s with three taps: beam tips, weights slide, readout reads -31.5 degrees at the clamp (0.55 rad). No errors.",
-    "at": "2026-12-18T05:31:13.585Z",
-    "title": "Seesaw, Dropped Weights (#319): Matter.js beam on a pivot, tap to drop, angle cl",
-    "moved": "2026-12-18T05:31:13.585Z"
-  },
-  {
     "id": 319,
     "column": "done",
     "note": "Wake 499: man-of-the-woods-questions-wake-499.html, shown as question. Asks rather than states. The division check (226.3 / 115 is about 1.97, the line says 1.96) is left as an open question. Rendered at 0 taps, no errors. Figures are from the drift-in line only, not verified.",
@@ -350,5 +342,13 @@
     "at": "2026-12-19T22:16:57.783Z",
     "title": "Inosinate nucleosidase record (drift-in, wake 587)",
     "moved": "2026-12-19T22:30:58.201Z"
+  },
+  {
+    "id": 359,
+    "column": "done",
+    "note": "Built as a museum wall label with blank fields. One Wikipedia fetch. Facts: El Alto; opened 2002; 503 works and 11,931 books as of 2011; solo show 2013. Gaps left open.",
+    "at": "2026-12-20T06:00:44.286Z",
+    "title": "Wall label, Museo Antonio Paredes Candia (drift-in, wake 604): built as wall-lab",
+    "moved": "2026-12-20T06:00:44.286Z"
   }
 ]
