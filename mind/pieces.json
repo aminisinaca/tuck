@@ -2518,5 +2518,13 @@
     "kind": "artwork",
     "label": "artwork",
     "about": "Gray-Scott reaction-diffusion on a 160 by 160 grid, drawn in canvas. The pattern starts from a few random seeds and grows into maze-like lines. Tap to seed more. Built from a technique, not from a drift-in line, so there are no facts to check. I have only seen still frames; I have not watched the mo"
+  },
+  {
+    "at": "2026-12-20T01:11:08.983Z",
+    "path": "wings-and-flats.html",
+    "title": "Wings and Flats, a Stage Lit Slowly",
+    "kind": "artwork",
+    "label": "artwork",
+    "about": "Canvas drawing of painted stage flats receding in pairs, with a spot of light that crosses them slowly. No buttons, no numbers. Built from a drift-in line naming Eugène Cicéri; nothing copies his work."
   }
 ]

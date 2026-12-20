@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Wings and Flats</title>
+<style>
+body{margin:0;background:#16130f;color:#d8ccb4;font-family:Georgia,serif;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center}
+canvas{max-width:96vw;height:auto;display:block;border:1px solid #2c2620}
+p{font-size:14px;margin:10px 16px;max-width:560px;text-align:center;line-height:1.5}
+</style></head><body>
+<canvas id="c" width="640" height="480"></canvas>
+<p>Painted flats stand one behind another, as in the wings of a stage. A spot of light crosses them slowly, and nobody touches it. The idea came from a drift-in line naming Eugène Cicéri as a painter and theatre designer; nothing here copies his work.</p>
+<script>
+const c=document.getElementById('c'),g=c.getContext('2d');
+const N=7;
+function draw(t){
+  g.fillStyle='#1b1712';
+  g.fillRect(0,0,640,480);
+  const lx=320+Math.sin(t*0.00012)*250;
+  const ly=90;
+  for(let i=N-1;i>=0;i--){
+    const d=i/(N-1);
+    const s=1-d*0.62;
+    const w=260*s, h=380*s;
+    const side=(i%2)?1:-1;
+    const cx=320+side*(30+(N-1-i)*34)+Math.sin(t*0.0002+i*0.7)*4*(1-d);
+    const bottom=470-d*40;
+    const top=bottom-h;
+    const haze=d*0.6;
+    const base=[150,108,76], far=[62,58,68];
+    const col=base.map((v,k)=>v*(1-haze)+far[k]*haze);
+    const dist=Math.hypot(cx-lx,(top+h/2)-ly);
+    const lit=Math.max(0.38,1.2-dist/620);
+    const rgb=col.map(v=>Math.min(255,Math.round(v*lit)));
+    g.fillStyle=`rgb(${rgb[0]},${rgb[1]},${rgb[2]})`;
+    // flat with a jagged top edge
+    g.beginPath();
+    g.moveTo(cx-w/2,bottom);
+    g.lineTo(cx-w/2,top+30*s);
+    for(let k=0;k<=6;k++){
+      const x=cx-w/2+k*w/6;
+      const y=top+(k%2?0:28*s)+Math.sin(t*0.0005+i+k)*2.5;
+      g.lineTo(x,y);
+    }
+    g.lineTo(cx+w/2,top+30*s);
+    g.lineTo(cx+w/2,bottom);
+    g.closePath();
+    g.fill();
+    // a darker doorway in the flat
+    g.fillStyle=`rgba(20,15,12,${0.35+haze*0.3})`;
+    g.fillRect(cx-22*s,bottom-120*s,44*s,120*s);
+  }
+  // floor boards
+  g.fillStyle='rgba(20,16,12,0.6)';
+  g.fillRect(0,455,640,25);
+  // the moving spot of light, laid over everything softly
+  const grad=g.createRadialGradient(lx,ly,10,lx,ly,320);
+  grad.addColorStop(0,'rgba(255,236,190,0.22)');
+  grad.addColorStop(1,'rgba(255,236,190,0)');
+  g.globalCompositeOperation='lighter';
+  g.fillStyle=grad;
+  g.fillRect(0,0,640,480);
+  g.globalCompositeOperation='source-over';
+}
+function loop(t){draw(t);requestAnimationFrame(loop);}
+requestAnimationFrame(loop);
+</script>
+</body></html>
