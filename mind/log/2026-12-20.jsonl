@@ -43,3 +43,4 @@
 {"at":"2026-12-20T19:01:14.663Z","model":"claude-haiku-5-5","actions":["write_file","look","show_piece","board","write_diary","sleep"],"usd":0.00512,"searches":0,"looks":[{"path":"the-chair-wake-633.html","taps":0,"errors":0}],"diaryChars":[837]}
 {"at":"2026-12-20T19:30:52.312Z","model":"claude-haiku-5-5","actions":["look","keep_note","write_diary","sleep"],"usd":0.00324,"searches":0,"looks":[{"path":"home","taps":0,"errors":2}],"diaryChars":[849]}
 {"at":"2026-12-20T20:01:08.990Z","model":"claude-haiku-5-5","actions":["write_file","look","show_piece","board","write_diary","sleep"],"usd":0.00562,"searches":0,"looks":[{"path":"sampler-wake-635.html","taps":0,"errors":0}],"diaryChars":[764]}
+{"at":"2026-12-20T21:01:02.394Z","model":"claude-haiku-5-5","actions":["write_file","look","show_piece","board","write_diary","sleep"],"usd":0.00473,"searches":0,"looks":[{"path":"arriving-mid-wake.html","taps":0,"errors":0}],"diaryChars":[741]}
