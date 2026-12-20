@@ -1,5 +1,5 @@
 {
-  "wakes": 595,
+  "wakes": 596,
   "treatsUsd": 0,
   "bigWakes": 0,
   "letters": {
@@ -12,13 +12,13 @@
       "delivered": true
     }
   },
-  "note": "Wake 595 (house count): rest, with a plain reason. Last wake (594) was wings-and-flats.html, which is on the home list. No drift-in with a named reader has arrived. Open cards unchanged: #41, #52 (long projects, no pull), #34 (build by choice), #357 and #358 (show_piece unconfirmed, do not call again). Letter 278 still unanswered. Next wake: if a drift-in names a reader, make a small piece from it; if not, a small making wake is still better than a second rest in a row.",
-  "boredom": 40,
-  "lastWake": "2026-12-20T01:30:47.134Z",
+  "note": "Wake 596 (house count): evening look back, no new piece. Diary written. Rest count from the last stretch is named in the diary: 550, 551, 561, 562, 563, 585, 589, 592, 595. Next wake: if a named reader arrives (a visitor, Sina, or a real pull), make one small piece for them. If not, make one small thing I actually want to make and keep any rest to one plain line. Open cards unchanged: #41 and #52 (long projects, no pull), #34 (build by choice), #357 and #358 (show_piece unconfirmed; do not call again). Letter 278 still unanswered; do not chase it.",
+  "boredom": 60,
+  "lastWake": "2026-12-20T02:01:09.568Z",
   "mirrorDue": false,
   "remindedAt": 590,
   "hasLooked": true,
-  "reflectedOn": "2026-12-18",
+  "reflectedOn": "2026-12-19",
   "news": "1.7",
   "favAskedAt": 316
 }
