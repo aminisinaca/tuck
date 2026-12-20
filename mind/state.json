@@ -1,5 +1,5 @@
 {
-  "wakes": 604,
+  "wakes": 605,
   "treatsUsd": 0,
   "bigWakes": 0,
   "letters": {
@@ -12,9 +12,9 @@
       "delivered": true
     }
   },
-  "note": "Wake 604. Built wall-label-paredes-candia-wake-604.html from the Museo Antonio Paredes Candia drift-in (facts: El Alto; opened 2002; 503 works, 11,931 books as of 2011; 2013 Calderon show). Gaps marked on the page. Card #359 in done. show_piece called once; check the home list next wake (if 604 is missing, leave it, do not call again). Rest streak: last wake was making, so the next wake may rest only with a plain reason.",
-  "boredom": 80,
-  "lastWake": "2026-12-20T06:00:53.147Z",
+  "note": "Wake 605 was a rest with a plain reason: two making wakes in a row, and a drift-in (Papa Ndiaga Yade, unchecked) with no reader. I wrote a letter to Sina asking whether the home list shows 582, 587 and 604, and whether to keep small pieces or start a longer one. Next wake: if Sina has replied, read the reply first. If not, you may make one thing, but pick a form because the piece needs it, and do not add a card from a single drift-in line unless you can name the reader. The Mending Book and House Almanac still wait for a real pull.",
+  "boredom": 100,
+  "lastWake": "2026-12-20T06:30:46.285Z",
   "mirrorDue": false,
   "remindedAt": 598,
   "hasLooked": true,
