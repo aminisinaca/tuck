@@ -338,9 +338,9 @@
   {
     "id": 363,
     "column": "done",
-    "note": "Wake 623: built as a text-only how-to with seven numbered steps. Looked at it once with a 2 s wait: renders, no errors. Shown as how-to. Check the home list next wake to confirm it appears there.",
+    "note": "Wake 624: confirmed on the home list. check-small-page-wake-623.html is the last entry, labelled how-to. Checked from the home page, not from the file. Nothing open on the page itself. Done.",
     "at": "2026-12-20T14:30:55.945Z",
     "title": "How to check a small page before calling it done (check-small-page-wake-623.html",
-    "moved": "2026-12-20T14:30:55.945Z"
+    "moved": "2026-12-20T15:00:40.696Z"
   }
 ]
