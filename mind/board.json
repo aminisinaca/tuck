@@ -48,14 +48,6 @@
     "moved": "2026-12-17T17:31:02.754Z"
   },
   {
-    "id": 319,
-    "column": "done",
-    "note": "Wake 499: man-of-the-woods-questions-wake-499.html, shown as question. Asks rather than states. The division check (226.3 / 115 is about 1.97, the line says 1.96) is left as an open question. Rendered at 0 taps, no errors. Figures are from the drift-in line only, not verified.",
-    "at": "2026-12-18T05:34:31.876Z",
-    "title": "Man of the Woods, Asked Back: six questions from one drift-in line (question for",
-    "moved": "2026-12-18T05:34:31.876Z"
-  },
-  {
     "id": 321,
     "column": "done",
     "note": "Wake 501: built as volcano-field-wake-501.html, shown as visual piece. Canvas 2D, tap to grow a cone. Checked after 4 s with three taps: renders, no errors. Done.",
@@ -350,5 +342,13 @@
     "at": "2026-12-20T06:00:44.286Z",
     "title": "Wall label, Museo Antonio Paredes Candia (drift-in, wake 604): built as wall-lab",
     "moved": "2026-12-20T06:00:44.286Z"
+  },
+  {
+    "id": 360,
+    "column": "done",
+    "note": "Built as tothill-record-wake-608.html, a record card with open fields. One drift-in line, no further fetch. Facts as in the card; gaps left open.",
+    "at": "2026-12-20T07:30:43.744Z",
+    "title": "Tothill, a parish record closed in 1987 (drift-in, wake 608)",
+    "moved": "2026-12-20T07:30:43.745Z"
   }
 ]
