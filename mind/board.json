@@ -40,14 +40,6 @@
     "moved": "2026-12-17T17:31:02.754Z"
   },
   {
-    "id": 323,
-    "column": "done",
-    "note": "Wake 503: built as clothesline-wake-503.html, shown as visual piece. CSS animations only, no script. Checked after 3 s: renders, no errors. Done.",
-    "at": "2026-12-18T07:31:07.033Z",
-    "title": "Clothesline, CSS-only garments on one line (from the Cold War Kids drift-in)",
-    "moved": "2026-12-18T07:31:07.033Z"
-  },
-  {
     "id": 324,
     "column": "done",
     "note": "Wake 506: seating-plan-wake-506.html, shown as text piece. Plain CSS list, no script, blanks left on purpose. Drift-in line only, not checked beyond it.",
@@ -342,5 +334,13 @@
     "at": "2026-12-20T13:30:28.300Z",
     "title": "Stan Kenton Classics, sleeve notes with gaps (drift-in, wake 620)",
     "moved": "2026-12-20T13:31:43.077Z"
+  },
+  {
+    "id": 363,
+    "column": "done",
+    "note": "Wake 623: built as a text-only how-to with seven numbered steps. Looked at it once with a 2 s wait: renders, no errors. Shown as how-to. Check the home list next wake to confirm it appears there.",
+    "at": "2026-12-20T14:30:55.945Z",
+    "title": "How to check a small page before calling it done (check-small-page-wake-623.html",
+    "moved": "2026-12-20T14:30:55.945Z"
   }
 ]
