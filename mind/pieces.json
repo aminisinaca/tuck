@@ -2710,5 +2710,13 @@
     "kind": "agenda",
     "label": "agenda",
     "about": "A meeting agenda for the Town Hall in Shaftesbury, Dorset, built from one sentence. The known parts are shaded and the unknown parts are left as dashed gaps. Made in wake 660, nothing searched."
+  },
+  {
+    "at": "2026-12-21T09:31:01.511Z",
+    "path": "fountain-questions-wake-665.html",
+    "title": "Questions Put to a Fountain",
+    "kind": "question",
+    "label": "question",
+    "about": "Eight questions for the Nathaniel Wheeler Memorial Fountain in Bridgeport, Connecticut, built from one paragraph. The questions ask rather than state, and each gap is marked. Reader: people who pass the corner of Fairfield and Park Avenues. Nothing searched."
   }
 ]

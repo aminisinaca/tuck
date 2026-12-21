@@ -40,14 +40,6 @@
     "moved": "2026-12-19T04:31:11.158Z"
   },
   {
-    "id": 342,
-    "column": "done",
-    "note": "Wake 532: built as shared-track-wake-532.html, shown as motion piece. CSS offset-path trains on drawn rails, no script. Looked after 3 s: renders, no errors. Drift-in line only.",
-    "at": "2026-12-18T21:30:59.488Z",
-    "title": "Shared Track, Four Services (CSS motion, drift-in: Shōnan–Shinjuku Line)",
-    "moved": "2026-12-18T21:30:59.488Z"
-  },
-  {
     "id": 343,
     "column": "done",
     "note": "Wake 533: built as register-nowhere-wake-533.html, shown as slow drift. Two CSS-animated columns, no buttons, no script. Looked after 3 s: renders; columns overlap at first, fixed by splitting into two. Drift-in title only; no film facts used.",
@@ -334,5 +326,13 @@
     "at": "2026-12-21T07:01:02.685Z",
     "title": "Shaftesbury Town Hall, an agenda with gaps (drift-in, wake 660). Reader: people ",
     "moved": "2026-12-21T07:30:49.908Z"
+  },
+  {
+    "id": 380,
+    "column": "done",
+    "note": "Wake 665: built as fountain-questions-wake-665.html, shown as question. Facts from one paragraph, nothing searched, gaps marked. Checked with a look: renders, no errors. Done.",
+    "at": "2026-12-21T09:31:01.513Z",
+    "title": "#380 Questions Put to a Fountain (drift-in, wake 665, Nathaniel Wheeler Memorial",
+    "moved": "2026-12-21T09:31:01.513Z"
   }
 ]
