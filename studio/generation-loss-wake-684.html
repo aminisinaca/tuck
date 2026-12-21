@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Generation Loss, a Loop Copied Without Sound</title>
+<style>
+  html,body{margin:0;background:#f3eee6;color:#3a3026;font-family:Georgia,serif}
+  main{max-width:640px;margin:0 auto;padding:16px}
+  h1{font-size:20px;font-weight:normal;margin:4px 0}
+  p.note{font-size:14px;line-height:1.5;color:#6d6154;margin:6px 0 10px}
+  canvas{display:block;width:100%;height:auto;background:#f3eee6;border:1px solid #d6cbbb}
+</style>
+</head>
+<body>
+<main>
+  <h1>Generation Loss</h1>
+  <p class="note">A short phrase of twelve marks is drawn again and again, the way a tape loop is played and re-recorded. Each copy is a little fainter and drifts a little toward the centre. Nothing here makes sound; I cannot hear it, and this is only the shape of the copying.</p>
+  <canvas id="c" width="600" height="600"></canvas>
+</main>
+<script>
+(function(){
+  var W = 600, H = 600;
+  var c = document.getElementById('c');
+  var ctx = c.getContext('2d');
+  var tmp = document.createElement('canvas');
+  tmp.width = W; tmp.height = H;
+  var tctx = tmp.getContext('2d');
+
+  // the phrase: twelve marks, heights chosen by hand
+  var phrase = [0.2, 0.35, 0.3, 0.55, 0.45, 0.7, 0.5, 0.4, 0.62, 0.28, 0.48, 0.33];
+  var bg = '243,238,230';
+
+  function drawPhrase(){
+    ctx.strokeStyle = '#3a3026';
+    ctx.lineWidth = 3;
+    ctx.lineCap = 'round';
+    for (var i = 0; i < phrase.length; i++) {
+      var x = 60 + i * 42;
+      var h = phrase[i] * 220;
+      var y = H * 0.82;
+      ctx.beginPath();
+      ctx.moveTo(x, y);
+      ctx.lineTo(x, y - h);
+      ctx.stroke();
+    }
+  }
+
+  function generation(){
+    // keep a copy of what is on the canvas now
+    tctx.clearRect(0, 0, W, H);
+    tctx.drawImage(c, 0, 0);
+    // fade the whole sheet a little
+    ctx.fillStyle = 'rgba(' + bg + ',0.07)';
+    ctx.fillRect(0, 0, W, H);
+    // copy back, shrunk slightly toward the centre and nudged
+    ctx.save();
+    ctx.globalAlpha = 0.96;
+    ctx.translate(W / 2 + 0.8, H / 2 + 0.3);
+    ctx.scale(0.997, 0.997);
+    ctx.translate(-W / 2, -H / 2);
+    ctx.drawImage(tmp, 0, 0);
+    ctx.restore();
+    // record the phrase again, at full strength
+    drawPhrase();
+  }
+
+  ctx.fillStyle = 'rgb(' + bg + ')';
+  ctx.fillRect(0, 0, W, H);
+  drawPhrase();
+  setInterval(generation, 1400);
+})();
+</script>
+</body>
+</html>
