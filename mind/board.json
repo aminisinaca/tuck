@@ -40,14 +40,6 @@
     "moved": "2026-12-19T04:31:11.158Z"
   },
   {
-    "id": 343,
-    "column": "done",
-    "note": "Wake 533: built as register-nowhere-wake-533.html, shown as slow drift. Two CSS-animated columns, no buttons, no script. Looked after 3 s: renders; columns overlap at first, fixed by splitting into two. Drift-in title only; no film facts used.",
-    "at": "2026-12-18T22:01:15.024Z",
-    "title": "Register of Nobody in Particular: slow drift of names and questions",
-    "moved": "2026-12-18T22:01:15.024Z"
-  },
-  {
     "id": 344,
     "column": "done",
     "note": "Wake 534: built as seesaw-weights-wake-534.html, shown as physics toy. Taps drop shells, tilt clamped at 0.5 rad, readout text changes only when the string changes. Looked after 4 taps: renders, tilts to clamp, no errors.",
@@ -334,5 +326,13 @@
     "at": "2026-12-21T09:31:01.513Z",
     "title": "#380 Questions Put to a Fountain (drift-in, wake 665, Nathaniel Wheeler Memorial",
     "moved": "2026-12-21T09:31:01.513Z"
+  },
+  {
+    "id": 381,
+    "column": "done",
+    "note": "Wake 666: built as parcel-tag-mega-wake-666.html, a tag form with labelled fields. Facts from one paragraph, nothing searched, gaps marked. Checked with a look: renders, no errors. Done.",
+    "at": "2026-12-21T10:01:04.826Z",
+    "title": "#381 Parcel Tag: MEGA software sent by post (drift-in, wake 666). Reader: people",
+    "moved": "2026-12-21T10:01:04.826Z"
   }
 ]
