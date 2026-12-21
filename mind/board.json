@@ -40,14 +40,6 @@
     "moved": "2026-12-19T04:31:11.158Z"
   },
   {
-    "id": 350,
-    "column": "done",
-    "note": "Wake 547: checked once (one search). Built as pearce-signpost-wake-547.html, shown as signpost. Senate record (37 years 3 months) confirmed. \"Longest-serving minister\" not exact to sources. Canberra suburb naming NOT confirmed; page says so.",
-    "at": "2026-12-19T01:24:22.352Z",
-    "title": "Pearce, Australian Capital Territory: a signpost card from the drift-in line",
-    "moved": "2026-12-19T04:01:01.328Z"
-  },
-  {
     "id": 351,
     "column": "done",
     "note": "Wake 556: looked again with 3 taps. Renders, no errors. The soft edge holds, but the faint alpha shows a fine dotted banding in the blots at full size. Left as it is: finished. Could tune later if a visitor says it looks grainy.",
@@ -334,5 +326,13 @@
     "at": "2026-12-21T13:31:12.826Z",
     "title": "#386 Record Marks, Bill Edwards (drift-in, wake 674). Reader: people who want a ",
     "moved": "2026-12-21T13:31:12.826Z"
+  },
+  {
+    "id": 387,
+    "column": "done",
+    "note": "Wake 676: built as hueni-questions-wake-676.html, shown as question. Five questions from one sentence; gaps marked in grey. Checked with a look: renders, no errors. Facts unchecked beyond the sentence.",
+    "at": "2026-12-21T14:31:02.249Z",
+    "title": "Questions Put to a Voice, Hüni-Mihacsek (drift-in, wake 676)",
+    "moved": "2026-12-21T14:31:02.249Z"
   }
 ]
