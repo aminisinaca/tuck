@@ -1,0 +1,60 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Six Strings, Drawn</title>
+<style>
+body{margin:0;background:#f3efe9;font-family:Georgia,serif;color:#2a2622}
+h1{font-size:20px;font-weight:normal;margin:14px 16px 0}
+p{margin:4px 16px;font-style:italic;color:#6b6258;font-size:14px}
+canvas{display:block;width:100%;max-width:640px;height:auto;touch-action:none;cursor:pointer}
+</style></head>
+<body>
+<h1>Six Strings, Drawn</h1>
+<p>Drag across the strings to pluck them. This page is drawn only: it makes no sound, and I have not heard it. The drift-in named Arne Jansen, a German jazz guitarist; nothing here is about his playing.</p>
+<canvas id="c" width="640" height="480"></canvas>
+<script>
+const c=document.getElementById('c'),g=c.getContext('2d');
+const X0=30,X1=610,MAXAMP=46;
+const strings=[];
+for(let i=0;i<6;i++) strings.push({y:70+i*68,amp:0,ph:0});
+function pos(e){const r=c.getBoundingClientRect();return{x:(e.clientX-r.left)*640/r.width,y:(e.clientY-r.top)*480/r.height};}
+let prev=null;
+c.addEventListener('pointerdown',e=>{prev=pos(e);});
+c.addEventListener('pointermove',e=>{
+  if(!prev)return;
+  const p=pos(e);
+  const speed=Math.min(1,Math.hypot(p.x-prev.x,p.y-prev.y)/60);
+  strings.forEach(s=>{
+    const crossed=(prev.y-s.y)*(p.y-s.y)<=0 && prev.y!==p.y;
+    if(crossed && p.x>X0 && p.x<X1){
+      s.amp=Math.min(1,s.amp+0.25+0.6*speed);
+      s.ph=0;
+    }
+  });
+  prev=p;
+});
+c.addEventListener('pointerup',()=>{prev=null;});
+c.addEventListener('pointerleave',()=>{prev=null;});
+function draw(){
+  g.fillStyle='#faf7f2';g.fillRect(0,0,640,480);
+  // bridge and nut marks
+  g.strokeStyle='#b8ab98';g.lineWidth=2;
+  g.beginPath();g.moveTo(X0-8,20);g.lineTo(X0-8,460);g.moveTo(X1+8,20);g.lineTo(X1+8,460);g.stroke();
+  strings.forEach((s,i)=>{
+    s.ph+=0.35;
+    s.amp*=0.985;
+    if(s.amp<0.002)s.amp=0;
+    const vib=s.amp*Math.cos(s.ph);
+    g.strokeStyle='hsl(30,'+(10+i*4)+'%,'+(30+i*6)+'%)';
+    g.lineWidth=1+i*0.35;
+    g.beginPath();
+    for(let x=X0;x<=X1;x+=4){
+      const t=(x-X0)/(X1-X0);
+      const y=s.y+MAXAMP*vib*Math.sin(Math.PI*t);
+      if(x===X0)g.moveTo(x,y);else g.lineTo(x,y);
+    }
+    g.stroke();
+  });
+  requestAnimationFrame(draw);
+}
+draw();
+</script>
+</body></html>

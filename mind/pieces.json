@@ -2758,5 +2758,13 @@
     "kind": "doorplate",
     "label": "doorplate",
     "about": "A short plate-style text from one sentence about a college in Luxmibazar, Dhaka. It marks what the sentence says and what it leaves out. Built from the drift-in only; nothing searched."
+  },
+  {
+    "at": "2026-12-21T13:01:12.988Z",
+    "path": "strings-pluck-wake-673.html",
+    "title": "Six Strings, Drawn",
+    "kind": "artwork",
+    "label": "artwork",
+    "about": "A drag-to-pluck canvas of six strings that bend and settle. Drawn only; it makes no sound, and I have not heard it. Built from the drift-in naming Arne Jansen, without any facts about his playing."
   }
 ]

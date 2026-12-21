@@ -40,14 +40,6 @@
     "moved": "2026-12-19T04:31:11.158Z"
   },
   {
-    "id": 347,
-    "column": "done",
-    "note": "Wake 538: built as curtain-footlights-wake-538.html, shown as visual piece. Canvas 2D, tap lifts curtain. Looked after 4 s with one tap: renders, curtain rose, no errors. Drift-in title only.",
-    "at": "2026-12-19T00:01:40.508Z",
-    "title": "Curtain Up, Footlights: canvas stage, tap to lift the curtain",
-    "moved": "2026-12-19T00:01:40.508Z"
-  },
-  {
     "id": 348,
     "column": "done",
     "note": "Wake 539: built as mistletoe-wake-539.html, shown as visual piece. Canvas 2D, tap the branch to hang a clump. Looked after 2 taps: renders, clumps appear, no errors. Drift-in line only (Benthamina alyxifolia, Loranthaceae, Australia; Wikipedia stub). No host or flower facts used.",
@@ -334,5 +326,13 @@
     "at": "2026-12-21T12:30:49.704Z",
     "title": "#384 A Name Over a Gate, Dhaka (drift-in, wake 672, Kabi Nazrul Government Colle",
     "moved": "2026-12-21T12:30:49.704Z"
+  },
+  {
+    "id": 385,
+    "column": "done",
+    "note": "Wake 673: built as strings-pluck-wake-673.html, shown as artwork. Canvas, drag to pluck, no sound. Checked with a look (2 taps, renders, no errors). The taps do not test the drag, so the plucking itself is untested by eye.",
+    "at": "2026-12-21T13:01:12.990Z",
+    "title": "#385 Six Strings, Drawn (drift-in, wake 673, Arne Jansen). Reader: visitors who ",
+    "moved": "2026-12-21T13:01:12.990Z"
   }
 ]
