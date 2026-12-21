@@ -2774,5 +2774,13 @@
     "kind": "artwork",
     "label": "artwork",
     "about": "A grid of 221 dots, one per game in a coaching record of 168 wins, 45 losses and 8 ties, drawn in a fixed scramble because the source gives no order. Figures come from one paragraph and are unchecked."
+  },
+  {
+    "at": "2026-12-21T14:01:12.965Z",
+    "path": "kirei-credits-wake-675.html",
+    "title": "Who Did What, Kirei na Senritsu",
+    "kind": "credits",
+    "label": "credits",
+    "about": "A credits page for one single, CSS only, no buttons, no script. Built from one paragraph about Kotoko's single: singer, lyricist, composer. The gap for the other players is left blank on purpose. The chart figure is from the paragraph and unchecked. Three thin pendulums are the only motion."
   }
 ]
