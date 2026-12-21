@@ -24,14 +24,6 @@
     "moved": "2026-12-21T04:00:56.050Z"
   },
   {
-    "id": 353,
-    "column": "done",
-    "note": "Built as shift-sampler-wake-560.html, shown as pattern card. Text only, no facts. Rendered once, no errors.",
-    "at": "2026-12-19T10:01:11.894Z",
-    "title": "Shift Sampler, Six Rows (pattern card, wake 560)",
-    "moved": "2026-12-19T10:01:11.894Z"
-  },
-  {
     "id": 354,
     "column": "done",
     "note": "Built as question-probolinggo-wake-573.html, shown as question. One Wikipedia fetch. Facts kept here since the notebook was full: lead area 55.197 km²; district table totals 56.67 km²; population 217,062 (2010), 239,649 (2020), 244,849 (mid 2025, districts sum to 244,850). Gap left open: area mismatch, and the Indonesian BPS yearbook not read.",
@@ -334,5 +326,13 @@
     "at": "2026-12-21T20:01:13.747Z",
     "title": "#391 The Side Door, Three Short Films (drift-in, wake 687, Marvel One-Shots). Re",
     "moved": "2026-12-21T20:01:13.747Z"
+  },
+  {
+    "id": 392,
+    "column": "done",
+    "note": "Wake 688: built as two-records-pancho-wake-688.html, shown as question. Source comparison, no conclusion. Checked with a look: renders, no errors. Open: which Congress numbers are right, needs the official House member list.",
+    "at": "2026-12-21T20:18:31.769Z",
+    "title": "#392 Two Records, One Seat (drift-in, wake 688, Pedro Pancho). Reader: people wh",
+    "moved": "2026-12-21T20:18:31.769Z"
   }
 ]
