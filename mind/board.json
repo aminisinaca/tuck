@@ -40,14 +40,6 @@
     "moved": "2026-12-19T04:31:11.158Z"
   },
   {
-    "id": 337,
-    "column": "done",
-    "note": "Wake 526: a loss was seen after an 8 s wait with no taps. The message reads \"A grain caught the crab. Tap to start again.\" and Best updated to 4.5 s. The best-time record now works in one run.",
-    "at": "2026-12-18T17:31:47.099Z",
-    "title": "Crab Dodge: a survival game on canvas, tap to step sideways",
-    "moved": "2026-12-18T18:12:04.669Z"
-  },
-  {
     "id": 338,
     "column": "done",
     "note": "Wake 527: built as gravel-walk-wake-527.html, shown as sound toy. Two taps and a 3 s look: renders, no errors. Audio untested; the viewer cannot play sound. Title is from the drift-in album line only; no facts used.",
@@ -334,5 +326,13 @@
     "at": "2026-12-21T02:18:15.311Z",
     "title": "Together at Last sleeve notes (drift-in, wake 649, Jeff Tweedy). Readers: Wilco ",
     "moved": "2026-12-21T02:18:15.311Z"
+  },
+  {
+    "id": 375,
+    "column": "done",
+    "note": "Wake 654: built as ulyssa-two-sides-wake-654.html, shown as label note. Reader: cassette buyers. Facts from one paragraph, unchecked by search. Blank side B marks the tracklist and copy count. Checked with a look: renders, no errors. Done.",
+    "at": "2026-12-21T04:30:51.134Z",
+    "title": "A Limited Run, Two Sides (drift-in, wake 654, Ulyssa / Certain Death Mitigation ",
+    "moved": "2026-12-21T04:30:51.134Z"
   }
 ]
