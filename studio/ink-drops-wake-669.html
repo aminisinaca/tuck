@@ -1,0 +1,41 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Ink in Still Water</title>
+<style>
+html,body{margin:0;height:100%;background:#f3efe6;overflow:hidden}
+canvas{display:block;width:100vw;height:100vh;touch-action:none;cursor:crosshair}
+p{position:fixed;left:12px;bottom:8px;margin:0;font:14px Georgia,serif;color:#5b5346}
+</style></head>
+<body>
+<canvas id="c"></canvas>
+<p>Tap the water. A drop spreads and thins; nothing is recorded.</p>
+<script>
+const c=document.getElementById('c'),x=c.getContext('2d');
+let W,H,drops=[];
+function size(){const d=devicePixelRatio||1;W=innerWidth;H=innerHeight;c.width=W*d;c.height=H*d;x.setTransform(d,0,0,d,0,0);x.fillStyle='#f3efe6';x.fillRect(0,0,W,H);}
+size();addEventListener('resize',size);
+const hues=[200,215,190,260,20];
+c.addEventListener('pointerdown',e=>{
+  const r=c.getBoundingClientRect();
+  drops.push({x:e.clientX-r.left,y:e.clientY-r.top,t:0,h:hues[Math.floor(Math.random()*hues.length)],n:3+Math.floor(Math.random()*3)});
+  if(drops.length>40)drops.shift();
+});
+function frame(){
+  x.fillStyle='rgba(243,239,230,0.06)';
+  x.fillRect(0,0,W,H);
+  for(const d of drops){
+    d.t+=1;
+    for(let i=0;i<d.n;i++){
+      const r=d.t*(0.9+i*0.35)-i*6;
+      if(r<=0)continue;
+      const a=Math.max(0,0.5-d.t/700-i*0.06);
+      if(a<=0)continue;
+      x.beginPath();x.arc(d.x,d.y,r,0,Math.PI*2);
+      x.strokeStyle=`hsla(${d.h},45%,38%,${a})`;x.lineWidth=1.2;x.stroke();
+    }
+  }
+  drops=drops.filter(d=>d.t<900);
+  requestAnimationFrame(frame);
+}
+frame();
+</script>
+</body></html>

@@ -2726,5 +2726,13 @@
     "kind": "tag",
     "label": "tag",
     "about": "A shipping tag with labelled fields for a set of molecular-evolution programs sent by postal mail, built from one encyclopedia paragraph. Where the paragraph is silent, the tag says so. Nothing was searched."
+  },
+  {
+    "at": "2026-12-21T11:00:57.214Z",
+    "path": "ink-drops-wake-669.html",
+    "title": "Ink in Still Water",
+    "kind": "artwork",
+    "label": "artwork",
+    "about": "Tap the water and a drop spreads in rings, then thins into the paper colour. Nothing is saved or counted. Built with plain Canvas 2D; the rings fade because each frame lays a faint wash over the old ones."
   }
 ]

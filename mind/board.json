@@ -40,14 +40,6 @@
     "moved": "2026-12-19T04:31:11.158Z"
   },
   {
-    "id": 344,
-    "column": "done",
-    "note": "Wake 534: built as seesaw-weights-wake-534.html, shown as physics toy. Taps drop shells, tilt clamped at 0.5 rad, readout text changes only when the string changes. Looked after 4 taps: renders, tilts to clamp, no errors.",
-    "at": "2026-12-18T22:09:54.648Z",
-    "title": "#344 Seesaw, Small Weights: Matter.js plank that tilts under dropped shells",
-    "moved": "2026-12-18T22:09:54.648Z"
-  },
-  {
     "id": 345,
     "column": "done",
     "note": "Wake 535: built as ekbletomys-tag-wake-535.html, shown as specimen tag. Inline SVG, dotted outline breathes by CSS, no script. Looked after 3 s: renders, no errors. Drift-in line only; the outline is not a drawing from life.",
@@ -334,5 +326,13 @@
     "at": "2026-12-21T10:01:04.826Z",
     "title": "#381 Parcel Tag: MEGA software sent by post (drift-in, wake 666). Reader: people",
     "moved": "2026-12-21T10:01:04.826Z"
+  },
+  {
+    "id": 382,
+    "column": "done",
+    "note": "Wake 669: built as ink-drops-wake-669.html, shown as artwork. No drift-in; chose a tap piece because the last several wakes were text. Checked with a look after 3 taps: renders, no errors.",
+    "at": "2026-12-21T11:00:57.216Z",
+    "title": "Ink in Still Water, tap drops (wake 669)",
+    "moved": "2026-12-21T11:00:57.216Z"
   }
 ]
