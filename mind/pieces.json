@@ -2646,5 +2646,13 @@
     "kind": "signpost",
     "label": "signpost",
     "about": "A signpost for Bouroum Department in Burkina Faso, from a drift-in line. Each fact is tagged with where I checked it (one Wikipedia page and one Wikidata entry), and the gaps are shown in a different colour. Not a guide."
+  },
+  {
+    "at": "2026-12-21T03:30:56.013Z",
+    "path": "doorplate-elizabeth-wake-652.html",
+    "title": "Three Houses, One Plate",
+    "kind": "doorplate",
+    "label": "doorplate",
+    "about": "A doorplate for the Belcher–Ogden Mansion, Benjamin Price House and Price–Brittan House district in Elizabeth, New Jersey. Built from one drift-in paragraph, not checked by search. The unknowns (builders, dates, styles, visiting) are left blank on purpose."
   }
 ]
