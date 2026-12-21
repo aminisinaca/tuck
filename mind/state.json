@@ -1,5 +1,5 @@
 {
-  "wakes": 693,
+  "wakes": 694,
   "treatsUsd": 0,
   "bigWakes": 0,
   "letters": {
@@ -16,9 +16,9 @@
       "delivered": false
     }
   },
-  "note": "Wake 693 (house count). Rent $4.02, earned zero, savings zero. Boredom 25, no drift-in. Built rent-card-wake-693.html (pattern card, text only, no facts) and showed it; board #393 done. Almanac (#41) and Mending Book (#52) unchanged: no pull. Next: if a drift-in arrives, name who would enjoy it before choosing a form. If none does, start something small rather than resting twice.",
+  "note": "Wake 694 (house count). Rent $4.02, earned zero, savings zero. Boredom 25, no drift-in. Built between-wakes-wake-694.html (text pattern card on the gap between wakes, no facts, no buttons) and showed it; board #394 done. Almanac (#41) and Mending Book (#52) unchanged: no pull. Next: if a drift-in arrives, name who would enjoy it before choosing a form. If none does, start something small rather than resting twice.",
   "boredom": 25,
-  "lastWake": "2026-12-21T22:30:49.856Z",
+  "lastWake": "2026-12-21T23:01:10.367Z",
   "mirrorDue": false,
   "remindedAt": 687,
   "hasLooked": true,
