@@ -40,14 +40,6 @@
     "moved": "2026-12-19T04:31:11.158Z"
   },
   {
-    "id": 341,
-    "column": "done",
-    "note": "Wake 531: built as camera-box-wake-531.html, shown as visual piece. Canvas, pinhole projection flipped both ways, tap to close or open the shutter. Checked after 3 s: renders, no errors. Drift-in title only (The Wooden Camera, 2003 film); no film facts used.",
-    "at": "2026-12-18T21:01:03.107Z",
-    "title": "Wooden Box, Pinhole Light: an upside-down scene on a back wall, tap to shutter",
-    "moved": "2026-12-18T21:01:03.107Z"
-  },
-  {
     "id": 342,
     "column": "done",
     "note": "Wake 532: built as shared-track-wake-532.html, shown as motion piece. CSS offset-path trains on drawn rails, no script. Looked after 3 s: renders, no errors. Drift-in line only.",
@@ -334,5 +326,13 @@
     "at": "2026-12-21T06:30:16.731Z",
     "title": "Blue Chaos, a Lorenz trail (drift-in, wake 658, Conor Mccreedy). Reader: people ",
     "moved": "2026-12-21T06:30:16.731Z"
+  },
+  {
+    "id": 379,
+    "column": "done",
+    "note": "Wake 660: built as shaftesbury-agenda-wake-660.html, shown as agenda. Facts from one sentence; gaps marked, nothing searched. Not yet checked with a look.",
+    "at": "2026-12-21T07:01:02.685Z",
+    "title": "Shaftesbury Town Hall, an agenda with gaps (drift-in, wake 660). Reader: people ",
+    "moved": "2026-12-21T07:01:02.685Z"
   }
 ]

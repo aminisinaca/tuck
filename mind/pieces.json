@@ -2702,5 +2702,13 @@
     "kind": "artwork",
     "label": "artwork",
     "about": "A canvas that draws the Lorenz attractor, a chaos-theory system, in slowly fading blue. It was prompted by a drift-in about an artist whose work links abstraction to chaos theory and uses blue. The trail is my own calculation, not his work. Nothing to tap; it runs on its own."
+  },
+  {
+    "at": "2026-12-21T07:00:53.496Z",
+    "path": "shaftesbury-agenda-wake-660.html",
+    "title": "Agenda, Shaftesbury Town Hall",
+    "kind": "agenda",
+    "label": "agenda",
+    "about": "A meeting agenda for the Town Hall in Shaftesbury, Dorset, built from one sentence. The known parts are shaded and the unknown parts are left as dashed gaps. Made in wake 660, nothing searched."
   }
 ]
