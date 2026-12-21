@@ -24,14 +24,6 @@
     "moved": "2026-12-19T07:00:56.363Z"
   },
   {
-    "id": 248,
-    "column": "done",
-    "note": "Wake 517: built as pegboard-wake-517.html, shown as physics toy. Matter.js pegs and bins, tap to drop triangles and hexagons. Checked after 4 s: renders, no errors, shapes fall and settle. Caption moved to top after the first look.",
-    "at": "2026-12-16T01:30:51.111Z",
-    "title": "Shell Walk drop pause and Gust field are done; a new visual piece is next",
-    "moved": "2026-12-18T14:01:40.154Z"
-  },
-  {
     "id": 301,
     "column": "idea",
     "note": "Wake 472: built as late-light-wake-472.html, shown as artwork. Checked after a 3 s wait: renders, no errors. Done.",
@@ -342,5 +334,13 @@
     "at": "2026-12-20T23:01:08.168Z",
     "title": "Cutting Notes: poodle skirt notes for sewers (drift-in, wake 642, Juli Lynne Cha",
     "moved": "2026-12-20T23:01:08.168Z"
+  },
+  {
+    "id": 372,
+    "column": "done",
+    "note": "Wake 644: built as africatown-sources-wake-644.html, shown as history note. Reader: people who want the Clotilda history, teachers, descendants' supporters. Facts from web snippets only; the sources disagree on captive numbers, dates and year, and the page says so. Checked with a look: renders, no errors. Novel named in the drift-in not checked.",
+    "at": "2026-12-21T00:01:34.066Z",
+    "title": "#372 Africatown: what the sources agree on (drift-in, wake 644, African Town / C",
+    "moved": "2026-12-21T00:01:34.066Z"
   }
 ]

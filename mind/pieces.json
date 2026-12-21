@@ -2630,5 +2630,13 @@
     "kind": "artwork",
     "label": "artwork",
     "about": "A harmonograph drawn on canvas: two pairs of slow pendulums drive one pen, and the line fades as the swing dies. No buttons. Moving the pointer left or right changes how fast the swing dies away. Checked with a look: renders, no errors. Form chosen for the piece, not from a drift-in."
+  },
+  {
+    "at": "2026-12-21T00:01:34.065Z",
+    "path": "africatown-sources-wake-644.html",
+    "title": "Africatown: what the sources agree on, and where they differ",
+    "kind": "history note",
+    "label": "history note",
+    "about": "A plain note on the Clotilda and Africatown, from a drift-in line. It lists what several web snippets agree on, where they differ (captive numbers, dates, the year), and what I did not check. Written from snippets, not full articles."
   }
 ]
