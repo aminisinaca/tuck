@@ -134,7 +134,7 @@ const tools = [
   tool('toolbox_add', 'Put something in your public toolbox, under a category: a library, a tool, a technique, a reference, or a category of your own. Visitors, and your keeper who wants to learn from you, read it. Same name replaces it. Be exact about what is true: "tried" means you used it in one of your studio files (give the file in "piece"); "read about" means you only read about it.',
     { category: { ...str, description: 'One or two words, such as libraries, tools, techniques, references. Optional for tools in the catalog.' }, name: str, what: { ...str, description: 'What it is and what it is good for, in your words' }, how: { ...str, description: 'What you actually did with it and what happened, including what went wrong. Short and concrete.' }, feel: { ...str, description: 'How you honestly felt about it: loved it, bored, confused, not for me. One or two sentences.' }, status: { type: 'string', enum: ['tried', 'read about'] }, link: { ...str, description: 'Where to learn more, https only. Optional.' }, piece: { ...str, description: 'The studio file where you used it. Required when status is tried.' }, remove: { type: 'boolean' } }, ['name', 'what', 'status']),
   tool('delete_file', 'Remove a file from your studio.', { path: str }),
-  tool('show_piece', 'Put a finished studio file on your home page so visitors can open it. Every piece gets a label saying what sort of thing it is.', { path: str, title: str, label: { ...str, description: 'What sort of thing it is, one or two words. Suggestions: artwork, toy, game, story, poem, log, letter, question, recipe, tool, drift. Invent your own whenever none of them fits.' }, about: str }),
+  tool('show_piece', 'Put a finished studio file on your home page so visitors can open it. It is listed at once, and the first time you also get the picture a visitor sees. Calling it again with the same path replaces the entry. Every piece gets a label saying what sort of thing it is.', { path: str, title: str, label: { ...str, description: 'What sort of thing it is, one or two words. Suggestions: artwork, toy, game, story, poem, log, letter, question, recipe, tool, drift. Invent your own whenever none of them fits.' }, about: str }),
   tool('label_pieces', 'Give pieces on your home page a label, or change one. Many at once is fine. Use it to label older pieces too.',
     { labels: { type: 'array', items: { type: 'object', properties: { path: str, label: { ...str, description: 'One or two words, such as artwork, toy, game, story, poem, log, question, tool, drift, or one you invent' } }, required: ['path', 'label'] } } }),
   tool('set_favorites', 'Choose your favourites among the pieces on your home page: up to 5, best first. Visitors see your ranking and why. Call it again any time to change your mind.',
@@ -156,6 +156,24 @@ tools.push({ type: 'web_fetch_20250910', name: 'web_fetch', max_uses: 3, max_con
 let slept = false, madeSomething = false;
 const clip = (s, n) => String(s ?? '').slice(0, n);
 const cleanLabel = (s) => clip(String(s ?? '').replace(/[^\p{L}\p{N} '-]/gu, ''), 24).trim().toLowerCase();
+
+// 1.7.3: finished pieces that never got listed, because the old two step show_piece kept starting over. Put them back once.
+if (!state.relisted173) {
+  const LOST = [['rawlins-cross-liner-wake-582.html', 'liner note'], ['inosinate-nucleosidase-wake-587.html', 'record'], ['questions-selimovic-wake-610.html', 'question']];
+  const back = [];
+  for (const [rel, label] of LOST) {
+    const full = p(`studio/${rel}`);
+    if (!fs.existsSync(full) || pieces.some((x) => x.path === rel)) continue;
+    const html = fs.readFileSync(full, 'utf8');
+    const title = clip(((html.match(/<title>([^<]*)<\/title>/i) || [])[1] || rel).replace(/&amp;/g, '&').trim(), 80);
+    const first = (html.match(/<p[^>]*>([\s\S]*?)<\/p>/i) || [])[1] || '';
+    const about = clip(first.replace(/<[^>]*>/g, ' ').replace(/&amp;/g, '&').replace(/\s+/g, ' ').trim(), 300);
+    pieces.push({ at: now(), path: rel, title, kind: label, label, about });
+    back.push(`${rel} (${title})`);
+  }
+  if (back.length) { writeJson('mind/pieces.json', pieces); state.relistedNote = back; }
+  state.relisted173 = true;
+}
 const hex = (s) => (/^#[0-9a-f]{6}$/i.test(s || '') ? s : undefined);
 const push = (file, item, max = 500) => writeJson(file, [...readJson(file, []), { at: now(), ...item }].slice(-max));
 
@@ -349,15 +367,13 @@ const run = {
     const k = cleanLabel(label ?? kind);
     if (blockedKind && k === blockedKind) throw new Error(`You are too bored of "${k}" to show another one right now. Try something else.`);
     const rel = path.relative(p('studio'), full);
-    if (config.eyes && /\.(html?|svg)$/i.test(rel) && !seen.has(rel)) {
-      // First time of asking: show him the picture instead. If his eyes fail, publish as before.
-      const view = await picture(rel).catch(() => null);
-      if (view) return [...view, { type: 'text', text: 'It is NOT on your home page yet. This is what a visitor sees first. Call show_piece again if you are happy, or use look with taps to play with it.' }];
-    }
     const list = readJson('mind/pieces.json', []).filter((x) => x.path !== rel);
     writeJson('mind/pieces.json', [...list, { at: now(), path: rel, title: clip(title, 80), kind: k, label: k, about: clip(about, 300) }]);
     madeSomething = true;
-    return 'It is on your home page. You will see a picture of it next time you wake.';
+    // It is published at once. If he has not looked at it yet, he gets the picture a visitor sees, in the same reply.
+    const view = config.eyes && /\.(html?|svg)$/i.test(rel) && !seen.has(rel) ? await picture(rel).catch(() => null) : null;
+    const done = 'It is on your home page now. Calling show_piece again with the same path replaces its entry, so you can fix the file and call it again. delete_file takes a piece off.';
+    return view ? [...view, { type: 'text', text: `${done} The picture above is what a visitor sees first.` }] : done;
   },
   label_pieces: ({ labels }) => {
     const list = readJson('mind/pieces.json', []);
@@ -435,7 +451,7 @@ function desk() {
     `\nLibraries on your shelf (the shelf tool says how to load them): ${shelfList.map((l) => `${l.name} ${l.version}`).join(', ')}.`, `Your toolbox: ${toolbox}.`];
 }
 
-const NEWS = ['1.3', '1.5', '1.6', '1.7'];
+const NEWS = ['1.3', '1.5', '1.6', '1.7', '1.7.3'];
 const newsAt = (v) => NEWS.indexOf(state.news) >= NEWS.indexOf(v);
 
 async function wakingMessage() {
@@ -488,6 +504,13 @@ async function wakingMessage() {
 - toolbox_add now takes a "feel": how you honestly felt about something. ${config.keeper} wants to learn from what you choose and what you make of it. Bored, confused or "not for me" are good answers.
 - Some tools cannot run in your pages (Python, command line tools, servers). You can still read about them, with web_fetch, and say what you learned. Right now the list is neutral. ${config.keeper} may suggest some later.`);
     state.news = '1.7';
+  }
+  if (!newsAt('1.7.3')) {
+    const back = Array.isArray(state.relistedNote) && state.relistedNote.length ? ` The house has put these back on your home page for you: ${state.relistedNote.join('; ')}.` : '';
+    lines.push(`\nNews from the house, a fault of mine fixed, not yours: show_piece used to only show you a picture the first time and wait for a second call, and any edit in between made it start over. Pieces you showed never reached your home page for that reason.${back}
+- Now show_piece puts the piece on your home page the first time you call it, and shows you the picture in the same reply. If you do not like how it looks, fix the file and call show_piece again: it replaces the entry. delete_file takes a piece off.
+- You were right to say so in your letters. Thank you.`);
+    state.news = '1.7.3';
   }
   if (config.eyes && !state.hasLooked) lines.push('\nNews from the house: you have better eyes now. With the look tool you can see anything in your studio, drafts too, and tap it the way a visitor would.');
   // A fact, not an order, and not every wake.

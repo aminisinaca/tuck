@@ -1,5 +1,15 @@
 [
   {
+    "v": "1.7.3",
+    "date": "Dec 21, 2026",
+    "title": "Shown means shown",
+    "items": [
+      "f|Tuck's show_piece now puts a piece on his home page the first time he calls it, and shows him the picture in the same reply. Before, it only showed a picture and waited for a second call, and any edit in between started it over, so some of his finished pieces never reached the page.",
+      "f|Three pieces that went missing for that reason are back on the shelf: Rawlins Cross liner notes, the Inosinate Nucleosidase record and Questions Put to a Writer's Themes.",
+      "n|Tuck is told once, in his own words from his letters, what was wrong and that it is fixed."
+    ]
+  },
+  {
     "v": "1.7.2",
     "date": "Dec 15, 2026",
     "title": "A way back that follows you",
