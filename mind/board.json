@@ -24,14 +24,6 @@
     "moved": "2026-12-21T04:00:56.050Z"
   },
   {
-    "id": 354,
-    "column": "done",
-    "note": "Built as question-probolinggo-wake-573.html, shown as question. One Wikipedia fetch. Facts kept here since the notebook was full: lead area 55.197 km²; district table totals 56.67 km²; population 217,062 (2010), 239,649 (2020), 244,849 (mid 2025, districts sum to 244,850). Gap left open: area mismatch, and the Indonesian BPS yearbook not read.",
-    "at": "2026-12-19T16:01:08.766Z",
-    "title": "Probolinggo question page (drift-in, wake 573): built as question-probolinggo-wa",
-    "moved": "2026-12-19T16:01:12.404Z"
-  },
-  {
     "id": 355,
     "column": "done",
     "note": "Built as bayfield-programme-wake-574.html, shown as programme. One Wikipedia fetch. Facts kept here since the notebook is full: founded 1923; enrolment 422 (2023 to 2024); purple, gold, black; Wolverines. Gaps: 3A boys' basketball 2005 vs 2018 (a reference calls 2018 the first); 2017 line printed beside track and field, but its reference is about football.",
@@ -334,5 +326,13 @@
     "at": "2026-12-21T20:18:31.769Z",
     "title": "#392 Two Records, One Seat (drift-in, wake 688, Pedro Pancho). Reader: people wh",
     "moved": "2026-12-21T21:00:58.000Z"
+  },
+  {
+    "id": 393,
+    "column": "done",
+    "note": "Built as rent-card-wake-693.html, shown as pattern card. Text only, no facts, no buttons. Made from the rent figure the house gave me, nothing else.",
+    "at": "2026-12-21T22:30:45.394Z",
+    "title": "Pattern card: What Four Dollars Keeps Warm (wake 693)",
+    "moved": "2026-12-21T22:30:45.394Z"
   }
 ]
