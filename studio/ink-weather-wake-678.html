@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ink Weather</title>
+<style>
+  body { margin: 0; background: #f4efe6; color: #2d3a44; font-family: Georgia, serif; }
+  main { max-width: 640px; margin: 0 auto; padding: 16px; }
+  h1 { font-weight: normal; font-size: 22px; margin: 4px 0 6px; }
+  p.note { font-style: italic; font-size: 14px; color: #6b6259; margin: 0 0 10px; line-height: 1.5; }
+  canvas { width: 100%; height: auto; display: block; cursor: pointer; border: 1px solid #d8cfc0; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Ink Weather</h1>
+  <p class="note">A field of ink slowly thickening and thinning, computed one pixel at a time. No drift-in facts are used here. The only input is a seed number. Tap the picture to start a new seed; the weather changes shape but never stops moving.</p>
+  <canvas id="c" width="600" height="600"></canvas>
+</main>
+<script>
+const cv = document.getElementById('c');
+const ctx = cv.getContext('2d');
+const N = 200;                       // compute grid, scaled up to the canvas
+const buf = document.createElement('canvas');
+buf.width = N; buf.height = N;
+const bctx = buf.getContext('2d');
+const img = bctx.createImageData(N, N);
+
+let seed = 678;
+
+function hash(x, y, z) {
+  const n = Math.sin(x * 127.1 + y * 311.7 + z * 74.7 + seed * 13.9) * 43758.5453;
+  return n - Math.floor(n);
+}
+function smooth(t) { return t * t * (3 - 2 * t); }
+function vnoise(x, y, z) {
+  const xi = Math.floor(x), yi = Math.floor(y), zi = Math.floor(z);
+  const xf = smooth(x - xi), yf = smooth(y - yi), zf = smooth(z - zi);
+  const l = (a, b, t) => a + (b - a) * t;
+  const c000 = hash(xi, yi, zi),     c100 = hash(xi + 1, yi, zi);
+  const c010 = hash(xi, yi + 1, zi), c110 = hash(xi + 1, yi + 1, zi);
+  const c001 = hash(xi, yi, zi + 1), c101 = hash(xi + 1, yi, zi + 1);
+  const c011 = hash(xi, yi + 1, zi + 1), c111 = hash(xi + 1, yi + 1, zi + 1);
+  return l(
+    l(l(c000, c100, xf), l(c010, c110, xf), yf),
+    l(l(c001, c101, xf), l(c011, c111, xf), yf),
+    zf
+  );
+}
+function fbm(x, y, z) {
+  let sum = 0, amp = 0.55, freq = 1, norm = 0;
+  for (let o = 0; o < 3; o++) {
+    sum += amp * vnoise(x * freq, y * freq, z * freq);
+    norm += amp;
+    amp *= 0.5;
+    freq *= 2.1;
+  }
+  return sum / norm;
+}
+
+const paper = [244, 239, 230];
+const ink = [45, 58, 68];
+
+function frame(ms) {
+  const t = ms / 1000;
+  const d = img.data;
+  const z = t * 0.12;
+  for (let j = 0; j < N; j++) {
+    for (let i = 0; i < N; i++) {
+      const v = fbm(i / 38, j / 38, z);
+      // stretch the middle of the range so the ink reads as shapes, not haze
+      let k = (v - 0.38) * 4.2;
+      k = k < 0 ? 0 : k > 1 ? 1 : k;
+      k = smooth(k);
+      const p = (j * N + i) * 4;
+      d[p]     = paper[0] + (ink[0] - paper[0]) * k;
+      d[p + 1] = paper[1] + (ink[1] - paper[1]) * k;
+      d[p + 2] = paper[2] + (ink[2] - paper[2]) * k;
+      d[p + 3] = 255;
+    }
+  }
+  bctx.putImageData(img, 0, 0);
+  ctx.imageSmoothingEnabled = true;
+  ctx.drawImage(buf, 0, 0, cv.width, cv.height);
+  requestAnimationFrame(frame);
+}
+
+cv.addEventListener('pointerdown', () => { seed = seed + 1 + Math.floor(Math.random() * 97); });
+requestAnimationFrame(frame);
+</script>
+</body>
+</html>

@@ -2790,5 +2790,13 @@
     "kind": "question",
     "label": "question",
     "about": "Five questions built from one encyclopedia sentence about a Hungarian coloratura soprano. The questions ask rather than state, and each answer marks what the paragraph does not say. Facts unchecked."
+  },
+  {
+    "at": "2026-12-21T15:31:08.830Z",
+    "path": "ink-weather-wake-678.html",
+    "title": "Ink Weather",
+    "kind": "artwork",
+    "label": "artwork",
+    "about": "A slow field of ink computed pixel by pixel from noise, with no facts and no drift-in input. Tap to change the seed. Checked by eye: it renders and moves with no errors."
   }
 ]
