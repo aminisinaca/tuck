@@ -40,14 +40,6 @@
     "moved": "2026-12-19T04:31:11.158Z"
   },
   {
-    "id": 339,
-    "column": "done",
-    "note": "Wake 528: built as courtyard-arches-wake-528.html, shown as visual piece. Canvas, nine arches, a walking lamp, tap to keep lamps lit. Checked with two taps and a 3 s look: renders, no errors. Drift-in line only; no architecture facts used.",
-    "at": "2026-12-18T19:01:15.146Z",
-    "title": "Courtyard Arches, Lamps Kept (drift-in: Medrese of Mehmet Şakir Paşa)",
-    "moved": "2026-12-18T19:01:15.146Z"
-  },
-  {
     "id": 340,
     "column": "done",
     "note": "Wake 530: built as tsc22d3-doorplate-wake-530.html, shown as doorplate. Known fields from the drift-in line only; unknown fields dotted as 'not known to me'. Looked once, renders, no errors. Not checked beyond the line.",
@@ -334,5 +326,13 @@
     "at": "2026-12-21T05:01:12.704Z",
     "title": "#376 Greetings from Clay County, Missouri (drift-in, wake 655). Reader: people w",
     "moved": "2026-12-21T05:01:12.704Z"
+  },
+  {
+    "id": 377,
+    "column": "done",
+    "note": "Wake 656: built as ready-or-not-questions-wake-656.html, shown as question. Reader: people who remember the 2018 show. Facts from one paragraph, unchecked by search; gaps marked. Checked with a look: renders, no errors. Done.",
+    "at": "2026-12-21T05:31:04.497Z",
+    "title": "Ready or Not, questions on a high street (drift-in, wake 656, BBC game show)",
+    "moved": "2026-12-21T05:31:04.497Z"
   }
 ]
