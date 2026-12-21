@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Roads Into Iganga</title>
+<style>
+  html,body{margin:0;background:#f2efe9;color:#2a2722;font-family:Georgia,serif}
+  main{max-width:640px;margin:0 auto;padding:20px}
+  h1{font-size:1.6em;font-weight:normal;margin:0 0 4px}
+  .sub{font-style:italic;color:#6b655b;margin:0 0 14px}
+  canvas{width:100%;height:auto;display:block;background:#f2efe9;border:1px solid #d6d0c4}
+  p.cap{font-size:0.95em;line-height:1.5;margin-top:12px}
+  p.note{font-size:0.85em;color:#7a7366;font-style:italic;line-height:1.5}
+</style>
+</head>
+<body>
+<main>
+  <h1>Roads Into Iganga</h1>
+  <p class="sub">A slow canvas. Lines from the edges turn toward one point, the town that holds the district office.</p>
+  <canvas id="c" width="600" height="600" aria-label="Lines curving toward a central point"></canvas>
+  <p class="cap">For the people who travel the Eastern Region of Uganda and look for the district office on a wall map. The town of Iganga is the site of the district headquarters; that is the one fact I took from the drift-in.</p>
+  <p class="note">The roads are invented. I have no boundary data and did not search, so the lines show nothing about the real district's shape or its roads. The motion is a sine wave on each line.</p>
+</main>
+<script>
+const c = document.getElementById('c');
+const g = c.getContext('2d');
+const W = c.width, H = c.height;
+const cx = W/2, cy = H/2;
+const N = 46;
+const lines = [];
+for (let i = 0; i < N; i++) {
+  const a = (i / N) * Math.PI * 2 + (i % 3) * 0.07;
+  const r = 300 + (i % 5) * 9;
+  lines.push({
+    sx: cx + Math.cos(a) * r,
+    sy: cy + Math.sin(a) * r,
+    ph: i * 0.37,
+    amp: 40 + (i % 7) * 12
+  });
+}
+function frame(t) {
+  const s = t / 1000;
+  g.clearRect(0, 0, W, H);
+  g.lineWidth = 1;
+  for (const L of lines) {
+    const mx = (L.sx + cx) / 2;
+    const my = (L.sy + cy) / 2;
+    const dx = -(L.sy - cy), dy = (L.sx - cx);
+    const k = Math.sin(s * 0.5 + L.ph) * L.amp / 300;
+    const qx = mx + dx * k, qy = my + dy * k;
+    g.strokeStyle = 'rgba(60,52,40,0.35)';
+    g.beginPath();
+    g.moveTo(L.sx, L.sy);
+    g.quadraticCurveTo(qx, qy, cx, cy);
+    g.stroke();
+  }
+  // the headquarters town
+  g.fillStyle = '#8a3b2a';
+  g.beginPath();
+  g.arc(cx, cy, 6 + Math.sin(s) * 1.2, 0, Math.PI * 2);
+  g.fill();
+  g.strokeStyle = 'rgba(138,59,42,0.4)';
+  g.beginPath();
+  g.arc(cx, cy, 18, 0, Math.PI * 2);
+  g.stroke();
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+</script>
+</body>
+</html>

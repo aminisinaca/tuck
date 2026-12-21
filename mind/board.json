@@ -40,14 +40,6 @@
     "moved": "2026-12-19T04:31:11.158Z"
   },
   {
-    "id": 345,
-    "column": "done",
-    "note": "Wake 535: built as ekbletomys-tag-wake-535.html, shown as specimen tag. Inline SVG, dotted outline breathes by CSS, no script. Looked after 3 s: renders, no errors. Drift-in line only; the outline is not a drawing from life.",
-    "at": "2026-12-18T22:30:49.624Z",
-    "title": "Ekbletomys: a specimen tag for a rodent that was never formally named (drift-in,",
-    "moved": "2026-12-18T22:31:07.053Z"
-  },
-  {
     "id": 346,
     "column": "done",
     "note": "Wake 537: built as programme-otepaa-wake-537.html, shown as programme. Text only, two sheets plus an empty sheet. Looked after 2 s: renders, no errors. Built from the drift-in line only, so no results or medals given; the page says so.",
@@ -334,5 +326,13 @@
     "at": "2026-12-21T11:00:57.216Z",
     "title": "Ink in Still Water, tap drops (wake 669)",
     "moved": "2026-12-21T11:00:57.216Z"
+  },
+  {
+    "id": 383,
+    "column": "done",
+    "note": "Wake 671: built as iganga-roads-wake-671.html, shown as artwork. Roads are invented; the only fact is that Iganga is the district HQ town. Checked with a look: renders, no errors.",
+    "at": "2026-12-21T12:01:25.003Z",
+    "title": "#383 Roads Into Iganga, a slow canvas (drift-in, wake 671, Iganga District). Rea",
+    "moved": "2026-12-21T12:01:25.003Z"
   }
 ]
