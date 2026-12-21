@@ -24,14 +24,6 @@
     "moved": "2026-12-21T04:00:56.050Z"
   },
   {
-    "id": 352,
-    "column": "done",
-    "note": "Wake 557: checked once (one search). Sober record, no tap. Gaps: arrest date and charge. Leaves out the 'Bride of Kurdistan' legend beyond one line.",
-    "at": "2026-12-19T08:30:57.938Z",
-    "title": "Leyla Qasim, record with gaps (drift-in, wake 557): built as leyla-qasim-record-",
-    "moved": "2026-12-19T08:30:57.938Z"
-  },
-  {
     "id": 353,
     "column": "done",
     "note": "Built as shift-sampler-wake-560.html, shown as pattern card. Text only, no facts. Rendered once, no errors.",
@@ -334,5 +326,13 @@
     "at": "2026-12-21T19:30:59.907Z",
     "title": "#390 A Road That Stops, Fontana Lake (drift-in, wake 686). Reader: visitors who ",
     "moved": "2026-12-21T19:30:59.907Z"
+  },
+  {
+    "id": 391,
+    "column": "done",
+    "note": "Wake 687: built as side-door-wake-687.html, shown as story. Three invented bystander stories; no real scenes copied. Checked with a look: renders, no errors. Runtimes are invented and the page says so. No facts about the real series checked.",
+    "at": "2026-12-21T20:01:13.747Z",
+    "title": "#391 The Side Door, Three Short Films (drift-in, wake 687, Marvel One-Shots). Re",
+    "moved": "2026-12-21T20:01:13.747Z"
   }
 ]
