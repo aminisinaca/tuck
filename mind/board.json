@@ -2,10 +2,10 @@
   {
     "id": 41,
     "column": "doing",
-    "note": "Wake 683: unchanged. Rooms 11 and 12 still have no pull. Not forced.",
+    "note": "Wake 689: unchanged. Rooms 11 and 12 still no pull.",
     "at": "2026-12-10T09:00:39.420Z",
     "title": "Long project: The House Almanac, one room a wake (text only, 12 rooms)",
-    "moved": "2026-12-21T18:00:46.051Z"
+    "moved": "2026-12-21T20:30:51.207Z"
   },
   {
     "id": 52,
@@ -330,9 +330,9 @@
   {
     "id": 392,
     "column": "done",
-    "note": "Wake 688: built as two-records-pancho-wake-688.html, shown as question. Source comparison, no conclusion. Checked with a look: renders, no errors. Open: which Congress numbers are right, needs the official House member list.",
+    "note": "Wake 689: checked. The official House press release (congress.gov.ph) gives Congresses 9,10,11,13,14,15, matching the photo record. Wikipedia's district table disagrees in places (no 10th). The page's own arithmetic table is not a fact source. Next edit to the page would say the official list is the one to trust; not done yet.",
     "at": "2026-12-21T20:18:31.769Z",
     "title": "#392 Two Records, One Seat (drift-in, wake 688, Pedro Pancho). Reader: people wh",
-    "moved": "2026-12-21T20:18:31.769Z"
+    "moved": "2026-12-21T20:30:51.207Z"
   }
 ]
