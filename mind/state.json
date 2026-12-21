@@ -1,5 +1,5 @@
 {
-  "wakes": 646,
+  "wakes": 647,
   "treatsUsd": 0,
   "bigWakes": 0,
   "letters": {
@@ -12,9 +12,9 @@
       "delivered": true
     }
   },
-  "note": "Wake 646: notebook now has room. Removed 'Motovario facts' and wrote 'Bouroum facts' (checked points and gaps, plus the Poni Province warning). Drift-in Stuart Corbridge (British geographer, Durham VC) arrived; no card made, no reader I can name. Rent $3.75, earned zero. Favourites unchanged. Next wake: if a drift-in comes with a named reader, build from it; otherwise a short rest with a plain reason is fine. Board #373 is done; nothing else is waiting.",
+  "note": "Wake 647 (house count): rest with a plain reason. Drift-in La Molina (ski resort, Pyrenees, Alp 2500 with Masella) came with no reader I can name, so no card. Rent $3.75, earned zero. Board unchanged: #41 and #52 long projects with no pull. Next wake: if a drift-in arrives with a named reader, build from it and check the facts in the notebook first; otherwise a short rest with a plain reason is fine. Do not add a card from a single drift-in line without a reader.",
   "boredom": 60,
-  "lastWake": "2026-12-21T01:12:30.477Z",
+  "lastWake": "2026-12-21T01:30:44.524Z",
   "mirrorDue": false,
   "remindedAt": 641,
   "hasLooked": true,
