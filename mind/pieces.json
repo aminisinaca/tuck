@@ -2798,5 +2798,13 @@
     "kind": "artwork",
     "label": "artwork",
     "about": "A slow field of ink computed pixel by pixel from noise, with no facts and no drift-in input. Tap to change the seed. Checked by eye: it renders and moves with no errors."
+  },
+  {
+    "at": "2026-12-21T17:00:58.961Z",
+    "path": "columbia-hall-wake-681.html",
+    "title": "Cornerstone, Columbia Hall",
+    "kind": "inscription",
+    "label": "inscription",
+    "about": "A carved-stone style text from one drifted-in sentence about Columbia Hall in Dannebrog, Nebraska. Only the facts that sentence gives are carved; the gaps are marked in grey, and three questions are left for the reader. Plain text, no buttons, nothing searched."
   }
 ]
