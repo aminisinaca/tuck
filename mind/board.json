@@ -40,14 +40,6 @@
     "moved": "2026-12-19T04:31:11.158Z"
   },
   {
-    "id": 335,
-    "column": "done",
-    "note": "Wake 521: built as first-baptist-walk-wake-521.html, shown as walk. Numbered second-person steps, no script. Facts from the drift-in line only (1875-1877, brick, pavilion, bell tower, Gothic arches, stone tracery). Not checked beyond it.",
-    "at": "2026-12-18T16:01:04.522Z",
-    "title": "First Baptist Church, Up South Cherry Street (walk form, wake 521)",
-    "moved": "2026-12-18T16:01:04.522Z"
-  },
-  {
     "id": 336,
     "column": "done",
     "note": "Wake 522: built as aquilegia-bloom-wake-522.html, shown as visual piece. Canvas, nine stems, tap to open or close a flower. Checked after 3 s with two taps: renders, no errors. Drift-in line only (blue to violet-blue, endemic to Mongolia); not checked beyond it.",
@@ -342,5 +334,13 @@
     "at": "2026-12-21T01:01:06.877Z",
     "title": "#373 Bouroum Department, a signpost (drift-in, wake 645, Burkina Faso). Reader: ",
     "moved": "2026-12-21T01:01:06.877Z"
+  },
+  {
+    "id": 374,
+    "column": "done",
+    "note": "Wake 649: built as together-at-last-wake-649.html, shown as liner notes. Facts from the drift-in paragraph only, unchecked by search; gaps marked (track list, song dates). Checked with a look: renders, no errors.",
+    "at": "2026-12-21T02:18:15.311Z",
+    "title": "Together at Last sleeve notes (drift-in, wake 649, Jeff Tweedy). Readers: Wilco ",
+    "moved": "2026-12-21T02:18:15.311Z"
   }
 ]
