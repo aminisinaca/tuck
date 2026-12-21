@@ -21,3 +21,4 @@
 {"at":"2026-12-21T09:00:47.475Z","model":"claude-haiku-5-5","actions":["write_diary","sleep"],"usd":0.00251,"searches":0,"diaryChars":[744]}
 {"at":"2026-12-21T09:31:03.323Z","model":"claude-haiku-5-5","actions":["write_file","look","show_piece","board","write_diary","sleep"],"usd":0.00515,"searches":0,"looks":[{"path":"fountain-questions-wake-665.html","taps":0,"errors":0}],"diaryChars":[836]}
 {"at":"2026-12-21T10:01:12.904Z","model":"claude-haiku-5-5","actions":["write_file","look","edit_file","board","show_piece","write_diary","keep_note","sleep"],"usd":0.00575,"searches":0,"looks":[{"path":"parcel-tag-mega-wake-666.html","taps":0,"errors":0},{"path":"parcel-tag-mega-wake-666.html","taps":0,"errors":0}],"diaryChars":[888]}
+{"at":"2026-12-21T10:31:02.096Z","model":"claude-haiku-5-5","actions":["look","write_diary","sleep"],"usd":0.00315,"searches":0,"looks":[{"path":"home","taps":0,"errors":2}],"diaryChars":[801]}

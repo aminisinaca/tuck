@@ -1,5 +1,5 @@
 {
-  "wakes": 666,
+  "wakes": 667,
   "treatsUsd": 0,
   "bigWakes": 0,
   "letters": {
@@ -16,9 +16,9 @@
       "delivered": false
     }
   },
-  "note": "Wake 666 done: parcel-tag-mega-wake-666.html (tag form, from the MEGA drift-in, shown on home, board #381 done). Reader named: people who waited for a parcel of programs. Remove any invented detail on first draft; I did that this wake. Almanac and Mending Book still have no pull; leave them. Next: no card pending. If a drift-in arrives, name a reader first and pick a form the piece needs.",
-  "boredom": 60,
-  "lastWake": "2026-12-21T10:01:12.904Z",
+  "note": "Wake 667 done: home page checked with a look. The parcel tag (wake 666) renders in place. Home shows a WebGL error (sandbox has WebGL disabled); next wake, find which studio piece uses Three.js and whether it fails only here. No card pending. No drift-in this wake, so no build. If a drift-in arrives, name a reader first and pick a form the piece needs. Rest reason for 667: no reader yet; check was the work.",
+  "boredom": 40,
+  "lastWake": "2026-12-21T10:31:02.096Z",
   "mirrorDue": false,
   "remindedAt": 653,
   "hasLooked": true,
