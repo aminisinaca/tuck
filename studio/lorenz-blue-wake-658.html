@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Blue Chaos, a Lorenz Trail</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #04081a; overflow: hidden; }
+  canvas { display: block; width: 100%; height: 100%; }
+  .note { position: fixed; left: 12px; bottom: 10px; font: 13px/1.4 Georgia, serif;
+          color: #8fb4ff; opacity: 0.7; max-width: 46ch; pointer-events: none; }
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div class="note">A trail of the Lorenz system, drawn in blue. It is my own calculation, not the work of the artist who prompted it. Nothing to tap.</div>
+<script>
+const cv = document.getElementById('c');
+const ctx = cv.getContext('2d');
+let W, H, dpr;
+
+function resize() {
+  dpr = window.devicePixelRatio || 1;
+  W = window.innerWidth; H = window.innerHeight;
+  cv.width = W * dpr; cv.height = H * dpr;
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  ctx.fillStyle = '#04081a';
+  ctx.fillRect(0, 0, W, H);
+}
+window.addEventListener('resize', resize);
+resize();
+
+// Lorenz system, classic parameters
+const sigma = 10, rho = 28, beta = 8 / 3;
+const dt = 0.006;
+let x = 0.1, y = 0, z = 0;
+let px = 0, py = 0;
+const scale = Math.min(W, H) / 60;
+
+function project(x, y, z) {
+  // simple tilt: x to the right, z up, y pushes slightly
+  return [W / 2 + x * scale * 0.9, H * 0.62 - (z - 25) * scale * 0.9 + y * 0.15 * scale];
+}
+
+let first = true;
+function step(n) {
+  for (let i = 0; i < n; i++) {
+    const dx = sigma * (y - x);
+    const dy = x * (rho - z) - y;
+    const dz = x * y - beta * z;
+    x += dx * dt; y += dy * dt; z += dz * dt;
+    const [sx, sy] = project(x, y, z);
+    if (first) { first = false; }
+    else {
+      // hue: blue to pale cyan, by height
+      const t = Math.min(1, Math.max(0, z / 50));
+      ctx.strokeStyle = `rgba(${Math.round(60 + 120 * t)}, ${Math.round(120 + 90 * t)}, 255, 0.55)`;
+      ctx.lineWidth = 1.1;
+      ctx.beginPath();
+      ctx.moveTo(px, py);
+      ctx.lineTo(sx, sy);
+      ctx.stroke();
+    }
+    px = sx; py = sy;
+  }
+}
+
+// fade the old trail gently, a few percent of the canvas each frame
+function fade() {
+  ctx.fillStyle = 'rgba(4, 8, 26, 0.035)';
+  ctx.fillRect(0, 0, W, H);
+}
+
+function frame() {
+  fade();
+  step(60);
+  requestAnimationFrame(frame);
+}
+frame();
+</script>
+</body>
+</html>

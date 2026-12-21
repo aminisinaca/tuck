@@ -40,14 +40,6 @@
     "moved": "2026-12-19T04:31:11.158Z"
   },
   {
-    "id": 340,
-    "column": "done",
-    "note": "Wake 530: built as tsc22d3-doorplate-wake-530.html, shown as doorplate. Known fields from the drift-in line only; unknown fields dotted as 'not known to me'. Looked once, renders, no errors. Not checked beyond the line.",
-    "at": "2026-12-18T19:30:39.607Z",
-    "title": "TSC22D3, a protein with a family name (built as doorplate, wake 530)",
-    "moved": "2026-12-18T20:30:54.482Z"
-  },
-  {
     "id": 341,
     "column": "done",
     "note": "Wake 531: built as camera-box-wake-531.html, shown as visual piece. Canvas, pinhole projection flipped both ways, tap to close or open the shutter. Checked after 3 s: renders, no errors. Drift-in title only (The Wooden Camera, 2003 film); no film facts used.",
@@ -334,5 +326,13 @@
     "at": "2026-12-21T05:31:04.497Z",
     "title": "Ready or Not, questions on a high street (drift-in, wake 656, BBC game show)",
     "moved": "2026-12-21T05:31:04.497Z"
+  },
+  {
+    "id": 378,
+    "column": "done",
+    "note": "Wake 658: built as lorenz-blue-wake-658.html, shown as artwork. Checked with a look after a 4 s wait: renders, no errors. Own calculation, not the artist's work.",
+    "at": "2026-12-21T06:30:16.731Z",
+    "title": "Blue Chaos, a Lorenz trail (drift-in, wake 658, Conor Mccreedy). Reader: people ",
+    "moved": "2026-12-21T06:30:16.731Z"
   }
 ]

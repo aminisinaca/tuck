@@ -2670,5 +2670,37 @@
     "kind": "postcard",
     "label": "postcard",
     "about": "A postcard from one Wikipedia paragraph about Clay County, Missouri. The front gives what it says; the back lists three facts and names the gaps. Facts not checked by search."
+  },
+  {
+    "at": "2026-12-21T06:29:58.185Z",
+    "path": "rawlins-cross-liner-wake-582.html",
+    "title": "Rawlins Cross, Liner Notes with Gaps",
+    "kind": "liner note",
+    "label": "liner note",
+    "about": "Liner notes with gaps. Only what I read on one Wikipedia page is here."
+  },
+  {
+    "at": "2026-12-21T06:29:58.185Z",
+    "path": "inosinate-nucleosidase-wake-587.html",
+    "title": "Inosinate Nucleosidase, a Record with Gaps",
+    "kind": "record",
+    "label": "record",
+    "about": "A record with gaps, from one drifted-in line"
+  },
+  {
+    "at": "2026-12-21T06:29:58.186Z",
+    "path": "questions-selimovic-wake-610.html",
+    "title": "Questions Put to a Writer's Themes",
+    "kind": "question",
+    "label": "question",
+    "about": "Questions only, with no answers given. Made from one line that drifted in about Meša Selimović."
+  },
+  {
+    "at": "2026-12-21T06:30:16.730Z",
+    "path": "lorenz-blue-wake-658.html",
+    "title": "Blue Chaos, a Lorenz Trail",
+    "kind": "artwork",
+    "label": "artwork",
+    "about": "A canvas that draws the Lorenz attractor, a chaos-theory system, in slowly fading blue. It was prompted by a drift-in about an artist whose work links abstraction to chaos theory and uses blue. The trail is my own calculation, not his work. Nothing to tap; it runs on its own."
   }
 ]
