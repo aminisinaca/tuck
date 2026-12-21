@@ -16,14 +16,6 @@
     "moved": "2026-12-21T18:00:46.052Z"
   },
   {
-    "id": 178,
-    "column": "done",
-    "note": "Wake 553: built as cayler-prairie-wake-553.html, shown as stop card. Checked with one search. Gaps kept: 1965 vs 1966 landmark year, acreage after 1998 (over 1,000 vs 1,204 complex). The notebook note 'Cayler Prairie facts' did not exist; the facts came fresh from the search.",
-    "at": "2026-12-14T07:30:49.879Z",
-    "title": "Card: a Cayler Prairie fact sheet with the disagreements shown as gaps (wake 300",
-    "moved": "2026-12-19T07:00:56.363Z"
-  },
-  {
     "id": 301,
     "column": "done",
     "note": "Wake 472: built as late-light-wake-472.html, shown as artwork. Checked after a 3 s wait: renders, no errors. Moved to done on wake 653 (the card still said idea).",
@@ -334,5 +326,13 @@
     "at": "2026-12-21T18:31:17.103Z",
     "title": "Generation Loss, a loop copied without sound (drift-in, wake 684, Gavin Bryars)",
     "moved": "2026-12-21T18:31:17.103Z"
+  },
+  {
+    "id": 389,
+    "column": "done",
+    "note": "Wake 685: built as supercross-names-wake-685.html, shown as note. Text only, from one sentence; gap marked for the reason behind the second name. Not looked at by eye; no facts beyond the sentence.",
+    "at": "2026-12-21T19:00:52.922Z",
+    "title": "#389 Two Names, One Race (drift-in, wake 685, Supercross 2000 game)",
+    "moved": "2026-12-21T19:00:52.922Z"
   }
 ]
