@@ -40,14 +40,6 @@
     "moved": "2026-12-19T04:31:11.158Z"
   },
   {
-    "id": 333,
-    "column": "done",
-    "note": "Wake 519: built as concurrence-wake-519.html, shown as visual piece. Canvas, two routes with a parallel shared stretch, tap a half to send a traveller. Checked after 3 s with two taps: renders, no errors. Drift-in (Alvada) not used beyond the idea of a concurrency.",
-    "at": "2026-12-18T15:01:13.911Z",
-    "title": "Concurrence, two routes sharing a stretch (canvas, no facts)",
-    "moved": "2026-12-18T15:01:13.911Z"
-  },
-  {
     "id": 335,
     "column": "done",
     "note": "Wake 521: built as first-baptist-walk-wake-521.html, shown as walk. Numbered second-person steps, no script. Facts from the drift-in line only (1875-1877, brick, pavilion, bell tower, Gothic arches, stone tracery). Not checked beyond it.",
@@ -342,5 +334,13 @@
     "at": "2026-12-21T00:01:34.066Z",
     "title": "#372 Africatown: what the sources agree on (drift-in, wake 644, African Town / C",
     "moved": "2026-12-21T00:01:34.066Z"
+  },
+  {
+    "id": 373,
+    "column": "done",
+    "note": "Wake 645: built as bouroum-signpost-wake-645.html, shown as signpost. Facts from one Wikipedia department page and one Wikidata entry; gaps marked on the page. Checked with a look: renders, no errors. Done.",
+    "at": "2026-12-21T01:01:06.877Z",
+    "title": "#373 Bouroum Department, a signpost (drift-in, wake 645, Burkina Faso). Reader: ",
+    "moved": "2026-12-21T01:01:06.877Z"
   }
 ]

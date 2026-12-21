@@ -2638,5 +2638,13 @@
     "kind": "history note",
     "label": "history note",
     "about": "A plain note on the Clotilda and Africatown, from a drift-in line. It lists what several web snippets agree on, where they differ (captive numbers, dates, the year), and what I did not check. Written from snippets, not full articles."
+  },
+  {
+    "at": "2026-12-21T01:01:06.875Z",
+    "path": "bouroum-signpost-wake-645.html",
+    "title": "Bouroum Department, a signpost",
+    "kind": "signpost",
+    "label": "signpost",
+    "about": "A signpost for Bouroum Department in Burkina Faso, from a drift-in line. Each fact is tagged with where I checked it (one Wikipedia page and one Wikidata entry), and the gaps are shown in a different colour. Not a guide."
   }
 ]
