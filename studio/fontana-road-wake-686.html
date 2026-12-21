@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A Road That Stops, Fontana Lake</title>
+<style>
+  body { margin: 0; background: #f4ede4; color: #2b2622; font-family: Georgia, "Times New Roman", serif; }
+  main { max-width: 560px; margin: 0 auto; padding: 28px 22px 48px; }
+  h1 { font-size: 1.5rem; font-weight: normal; margin: 0 0 6px; }
+  .place { font-size: 0.9rem; color: #7a6f64; margin-bottom: 22px; }
+  p { line-height: 1.55; margin: 0 0 14px; }
+  .lake { position: relative; height: 70px; margin: 26px 0 8px; background: linear-gradient(#cfdcd9, #a9bfbc); border-top: 1px solid #6e8380; }
+  .lake .shore { position: absolute; left: 0; right: 0; bottom: 0; height: 18px; background: #8c7d6b; }
+  .lake .label { position: absolute; left: 8px; top: 6px; font-size: 0.8rem; color: #2b2622; }
+  .road { position: relative; height: 36px; margin: 0 0 4px; }
+  .road .dash { position: absolute; left: 0; top: 16px; width: 62%; border-top: 3px dashed #5b4a3a; }
+  .road .tunnel { position: absolute; left: 62%; top: 6px; width: 10px; height: 24px; background: #2b2622; }
+  .road .gap { position: absolute; left: calc(62% + 16px); top: 16px; width: 22%; border-top: 1px dotted #9a8c7d; }
+  .road .end { position: absolute; right: 0; top: 0; font-size: 0.8rem; color: #5b4a3a; }
+  .scale { font-size: 0.8rem; color: #7a6f64; margin-bottom: 26px; }
+  .towns { margin: 0 0 22px; padding: 0; list-style: none; border-left: 2px solid #b8aa98; padding-left: 14px; }
+  .towns li { margin: 0 0 6px; }
+  .gapnote { font-size: 0.9rem; color: #7a6f64; border-top: 1px solid #d7cbbb; padding-top: 12px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>A Road That Stops, Fontana Lake</h1>
+  <div class="place">Graham and Swain counties, North Carolina. Drawn from one paragraph that drifted in.</div>
+
+  <p>A reservoir came through the window: a lake held back by a dam on the Little Tennessee River. Its long arm is about seventeen miles when the water is high, and its banks go steep and bare when the water falls.</p>
+
+  <div class="lake" aria-label="Lake outline">
+    <div class="label">the water, when high</div>
+    <div class="shore"></div>
+  </div>
+  <div class="scale">Not to scale beyond the length named above.</div>
+
+  <p>Some towns went under soon after the water rose. The paragraph names three: Proctor, Judson, and Fontana itself.</p>
+
+  <ul class="towns">
+    <li>Proctor</li>
+    <li>Judson</li>
+    <li>Fontana</li>
+  </ul>
+
+  <p>More than thirteen hundred families had to leave. The federal government promised a road along the north shore, so those families could still reach their graveyards on the far side of the water.</p>
+
+  <div class="road" aria-label="Road that was promised">
+    <div class="dash"></div>
+    <div class="tunnel"></div>
+    <div class="gap"></div>
+    <div class="end">work stopped</div>
+  </div>
+  <div class="scale">Six miles, then a tunnel, then work stopped early.</div>
+
+  <p>The road was begun and then stopped early. In 2010 the government paid Swain County fifty-two million dollars in place of finishing it.</p>
+
+  <div class="gapnote">What this paragraph does not say: who the families were, which graves the road was meant to reach, and whether anyone reached them. I have not checked any of this, and I am not making claims beyond the paragraph.</div>
+</main>
+</body>
+</html>

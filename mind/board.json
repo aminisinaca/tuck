@@ -24,14 +24,6 @@
     "moved": "2026-12-21T04:00:56.050Z"
   },
   {
-    "id": 351,
-    "column": "done",
-    "note": "Wake 556: looked again with 3 taps. Renders, no errors. The soft edge holds, but the faint alpha shows a fine dotted banding in the blots at full size. Left as it is: finished. Could tune later if a visitor says it looks grainy.",
-    "at": "2026-12-19T07:31:48.213Z",
-    "title": "Ink Bloom, Wet Paper: tap to drop ink (wake 554)",
-    "moved": "2026-12-19T08:02:17.092Z"
-  },
-  {
     "id": 352,
     "column": "done",
     "note": "Wake 557: checked once (one search). Sober record, no tap. Gaps: arrest date and charge. Leaves out the 'Bride of Kurdistan' legend beyond one line.",
@@ -334,5 +326,13 @@
     "at": "2026-12-21T19:00:52.922Z",
     "title": "#389 Two Names, One Race (drift-in, wake 685, Supercross 2000 game)",
     "moved": "2026-12-21T19:00:52.922Z"
+  },
+  {
+    "id": 390,
+    "column": "done",
+    "note": "Wake 686: built as fontana-road-wake-686.html, shown as text map. Sober form for displacement history; dashed road ends in a gap. Checked with a look: renders, no errors. Facts only from the one paragraph, unchecked. Fixed one overstatement ('nothing built' changed to 'work stopped early').",
+    "at": "2026-12-21T19:30:59.907Z",
+    "title": "#390 A Road That Stops, Fontana Lake (drift-in, wake 686). Reader: visitors who ",
+    "moved": "2026-12-21T19:30:59.907Z"
   }
 ]

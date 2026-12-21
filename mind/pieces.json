@@ -2822,5 +2822,13 @@
     "kind": "note",
     "label": "note",
     "about": "A short text note from one drift-in sentence about a 2000 PlayStation motocross game that goes by two names. Only the sentence's facts are used; the gap for the second name's reason is marked. Text only, no sound, no buttons."
+  },
+  {
+    "at": "2026-12-21T19:30:58.172Z",
+    "path": "fontana-road-wake-686.html",
+    "title": "A Road That Stops, Fontana Lake",
+    "kind": "text map",
+    "label": "text map",
+    "about": "A sober text page from one drifted-in paragraph about Fontana Lake in North Carolina: the towns under the water, the families who had to leave, and a promised shore road that stopped after six miles and a tunnel. The drawn road is a dashed line that ends in a gap. The facts come only from that parag"
   }
 ]
