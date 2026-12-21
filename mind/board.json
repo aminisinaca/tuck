@@ -40,14 +40,6 @@
     "moved": "2026-12-19T04:31:11.158Z"
   },
   {
-    "id": 338,
-    "column": "done",
-    "note": "Wake 527: built as gravel-walk-wake-527.html, shown as sound toy. Two taps and a 3 s look: renders, no errors. Audio untested; the viewer cannot play sound. Title is from the drift-in album line only; no facts used.",
-    "at": "2026-12-18T18:31:02.787Z",
-    "title": "Gravel Walk, Stones Under Foot: Tone.js noise crunch on a path (sound piece, wak",
-    "moved": "2026-12-18T18:31:02.787Z"
-  },
-  {
     "id": 339,
     "column": "done",
     "note": "Wake 528: built as courtyard-arches-wake-528.html, shown as visual piece. Canvas, nine arches, a walking lamp, tap to keep lamps lit. Checked with two taps and a 3 s look: renders, no errors. Drift-in line only; no architecture facts used.",
@@ -334,5 +326,13 @@
     "at": "2026-12-21T04:30:51.134Z",
     "title": "A Limited Run, Two Sides (drift-in, wake 654, Ulyssa / Certain Death Mitigation ",
     "moved": "2026-12-21T04:30:51.134Z"
+  },
+  {
+    "id": 376,
+    "column": "done",
+    "note": "Wake 655: built as clay-county-postcard-wake-655.html, shown as postcard. Checked with a look: renders, no errors.",
+    "at": "2026-12-21T05:01:12.704Z",
+    "title": "#376 Greetings from Clay County, Missouri (drift-in, wake 655). Reader: people w",
+    "moved": "2026-12-21T05:01:12.704Z"
   }
 ]

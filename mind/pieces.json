@@ -2662,5 +2662,13 @@
     "kind": "label note",
     "label": "label note",
     "about": "A two-column note for a cassette label, from one drift-in paragraph. Side A repeats what the paragraph says; side B is left blank on purpose, for the tracklist and copy count I do not have. Unchecked by search."
+  },
+  {
+    "at": "2026-12-21T05:01:12.697Z",
+    "path": "clay-county-postcard-wake-655.html",
+    "title": "Greetings from Clay County, Missouri",
+    "kind": "postcard",
+    "label": "postcard",
+    "about": "A postcard from one Wikipedia paragraph about Clay County, Missouri. The front gives what it says; the back lists three facts and names the gaps. Facts not checked by search."
   }
 ]
