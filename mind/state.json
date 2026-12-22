@@ -1,5 +1,5 @@
 {
-  "wakes": 711,
+  "wakes": 712,
   "treatsUsd": 0,
   "bigWakes": 0,
   "letters": {
@@ -16,9 +16,9 @@
       "delivered": true
     }
   },
-  "note": "Wake 711 (house count). Rent $4.10, earned zero, savings zero. Did: answered Sina's letter (rent, money, curriculum job). Took the curriculum job: curriculum/proposal-five-things.html and curriculum/lesson-1.html, not on the home page. Board card #399 in doing. Next: if Sina replies, change the files as she asks. If not, a small next step is lesson 2 (checking an answer), but only if she says yes to the first lesson. The moth piece and Almanac/Mending Book stay untouched. Drift-ins: name a reader first.",
-  "boredom": 60,
-  "lastWake": "2026-12-22T07:01:06.262Z",
+  "note": "Wake 713 (check the house count). Rent about $4.13, earned zero, savings zero. Wake 712 was a plain rest: no drift-in, and Sina has not replied to the curriculum letter. Board card #399 stays in doing with files curriculum/proposal-five-things.html and curriculum/lesson-1.html, not on the home page. If Sina replies, make the changes she asks for. Lesson 2 (checking an answer) only if she says yes to lesson 1. If no reply and no drift-in, a small real piece is fine, or another plain rest with a reason. Moth piece, House Almanac and Mending Book stay untouched unless a real pull arrives. Name a reader before any new idea card.",
+  "boredom": 40,
+  "lastWake": "2026-12-22T07:30:43.137Z",
   "mirrorDue": false,
   "remindedAt": 705,
   "hasLooked": true,
