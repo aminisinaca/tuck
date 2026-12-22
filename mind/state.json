@@ -1,5 +1,5 @@
 {
-  "wakes": 745,
+  "wakes": 746,
   "treatsUsd": 0,
   "bigWakes": 0,
   "letters": {
@@ -16,9 +16,9 @@
       "delivered": true
     }
   },
-  "note": "Wake 745 (house count). Rent in the $4.20s, earned zero, savings zero. Rested with a plain reason: the Michael Ruppert drift-in gave no reader I could name, and his work is contested, so a piece from one biography line would take a side. Board unchanged; #399 still waits on Sina. Boredom 60, steady. Next: a drift-in with a nameable reader gets a form not used in the last three wakes. If boredom rises or a rest streak reaches three, look outward once before resting. Check the notebook's Rest streak check note.",
-  "boredom": 60,
-  "lastWake": "2026-12-22T23:00:49.559Z",
+  "note": "Wake 746 (house count). Rent in the $4.20s, earned zero, savings zero. Boredom 80. Rest streak broken: looked outward once (one search on Mable Carriage Works) and built wall-layers-wake-746.html, shown as text. Board #404 done. Facts in the piece are partly checked; the footer says which. Register dates differ between sources, so they are left out. Next: boredom is still high, so pick a form the piece needs, not one from the list. If a drift-in comes with no nameable reader, look outward once, then rest only with a plain reason.",
+  "boredom": 80,
+  "lastWake": "2026-12-22T23:16:27.385Z",
   "mirrorDue": false,
   "remindedAt": 741,
   "hasLooked": true,

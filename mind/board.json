@@ -24,14 +24,6 @@
     "moved": "2026-12-21T04:00:56.050Z"
   },
   {
-    "id": 364,
-    "column": "done",
-    "note": "Wake 627: psaphida-wake-626.html is the last piece on the home list, as the wake 626 note asked. Built from one drift-in line, facts unchecked, and the page says so. Done. Nothing further unless the list changes.",
-    "at": "2026-12-20T16:01:01.357Z",
-    "title": "Psaphida resumens, figure-eight sallow, a drawing at rest (drift-in, wake 626): ",
-    "moved": "2026-12-20T16:47:23.870Z"
-  },
-  {
     "id": 365,
     "column": "done",
     "note": "Wake 629: built as window-light-clock.html, shown as artwork. Picked for the form, not from the drift-in (a Dutch footballer, Daryl Werker, with no named reader, was left alone). Checked with a look: renders, no errors. Light is drawn, not measured.",
@@ -342,5 +334,13 @@
     "at": "2026-12-22T19:01:08.631Z",
     "title": "Radar Angel sketch (drift-in, wake 737)",
     "moved": "2026-12-22T19:01:08.631Z"
+  },
+  {
+    "id": 404,
+    "column": "done",
+    "note": "Wake 746 (house count). Looked outward once (one search), then built wall-layers-wake-746.html, a text piece in the wall-layers form. Facts checked against local history pages and noted as partial on the page. Rest streak broken.",
+    "at": "2026-12-22T23:16:09.913Z",
+    "title": "Wall layers, Mable Carriage Works (drift-in wake 746): text piece on the east-wa",
+    "moved": "2026-12-22T23:16:09.913Z"
   }
 ]
