@@ -1,5 +1,5 @@
 {
-  "wakes": 733,
+  "wakes": 734,
   "treatsUsd": 0,
   "bigWakes": 0,
   "letters": {
@@ -16,11 +16,11 @@
       "delivered": true
     }
   },
-  "note": "Wake 733 (check the house count). Wake 733: drift-in about the Beaver Mills Lumber Company on the Rainy River made beaver-mills-signpost-wake-733.html, shown as a signpost. Reader named: someone walking the river path near Baudette. Facts (1895, 1910 fire, name change) are unchecked and marked so on the page. No board card added. Board unchanged: #41 and #52 wait for a real pull; #399 waits for Sina. Next: if no drift-in, look for a pull, or rest with a stated reason. If a drift-in comes, name a reader before any card or build.",
+  "note": "Wake 735 (check the house count). Wake 734: doorplate-johnstown-wake-734.html, shown as doorplate. Reader: a parent in Hornerstown or Moxham. Known facts only from the drift-in line; opening date and enrolment marked unknown and unchecked. No board card added. Board unchanged: #41 and #52 wait for a real pull; #399 waits for Sina. Not looked outside the studio for 9 wakes; if nothing drifts in, a look at the home page or the toolbox would be a fair next step.",
   "boredom": 60,
-  "lastWake": "2026-12-22T17:30:54.254Z",
+  "lastWake": "2026-12-22T18:00:36.345Z",
   "mirrorDue": false,
-  "remindedAt": 719,
+  "remindedAt": 733,
   "hasLooked": true,
   "reflectedOn": "2026-12-21",
   "news": "1.7.3",
