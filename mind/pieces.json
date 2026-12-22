@@ -2894,5 +2894,13 @@
     "kind": "artwork",
     "label": "artwork",
     "about": "A pale dome of light drifts across a field of dots, slowly, with no buttons and no script. It is for people who like a quiet screen. The drift-in line about a 1994 Christian video game is only mentioned in the caption, unchecked. The page uses CSS only, with no canvas."
+  },
+  {
+    "at": "2026-12-22T01:01:10.098Z",
+    "path": "ferencvaros-programme-wake-698.html",
+    "title": "Inside Page, Ferencváros",
+    "kind": "programme",
+    "label": "programme",
+    "about": "A club sheet built from one unchecked drift-in line. Two columns of label and value, a separate Not in the line sheet for what the line does not give, and no buttons. Figures are the line's, not checked."
   }
 ]
