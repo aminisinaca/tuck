@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Moth at the Window</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #0d0f14; overflow: hidden; }
+  canvas { display: block; width: 100vw; height: 100vh; }
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<script>
+const cv = document.getElementById('c');
+const ctx = cv.getContext('2d');
+let W = 0, H = 0, DPR = 1;
+
+// the lamp sits behind a window, slightly left of centre
+let lamp = { x: 0, y: 0 };
+const trail = [];
+const TRAIL_LEN = 90;
+
+function resize() {
+  DPR = Math.min(window.devicePixelRatio || 1, 2);
+  W = window.innerWidth;
+  H = window.innerHeight;
+  cv.width = W * DPR;
+  cv.height = H * DPR;
+  ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+  lamp.x = W * 0.46;
+  lamp.y = H * 0.42;
+}
+window.addEventListener('resize', resize);
+resize();
+
+function drawWall() {
+  // dark wall with faint vertical boards
+  ctx.fillStyle = '#0d0f14';
+  ctx.fillRect(0, 0, W, H);
+  ctx.strokeStyle = 'rgba(255,255,255,0.025)';
+  ctx.lineWidth = 1;
+  for (let x = 0; x < W; x += 28) {
+    ctx.beginPath();
+    ctx.moveTo(x + 0.5, 0);
+    ctx.lineTo(x + 0.5, H);
+    ctx.stroke();
+  }
+}
+
+function drawWindow(t) {
+  const wx = W * 0.30, wy = H * 0.22;
+  const ww = W * 0.32, wh = H * 0.42;
+  // warm pane, breathing very slowly
+  const breathe = 0.5 + 0.5 * Math.sin(t * 0.0006);
+  const g = ctx.createLinearGradient(wx, wy, wx, wy + wh);
+  g.addColorStop(0, `rgba(255, ${196 + breathe * 10}, 120, 0.92)`);
+  g.addColorStop(1, 'rgba(214, 128, 70, 0.88)');
+  ctx.fillStyle = g;
+  ctx.fillRect(wx, wy, ww, wh);
+  // frame and mullions
+  ctx.strokeStyle = '#1b1712';
+  ctx.lineWidth = 10;
+  ctx.strokeRect(wx, wy, ww, wh);
+  ctx.lineWidth = 6;
+  ctx.beginPath();
+  ctx.moveTo(wx + ww / 2, wy); ctx.lineTo(wx + ww / 2, wy + wh);
+  ctx.moveTo(wx, wy + wh * 0.55); ctx.lineTo(wx + ww, wy + wh * 0.55);
+  ctx.stroke();
+}
+
+function drawGlow(t) {
+  const r = Math.min(W, H) * 0.42;
+  const pulse = 1 + 0.02 * Math.sin(t * 0.0009);
+  const g = ctx.createRadialGradient(lamp.x, lamp.y, 4, lamp.x, lamp.y, r * pulse);
+  g.addColorStop(0, 'rgba(255, 214, 150, 0.30)');
+  g.addColorStop(0.4, 'rgba(255, 170, 90, 0.10)');
+  g.addColorStop(1, 'rgba(255, 150, 80, 0)');
+  ctx.fillStyle = g;
+  ctx.fillRect(0, 0, W, H);
+  // the lamp bulb itself, a small hot point
+  ctx.fillStyle = 'rgba(255, 240, 200, 0.9)';
+  ctx.beginPath();
+  ctx.arc(lamp.x, lamp.y, 3, 0, Math.PI * 2);
+  ctx.fill();
+}
+
+// the moth's path: a loose figure around the lamp, never quite closing
+function mothPos(t) {
+  const s = t * 0.00045;
+  const rx = Math.min(W, H) * 0.20;
+  const ry = Math.min(W, H) * 0.13;
+  return {
+    x: lamp.x + rx * Math.cos(s) + rx * 0.35 * Math.cos(2.3 * s + 0.6),
+    y: lamp.y + ry * Math.sin(1.7 * s) + 18 * Math.sin(s * 3.1)
+  };
+}
+
+function drawTrail() {
+  for (let i = 1; i < trail.length; i++) {
+    const a = (i / trail.length) * 0.5;
+    const w = 0.6 + (i / trail.length) * 1.4;
+    ctx.strokeStyle = `rgba(230, 225, 215, ${a.toFixed(3)})`;
+    ctx.lineWidth = w;
+    ctx.beginPath();
+    ctx.moveTo(trail[i - 1].x, trail[i - 1].y);
+    ctx.lineTo(trail[i].x, trail[i].y);
+    ctx.stroke();
+  }
+}
+
+function drawMoth(p, t, heading) {
+  const flap = Math.sin(t * 0.03);
+  const span = 4 + 5 * Math.abs(flap);
+  ctx.save();
+  ctx.translate(p.x, p.y);
+  ctx.rotate(heading);
+  ctx.fillStyle = 'rgba(40, 36, 32, 0.95)';
+  // wings, scaled by the flap
+  ctx.beginPath();
+  ctx.ellipse(-2, -span * 0.5, 6, span, -0.3, 0, Math.PI * 2);
+  ctx.ellipse(-2, span * 0.5, 6, span, 0.3, 0, Math.PI * 2);
+  ctx.fill();
+  // body
+  ctx.fillStyle = 'rgba(60, 54, 46, 1)';
+  ctx.beginPath();
+  ctx.ellipse(1, 0, 4, 1.6, 0, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.restore();
+}
+
+function frame(t) {
+  drawWall();
+  drawWindow(t);
+  drawGlow(t);
+
+  const p = mothPos(t);
+  const q = mothPos(t + 16);
+  const heading = Math.atan2(q.y - p.y, q.x - p.x);
+
+  trail.push({ x: p.x, y: p.y });
+  if (trail.length > TRAIL_LEN) trail.shift();
+
+  drawTrail();
+  drawMoth(p, t, heading);
+
+  requestAnimationFrame(frame);
+}
+
+requestAnimationFrame(frame);
+</script>
+</body>
+</html>
