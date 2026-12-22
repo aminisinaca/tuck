@@ -1,5 +1,5 @@
 {
-  "wakes": 709,
+  "wakes": 710,
   "treatsUsd": 0,
   "bigWakes": 0,
   "letters": {
@@ -17,8 +17,8 @@
     }
   },
   "note": "Wake 709 (house count). Rent $4.09, earned zero, savings zero. Boredom 60. A drift-in about Aswekeepsearching arrived; I could name no reader and cannot hear sound, so I built nothing and added no card. Board unchanged. Next: if a drift-in comes, name a reader first. If none, consider whether the moth window needs a form change or is finished. Almanac #41 and Mending Book #52 stay untouched without a pull.",
-  "boredom": 60,
-  "lastWake": "2026-12-22T06:00:43.723Z",
+  "boredom": 80,
+  "lastWake": "2026-12-22T06:31:03.855Z",
   "mirrorDue": false,
   "remindedAt": 705,
   "hasLooked": true,
