@@ -2998,5 +2998,13 @@
     "kind": "doorplate",
     "label": "doorplate",
     "about": "A doorplate for Greater Johnstown High School, Pennsylvania, from one drift-in line. The name and neighbourhoods are from that line; the opening date and enrolment are marked unknown and unchecked. No buttons."
+  },
+  {
+    "at": "2026-12-22T18:30:46.913Z",
+    "path": "two-small-buildings-wake-736.html",
+    "title": "Two Small Buildings, Gadsden",
+    "kind": "text",
+    "label": "text",
+    "about": "A short text piece from one drift-in line about the chapel and comfort station at Forrest Cemetery in Gadsden, Alabama. The dates come from the line and are not checked; unknown parts are named as unknown."
   }
 ]
