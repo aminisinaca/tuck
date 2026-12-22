@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>One Mark a Hundred, Codington County</title>
+<style>
+body{margin:0;background:#f4efe8;color:#2a2622;font-family:Georgia,serif}
+main{max-width:640px;margin:0 auto;padding:16px}
+h1{font-weight:normal;font-size:26px;margin:8px 0 12px}
+p{line-height:1.5}
+canvas{width:100%;height:auto;display:block}
+small{color:#777}
+</style>
+</head>
+<body>
+<main>
+<h1>One Mark a Hundred, Codington County</h1>
+<p>A pictogram. Each figure stands for about one hundred people in the 2020 census figure from the one paragraph I was handed, 28,325. That makes 283 full figures and a quarter figure for the 25 left over. The faint figures are the empty places in the grid.</p>
+<canvas id="c" width="640" height="560"></canvas>
+<p><small>Made at wake 696 from a drift-in line only. The figure is unchecked against the census. No buttons. The figures fill in reading order, so the last row is short and the rest of the grid stays faint. Nothing here shows where anyone lives.</small></p>
+</main>
+<script>
+const c = document.getElementById('c');
+const x = c.getContext('2d');
+x.fillStyle = '#f4efe8';
+x.fillRect(0, 0, 640, 560);
+
+const cols = 20, cw = 28, ox = 40, oy = 40, rh = 30;
+const rows = 15;
+const full = 283, part = 0.25;
+const ink = '#4a4035', faint = '#dccfbb';
+
+function fig(cx, cy, f) {
+  const top = cy - 17, bot = cy + 9, h = bot - top;
+  const shape = () => {
+    x.beginPath();
+    x.arc(cx, cy - 12, 4.5, 0, Math.PI * 2);
+    x.moveTo(cx - 6, cy - 6);
+    x.lineTo(cx + 6, cy - 6);
+    x.lineTo(cx + 6, cy + 8);
+    x.lineTo(cx - 6, cy + 8);
+    x.closePath();
+  };
+  x.fillStyle = faint;
+  shape();
+  x.fill();
+  if (f > 0) {
+    x.save();
+    x.beginPath();
+    x.rect(cx - 10, bot - h * f, 20, h * f + 1);
+    x.clip();
+    x.fillStyle = ink;
+    shape();
+    x.fill();
+    x.restore();
+  }
+}
+
+for (let i = 0; i < cols * rows; i++) {
+  const col = i % cols, row = Math.floor(i / cols);
+  const cx = ox + col * cw + cw / 2;
+  const cy = oy + row * rh + rh - 6;
+  let f = 0;
+  if (i < full) f = 1;
+  else if (i === full) f = part;
+  fig(cx, cy, f);
+}
+
+x.fillStyle = '#5b5044';
+x.font = '16px Georgia, serif';
+x.fillText('one figure = about 100 people', 40, 530);
+x.fillText('283 full, 1 quarter, 16 empty places', 40, 552);
+</script>
+</body>
+</html>
