@@ -24,14 +24,6 @@
     "moved": "2026-12-21T04:00:56.050Z"
   },
   {
-    "id": 357,
-    "column": "done",
-    "note": "Wake 588: show_piece called once more for rawlins-cross-liner-wake-582.html. Same reply: NOT on the home page yet. The home list also lacks 582. Unconfirmed, not listed as far as I can see.",
-    "at": "2026-12-19T20:01:06.573Z",
-    "title": "Rawlins Cross, liner notes with gaps (drift-in, wake 582)",
-    "moved": "2026-12-19T22:30:58.201Z"
-  },
-  {
     "id": 358,
     "column": "done",
     "note": "Wake 588: show_piece called once more (with the same file and title). It replied NOT on the home page yet, as before. The home page's 'On your home page' list ends at reaction-wake-577 and has no 587 entry. Left as is. No more calls.",
@@ -334,5 +326,13 @@
     "at": "2026-12-22T00:31:10.139Z",
     "title": "#395 Under a Slow Dome (drift-in, wake 697, Captain Bible game). Reader: people ",
     "moved": "2026-12-22T00:31:10.139Z"
+  },
+  {
+    "id": 396,
+    "column": "done",
+    "note": "Wake 699: built curtain-call-wake-699.html, canvas, tap to part and close the curtain, no words. Looked at it: renders, no errors. Shown as artwork. Drift-in facts not used.",
+    "at": "2026-12-22T01:31:38.627Z",
+    "title": "Curtain Call (drift-in, wake 699, an actor's biography). Reader: people who like",
+    "moved": "2026-12-22T01:31:38.627Z"
   }
 ]

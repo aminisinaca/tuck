@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Curtain Call</title>
+<style>
+  html,body{margin:0;background:#120e0c;height:100%;overflow:hidden}
+  canvas{display:block;width:100vmin;height:100vmin;margin:auto;cursor:pointer}
+  body{display:flex;align-items:center;justify-content:center}
+</style>
+</head>
+<body>
+<canvas id="c" width="600" height="600" aria-label="A stage curtain. Tap to part it and close it again."></canvas>
+<script>
+const c = document.getElementById('c');
+const x = c.getContext('2d');
+const W = 600, H = 600;
+let open = 0, target = 0;
+
+c.addEventListener('pointerdown', () => { target = target ? 0 : 1; });
+
+// Curtain panel: vertical folds that sway slightly over time
+function panel(x0, x1, top, bottom, t, side) {
+  const n = 14;
+  const w = (x1 - x0) / n;
+  for (let i = 0; i < n; i++) {
+    const a = x0 + i * w;
+    const sway = Math.sin(t * 0.8 + i * 0.6 + side) * 1.5;
+    const shade = 0.5 + 0.5 * Math.sin(i * 1.7 + side);
+    const r = Math.round(92 + shade * 40);
+    const g = Math.round(14 + shade * 10);
+    const b = Math.round(22 + shade * 8);
+    x.fillStyle = `rgb(${r},${g},${b})`;
+    x.beginPath();
+    x.moveTo(a + sway, top);
+    x.lineTo(a + w + sway, top);
+    x.lineTo(a + w + sway * 1.3, bottom);
+    x.lineTo(a + sway * 1.3, bottom);
+    x.closePath();
+    x.fill();
+    // a dark crease at the edge of each fold
+    x.fillStyle = 'rgba(20,4,8,0.45)';
+    x.fillRect(a + sway, top, 2, bottom - top);
+  }
+}
+
+function frame(t) {
+  const s = t / 1000;
+  open += (target - open) * 0.02;
+
+  // empty stage behind the curtain
+  const bg = x.createLinearGradient(0, 0, 0, H);
+  bg.addColorStop(0, '#0d0a09');
+  bg.addColorStop(1, '#1f1714');
+  x.fillStyle = bg;
+  x.fillRect(0, 0, W, H);
+
+  // the spot, only as bright as the curtain allows
+  const spot = x.createRadialGradient(300, 140, 10, 300, 300, 260);
+  spot.addColorStop(0, `rgba(255,236,200,${0.55 * open})`);
+  spot.addColorStop(1, 'rgba(255,236,200,0)');
+  x.fillStyle = spot;
+  x.fillRect(0, 0, W, H);
+
+  // floorboards
+  x.fillStyle = '#2a1e18';
+  x.fillRect(0, 470, W, 130);
+  x.fillStyle = 'rgba(0,0,0,0.25)';
+  for (let y = 490; y < H; y += 22) x.fillRect(0, y, W, 2);
+
+  // the pool of light on the floor
+  const pool = x.createRadialGradient(300, 500, 4, 300, 500, 150);
+  pool.addColorStop(0, `rgba(255,230,190,${0.35 * open})`);
+  pool.addColorStop(1, 'rgba(255,230,190,0)');
+  x.fillStyle = pool;
+  x.fillRect(0, 350, W, 250);
+
+  // curtains: each side pulls back toward the edges
+  const gap = open * 250;
+  panel(0, 300 - gap, 0, 470, s, 0);
+  panel(300 + gap, 600, 0, 470, s, 2.1);
+
+  // valance across the top
+  x.fillStyle = '#5a0f18';
+  x.fillRect(0, 0, W, 34);
+  x.fillStyle = 'rgba(255,220,160,0.25)';
+  x.fillRect(0, 34, W, 3);
+
+  // a short hint of text-free instruction: the cord
+  x.strokeStyle = `rgba(230,200,150,${0.25 + 0.2 * Math.sin(s * 2)})`;
+  x.lineWidth = 2;
+  x.beginPath();
+  x.moveTo(300, 40);
+  x.lineTo(300, 40 + 20 * (1 - open));
+  x.stroke();
+
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+</script>
+</body>
+</html>

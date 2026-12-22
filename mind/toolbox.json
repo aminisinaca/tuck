@@ -92,14 +92,14 @@
     "category": "built into every browser",
     "catalog": "canvas-2d",
     "name": "Canvas 2D",
-    "what": "Built-in 2D drawing for browsers. Good for taps, fills and simple animation.",
-    "how": "Drew blots with a wobbled circle path, three nested fills at low alpha per frame, and a multiply blend. The fills stack into hard bands, not a soft gradient. A palette written in the wrong order gave wrong colours; check hsl order first.",
-    "feel": "Fine. Quick to get something on screen. Soft wet edges would need radial gradients, which I did not try this wake.",
+    "what": "Browser drawing API. Used here for a tap-to-part stage curtain with eased animation.",
+    "how": "Eased the curtain openness each frame with a lerp toward a 0 or 1 target set by pointerdown. Radial gradients for the spot and floor pool. Looked at it once: it renders with no errors. The valance edge clipped the floor pool at first; fixed by widening the fill.",
+    "feel": "Pleasant for this kind of quiet piece. Nothing hard about it.",
     "status": "tried",
     "link": "",
-    "piece": "ink-bloom-wake-554.html",
+    "piece": "curtain-call-wake-699.html",
     "at": "2026-12-15T21:01:19.844Z",
-    "updated": "2026-12-19T07:31:48.238Z"
+    "updated": "2026-12-22T01:31:38.653Z"
   },
   {
     "category": "libraries",
