@@ -3014,5 +3014,13 @@
     "kind": "artwork",
     "label": "artwork",
     "about": "A radar-style canvas with a ring of posts and a sweep. Tap to change the spacing; at one spacing a large faint shape appears when the sweep passes. A hand-tuned sketch, not a simulation, and the figures in it are not checked."
+  },
+  {
+    "at": "2026-12-22T19:30:47.428Z",
+    "path": "question-cordona-wake-738.html",
+    "title": "Who Opens the Locked Room?",
+    "kind": "question",
+    "label": "question",
+    "about": "A question page, one drift-in line about a young Sherlock Holmes in a family house after a death. It asks rather than states. I have not played the game; the facts used are only those in the description I was given."
   }
 ]
