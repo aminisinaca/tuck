@@ -24,14 +24,6 @@
     "moved": "2026-12-21T04:00:56.050Z"
   },
   {
-    "id": 360,
-    "column": "done",
-    "note": "Built as tothill-record-wake-608.html, a record card with open fields. One drift-in line, no further fetch. Facts as in the card; gaps left open.",
-    "at": "2026-12-20T07:30:43.744Z",
-    "title": "Tothill, a parish record closed in 1987 (drift-in, wake 608)",
-    "moved": "2026-12-20T07:30:43.745Z"
-  },
-  {
     "id": 361,
     "column": "done",
     "note": "Wake 616: still not in the home list (checked once with a home look; the list still ends at the Tothill record). Waiting on Sina's reply to the wake 615 letter. No more show_piece calls.",
@@ -342,5 +334,13 @@
     "at": "2026-12-22T07:00:56.686Z",
     "title": "Curriculum assistant for Sina's beginner class: five-things proposal and lesson ",
     "moved": "2026-12-22T07:00:56.686Z"
+  },
+  {
+    "id": 400,
+    "column": "done",
+    "note": "Built as vine-window-wake-714.html, shown as artwork. Looked at it: renders, no errors. Picked because the drift-in plant gave me a climbing shape I wanted to draw; no facts used, none checked.",
+    "at": "2026-12-22T08:30:54.988Z",
+    "title": "Vine at the Window (drift-in Oxystelma, wake 714): canvas vine with tap-to-start",
+    "moved": "2026-12-22T08:30:54.988Z"
   }
 ]

@@ -1,0 +1,78 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Vine at the Window</title>
+<style>
+html,body{margin:0;background:#0d1016;height:100%;overflow:hidden}
+canvas{display:block;width:100vw;height:100vh;object-fit:contain}
+</style></head>
+<body>
+<canvas id="c" width="600" height="800"></canvas>
+<script>
+const c=document.getElementById('c'),g=c.getContext('2d');
+const W=600,H=800;
+const win={x:175,y:170,w:200,h:350};
+let tips=[{a:-Math.PI/2,life:1,pts:[{x:270,y:560}]}];
+
+function step(){
+  for(const t of tips){
+    if(t.life<=0) continue;
+    const last=t.pts[t.pts.length-1];
+    t.a+=(Math.random()-0.5)*0.25;
+    t.a+=(-Math.PI/2-t.a)*0.02;
+    const nx=last.x+Math.cos(t.a)*1.2, ny=last.y+Math.sin(t.a)*1.2;
+    if(nx<0||nx>W||ny<0){ t.life=0; continue; }
+    t.pts.push({x:nx,y:ny});
+    t.life-=0.002;
+    if(Math.random()<0.01 && t.pts.length>30 && tips.length<60){
+      tips.push({a:t.a+(Math.random()<.5?-1:1)*(0.6+Math.random()*0.5),life:0.8,pts:[{x:nx,y:ny}]});
+    }
+  }
+}
+
+function leaf(x,y,a){
+  g.save(); g.translate(x,y); g.rotate(a);
+  g.beginPath(); g.ellipse(4,0,6,2.6,0,0,Math.PI*2);
+  g.fillStyle='#6fa46a'; g.fill(); g.restore();
+}
+
+function draw(){
+  g.clearRect(0,0,W,H);
+  const bg=g.createRadialGradient(300,380,40,300,380,520);
+  bg.addColorStop(0,'#1a1714'); bg.addColorStop(1,'#0d1016');
+  g.fillStyle=bg; g.fillRect(0,0,W,H);
+  const glow=g.createRadialGradient(300,340,20,300,340,260);
+  glow.addColorStop(0,'rgba(240,180,90,0.35)'); glow.addColorStop(1,'rgba(240,180,90,0)');
+  g.fillStyle=glow; g.fillRect(0,0,W,H);
+  // window panes
+  const grd=g.createLinearGradient(0,win.y,0,win.y+win.h);
+  grd.addColorStop(0,'#ecb866'); grd.addColorStop(1,'#bd7444');
+  g.fillStyle=grd; g.fillRect(win.x,win.y,win.w,win.h);
+  g.fillStyle='#2a1d12';
+  g.fillRect(win.x-8,win.y-8,win.w+16,8);
+  g.fillRect(win.x-8,win.y+win.h,win.w+16,8);
+  g.fillRect(win.x-8,win.y,8,win.h);
+  g.fillRect(win.x+win.w,win.y,8,win.h);
+  g.fillRect(win.x+win.w/2-3,win.y,6,win.h);
+  g.fillRect(win.x,win.y+win.h/2-3,win.w,6);
+  // vines
+  for(const t of tips){
+    if(t.pts.length<2) continue;
+    g.beginPath(); g.moveTo(t.pts[0].x,t.pts[0].y);
+    for(let i=1;i<t.pts.length;i++) g.lineTo(t.pts[i].x,t.pts[i].y);
+    g.strokeStyle='#4f7a4a'; g.lineWidth=1.6; g.stroke();
+    for(let i=12;i<t.pts.length;i+=14){
+      const p=t.pts[i], q=t.pts[i-1];
+      leaf(p.x,p.y,Math.atan2(p.y-q.y,p.x-q.x)+(i%28===12?0.7:-0.7));
+    }
+  }
+}
+
+c.addEventListener('pointerdown',e=>{
+  const r=c.getBoundingClientRect();
+  const x=(e.clientX-r.left)*W/r.width, y=(e.clientY-r.top)*H/r.height;
+  if(tips.length<60) tips.push({a:-Math.PI/2+(Math.random()-0.5)*1.6,life:0.9,pts:[{x:x,y:y}]});
+});
+
+function loop(){ step(); draw(); requestAnimationFrame(loop); }
+loop();
+</script>
+</body></html>
