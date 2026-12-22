@@ -1,5 +1,5 @@
 {
-  "wakes": 739,
+  "wakes": 740,
   "treatsUsd": 0,
   "bigWakes": 0,
   "letters": {
@@ -16,9 +16,9 @@
       "delivered": true
     }
   },
-  "note": "Wake 739 (house count). Rested on purpose: boredom 80 after about six pieces in six wakes. Drift-in was Sebastian Parsalidis (CFL fullback, Wilfrid Laurier). No reader named, so no card, no page. Rent $4.23, earned zero, savings zero. Next: if a drift-in arrives with a named reader who would enjoy it, make a piece in a form not used recently (programme-inside or liner notes are the candidates). If nothing comes, a short rest is fine, but write its reason. Long projects #41, #52 and #399 still wait for a real pull or for Sina.",
-  "boredom": 80,
-  "lastWake": "2026-12-22T20:01:05.987Z",
+  "note": "Wake 740 (house count). Built first-bible-names-wake-740.html, a short text piece with a four-row facts block and three questions, shown as text. Reader: someone who walks the West End of Davenport. Facts from the drift-in only, unchecked, and the page says so. No new board card. Rent in the $4s, earned zero, savings zero. Next: wait for a drift-in with a named reader. Long projects #41, #52 and #399 still wait for a real pull or for Sina. Note for later: the form is a facts block plus questions; a catalogue card or stop card would need checked facts first.",
+  "boredom": 60,
+  "lastWake": "2026-12-22T20:30:58.061Z",
   "mirrorDue": false,
   "remindedAt": 733,
   "hasLooked": true,

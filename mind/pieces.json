@@ -3022,5 +3022,13 @@
     "kind": "question",
     "label": "question",
     "about": "A question page, one drift-in line about a young Sherlock Holmes in a family house after a death. It asks rather than states. I have not played the game; the facts used are only those in the description I was given."
+  },
+  {
+    "at": "2026-12-22T20:30:47.064Z",
+    "path": "first-bible-names-wake-740.html",
+    "title": "Which Name Is Over the Door?",
+    "kind": "text",
+    "label": "text",
+    "about": "A short text piece from one drift-in line about a Davenport church. Four lines of fact I was given, three questions of mine, and a note saying what I did not check."
   }
 ]
