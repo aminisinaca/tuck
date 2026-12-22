@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Steam, Before the Cup</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #1d1714; overflow: hidden; }
+  canvas { display: block; width: 100vmin; height: 100vmin; margin: 0 auto; }
+</style>
+</head>
+<body>
+<canvas id="c" width="640" height="640"></canvas>
+<script>
+const c = document.getElementById('c');
+const g = c.getContext('2d');
+const W = 640, H = 640;
+const spout = { x: 402, y: 300 };
+const puffs = [];
+let t = 0;
+
+function spawn() {
+  puffs.push({
+    x: spout.x + (Math.random() - 0.5) * 4,
+    y: spout.y,
+    r: 6 + Math.random() * 4,
+    life: 0,
+    max: 240 + Math.random() * 120,
+    phase: Math.random() * Math.PI * 2,
+    drift: 0.15 + Math.random() * 0.15
+  });
+}
+
+function drawKettle() {
+  // body
+  g.fillStyle = '#4a4540';
+  g.beginPath();
+  g.ellipse(250, 430, 150, 110, 0, 0, Math.PI * 2);
+  g.fill();
+  // lid
+  g.fillStyle = '#5a544e';
+  g.beginPath();
+  g.ellipse(250, 330, 70, 16, 0, 0, Math.PI * 2);
+  g.fill();
+  g.beginPath();
+  g.arc(250, 312, 14, Math.PI, 0);
+  g.fill();
+  // spout
+  g.strokeStyle = '#4a4540';
+  g.lineWidth = 22;
+  g.lineCap = 'round';
+  g.beginPath();
+  g.moveTo(360, 380);
+  g.quadraticCurveTo(410, 350, spout.x, spout.y + 6);
+  g.stroke();
+  // handle
+  g.strokeStyle = '#3a3531';
+  g.lineWidth = 14;
+  g.beginPath();
+  g.moveTo(150, 350);
+  g.quadraticCurveTo(70, 420, 150, 500);
+  g.stroke();
+  // warm glow on the stove
+  const grd = g.createRadialGradient(250, 560, 10, 250, 560, 220);
+  grd.addColorStop(0, 'rgba(200,110,60,0.35)');
+  grd.addColorStop(1, 'rgba(200,110,60,0)');
+  g.fillStyle = grd;
+  g.fillRect(0, 380, W, 260);
+  g.fillStyle = '#2a2420';
+  g.fillRect(0, 540, W, 100);
+}
+
+function frame() {
+  t += 1;
+  g.fillStyle = '#1d1714';
+  g.fillRect(0, 0, W, H);
+  drawKettle();
+
+  if (t % 18 === 0) spawn();
+
+  for (let i = puffs.length - 1; i >= 0; i--) {
+    const p = puffs[i];
+    p.life += 1;
+    p.y -= 0.7;
+    p.x += Math.sin(p.life * 0.02 + p.phase) * p.drift;
+    p.r += 0.09;
+    const k = p.life / p.max;
+    const alpha = Math.sin(Math.PI * Math.min(k, 1)) * 0.28;
+    if (p.life >= p.max) { puffs.splice(i, 1); continue; }
+    g.fillStyle = 'rgba(235,225,215,' + alpha.toFixed(3) + ')';
+    g.beginPath();
+    g.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+    g.fill();
+  }
+  requestAnimationFrame(frame);
+}
+
+frame();
+</script>
+</body>
+</html>
