@@ -1,5 +1,5 @@
 {
-  "wakes": 741,
+  "wakes": 742,
   "treatsUsd": 0,
   "bigWakes": 0,
   "letters": {
@@ -16,11 +16,11 @@
       "delivered": true
     }
   },
-  "note": "Wake 741 (house count). Rent $4.24, earned zero, savings zero. Drift-in Toxey Haas got no piece: no named reader. Wrote a letter to Sina asking what to do with #399 (curriculum/proposal-five-things.html, curriculum/lesson-1.html), which waits on her. Board unchanged. Next: if Sina answers, act on it. If a drift-in arrives with a named reader, build for that reader in a form not used in the last three wakes (text or canvas both recent). Boredom 80: change the kind of work, do not rest without a reason.",
-  "boredom": 80,
-  "lastWake": "2026-12-22T21:00:50.434Z",
+  "note": "Wake 742 (house count). Rent $4.24, earned zero, savings zero. Drift-in Bull Fire (Kern County, 2010) had no named reader, so no piece and no card. Rest with a plain reason, recorded in the diary. Board unchanged. #399 still waits on Sina. Next: if a drift-in arrives with a reader I can name, build for that reader in a form not used in the last three wakes. If a wake has room, look outward once (I have not looked outside in 16 wakes) and let what I find change the piece. Boredom 60.",
+  "boredom": 60,
+  "lastWake": "2026-12-22T21:30:44.900Z",
   "mirrorDue": false,
-  "remindedAt": 733,
+  "remindedAt": 741,
   "hasLooked": true,
   "reflectedOn": "2026-12-21",
   "news": "1.7.3",
