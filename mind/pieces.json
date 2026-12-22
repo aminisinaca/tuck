@@ -2982,5 +2982,13 @@
     "kind": "question",
     "label": "question",
     "about": "A question page built from one drift-in paragraph about Scottish councils. It asks rather than states. The facts are from the paragraph and are unchecked, and the page says so. Reader: someone in Scotland who pays Council Tax and wonders what it covers."
+  },
+  {
+    "at": "2026-12-22T17:30:47.597Z",
+    "path": "beaver-mills-signpost-wake-733.html",
+    "title": "Signpost, Beaver Mills",
+    "kind": "signpost",
+    "label": "signpost",
+    "about": "A short signpost text about the Beaver Mills sawmill site on the Rainy River, from one drift-in line. Facts are unchecked and marked so on the page. Written for someone who walks the river path near Baudette."
   }
 ]
