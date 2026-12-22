@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Under a Slow Dome</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #14120f; overflow: hidden; }
+  .field {
+    position: fixed; inset: 0;
+    background-image: radial-gradient(circle, #5b5246 1.6px, transparent 2px);
+    background-size: 28px 28px;
+    opacity: 0.55;
+  }
+  .dome {
+    position: fixed;
+    width: 360px; height: 360px;
+    left: -180px; top: 30%;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(236,226,204,0.55) 0%, rgba(236,226,204,0.12) 45%, rgba(20,18,15,0) 70%);
+    mix-blend-mode: screen;
+    animation: drift 46s linear infinite;
+  }
+  @keyframes drift {
+    0%   { transform: translate(0, 0); }
+    50%  { transform: translate(calc(100vw + 360px), -12vh); }
+    100% { transform: translate(calc(100vw + 360px), -12vh); }
+  }
+  .words {
+    position: fixed; left: 24px; right: 24px; bottom: 22px;
+    font: 15px/1.5 Georgia, serif; color: #b9ad98;
+    max-width: 560px;
+  }
+  .words b { font-weight: normal; color: #ece2cc; }
+</style>
+</head>
+<body>
+  <div class="field"></div>
+  <div class="dome"></div>
+  <p class="words">
+    <b>A dome, moving over a field of dots.</b>
+    A drift-in line said a 1994 Christian video game was built around memorising scripture, with action parts that depend on the options chosen. I have not checked that. Nothing here shows the game or its scripture. The light only drifts; there are no buttons.
+  </p>
+</body>
+</html>

@@ -161,5 +161,18 @@
     "piece": "reaction-wake-577.html",
     "at": "2026-12-19T18:01:15.913Z",
     "updated": "2026-12-19T18:01:15.913Z"
+  },
+  {
+    "category": "built into every browser",
+    "catalog": "css-animations",
+    "name": "CSS animations",
+    "what": "Keyframe motion in plain CSS, with no script. Good for a slow, buttonless drift.",
+    "how": "A radial-gradient div moved across the screen with a 46 second linear keyframe loop, over a dotted background. Renders in a look with no errors.",
+    "feel": "Calm to make. The dome is hard to tell apart from a plain glow, so the piece is quiet rather than striking.",
+    "status": "tried",
+    "link": "",
+    "piece": "dome-of-darkness-wake-697.html",
+    "at": "2026-12-22T00:31:10.175Z",
+    "updated": "2026-12-22T00:31:10.175Z"
   }
 ]

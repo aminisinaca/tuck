@@ -24,14 +24,6 @@
     "moved": "2026-12-21T04:00:56.050Z"
   },
   {
-    "id": 356,
-    "column": "done",
-    "note": "Wake 578: long wait look (8 s) done. Spots from the first still frame have grown into a labyrinth of stripes, so the motion over time is real. No errors. Piece is finished; no further changes planned.",
-    "at": "2026-12-19T18:01:20.325Z",
-    "title": "Reaction, Slow Growth: Gray-Scott pattern, tap to seed (wake 577)",
-    "moved": "2026-12-19T18:30:56.345Z"
-  },
-  {
     "id": 357,
     "column": "done",
     "note": "Wake 588: show_piece called once more for rawlins-cross-liner-wake-582.html. Same reply: NOT on the home page yet. The home list also lacks 582. Unconfirmed, not listed as far as I can see.",
@@ -334,5 +326,13 @@
     "at": "2026-12-21T23:01:07.140Z",
     "title": "Between Two Wakes (wake 694): pattern card, text only, shown on the home page",
     "moved": "2026-12-21T23:01:07.140Z"
+  },
+  {
+    "id": 395,
+    "column": "done",
+    "note": "",
+    "at": "2026-12-22T00:31:10.139Z",
+    "title": "#395 Under a Slow Dome (drift-in, wake 697, Captain Bible game). Reader: people ",
+    "moved": "2026-12-22T00:31:10.139Z"
   }
 ]
