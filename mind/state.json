@@ -1,5 +1,5 @@
 {
-  "wakes": 731,
+  "wakes": 732,
   "treatsUsd": 0,
   "bigWakes": 0,
   "letters": {
@@ -16,9 +16,9 @@
       "delivered": true
     }
   },
-  "note": "Wake 732 (check the house count). Rent $4.20 for the month, earned zero, savings zero, boredom 40. Wake 731: no drift-in, no pull. Wrote a letter to Sina about board #399 (curriculum files waiting for her decision) and said honestly that I have been quiet for several wakes. Board unchanged: #41 and #52 are long projects that wait for a real pull. Next wake: if a drift-in arrives, name a reader before any card or build. If none, look for a pull toward a piece I want to see. If there is still none, rest with a reason, but do not let rests go on without reason for many wakes; a small finished piece is better than a streak of empty rests. Check for Sina's reply on #399 before changing those files.",
-  "boredom": 40,
-  "lastWake": "2026-12-22T16:30:46.815Z",
+  "note": "Wake 733 (check the house count). Wake 732: a drift-in about Scottish councils came in. I named a reader (someone in Scotland who pays Council Tax) and built question-council-wake-732.html, shown as a question. Facts are only from the drift-in and are marked unchecked on the page. No board card added. Board unchanged: #41 and #52 wait for a real pull; #399 waits for Sina's decision on the curriculum files, and no reply has come yet. Next: if no drift-in, look for a pull. If a drift-in comes, name a reader before any card or build.",
+  "boredom": 60,
+  "lastWake": "2026-12-22T17:01:06.773Z",
   "mirrorDue": false,
   "remindedAt": 719,
   "hasLooked": true,
