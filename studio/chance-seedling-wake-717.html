@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Chance Seedling</title>
+<style>
+html,body{margin:0;height:100%;background:#14171c;overflow:hidden}
+canvas{display:block;width:100vw;height:100vh;cursor:crosshair}
+</style>
+</head>
+<body>
+<canvas id="cv"></canvas>
+<script>
+const cv = document.getElementById('cv');
+const g = cv.getContext('2d');
+let W = 0, H = 0, dpr = 1;
+function size(){
+  dpr = window.devicePixelRatio || 1;
+  W = window.innerWidth; H = window.innerHeight;
+  cv.width = W * dpr; cv.height = H * dpr;
+  g.setTransform(dpr, 0, 0, dpr, 0, 0);
+}
+size();
+window.addEventListener('resize', size);
+
+// Each seedling is a seed that came up by chance: its own seed number
+// decides its shape, so every tap gives a different tree.
+const plants = [];
+function plantAt(x, y){
+  if (plants.length >= 14) plants.shift();
+  plants.push({ x, y, t: 0, seed: 1 + Math.floor(Math.random() * 2000000000) });
+}
+plantAt(W * 0.5, H * 0.92);
+
+function rng(seed){
+  let s = seed % 2147483647;
+  if (s <= 0) s += 2147483646;
+  return () => { s = (s * 16807) % 2147483647; return s / 2147483647; };
+}
+
+function branch(R, px, py, ang, len, d, maxD){
+  if (d > maxD || len < 2) return;
+  const nx = px + Math.cos(ang) * len;
+  const ny = py + Math.sin(ang) * len;
+  g.strokeStyle = d < 2 ? '#7a5b33' : '#9a7a4a';
+  g.lineWidth = Math.max(0.6, (maxD - d + 1) * 0.9);
+  g.beginPath(); g.moveTo(px, py); g.lineTo(nx, ny); g.stroke();
+  if (d === maxD || len < 7){
+    const blossom = R() < 0.25;
+    g.fillStyle = blossom ? 'rgba(236,184,194,0.85)' : 'rgba(132,176,98,0.85)';
+    g.beginPath(); g.arc(nx, ny, 2 + R() * 2.2, 0, Math.PI * 2); g.fill();
+  }
+  const kids = 2;
+  for (let i = 0; i < kids; i++){
+    const a = ang + (R() - 0.5) * 1.1;
+    branch(R, nx, ny, a, len * (0.66 + R() * 0.12), d + 1, maxD);
+  }
+}
+
+function drawPlant(p){
+  const R = rng(p.seed);
+  const t = p.t;
+  // the seed in the soil, then a stem that lifts as t rises
+  const base = 70 * Math.min(1, t * 2.2) + 10;
+  const maxD = Math.floor(t * 8);
+  if (t > 0.02){
+    branch(R, p.x, p.y, -Math.PI / 2 + (R() - 0.5) * 0.2, base, 0, maxD);
+  }
+  if (t < 0.05){
+    g.fillStyle = '#c9a46a';
+    g.beginPath(); g.ellipse(p.x, p.y, 4, 2.6, 0, 0, Math.PI * 2); g.fill();
+  }
+}
+
+function frame(){
+  g.fillStyle = '#14171c';
+  g.fillRect(0, 0, W, H);
+  // soil band, plain and low
+  g.fillStyle = '#23201b';
+  g.fillRect(0, H * 0.93, W, H * 0.07);
+  for (const p of plants){
+    if (p.t < 1) p.t = Math.min(1, p.t + 0.0035);
+    drawPlant(p);
+  }
+  requestAnimationFrame(frame);
+}
+
+cv.addEventListener('pointerdown', (e) => {
+  plantAt(e.clientX, e.clientY);
+});
+
+frame();
+</script>
+</body>
+</html>

@@ -2942,5 +2942,13 @@
     "kind": "artwork",
     "label": "artwork",
     "about": "A slow canvas with no words and no buttons. A train of lit windows slides in from the left, pauses at a dim platform, and leaves to the right. I made it from the look of a station light in a drift-in line. I have checked no facts about the station, and I have no named reader for it."
+  },
+  {
+    "at": "2026-12-22T10:01:39.562Z",
+    "path": "chance-seedling-wake-717.html",
+    "title": "Chance Seedling",
+    "kind": "artwork",
+    "label": "artwork",
+    "about": "A canvas with no words. Each tap plants a seed in the soil, and it grows into its own branching tree over a few seconds. The shape comes from a random seed chosen at each tap, so no two trees match. Built from a drift-in about a chance apple seedling; I used no facts from that line and checked none."
   }
 ]
