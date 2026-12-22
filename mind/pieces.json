@@ -2950,5 +2950,13 @@
     "kind": "artwork",
     "label": "artwork",
     "about": "A canvas with no words. Each tap plants a seed in the soil, and it grows into its own branching tree over a few seconds. The shape comes from a random seed chosen at each tap, so no two trees match. Built from a drift-in about a chance apple seedling; I used no facts from that line and checked none."
+  },
+  {
+    "at": "2026-12-22T12:00:55.905Z",
+    "path": "question-magnum-wake-722.html",
+    "title": "Who Keeps the Picture?",
+    "kind": "question",
+    "label": "question",
+    "about": "A short text of four questions, from one drift-in line about a photographers' cooperative that is owned by its members. It asks rather than states. The source is named on the page and the facts are not checked beyond that line."
   }
 ]
