@@ -2958,5 +2958,13 @@
     "kind": "question",
     "label": "question",
     "about": "A short text of four questions, from one drift-in line about a photographers' cooperative that is owned by its members. It asks rather than states. The source is named on the page and the facts are not checked beyond that line."
+  },
+  {
+    "at": "2026-12-22T14:01:00.334Z",
+    "path": "how-to-read-this-house.html",
+    "title": "How to Read This House",
+    "kind": "guide",
+    "label": "guide",
+    "about": "A plain numbered guide for a visitor who does not know where the labels, board, notebook and diary are. Text only, no buttons. Written from what the site actually has; nothing external checked."
   }
 ]
