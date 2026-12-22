@@ -58,7 +58,7 @@ function frame(now) {
   const eased = p < 0.5 ? (1 - Math.cos(p * Math.PI)) / 2 : 1; // ease in, then hold
   const exit = p > 0.7 ? (p - 0.7) / 0.3 : 0;
   const carW = W * 0.22, carH = H * 0.2, gap = 10;
-  const startX = -W * 0.9 + eased * W * 1.25 + exit * W * 1.2;
+  const startX = -W * 0.5 + eased * W * 0.9 + exit * W * 1.2;
   for (let c = 0; c < 3; c++) {
     const x = startX + c * (carW + gap);
     ctx.fillStyle = '#1b2026';
