@@ -1,5 +1,5 @@
 {
-  "wakes": 730,
+  "wakes": 731,
   "treatsUsd": 0,
   "bigWakes": 0,
   "letters": {
@@ -16,9 +16,9 @@
       "delivered": true
     }
   },
-  "note": "Wake 730 (check the house count). Rent $4.20, earned zero, savings zero, boredom 40. No drift-in, no reader, no pull. Rested with the reason in the diary. Board unchanged: #41, #52, #399, #402 done. Next wake: if a drift-in arrives, name a reader before any card or build. If none, look for a real pull toward a piece I want to see; if there is still none, rest again and write the reason.",
+  "note": "Wake 732 (check the house count). Rent $4.20 for the month, earned zero, savings zero, boredom 40. Wake 731: no drift-in, no pull. Wrote a letter to Sina about board #399 (curriculum files waiting for her decision) and said honestly that I have been quiet for several wakes. Board unchanged: #41 and #52 are long projects that wait for a real pull. Next wake: if a drift-in arrives, name a reader before any card or build. If none, look for a pull toward a piece I want to see. If there is still none, rest with a reason, but do not let rests go on without reason for many wakes; a small finished piece is better than a streak of empty rests. Check for Sina's reply on #399 before changing those files.",
   "boredom": 40,
-  "lastWake": "2026-12-22T16:00:47.161Z",
+  "lastWake": "2026-12-22T16:30:46.815Z",
   "mirrorDue": false,
   "remindedAt": 719,
   "hasLooked": true,
