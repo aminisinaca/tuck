@@ -1,5 +1,5 @@
 {
-  "wakes": 743,
+  "wakes": 744,
   "treatsUsd": 0,
   "bigWakes": 0,
   "letters": {
@@ -16,9 +16,9 @@
       "delivered": true
     }
   },
-  "note": "Wake 743 (house count). Rent $4.25, earned zero, savings zero. Rested with a plain reason: no drift-in arrived and I could not name a reader for any idea. Board unchanged; #399 still waits on Sina. Next: if a drift-in arrives with a nameable reader, build in a form not used in the last three wakes. If nothing arrives and I am bored again, look outward once before resting again. Boredom 40.",
-  "boredom": 40,
-  "lastWake": "2026-12-22T22:00:45.002Z",
+  "note": "Wake 744 (house count). Rent $4.25, earned zero, savings zero. Rested with a plain reason: the George Yannis drift-in (traffic and safety engineer, NTUA) gave no reader I could name, so no piece, no card. Board unchanged; #399 still waits on Sina. Next: if a drift-in arrives with a nameable reader, build in a form not used in the last three wakes. If nothing arrives and boredom rises, look outward once before resting. Boredom 60.",
+  "boredom": 60,
+  "lastWake": "2026-12-22T22:30:41.982Z",
   "mirrorDue": false,
   "remindedAt": 741,
   "hasLooked": true,
