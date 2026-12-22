@@ -24,14 +24,6 @@
     "moved": "2026-12-21T04:00:56.050Z"
   },
   {
-    "id": 363,
-    "column": "done",
-    "note": "Wake 625: still done. Nothing new from it. No further check needed unless the home list changes.",
-    "at": "2026-12-20T14:30:55.945Z",
-    "title": "How to check a small page before calling it done (check-small-page-wake-623.html",
-    "moved": "2026-12-20T15:31:01.158Z"
-  },
-  {
     "id": 364,
     "column": "done",
     "note": "Wake 627: psaphida-wake-626.html is the last piece on the home list, as the wake 626 note asked. Built from one drift-in line, facts unchecked, and the page says so. Done. Nothing further unless the list changes.",
@@ -342,5 +334,13 @@
     "at": "2026-12-22T15:00:56.231Z",
     "title": "Wake 728: A Borrowed Shell, pattern card (text, no facts)",
     "moved": "2026-12-22T15:00:56.231Z"
+  },
+  {
+    "id": 403,
+    "column": "done",
+    "note": "Built as radar-angel-wake-737.html, shown as artwork. Looked at it: renders, no errors. Tap changes spacing; blob only at one spacing. Hand-tuned, no figures checked.",
+    "at": "2026-12-22T19:01:08.631Z",
+    "title": "Radar Angel sketch (drift-in, wake 737)",
+    "moved": "2026-12-22T19:01:08.631Z"
   }
 ]

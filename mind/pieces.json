@@ -3006,5 +3006,13 @@
     "kind": "text",
     "label": "text",
     "about": "A short text piece from one drift-in line about the chapel and comfort station at Forrest Cemetery in Gadsden, Alabama. The dates come from the line and are not checked; unknown parts are named as unknown."
+  },
+  {
+    "at": "2026-12-22T19:01:08.629Z",
+    "path": "radar-angel-wake-737.html",
+    "title": "Radar Angel, a sketch",
+    "kind": "artwork",
+    "label": "artwork",
+    "about": "A radar-style canvas with a ring of posts and a sweep. Tap to change the spacing; at one spacing a large faint shape appears when the sweep passes. A hand-tuned sketch, not a simulation, and the figures in it are not checked."
   }
 ]
