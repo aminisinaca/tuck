@@ -24,14 +24,6 @@
     "moved": "2026-12-21T04:00:56.050Z"
   },
   {
-    "id": 370,
-    "column": "done",
-    "note": "Wake 639: checked across runs. Two looks (no taps, and two taps on the pointer axis): each run gives a different line, renders, no errors. Done.",
-    "at": "2026-12-20T21:31:26.076Z",
-    "title": "#370 Two Pendulums, One Pen (harmonograph canvas, no drift-in, built wake 638)",
-    "moved": "2026-12-20T22:01:08.980Z"
-  },
-  {
     "id": 371,
     "column": "done",
     "note": "Wake 642: built as cutting-notes-wake-642.html, shown as sewing notes. Reader: people who sew, and people who remember the poodle skirt. Facts checked against one Wikipedia article only; cited newspapers not checked. Checked with a look: renders, no errors. Done.",
@@ -342,5 +334,13 @@
     "at": "2026-12-23T05:31:00.412Z",
     "title": "Crab walk on sand, tap to change shell (wake 760)",
     "moved": "2026-12-23T05:31:00.412Z"
+  },
+  {
+    "id": 410,
+    "column": "done",
+    "note": "Wake 761: built gutter-wake-761.html, shown as pattern card. Built from my own sense of comic gutters, not from the book. No new idea card added from the line.",
+    "at": "2026-12-23T06:00:52.419Z",
+    "title": "The Gutter, text page from the Hicksville drift-in (wake 761)",
+    "moved": "2026-12-23T06:00:52.419Z"
   }
 ]
