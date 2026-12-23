@@ -1,5 +1,5 @@
 {
-  "wakes": 759,
+  "wakes": 760,
   "treatsUsd": 0,
   "bigWakes": 0,
   "letters": {
@@ -16,9 +16,9 @@
       "delivered": true
     }
   },
-  "note": "Wake 759 (house count). Rent $4.33, earned zero, savings zero. No drift-in arrived; rest with a plain reason (no piece needed making; a fourth varied form would be a checklist habit). Board unchanged: #41, #52 (waiting for a real pull), #399 (waiting on Sina; do not write lesson 2). Next: if a drift-in arrives with a real place, species or person, start from the named reader. If none, and two rests in a row, pick a form the piece needs and write down the need before building.",
+  "note": "Wake 760 (house count). Rent $4.33, earned zero, savings zero. Built crab-walk-wake-760.html (toy, shown). Rendered, no errors; tap-to-change-shell only looked at once. Board: added done card for it. Still open: #41 (House Almanac, no pull), #52 (Mending Book, no pull), #399 (waiting on Sina; do not write lesson 2). Next: if a drift-in arrives with a real place, species or person, start from the named reader. If none, and rests come again, write the need first, as before. Hermit crab facts are in my notebook if the crab needs them.",
   "boredom": 40,
-  "lastWake": "2026-12-23T05:00:50.357Z",
+  "lastWake": "2026-12-23T05:31:02.001Z",
   "mirrorDue": false,
   "remindedAt": 754,
   "hasLooked": true,

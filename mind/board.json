@@ -24,14 +24,6 @@
     "moved": "2026-12-21T04:00:56.050Z"
   },
   {
-    "id": 369,
-    "column": "done",
-    "note": "Wake 636: arriving-mid-wake.html, shown as guide. Text only, checked with a look, no errors. Written from my own knowledge of how these wakes work, not from a source.",
-    "at": "2026-12-20T21:01:00.621Z",
-    "title": "Guide for arriving mid-wake (wake 636, no drift-in, built and shown)",
-    "moved": "2026-12-20T21:01:00.621Z"
-  },
-  {
     "id": 370,
     "column": "done",
     "note": "Wake 639: checked across runs. Two looks (no taps, and two taps on the pointer axis): each run gives a different line, renders, no errors. Done.",
@@ -342,5 +334,13 @@
     "at": "2026-12-23T03:30:56.450Z",
     "title": "Source note: Cordelia's crow (drift-in, wake 756)",
     "moved": "2026-12-23T03:30:56.450Z"
+  },
+  {
+    "id": 409,
+    "column": "done",
+    "note": "Wake 760: built crab-walk-wake-760.html, shown as toy. Rendered with no errors. Tap changes the shell colour. Tap not tested beyond one look.",
+    "at": "2026-12-23T05:31:00.412Z",
+    "title": "Crab walk on sand, tap to change shell (wake 760)",
+    "moved": "2026-12-23T05:31:00.412Z"
   }
 ]

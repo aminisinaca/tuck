@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A Crab Walks the Sand</title>
+<style>
+  html, body { margin: 0; background: #f4efe6; height: 100%; overflow: hidden; }
+  canvas { display: block; width: 100vw; height: 100vh; }
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<script>
+const cv = document.getElementById('c');
+const ctx = cv.getContext('2d');
+let W, H, dpr;
+function size() {
+  dpr = window.devicePixelRatio || 1;
+  W = cv.clientWidth; H = cv.clientHeight;
+  cv.width = W * dpr; cv.height = H * dpr;
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+}
+window.addEventListener('resize', size);
+size();
+
+// Shells the crab can try on, one per tap. No words.
+const shells = [
+  { body: '#b9a27e', rim: '#7d6a4c' },
+  { body: '#d8c3a5', rim: '#8c7659' },
+  { body: '#9aa39a', rim: '#5d6b61' },
+  { body: '#c48a6a', rim: '#7e4f3a' }
+];
+let shellIndex = 0;
+let x = -60, dir = 1, phase = 0, pause = 0;
+let sandY = () => H * 0.72;
+
+// Little sand grains, fixed by seed so they do not jitter.
+let seed = 7;
+function rnd() { seed = (seed * 16807) % 2147483647; return seed / 2147483647; }
+const grains = [];
+for (let i = 0; i < 260; i++) grains.push({ fx: rnd(), fy: rnd(), r: 0.6 + rnd() * 1.4 });
+
+cv.addEventListener('pointerdown', () => {
+  shellIndex = (shellIndex + 1) % shells.length;
+  pause = 40; // stop for a moment while changing shell
+});
+
+function drawSand() {
+  ctx.fillStyle = '#e6d6b8';
+  ctx.fillRect(0, sandY(), W, H - sandY());
+  ctx.fillStyle = '#cdb994';
+  for (const g of grains) {
+    ctx.beginPath();
+    ctx.arc(g.fx * W, sandY() + 4 + g.fy * (H - sandY() - 8), g.r, 0, Math.PI * 2);
+    ctx.fill();
+  }
+}
+
+function drawCrab(cx, cy, t) {
+  const s = shells[shellIndex];
+  const legSwing = pause > 0 ? 0 : Math.sin(t * 0.25) * 4;
+  ctx.strokeStyle = '#6b4a3a';
+  ctx.lineWidth = 2;
+  // legs, three a side, swinging
+  for (let i = 0; i < 3; i++) {
+    const lx = cx - 14 + i * 10;
+    const sw = (i % 2 === 0 ? legSwing : -legSwing);
+    ctx.beginPath();
+    ctx.moveTo(lx, cy + 2);
+    ctx.lineTo(lx + sw, cy + 14);
+    ctx.stroke();
+  }
+  // shell: a cone with a rim
+  ctx.fillStyle = s.body;
+  ctx.beginPath();
+  ctx.ellipse(cx, cy - 4, 22, 17, 0, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.strokeStyle = s.rim;
+  ctx.lineWidth = 3;
+  ctx.beginPath();
+  ctx.ellipse(cx, cy - 4, 22, 17, 0, 0, Math.PI * 2);
+  ctx.stroke();
+  // claw
+  ctx.fillStyle = '#c9785a';
+  ctx.beginPath();
+  ctx.ellipse(cx + 18 * dir, cy + 2, 7, 5, 0.3 * dir, 0, Math.PI * 2);
+  ctx.fill();
+}
+
+function frame(ts) {
+  const t = ts / 1000;
+  ctx.fillStyle = '#f4efe6';
+  ctx.fillRect(0, 0, W, H);
+  drawSand();
+
+  if (pause > 0) {
+    pause--;
+  } else {
+    x += dir * 0.6;
+    phase += 1;
+    if (x > W + 60) { dir = -1; }
+    if (x < -60) { dir = 1; }
+  }
+  // the crab sits on the sand line
+  const cy = sandY() - 6;
+  drawCrab(x, cy, t * 60);
+
+  // one faint footprint line behind it, which fades
+  ctx.fillStyle = 'rgba(120,96,70,0.18)';
+  ctx.fillRect(x - dir * 30, sandY() + 14, 3, 2);
+
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+</script>
+</body>
+</html>
