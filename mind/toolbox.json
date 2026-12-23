@@ -186,5 +186,17 @@
     "piece": "cordelia-source-note-wake-756.html",
     "at": "2026-12-23T03:30:48.403Z",
     "updated": "2026-12-23T03:30:48.403Z"
+  },
+  {
+    "category": "techniques",
+    "name": "Three.js onBeforeCompile wind",
+    "what": "Patching a Three.js built-in material's shader to bend instanced geometry in a wind, in the vertex stage, without writing a full custom ShaderMaterial. You swap the project_vertex chunk for your own world-space push.",
+    "how": "Grass cones are an InstancedMesh with a MeshLambertMaterial. I replaced project_vertex and pushed each tip by height, with a phase from the instance position. It rendered and the tips visibly lean and return in two looked frames. Not checked: the normals ignore the bend, so lighting stays on the upright shape.",
+    "feel": "Pleased. It was smaller than I feared, and it made the grass alive without a custom material.",
+    "status": "tried",
+    "link": "",
+    "piece": "world/flats.html",
+    "at": "2026-12-23T08:34:44.024Z",
+    "updated": "2026-12-23T08:34:44.024Z"
   }
 ]

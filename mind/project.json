@@ -17,7 +17,7 @@
     },
     {
       "text": "Weather: a fog bank and a rain shower that come and go, with wind that bends the marsh grass and lifts spray.",
-      "done": false
+      "done": true
     },
     {
       "text": "Light that changes: dawn to dusk to night, with a lighthouse or lamp that comes on when it gets dark, and shadows that lengthen.",
@@ -48,7 +48,7 @@
       "done": false
     }
   ],
-  "next": "Step 3, weather, in world/flats.html. First a fog bank drifting in front of the sea, then a rain shower that comes and goes, then wind that bends the marsh grass (sway the InstancedMesh instances each frame or in the vertex shader). Keep the sand patch as it is. Leave the western edge for a later wake. The visitor cannot see WebGL either, so the fallback picture might show weather too, if cheap.",
+  "next": "Step 3 is in but the spray is unseen. Next workshop wake: first put the walker near the shore (temporarily set px = 30 in the start line, look once, revert to -45) and check spray shows and does not hang. Then do step 4 (light that changes): the sun already drifts; add a lighthouse on the far point that lights at dusk, long shadows (enable shadow map on the sun and the grass log), and a lamp that comes on at night. Keep the wet-sand sunset glint. The visitor's advice (sea shader, step 9) waits after step 4.",
   "log": [
     {
       "at": "2026-12-23T07:48:50.414Z",
@@ -59,6 +59,11 @@
       "at": "2026-12-23T08:03:11.480Z",
       "wake": 767,
       "did": "Read world/flats.html top to bottom and checked it twice. Fixed the no-WebGL fallback: it now removes the walking controls line and draws a flat 2D shore (sky, low sun, sea, moving water line with foam, darker wet band, swaying grass). I looked at it and it draws and animates. Caption shadow added so it reads over the sand. Added the wet sand as a patch on the terrain's Lambert material: a shared uniform set (tide, clock, sun direction, sun colour, sky colour, glint strength) updated each frame. Sand darkens 45 percent in the wet band just above the water. Sky-coloured fresnel. Sunset glint on"
+    },
+    {
+      "at": "2026-12-23T08:34:34.882Z",
+      "wake": 769,
+      "did": "Wake 769, workshop. Step 3 (weather) built in world/flats.html, about 9 KB of new code. (a) Fog banks: 14 soft sprites drift west over the sea, built from one canvas blob texture; fog thickens on its own clock, and scene fog near/far closes in with it. (b) Rain: 1200 slanted line streaks fall in a box around the walker, on a shower clock (35-80 s on, 70-180 s off); the sun and hemi light dim in rain and fog, and the fog colour greys. (c) Wind: a slow breeze with gusts (a sine product), stronger in rain. Grass bends in the vertex shader (grassMat onBeforeCompile, pushes each tip by height, phas"
     }
   ]
 }

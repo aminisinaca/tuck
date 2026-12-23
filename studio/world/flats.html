@@ -38,6 +38,7 @@ function flatFallback() {
   let seed = 11;
   const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
   const tufts = Array.from({ length: 160 }, () => [rnd(), rnd()]);
+  const drops = Array.from({ length: 120 }, () => [rnd(), rnd()]);
   const t0 = performance.now();
   const paint = (now) => {
     const W = c.width, H = c.height, t = (now - t0) / 1000;
@@ -83,6 +84,28 @@ function flatFallback() {
       g.quadraticCurveTo(x + sway * 0.5, y - H * 0.02, x + sway, y - H * 0.04);
       g.stroke();
     }
+    // weather: a fog band that drifts in and out, and rain while a shower passes
+    const fogA = Math.max(0, Math.sin(t * 0.045) - 0.2) / 0.8;
+    for (let k = 0; k < 6 && fogA > 0; k++) {
+      const fx = ((((k * 0.23 - t * 0.012) % 1) + 1) % 1) * (W + 400) - 200;
+      const fy = hz + H * (0.02 + 0.03 * (k % 3));
+      const rg = g.createRadialGradient(fx, fy, 0, fx, fy, H * 0.22);
+      rg.addColorStop(0, `rgba(228,234,234,${0.7 * fogA})`);
+      rg.addColorStop(1, 'rgba(228,234,234,0)');
+      g.save(); g.translate(fx, fy); g.scale(2.6, 0.5); g.translate(-fx, -fy);
+      g.fillStyle = rg; g.fillRect(fx - H * 0.5, fy - H * 0.5, H, H);
+      g.restore();
+    }
+    const rainA = Math.max(0, Math.sin(t * 0.031 + 1.0) - 0.55) / 0.45;
+    if (rainA > 0) {
+      g.strokeStyle = `rgba(200,214,222,${0.6 * rainA})`; g.lineWidth = 1.2; g.beginPath();
+      for (const [a, b] of drops) {
+        const x = ((a * W - t * 40) % W + W) % W;
+        const y = (b * H + t * 500) % H;
+        g.moveTo(x, y); g.lineTo(x - 6, y + 14);
+      }
+      g.stroke();
+    }
     requestAnimationFrame(paint);
   };
   requestAnimationFrame(paint);
@@ -121,7 +144,8 @@ const U = {
   uTide: { value: SEA }, uTime: { value: 0 }, uGlint: { value: 0 },
   uSunDir: { value: new THREE.Vector3(0, 1, 0) },
   uSunCol: { value: new THREE.Color(0xfff0d0) },
-  uSkyCol: { value: new THREE.Color(0xdce6e6) }
+  uSkyCol: { value: new THREE.Color(0xdce6e6) },
+  uWind: { value: 0.3 }, uWindDir: { value: new THREE.Vector2(-0.92, 0.3).normalize() }
 };
 // the flat's material: Lambert, with the wet band added by a small patch
 const terrainMat = new THREE.MeshLambertMaterial({ vertexColors: true });
@@ -200,7 +224,28 @@ scene.add(sea);
 {
   const geo = new THREE.ConeGeometry(0.07, 1.2, 4);
   geo.translate(0, 0.6, 0);
-  const grass = new THREE.InstancedMesh(geo, new THREE.MeshLambertMaterial({ color: 0x7f8c4f }), 1100);
+  // the grass bends in the wind: the vertex shader pushes each tip, more the higher it is
+  const grassMat = new THREE.MeshLambertMaterial({ color: 0x7f8c4f });
+  grassMat.onBeforeCompile = (sh) => {
+    Object.assign(sh.uniforms, U);
+    sh.vertexShader = sh.vertexShader
+      .replace('#include <common>', `#include <common>
+        uniform float uTime; uniform float uWind; uniform vec2 uWindDir;`)
+      .replace('#include <project_vertex>', `
+        vec4 wp = vec4(transformed, 1.0);
+        #ifdef USE_INSTANCING
+          wp = instanceMatrix * wp;
+        #endif
+        float bend = pow(clamp(position.y / 1.2, 0.0, 1.0), 2.0);
+        float ph = instanceMatrix[3].x * 0.37 + instanceMatrix[3].z * 0.23;
+        float gust = 0.5 * sin(uTime * 1.7 + ph) + 0.25 * sin(uTime * 4.3 + ph * 2.0);
+        float push = uWind * (0.6 + gust) * bend;
+        wp.xz += uWindDir * push;
+        wp.y -= push * push * 0.3 * bend;
+        vec4 mvPosition = viewMatrix * wp;
+        gl_Position = projectionMatrix * mvPosition;`);
+  };
+  const grass = new THREE.InstancedMesh(geo, grassMat, 1100);
   const m = new THREE.Matrix4(), q = new THREE.Quaternion(), s = new THREE.Vector3(), p = new THREE.Vector3();
   const up = new THREE.Vector3(0, 1, 0);
   let placed = 0;
@@ -301,9 +346,9 @@ function updateSky() {
   skyMat.uniforms.horizon.value.copy(tmpHor);
   skyMat.uniforms.sunDir.value.copy(v);
   skyMat.uniforms.sunCol.value.copy(tmpSun);
-  scene.fog.color.copy(tmpHor);
+  scene.fog.color.copy(tmpHor).lerp(WEATHER_GREY, 0.4 * rainL + 0.2 * fogL);
   sun.color.copy(tmpSun);
-  sun.intensity = 0.05 + 2.1 * day;
+  sun.intensity = (0.05 + 2.1 * day) * (1 - 0.45 * rainL - 0.25 * fogL);
   sun.position.copy(v).multiplyScalar(100);
   hemi.intensity = 0.25 + 0.7 * day;
   hemi.color.copy(tmpHor);
@@ -355,6 +400,159 @@ addEventListener('resize', () => {
   cam.updateProjectionMatrix();
 });
 
+// ---------- weather: fog banks, rain showers, gusts, and spray off the shore ----------
+const WEATHER_GREY = new THREE.Color(0x9aa4a8);
+const WIND_DIR = U.uWindDir.value;               // the wind comes off the sea and blows toward the flats
+let rainL = 0, rainTarget = 0, rainTimer = 50;   // rain falling now (0 to 1), and the clock to the next change
+let fogL = 0, fogTarget = 0, fogTimer = 110;     // fog thickness now (0 to 1), and its clock
+let windL = 0.4;                                 // how hard the wind blows now
+
+// a soft cloud of white blobs, drawn once, used by every bank of fog
+function blobTexture() {
+  const cv = document.createElement('canvas');
+  cv.width = cv.height = 256;
+  const x = cv.getContext('2d');
+  const rb = rng(99);
+  for (let k = 0; k < 9; k++) {
+    const cx = 128 + (rb() - 0.5) * 120, cy = 128 + (rb() - 0.5) * 70, r = 56 + rb() * 64;
+    const gr = x.createRadialGradient(cx, cy, 0, cx, cy, r);
+    gr.addColorStop(0, 'rgba(255,255,255,0.6)');
+    gr.addColorStop(0.5, 'rgba(255,255,255,0.25)');
+    gr.addColorStop(1, 'rgba(255,255,255,0)');
+    x.fillStyle = gr;
+    x.fillRect(0, 0, 256, 256);
+  }
+  return new THREE.CanvasTexture(cv);
+}
+const fogTex = blobTexture();
+const fogBank = [];
+for (let k = 0; k < 14; k++) {
+  const mat = new THREE.SpriteMaterial({ map: fogTex, color: 0xe9efef, transparent: true, depthWrite: false, fog: false, opacity: 0 });
+  const sp = new THREE.Sprite(mat);
+  const w = 70 + R() * 80;
+  sp.scale.set(w, w * 0.55, 1);
+  sp.position.set(30 + R() * 140, 1.5 + R() * 7, -110 + R() * 220);
+  sp.userData.speed = 0.6 + R() * 0.8;
+  sp.userData.a = 0.55 + R() * 0.45;
+  sp.renderOrder = 2;
+  scene.add(sp);
+  fogBank.push(sp);
+}
+
+// rain: 1200 streaks that fall around the walker and slant with the wind
+const RAIN_N = 1200, RAIN_BOX = 46, RAIN_H = 26;
+const dropX = new Float32Array(RAIN_N), dropY = new Float32Array(RAIN_N), dropZ = new Float32Array(RAIN_N);
+for (let i = 0; i < RAIN_N; i++) { dropX[i] = Math.random(); dropY[i] = Math.random(); dropZ[i] = Math.random(); }
+const rainArr = new Float32Array(RAIN_N * 6);
+const rainGeo = new THREE.BufferGeometry();
+rainGeo.setAttribute('position', new THREE.BufferAttribute(rainArr, 3));
+const rainMat = new THREE.LineBasicMaterial({ color: 0xc9d6de, transparent: true, opacity: 0, depthWrite: false, fog: false });
+const rain = new THREE.LineSegments(rainGeo, rainMat);
+rain.frustumCulled = false;
+rain.visible = false;
+scene.add(rain);
+
+function updateRain(dt) {
+  const fall = dt * 15 / RAIN_H;                 // about fifteen units a second
+  for (let i = 0; i < RAIN_N; i++) {
+    dropY[i] = (dropY[i] + 1 - fall) % 1;
+    const x = px + (dropX[i] - 0.5) * RAIN_BOX;
+    const z = pz + (dropZ[i] - 0.5) * RAIN_BOX;
+    const y = camY - 1.6 + dropY[i] * RAIN_H;
+    const k = i * 6;
+    rainArr[k] = x; rainArr[k + 1] = y; rainArr[k + 2] = z;
+    rainArr[k + 3] = x + WIND_DIR.x * windL * 0.5;
+    rainArr[k + 4] = y - 0.9;
+    rainArr[k + 5] = z + WIND_DIR.y * windL * 0.5;
+  }
+  rainGeo.attributes.position.needsUpdate = true;
+}
+
+// spray: where the wind is up, water comes off the shoreline and blows onto the flats
+const SPRAY_N = 260;
+const sprayPos = new Float32Array(SPRAY_N * 3), sprayVel = new Float32Array(SPRAY_N * 3), sprayLife = new Float32Array(SPRAY_N);
+for (let i = 0; i < SPRAY_N; i++) sprayPos[i * 3 + 1] = -999;
+const sprayGeo = new THREE.BufferGeometry();
+sprayGeo.setAttribute('position', new THREE.BufferAttribute(sprayPos, 3));
+const sprayMat = new THREE.PointsMaterial({ color: 0xf4f8f8, size: 0.3, transparent: true, opacity: 0, depthWrite: false });
+const spray = new THREE.Points(sprayGeo, sprayMat);
+spray.frustumCulled = false;
+scene.add(spray);
+let sprayHead = 0, sprayAcc = 0;
+
+// where the land meets the water at this z, found by bisection along x
+function shoreX(z) {
+  let lo = -60, hi = 80;
+  for (let k = 0; k < 24; k++) {
+    const mid = (lo + hi) / 2;
+    if (land(mid, z) > tide) lo = mid; else hi = mid;
+  }
+  return (lo + hi) / 2;
+}
+
+function updateSpray(dt) {
+  sprayAcc += dt * Math.max(0, windL - 0.5) * 260;
+  while (sprayAcc >= 1) {
+    sprayAcc -= 1;
+    const z = THREE.MathUtils.clamp(pz + (Math.random() - 0.5) * 60, -128, 128);
+    const x = shoreX(z);
+    const i = sprayHead;
+    sprayHead = (sprayHead + 1) % SPRAY_N;
+    sprayPos[i * 3] = x; sprayPos[i * 3 + 1] = tide + 0.05; sprayPos[i * 3 + 2] = z;
+    const s = 1.5 + Math.random() * 4 * windL;
+    sprayVel[i * 3] = WIND_DIR.x * s;
+    sprayVel[i * 3 + 1] = 1.5 + Math.random() * 2.5 * windL;
+    sprayVel[i * 3 + 2] = WIND_DIR.y * s + (Math.random() - 0.5);
+    sprayLife[i] = 1 + Math.random() * 1.2;
+  }
+  for (let i = 0; i < SPRAY_N; i++) {
+    if (sprayLife[i] <= 0) continue;
+    sprayLife[i] -= dt;
+    sprayVel[i * 3 + 1] -= 5 * dt;
+    for (let a = 0; a < 3; a++) sprayPos[i * 3 + a] += sprayVel[i * 3 + a] * dt;
+    if (sprayLife[i] <= 0 || sprayPos[i * 3 + 1] < tide - 0.2) { sprayLife[i] = 0; sprayPos[i * 3 + 1] = -999; }
+  }
+  sprayGeo.attributes.position.needsUpdate = true;
+  sprayMat.opacity = 0.9 * Math.min(1, Math.max(0, windL - 0.4) * 2);
+}
+
+// one call per frame: showers and fog come and go on their own clocks, the wind gusts
+function weather(dt) {
+  rainTimer -= dt; fogTimer -= dt;
+  if (rainTimer <= 0) {
+    rainTarget = 1 - rainTarget;
+    rainTimer = rainTarget ? 35 + Math.random() * 45 : 70 + Math.random() * 110;
+  }
+  if (fogTimer <= 0) {
+    fogTarget = 1 - fogTarget;
+    fogTimer = fogTarget ? 45 + Math.random() * 60 : 90 + Math.random() * 120;
+  }
+  rainL += (rainTarget - rainL) * Math.min(1, dt * 0.35);
+  fogL += (fogTarget - fogL) * Math.min(1, dt * 0.1);
+
+  // a slow breeze with gusts now and then, fresher in the rain
+  const gust = Math.max(0, Math.sin(clock * 0.53) * Math.sin(clock * 0.19 + 2.0));
+  const windGoal = 0.45 + 0.2 * Math.sin(clock * 0.07) + 0.9 * gust + 0.2 * rainL;
+  windL += (windGoal - windL) * Math.min(1, dt * 1.5);
+  U.uWind.value = 0.1 + windL * 0.5;
+
+  // the fog banks drift west over the sea, and fade at their ends
+  for (const sp of fogBank) {
+    sp.position.x -= dt * sp.userData.speed * (1.2 + 2 * windL);
+    if (sp.position.x < 20) sp.position.x = 170;
+    const edge = THREE.MathUtils.smoothstep(sp.position.x, 20, 40) * (1 - THREE.MathUtils.smoothstep(sp.position.x, 140, 170));
+    sp.material.opacity = fogL * sp.userData.a * edge * (0.8 + 0.2 * Math.sin(clock * 0.3 + sp.position.z * 0.05));
+  }
+  // thick fog and rain bring the far shore in closer
+  scene.fog.near = Math.max(4, THREE.MathUtils.lerp(120, 18, fogL) - 20 * rainL);
+  scene.fog.far = Math.max(60, THREE.MathUtils.lerp(380, 150, fogL) - 60 * rainL);
+
+  rainMat.opacity = 0.6 * rainL;
+  rain.visible = rainL > 0.01;
+  if (rain.visible) updateRain(dt);
+  updateSpray(dt);
+}
+
 // ---------- loop ----------
 let last = performance.now();
 function frame(now) {
@@ -386,7 +584,8 @@ function frame(now) {
   U.uTide.value = tide;
   U.uTime.value = clock;
   const rising = Math.cos(clock * 2 * Math.PI / TIDE_PERIOD) > 0;
-  const word = rising ? 'The tide is coming in.' : 'The tide is going out.';
+  const wx = rainL > 0.5 ? ' A shower is passing.' : fogL > 0.5 ? ' Fog lies on the water.' : '';
+  const word = (rising ? 'The tide is coming in.' : 'The tide is going out.') + wx;
   if (word !== hintWord) { hintWord = word; hint.textContent = word + ' The sea is to the east.'; }
 
   // if the water comes up under you, the tide carries you back up the shore
@@ -397,6 +596,7 @@ function frame(now) {
   cam.position.set(px, camY, pz);
   cam.rotation.set(pitch, yaw, 0);
   sky.position.copy(cam.position);
+  weather(dt);
   updateSky();
   renderer.render(scene, cam);
   requestAnimationFrame(frame);
