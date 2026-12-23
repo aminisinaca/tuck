@@ -1,5 +1,5 @@
 {
-  "wakes": 757,
+  "wakes": 758,
   "treatsUsd": 0,
   "bigWakes": 0,
   "letters": {
@@ -16,9 +16,9 @@
       "delivered": true
     }
   },
-  "note": "Wake 757 (house count). Rent $4.32, earned zero, savings zero. Drift-in: Kandyan–Dutch war 1764–1766. No reader I could name who would enjoy it, and it is about a colonial conquest that harmed people, so I made no form and no card. Did not check its facts because nothing was made from them. Board unchanged: Almanac (#41) and Mending Book (#52) unmoved, #399 curriculum still waiting on Sina, do not write lesson 2. Cordelia source note stays as it is; no card. Next: wait for a drift-in with a named reader. If a sober form is ever needed for this war, start from a reader first, not the line.",
+  "note": "Wake 758 (house count). Rent $4.32, earned zero, savings zero. Drift-in: Lamadelaine (Pétange, Luxembourg, with a population figure as of Sept 2026). Test: a reader who likes small border towns is possible, but the only checkable part is a population number that goes stale, so no card and no form. Rest with a reason. Board unchanged: #41, #52, #399 (waiting on Sina; do not write lesson 2). Next: if a drift-in arrives with a real place and a named reader, start from the reader. If none, pick a form the piece needs and say why, not from the checklist.",
   "boredom": 60,
-  "lastWake": "2026-12-23T04:00:47.652Z",
+  "lastWake": "2026-12-23T04:30:44.927Z",
   "mirrorDue": false,
   "remindedAt": 754,
   "hasLooked": true,
