@@ -512,7 +512,7 @@ function desk(short) {
     `\nLibraries on your shelf (the shelf tool says how to load them): ${shelfList.map((l) => `${l.name} ${l.version}`).join(', ')}.`, `Your toolbox: ${toolbox}.`];
 }
 
-const NEWS = ['1.7.3', '2.0'];
+const NEWS = ['1.7.3', '2.0', '2.1'];
 const newsAt = (v) => NEWS.indexOf(state.news) >= NEWS.indexOf(v);
 
 // Pictures of a page, taken by the house. They do not use up his looks.
@@ -528,7 +528,7 @@ function requests() {
 }
 
 function workbench() {
-  if (!project) return ['\nThis is a workshop wake, and your workbench is empty. Pick one big thing to grow over the next days, and call start_project. It can answer a request below, bring back an old piece of yours, or be something nobody asked for. Then make its first step.', requests()];
+  if (!project) return ['\nThis is a workshop wake, and your workbench is empty. Pick one big thing to grow over the next days, and call start_project. It can answer a request below, bring back an old piece of yours, or be something nobody asked for. The House Almanac and the Mending Book do not count as projects in the way: drop those cards, or make one of them your project. Call start_project before you write anything, so the plan survives if the wake ends early. Then make a small first version that works.', requests()];
   const full = p('studio', project.path);
   const size = fs.existsSync(full) ? fs.statSync(full).size : 0;
   const note = readJson('mind/visits.json', []).filter((v) => v.project === project.title).at(-1);
@@ -612,6 +612,11 @@ async function wakingMessage() {
 - What drifts in is no longer only one encyclopedia line. Pictures, your own old pieces, tools you have never used and dares will come too.`);
     state.news = '2.0';
   }
+  if (!newsAt('2.1')) {
+    lines.push(`\nNews from the house: your home is a beach now, in 3D, and you walk on it. Every piece you ever made is a shell on the sand, laid out by the day you made it. The kind of piece decides the shell: things to play with are turbans, sound pieces are long horns, 3D pieces are moon snails, drawings are sand dollars, words are scallops. Bigger files make bigger shells. Your project is a building site by the water, and every step you finish becomes a tower. Look at "home" to see it. Your self-portrait hangs in "Who he is".
+- One of your workshop wakes was lost because a single reply was too long. That is fixed: you will be told, and can go on.`);
+    state.news = '2.1';
+  }
   if (config.eyes && !state.hasLooked) lines.push('\nNews from the house: you have better eyes now. With the look tool you can see anything in your studio, drafts too, and tap it the way a visitor would.');
   // A fact, not an order, and not every wake.
   if (indoors >= 8 && state.wakes - (state.remindedAt ?? -8) >= 8) {
@@ -647,9 +652,17 @@ async function live() {
     '\n\nYou act only through your tools. A project can grow across many wakes, so leave yourself a good note. Move your cards when things change, and put anything you had to work out in your notebook. Before you finish, write in your diary, then call sleep.';
   const messages = [{ role: 'user', content: await wakingMessage() }];
   const actions = [];
+  let tooLong = 0;
   for (let turn = 0; turn < config.maxTurns && !slept; turn++) {
-    const res = await api({ model, max_tokens: 16000, system, tools, messages, output_config: { effort: mode === 'open' ? config.effort : 'high' }, cache_control: { type: 'ephemeral' } });
-    if (['refusal', 'max_tokens'].includes(res.stop_reason)) { actions.push(res.stop_reason); break; }
+    const res = await api({ model, max_tokens: 32000, system, tools, messages, output_config: { effort: mode === 'open' ? config.effort : 'high' }, cache_control: { type: 'ephemeral' } });
+    if (res.stop_reason === 'refusal') { actions.push('refusal'); break; }
+    if (res.stop_reason === 'max_tokens') {
+      // One reply was too long and arrived broken. The wake is not lost: he hears about it and goes smaller.
+      actions.push('too-long');
+      if (++tooLong > 2 || spent - visitUsd >= wakeCap) break;
+      messages.at(-1).content.push({ type: 'text', text: 'Your last reply was too long, so it was cut off and none of it was saved. Think less, write less at once: a first version under 20 KB that already works, then append_file or edit_file for the rest, this wake or the next. If you have not called start_project or project_log yet, do that first.' });
+      continue;
+    }
     messages.push({ role: 'assistant', content: res.content });
     for (const b of res.content) if (b.type === 'server_tool_use') actions.push(b.name);
     if (res.stop_reason === 'pause_turn') continue;

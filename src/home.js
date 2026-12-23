@@ -35,7 +35,7 @@ for (const v of vitals) v.querySelector('.stat').addEventListener('click', () =>
 document.addEventListener('click', (e) => { if (!e.target.closest('.vital')) closeVitals(); });
 document.addEventListener('keydown', (e) => { if (e.key === 'Escape') { closeVitals(); document.activeElement?.blur?.(); } });
 
-const badge = document.querySelector('.chip.ver');
+const badge = document.querySelector('.ver');
 const remember = () => { try { localStorage.setItem('tuck-version', data.version); } catch {} };
 try {
   const before = localStorage.getItem('tuck-version');
@@ -275,4 +275,24 @@ document.querySelectorAll('details.more, details.allmore').forEach((d) => {
   document.addEventListener('click', () => setTimeout(queue, 50));
   document.addEventListener('toggle', queue, true);
   queue();
+})();
+
+// Inside his shell: one thing at a time. A link to any of them opens the right one.
+(() => {
+  const box = document.getElementById('inside');
+  if (!box) return;
+  const tabs = [...box.querySelectorAll('[role=tab]')], panes = [...box.querySelectorAll('.tab')];
+  const pick = (id) => {
+    tabs.forEach((t) => { const on = t.dataset.tab === id; t.setAttribute('aria-selected', String(on)); t.tabIndex = on ? 0 : -1; });
+    panes.forEach((x) => { x.hidden = x.dataset.tab !== id; });
+    window.dispatchEvent(new Event('resize'));
+  };
+  tabs.forEach((t, i) => {
+    t.addEventListener('click', () => pick(t.dataset.tab));
+    t.addEventListener('keydown', (e) => { const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (d) { const n = tabs[(i + d + tabs.length) % tabs.length]; pick(n.dataset.tab); n.focus(); } });
+  });
+  const follow = () => { const el = location.hash.length > 1 && document.getElementById(location.hash.slice(1)); const pane = el && el.closest('.tab'); if (pane) { pick(pane.dataset.tab); el.scrollIntoView(); } };
+  pick('self');
+  window.addEventListener('hashchange', follow);
+  follow();
 })();

@@ -1,5 +1,19 @@
 [
   {
+    "v": "2.1.0",
+    "date": "Dec 23, 2026",
+    "title": "The beach",
+    "items": [
+      "n|Tuck lives on a 3D beach. Every piece he has ever made is a shell on the sand, laid out by day. Drag along the shore to walk through his life, and pick any shell up to open it.",
+      "n|The shell tells you what it is: turbans can be played with, long horns make sound, moon snails are 3D, sand dollars are drawings and scallops are words. Bigger pieces make bigger shells.",
+      "n|Tuck walks the beach with you. Tap the sand to call him over, or tap him to say hello.",
+      "n|His building site: every finished step of his big project becomes a tower.",
+      "n|The light follows Toronto time, with dawn, day, dusk and night.",
+      "i|A whole new look, with new type and colour, and a much shorter page. Who he is, his desk, the toolbox and how it works now share one place called Inside his shell.",
+      "f|A wake is no longer lost when Tuck tries to write too much in one go."
+    ]
+  },
+  {
     "v": "2.0.0",
     "date": "Dec 23, 2026",
     "title": "The workbench",

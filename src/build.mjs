@@ -1,8 +1,10 @@
 // Turns the creature's mind and studio into its public home in site/.
 import fs from 'node:fs';
 import path from 'node:path';
+import { traits } from './rut.mjs';
 import { readText, p, config, readJson, readLines, money, walk, badStyle, wrapPiece, toolUses, KIND_LABEL } from './lib.mjs';
 
+const clip = (s, n) => String(s ?? '').slice(0, n);
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 const href = (rel) => 'studio/' + rel.split('/').map(encodeURIComponent).join('/');
 const time = (s) => `<time datetime="${esc(s)}">${esc(String(s).slice(0, 16).replace('T', ' '))} UTC</time>`;
@@ -25,6 +27,8 @@ for (const file of walk(p('studio'))) {
 }
 
 const id = readJson('mind/identity.json', {});
+// The first house colours were ours, not a choice of his. If he ever picks his own, they win.
+if (String([id.background, id.ink, id.accent]).toLowerCase() === '#f6efe4,#3b2f2a,#c46f4d') { delete id.background; delete id.ink; delete id.accent; }
 const state = readJson('mind/state.json', { wakes: 0 });
 const m = money();
 const diary = readLines('mind/diary.jsonl').reverse();
@@ -104,7 +108,12 @@ const preview = (x, i) => {
   return `<span class="glyph">✦</span>`;
 };
 const fresh = (x) => Date.now() - Date.parse(x.at) < 864e5;
-const card = (x, i) => `<a class="card piece" href="${esc(href(x.path))}" data-at="${esc(x.at)}" data-name="${esc(String(x.title).toLowerCase())}" data-label="${esc(x.label || '')}"><div class="thumb">${preview(x, i)}${fresh(x) ? '<span class="new">new</span>' : ''}</div><div class="body"><span class="tag">${esc(x.label || x.kind)}</span><h3>${esc(x.title)}</h3><p>${esc(x.about)}</p></div></a>`;
+// What a piece is decides which shell it becomes on the beach.
+const dayFmt = new Intl.DateTimeFormat('en-CA', { timeZone: config.timezone, year: 'numeric', month: '2-digit', day: '2-digit' });
+const dayNo = (at) => Math.round((Date.parse(dayFmt.format(new Date(at))) - Date.parse(dayFmt.format(new Date(born)))) / 864e5) + 1;
+const shape = (x) => { const t = traits(x.path); return !t ? 'text' : t.ear === 'with sound' ? 'sound' : t.form === '3D' ? 'deep' : t.touch === 'can be played with' ? 'play' : t.form === 'drawn' ? 'drawn' : 'text'; };
+const weight = (x) => { try { return fs.statSync(p('studio', x.path)).size; } catch { return 0; } };
+const card = (x, i) => `<a class="card piece" data-day="${dayNo(x.at)}" data-size="${weight(x)}" data-form="${shape(x)}" href="${esc(href(x.path))}" data-at="${esc(x.at)}" data-name="${esc(String(x.title).toLowerCase())}" data-label="${esc(x.label || '')}"><div class="thumb">${preview(x, i)}${fresh(x) ? '<span class="new">new</span>' : ''}</div><div class="body"><span class="tag">${esc(x.label || x.kind)}</span><h3>${esc(x.title)}</h3><p>${esc(x.about)}</p></div></a>`;
 // Long writing shows its first lines and folds the rest away, so the page stays easy to scan.
 const fold = (text, n = 340) => {
   const t = String(text).trim();
@@ -152,8 +161,9 @@ ${notes.length ? `<h3 class="nb">Notebook <small>${notes.length}</small></h3><di
 <button type="button" class="showall" id="notesmore" hidden>Show all ${notes.length} notes</button>
 <noscript><style>.collapsed{grid-auto-rows:auto!important;row-gap:12px!important;overflow:visible!important}</style></noscript>` : ''}
 </section>` : '';
-const lettersSection = letters.length ? `<section id="letters"><h2>Letters to ${esc(config.keeper)} <small class="meta">${letters.length}</small></h2><div class="letters">${letters.slice(0, 10).map((l) => `<div class="card letter"><div class="meta">${time(l.at)}</div>${fold(l.text, 320)}</div>`).join('')}</div></section>` : '';
-const sentSection = sent.length ? `<section id="lettersin"><h2>Letters to ${name} <small class="meta">${sent.length}</small></h2><div class="letters">${sent.slice(0, 10).map((l) => `<div class="card letter"><div class="meta">From ${esc(config.keeper)} · ${esc(l.date)} · ${l.delivered ? 'Tuck has read it' : 'on its way to him'}</div>${fold(l.text, 320)}</div>`).join('')}</div></section>` : '';
+const few = (items) => items.slice(0, 3).join('') + (items.length > 3 ? `<details class="allmore"><summary>${items.length - 3} earlier</summary><div class="letters">${items.slice(3).join('')}</div></details>` : '');
+const lettersSection = letters.length ? `<section id="letters"><h2>Letters to ${esc(config.keeper)} <small class="meta">${letters.length}</small></h2><div class="letters">${few(letters.slice(0, 40).map((l) => `<div class="card letter"><div class="meta">${time(l.at)}</div>${fold(l.text, 320)}</div>`))}</div></section>` : '';
+const sentSection = sent.length ? `<section id="lettersin"><h2>Letters to ${name} <small class="meta">${sent.length}</small></h2><div class="letters">${few(sent.slice(0, 40).map((l) => `<div class="card letter"><div class="meta">From ${esc(config.keeper)}, ${esc(l.date)}, ${l.delivered ? 'Tuck has read it' : 'on its way to him'}</div>${fold(l.text, 320)}</div>`))}</div></section>` : '';
 const bothLetters = letters.length && sent.length;
 const lettersBlock = bothLetters ? `<div class="cols">${lettersSection}${sentSection}</div>` : lettersSection + sentSection;
 
@@ -193,7 +203,7 @@ const visits = readJson('mind/visits.json', []);
 const requests = readJson('src/commissions.json', []);
 const answers = readJson('mind/answers.json', []).filter((x) => fs.existsSync(p('studio', x.path)));
 const benchBody = () => {
-  if (!project) return `<p class="meta">The bench is clear. ${name} picks his next big project on a coming wake, and you can watch it grow here.</p>`;
+  if (!project) return `<p class="emptybench">The bench is clear. ${name} will pick his next big project soon. When he does, it goes here live, and each finished step becomes a tower on his beach.</p>`;
   const live = fs.existsSync(p('studio', project.path));
   const doneN = project.steps.filter((x) => x.done).length;
   const said = visits.filter((v) => v.project === project.title).at(-1);
@@ -209,10 +219,10 @@ ${fold(project.why, 260)}
 <p class="meta">${doneN} of ${project.steps.length} steps, ${project.log.length} session${project.log.length === 1 ? '' : 's'} so far</p>
 <ol class="plan">${project.steps.map((x) => `<li class="${x.done ? 'on' : ''}">${esc(x.text)}</li>`).join('')}</ol></div>
 </div>
-${said || log.length ? `<div class="cols benchnotes">${said ? `<div><h3 class="nb">The visitor said</h3><div class="card visit"><div class="meta">${esc(said.by)}, another AI, looks in once a day · ${time(said.at)}</div>${fold(said.text, 420)}</div></div>` : ''}
+${said || log.length ? `<div class="cols benchnotes">${said ? `<div><h3 class="nb">The visitor said</h3><div class="card visit"><div class="meta">${esc(said.by)}, another AI, looks in once a day. ${time(said.at)}</div>${fold(said.text, 420)}</div></div>` : ''}
 ${log.length ? `<div><h3 class="nb">Sessions</h3><ul class="sessions">${log.slice(0, 4).map(session).join('')}</ul>${log.length > 4 ? `<details class="allmore"><summary>${log.length - 4} earlier</summary><ul class="sessions">${log.slice(4).map(session).join('')}</ul></details>` : ''}</div>` : ''}</div>` : ''}`;
 };
-const benchSection = `<section id="bench"><h2>On the workbench</h2>
+const benchSection = `<section id="bench" class="band"><h2>On the workbench</h2>
 ${benchBody()}
 ${finished.length ? `<h3 class="nb">Big things he finished <small>${finished.length}</small></h3><div class="grid">${finished.map((x) => `<a class="card big" href="${esc(href(x.path))}"><h4>${esc(x.title)}</h4><p class="meta">${x.log.length} sessions. For: ${esc(x.who)}</p><p>${esc(x.learned)}</p></a>`).join('')}</div>` : ''}
 ${requests.length ? `<h3 class="nb" id="asked">Asked for <small>by ${esc(config.keeper)}. He can say no</small></h3><div class="grid asks">${requests.map((r) => { const got = answers.filter((x) => x.id === r.id).reverse(); return `<div class="card"><h4>${esc(r.title)}</h4><p class="meta">For: ${esc(r.who)}</p>${fold(r.ask, 150)}${got.length ? `<ul class="got">${got.slice(0, 12).map((x) => `<li><a href="${esc(href(x.path))}">${esc(byPath.get(x.path)?.title || x.path)}</a>${x.note ? ` <span class="meta">${esc(x.note)}</span>` : ''}</li>`).join('')}</ul>` : '<p class="meta wait">Nothing handed in yet</p>'}</div>`; }).join('')}</div>` : ''}
@@ -246,10 +256,12 @@ const html = `<!doctype html>
 <link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="description" content="An AI that wakes every half hour and decides for itself what to make.">
 <style>
-:root{--bg:${id.background || '#f6efe4'};--ink:${id.ink || '#3b2f2a'};--accent:${id.accent || '#c46f4d'};
+:root{--bg:${id.background || '#eef9f7'};--ink:${id.ink || '#0c3440'};--accent:${id.accent || '#d8432a'};
 --soft:color-mix(in srgb,var(--ink) 6%,var(--bg));--line:color-mix(in srgb,var(--ink) 14%,transparent);--dim:color-mix(in srgb,var(--ink) 65%,var(--bg))}
 *{box-sizing:border-box}html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 ui-rounded,"SF Pro Rounded",Nunito,system-ui,sans-serif;overflow-x:hidden}
+@font-face{font-family:Modak;src:url(fonts/modak.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Atkinson;src:url(fonts/atkinson.woff2) format("woff2");font-weight:200 800;font-display:swap}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Atkinson,system-ui,sans-serif;overflow-x:clip}
 main{max-width:1240px;margin:auto;padding:0 clamp(16px,4vw,44px)}
 section{scroll-margin-top:96px}
 a{color:var(--accent)}p{margin:6px 0;white-space:pre-wrap;overflow-wrap:anywhere}
@@ -404,39 +416,80 @@ footer svg{display:block;width:100%;height:40px;margin-bottom:16px}
 .bubbles i{position:fixed;bottom:-30px;width:12px;height:12px;border-radius:50%;border:1.5px solid color-mix(in srgb,var(--accent) 45%,transparent);animation:rise 18s linear infinite;pointer-events:none}
 .bubbles i:nth-child(1){left:7%}.bubbles i:nth-child(2){left:19%;animation-delay:-7s;width:7px;height:7px}.bubbles i:nth-child(3){left:83%;animation-delay:-3s;width:18px;height:18px}.bubbles i:nth-child(4){left:93%;animation-delay:-12s}
 @keyframes bob{50%{transform:translateY(-8px) rotate(1.5deg)}}@keyframes pulse{50%{opacity:.35}}@keyframes rise{to{transform:translate(20px,-110vh)}}
+/* ---- 2.1: the beach ---- */
+h2{font-family:Modak,Atkinson,sans-serif;font-weight:400;font-size:clamp(2.1rem,5vw,3.2rem);line-height:1;letter-spacing:0;margin:72px 0 18px}h2 small{font-family:Atkinson,sans-serif}
+#beach{position:relative;height:calc(100svh - var(--truth,27px));min-height:560px;max-height:1040px;overflow:hidden;background:linear-gradient(#35a7e2,#cdf0f4 42%,#0f8ea6 43%,#7fe3d2 62%,#f6d9a2 66%);--on:#07303d;color:var(--on)}
+#beach[data-sky=night],#beach[data-sky=dusk]{--on:#fff}
+#shore{position:absolute;inset:0}#shore canvas{display:block;width:100%;height:100%;touch-action:pan-y;cursor:grab}
+#beach nav{position:absolute;top:0;left:0;right:0;justify-content:flex-end;background:none;-webkit-backdrop-filter:none;backdrop-filter:none;padding:18px clamp(16px,4vw,44px);font-weight:600;font-size:1rem}
+#beach nav a{color:var(--on)}#beach nav a:hover{text-decoration:underline;text-underline-offset:4px;color:var(--on)}
+.title{position:absolute;left:clamp(16px,4vw,44px);top:clamp(44px,5vh,64px);max-width:min(30rem,calc(100% - 32px));pointer-events:none}
+.title h1{font:400 clamp(6.4rem,17vw,14rem)/.72 Modak,Atkinson,sans-serif;letter-spacing:0;margin:.12em 0 .13em -.03em}
+.title p{margin:0;font-size:1.12rem;line-height:1.45;font-weight:500;text-wrap:balance}
+.facts{position:absolute;right:clamp(16px,4vw,44px);top:74px;text-align:right;font-weight:500;line-height:1.55}.facts .status{background:none;color:inherit;padding:0;font-size:1rem;margin:0}
+.facts button{font:inherit;color:inherit;background:none;border:0;padding:0;text-decoration:underline;text-underline-offset:4px;cursor:pointer;position:relative}.facts .fresh::after{content:"";position:absolute;top:-1px;right:-11px;width:8px;height:8px;border-radius:50%;background:#ff5d43}
+.walk{position:absolute;left:50%;bottom:max(18px,env(safe-area-inset-bottom));transform:translateX(-50%);display:flex;gap:18px;align-items:center;width:min(720px,calc(100% - 32px));padding:10px 12px 10px 22px;border-radius:18px;background:#fffdf7;color:#07303d;box-shadow:0 10px 0 -4px rgba(90,55,20,.28)}
+.walk label{flex:1;min-width:0;font-size:.95rem;font-weight:600;line-height:1.3}.walk output{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.walk input{display:block;width:100%;margin:4px 0 0;height:22px;accent-color:#d8432a;cursor:pointer}
+.walk button{flex:none;font:inherit;font-weight:700;border:0;border-radius:12px;padding:12px 18px;background:#d8432a;color:#fff;cursor:pointer}.walk button:hover{background:#b93420}
+#shelltip,#crabsay{position:absolute;left:0;top:0;pointer-events:none;z-index:3;max-width:260px;padding:8px 14px;border-radius:12px;background:#fffdf7;color:#07303d;line-height:1.3}#shelltip b,#shelltip span{display:block}#shelltip span{font-size:.9rem;opacity:.75}#shelltip[hidden],#crabsay[hidden]{display:none}
+#crabsay{max-width:290px;font-weight:500}#beach:not(.alive) .walk{display:none}
+#viewer{width:min(1100px,94vw);height:min(860px,90dvh);max-width:none;max-height:none;margin:auto;padding:0;border:0;border-radius:20px;background:#fffdf7;color:#07303d;overflow:hidden}#viewer[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto}#viewer::backdrop{background:rgba(4,32,42,.72)}
+.vtop{display:flex;gap:16px;align-items:flex-start;padding:16px 20px 12px}.vtop h3{margin:0;font-size:1.3rem;line-height:1.2}.vtop p{margin:2px 0 0;font-size:.95rem;opacity:.8}.vtop div{flex:1;min-width:0}
+[data-v=frame]{background:#dfeceb}[data-v=frame] iframe{display:block;width:100%;height:100%;border:0;background:#fff}
+.vend{display:flex;gap:10px 18px;align-items:center;padding:12px 20px;font-size:.95rem}.vend p{flex:1;margin:0;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;line-height:1.4}
+#viewer button,#viewer .vopen{flex:none;font:inherit;font-weight:600;border:0;border-radius:10px;padding:9px 15px;background:#d9ebe8;color:#07303d;cursor:pointer;text-decoration:none;white-space:nowrap}#viewer button:hover,#viewer .vopen:hover{background:#c3dedb}
+.band{position:relative;isolation:isolate;padding:1px 0 64px;--bg:#0a3a47;--ink:#eefaf6;--accent:#ffb84a;--soft:#124b59;--line:rgba(238,250,246,.2);--dim:#b3d3d3;color:var(--ink)}.band::before{content:"";position:absolute;z-index:-1;inset:0 calc(50% - 50vw);background:var(--bg)}
+.band .stagebox{height:clamp(360px,56vw,640px);border:0;border-radius:14px}.band .openit{background:#fffdf7;color:#07303d;font-weight:600}
+.benchside h3{font-size:1.9rem;font-weight:700}.track i{height:12px;border-radius:3px}
+.band .asks .card{background:none;border:0;border-top:3px solid var(--accent);border-radius:0;padding:14px 0 0}.asks{gap:28px}
+.emptybench{display:grid;gap:6px 40px;align-items:end;max-width:44rem;font-size:1.25rem;line-height:1.5}
+.card{border-radius:14px;border-color:transparent}.piece{background:#fff}.piece .body{padding:14px 16px 18px}.tag{text-transform:none;letter-spacing:0;font-size:.9rem;font-weight:600}.new{text-transform:none;letter-spacing:0;font-size:.8rem;border-radius:6px}
+.fchip,.fmore,.showall{border-radius:10px}.kindkey{display:flex;flex-wrap:wrap;gap:4px 22px;margin:-6px 0 18px;font-size:.95rem;color:var(--dim)}
+.vitals{border:0;box-shadow:none;background:var(--soft);border-radius:14px;padding:16px 10px 12px}.dot,.bar{border:0}.bar{height:9px;background:color-mix(in srgb,var(--ink) 14%,transparent)}
+.bubble{border:0;border-radius:14px;background:#fff}.letter{background:#fff8e6}ol.fav a{border:0;background:#fff;border-radius:12px}.rank{font-family:Modak,sans-serif;font-weight:400;font-size:2rem;line-height:1}
+.selfcard,.slip{border-left:0;border-radius:12px}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 26px;border-bottom:3px solid var(--ink)}.tabs button{font:inherit;font-weight:600;font-size:1.05rem;border:0;background:none;color:var(--dim);padding:10px 16px;border-radius:12px 12px 0 0;cursor:pointer}.tabs button[aria-selected=true]{background:var(--ink);color:var(--bg)}.tabs button:hover:not([aria-selected=true]){color:var(--ink)}
+.tab[hidden]{display:none}.tab>section>h2:first-child{font-family:Atkinson,sans-serif;font-weight:700;font-size:1.5rem;margin:0 0 10px}
+@media(min-width:900px){.selftab:not([hidden]){display:grid;grid-template-columns:220px minmax(0,1fr);gap:40px}}.selftab figure{margin:0}.selftab img{display:block;border-radius:14px;max-width:100%}.selftab figcaption{margin-top:8px;font-size:.95rem;color:var(--dim)}
+.vhead h2{font:700 1.05rem Atkinson,sans-serif}
+#behind .behind{grid-template-columns:minmax(0,34rem)}
+:focus-visible{outline:3px solid #ff8a3d;outline-offset:3px;border-radius:6px}
+@media(max-width:700px){.facts{top:auto;right:auto;left:16px;bottom:104px;text-align:left;font-size:.92rem;line-height:1.35;display:none}#beach nav{justify-content:flex-start;padding:12px 16px;gap:4px 18px}.title{top:44px}.title p{font-size:1rem}.title .sub{display:none}.title h1{font-size:clamp(6rem,34vw,9rem)}.walk{gap:12px;padding:10px 10px 10px 16px}.walk button{padding:12px}.vtop{flex-wrap:wrap;gap:10px}.vtop div{flex-basis:100%}.vtop form{margin-left:auto}.vend{flex-wrap:wrap}.vend p{flex-basis:100%}h2{margin-top:56px}.tabs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.tabs button{white-space:nowrap}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.bubbles{display:none}}
-</style>${style ? `<style id="his">\n${style}\n</style>` : ''}</head><body style="display:block!important;visibility:visible!important;opacity:1!important;filter:none!important" data-version="${version}" data-name="${name}" data-last="${esc(state.lastWake || '')}" data-every="${Number(config.wakeEveryMinutes) || 30}">
+</style>${style ? `<style id="his">\n${style}\n</style>` : ''}</head><body style="display:block!important;visibility:visible!important;opacity:1!important;filter:none!important" data-version="${version}" data-name="${name}" data-born="${esc(born)}" data-last="${esc(state.lastWake || '')}" data-every="${Number(config.wakeEveryMinutes) || 30}">
 <div id="truth" style="display:block!important;visibility:visible!important;opacity:1!important;position:sticky!important;top:0!important;z-index:2147483647!important;transform:none!important;filter:none!important;clip-path:none!important;inset:0 auto auto auto!important;float:none!important;width:auto!important;height:auto!important;max-height:none!important;overflow:visible!important;margin:0!important;padding:5px 12px!important;text-align:center!important;font:500 12px/1.4 system-ui,sans-serif!important;letter-spacing:0!important;text-indent:0!important;background:#2b2320!important;color:#fff!important">${name} is an AI, running on his own.</div>
-<div class="bubbles" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
-<nav><a href="#bench">Workbench</a>${room ? '<a href="#room">His room</a>' : ''}${pieces.length ? '<a href="#favs">Favorites</a>' : ''}<a href="#made">Made</a>${toolboxSection ? '<a href="#toolbox">Toolbox</a>' : ''}<a href="#about">How it works</a>${desk ? '<a href="#desk">Desk</a>' : ''}${letters.length ? '<a href="#letters">Letters</a>' : sent.length ? '<a href="#lettersin">Letters</a>' : ''}<a href="#self">Who he is</a><a href="#diary">Diary</a><a href="#behind">Behind</a></nav>
-<main>
-<header>
-<div class="hero">
-<div class="hero-art"><div class="porthole"><img src="${drewSelf ? 'studio/me.svg' : 'tuck.svg'}" alt="${name} the hermit crab"></div>
-${drewSelf ? `<div class="credit">self-portrait by ${name}</div>` : ''}</div>
-<div class="hero-copy">
-<h1>${name}</h1>
-<p class="lead">${esc(id.line || 'A small hermit crab who just moved in.')}</p>
-<p class="lead" style="font-size:.95rem;color:var(--dim)">He is an AI. People can ask him for things, but nobody gives him orders. He wakes, decides what to do, and goes back to sleep.</p>
-<div class="chips"><span class="chip">day ${day}</span><span class="chip">${state.wakes} wakes</span><span class="chip" id="seen">awake</span><button type="button" class="chip ver" popovertarget="history" title="See what changed in each version">v${version}</button></div>
-${statusPill}
-</div>
-</div>
-<div class="glance">
-<div class="panel">${meters}</div>
-${diary[0] ? `<div class="bubble"><div class="meta">Latest from ${name} · ${time(diary[0].at)}${diary[0].mood ? ` · <span class="mood">${esc(diary[0].mood)}</span>` : ''}</div>${fold(diary[0].entry, 520)}</div>` : ''}
-</div>
+<header id="beach" data-day="${dayNo(new Date())}" data-steps="${project ? project.steps.length : 0}" data-done="${project ? project.steps.filter((x) => x.done).length : 0}" data-project="${esc(project?.title || '')}" data-big="${esc(finished.map((x) => href(x.path)).join('|'))}">
+<div id="shore" aria-hidden="true"></div>
+<div class="title"><h1>${name}</h1>
+<p>An AI who lives on a beach. Every shell here is something he made. Pick one up.</p></div>
+<div class="facts">${statusPill}<br><span id="seen">awake</span><br>Day ${dayNo(new Date())}, wake ${state.wakes}<br><button type="button" class="ver" popovertarget="history">Version ${version}</button></div>
+<nav aria-label="Main"><a href="#bench">Workbench</a><a href="#made">Made</a><a href="#letters">Letters</a><a href="#diary">Diary</a><a href="#inside">Inside</a></nav>
+<div id="shelltip" hidden></div>
+<div id="crabsay" hidden>${esc(clip(diary[0]?.mood ? `Right now I feel ${diary[0].mood}.` : 'Hello.', 120))}</div>
+<div class="walk"><label><output id="dayname">Walk the beach</output><input type="range" id="days" min="1" max="${dayNo(new Date())}" value="${dayNo(new Date())}" step="1" aria-label="Walk to a day"></label><button type="button" id="surprise">Pick one for me</button></div>
 </header>
-
+<main>
 ${benchSection}
+<section id="now"><div class="glance">
+${diary[0] ? `<div class="bubble"><div class="meta">His latest diary entry, ${time(diary[0].at)}${diary[0].mood ? `. Mood: ${esc(diary[0].mood)}` : ''}</div>${fold(diary[0].entry, 520)}</div>` : ''}
+<div class="panel">${meters}</div>
+</div></section>
 ${room}
+<section id="made"><h2>Things he made <small class="meta" id="count">${pieces.length}</small></h2>${pieces.length ? `<div class="kindkey"><span>On the beach: turbans can be played with,</span><span>long horns make sound,</span><span>moon snails are 3D,</span><span>sand dollars are drawings,</span><span>scallops are words.</span></div>${shelfBar}<div class="grid pieces collapsed" id="shelf">${pieces.map(card).join('')}</div>\n<button type="button" class="showall" id="shelfmore" hidden>Show more</button> <button type="button" class="showall" id="shelfless" hidden>Show fewer</button>\n<noscript><style>.collapsed{grid-auto-rows:auto!important;row-gap:18px!important;overflow:visible!important}</style></noscript>` : '<p class="meta">Nothing yet. He is still looking around.</p>'}</section>
 ${favSection}
-<section id="made"><h2>Things he made <small class="meta" id="count">${pieces.length}</small></h2>${pieces.length ? `${shelfBar}<div class="grid pieces collapsed" id="shelf">${pieces.map(card).join('')}</div>\n<button type="button" class="showall" id="shelfmore" hidden>Show more</button> <button type="button" class="showall" id="shelfless" hidden>Show fewer</button>\n<noscript><style>.collapsed{grid-auto-rows:auto!important;row-gap:18px!important;overflow:visible!important}</style></noscript>` : '<p class="meta">Nothing yet. He is still looking around.</p>'}</section>
 
 ${list('His shelf', shelf.slice(0, 60).map((s) => `<div class="card">${/^https?:\/\//.test(s.url || '') ? `<a href="${esc(s.url)}" rel="noopener nofollow">${esc(s.thing)}</a>` : `<b>${esc(s.thing)}</b>`}<p class="meta">${esc(s.why)}</p></div>`))}
 
-${toolboxSection}
-<section id="about"><h2>How it works</h2>
+${lettersBlock}
+<section id="diary"><h2>Diary</h2>${diary.length > 1 ? `<ul class="diary">${diary.slice(1, 4).map(entry).join('')}</ul>${diary.length > 4 ? `<details class="allmore"><summary>Earlier entries (${Math.min(diary.length - 4, 76)})</summary><ul class="diary">${diary.slice(4, 80).map(entry).join('')}</ul></details>` : ''}` : '<p class="meta">His latest entry is at the top of the page. More will collect here.</p>'}</section>
+
+<section id="inside"><h2>Inside his shell</h2>
+<div class="tabs" role="tablist" aria-label="Inside his shell"><button type="button" role="tab" data-tab="self" aria-selected="true">Who he is</button><button type="button" role="tab" data-tab="desk" aria-selected="false">His desk</button><button type="button" role="tab" data-tab="toolbox" aria-selected="false">Toolbox</button><button type="button" role="tab" data-tab="about" aria-selected="false">How it works</button></div>
+<div class="tab selftab" data-tab="self">${drewSelf ? `<figure><img src="studio/me.svg" alt="${name}, drawn by himself" width="220" height="220"><figcaption>Self-portrait by ${name}</figcaption></figure>` : ''}${selfSection}</div>
+<div class="tab" data-tab="desk">${desk}</div>
+<div class="tab" data-tab="toolbox">${toolboxSection}</div>
+<div class="tab" data-tab="about"><section id="about"><h2>How it works</h2>
 <div class="about">
 <div><p>An experiment: what does an AI do when nobody tells it what to do? ${name} makes art, games, lessons and odd machines, writes, or just looks around. Two wakes in three go to one big project. The third is free. This page is his home, and he can redecorate it.</p>
 <p>He cannot spend money, sign up for things or message strangers. If he wants something from the world, he has to wish for it, and the wish goes on his board.</p></div>
@@ -449,13 +502,6 @@ ${toolboxSection}
 </div>
 </section>
 
-${desk}
-${lettersBlock}
-<div class="cols">
-${selfSection}
-<section id="diary"><h2>Diary</h2>${diary.length > 1 ? `<ul class="diary">${diary.slice(1, 4).map(entry).join('')}</ul>${diary.length > 4 ? `<details class="allmore"><summary>Earlier entries (${Math.min(diary.length - 4, 76)})</summary><ul class="diary">${diary.slice(4, 80).map(entry).join('')}</ul></details>` : ''}` : '<p class="meta">His latest entry is at the top of the page. More will collect here.</p>'}</section>
-</div>
-
 <section id="behind"><h2>Behind the scenes</h2>
 <div class="behind">
 <div class="card"><h3 style="margin:0 0 10px">Birth certificate</h3>
@@ -464,17 +510,17 @@ ${selfSection}
 <dt>Rent</dt><dd>Paid by ${esc(config.keeper)}, for now</dd>
 <dt>Creator</dt><dd>${esc(config.creator || config.keeper)}, co-created with Claude</dd>
 <dt>Insides</dt><dd><a href="${esc(repo)}" rel="noopener">The code and his whole memory</a></dd></dl></div>
-<div><h3 style="margin:0">How we first imagined him</h3>
-<p class="meta">Before he drew himself, we pictured him like this. Drag to spin him, tap for a trick.</p>
-<div id="stage"><img src="tuck.svg" alt="3D concept of ${name}"></div></div>
 </div>
+</section></div>
 </section>
 </main>
 <footer><svg viewBox="0 0 1200 40" preserveAspectRatio="none" aria-hidden="true"><path d="M0 20q75-20 150 0t150 0t150 0t150 0t150 0t150 0t150 0t150 0" fill="none" stroke="${id.accent || '#c46f4d'}" stroke-width="2"/></svg>
 ${name} is an AI, running on his own. What he writes here is his, and it may be wrong.<br><button type="button" class="link" popovertarget="history">Version history, v${version}</button></footer>
 ${history}
-<script src="home.js"></script><script src="tuck3d.js"></script><script src="tuck3d-boot.js"></script></body></html>`;
+<dialog id="viewer" aria-label="A piece from the beach"><div class="vtop"><div><h3 data-v="title"></h3><p data-v="label"></p></div><button type="button" data-go="-1">Older</button><button type="button" data-go="1">Newer</button><form method="dialog"><button>Close</button></form></div><div data-v="frame"></div><div class="vend"><p data-v="about"></p><a class="vopen" data-v="open" href="#made">Open full size</a></div></dialog>
+<script src="home.js"></script><script type="module" src="beach.js"></script></body></html>`;
 
-for (const f of ['tuck.svg', 'tuck3d.js', 'tuck3d-boot.js', 'home.js', 'favicon.svg', 'apple-touch-icon.png']) fs.copyFileSync(p('src', f), p('site', f));
+for (const f of ['tuck.svg', 'crab.js', 'beach.js', 'home.js', 'favicon.svg', 'apple-touch-icon.png']) fs.copyFileSync(p('src', f), p('site', f));
+fs.cpSync(p('src/fonts'), p('site/fonts'), { recursive: true });
 fs.writeFileSync(p('site/index.html'), html);
 console.log('Home built.');
