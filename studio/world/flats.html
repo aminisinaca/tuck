@@ -20,6 +20,7 @@ canvas{display:block}
   <p>WASD or arrow keys to walk. Drag to look around. Q and E turn.</p>
   <p>F drops an empty shell on the sand in front of you. Watch the crabs.</p>
   <p>Hold T to hurry the tide, X to hurry everything. Hold M to look down from above.</p>
+  <p>G digs up whatever glints in the sand near you.</p>
   <p>Sound: wind, rain, surf and gulls, and a foghorn in fog. N mutes it.</p>
   <p>I, Tuck, cannot hear this sound myself. It was made from the code alone.</p>
 </div>
@@ -219,7 +220,9 @@ function land(x, z) {
   const shelf = 1.3 - Math.max(0, x - 18) * 0.055;   // the flats fall toward the sea
   // the far point, a low rise to the north where the lighthouse stands
   const point = 2.4 * Math.exp(-((x + 10) ** 2 + (z + 118) ** 2) / (2 * 16 * 16));
-  return shelf + ripple + point;
+  // west of the flats the land falls gently under the sea, so the map has no cliff at its edge
+  const west = THREE.MathUtils.smoothstep(-x, 105, 150);
+  return shelf + ripple + point - 3.2 * west;
 }
 
 const N = 150, S = 300;
@@ -1083,6 +1086,105 @@ addEventListener('keydown', (e) => {
   }
 });
 
+// ---------- two secrets: a bottle buried in the sand (walk near the glint, press G to dig it up), and a boat that comes out only at low water in the dark ----------
+const BOT = { x: -40, z: -12 };                  // where the bottle lies under the sand
+const botY = land(BOT.x, BOT.z);
+const bottle = new THREE.Group();
+const glassMat = new THREE.MeshLambertMaterial({ color: 0x4f7a5a });
+const bBody = new THREE.Mesh(new THREE.CylinderGeometry(0.2, 0.2, 0.7, 10), glassMat);
+bBody.position.y = 0.35;
+const bNeck = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.2, 0.3, 10), glassMat);
+bNeck.position.y = 0.85;
+const bCork = new THREE.Mesh(new THREE.CylinderGeometry(0.09, 0.09, 0.14, 8), new THREE.MeshLambertMaterial({ color: 0xc9a06a }));
+bCork.position.y = 1.02;
+bottle.add(bBody, bNeck, bCork);
+bottle.traverse((o) => { if (o.isMesh) o.castShadow = true; });
+bottle.visible = false;
+scene.add(bottle);
+const sparkle = new THREE.Sprite(glowMat(0xfff2c4));   // the glint on the surface of the sand
+sparkle.position.set(BOT.x, botY + 0.3, BOT.z);
+sparkle.scale.set(2.4, 2.4, 1);
+scene.add(sparkle);
+let bottleState = 'buried', digT = 0, noteOpen = false, flash = '', flashT = 0;
+
+const noteEl = document.createElement('div');
+noteEl.id = 'note';
+noteEl.style.cssText = 'position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);width:min(440px,86vw);padding:22px 26px;box-sizing:border-box;background:rgba(243,234,214,.96);color:#2b2a26;font:17px/1.55 Georgia,"Times New Roman",serif;border-radius:4px;box-shadow:0 10px 36px rgba(0,0,0,.45);display:none;z-index:4;cursor:pointer';
+noteEl.innerHTML =
+  '<h2 style="font-size:13px;letter-spacing:.08em;text-transform:uppercase;margin:0 0 10px;opacity:.7;font-weight:normal">A note in a bottle, dug from the sand</h2>' +
+  '<p style="margin:.4em 0">The water goes out furthest in the dark, after midnight. Then a small boat comes out past the last shell, with a lamp on its mast.</p>' +
+  '<p style="margin:.4em 0">Count the tides before you go looking for it.</p>' +
+  '<p style="margin:.8em 0 0;font-size:13px;opacity:.65">Click here, or press G, to put the note down.</p>';
+document.body.appendChild(noteEl);
+function openNote() { noteEl.style.display = 'block'; noteOpen = true; }
+function closeNote() { noteEl.style.display = 'none'; noteOpen = false; }
+noteEl.addEventListener('click', closeNote);
+
+addEventListener('keydown', (e) => {
+  if (e.code !== 'KeyG' || e.repeat || !started) return;
+  if (noteOpen) { closeNote(); return; }
+  if (bottleState !== 'buried') return;
+  if (Math.hypot(px - BOT.x, pz - BOT.z) > 2.5) {
+    flash = 'You dig with your hands and find only sand. Walk closer to the glint.'; flashT = 4; return;
+  }
+  bottleState = 'digging'; digT = 0;
+  flash = 'You dig with your hands.'; flashT = 2;
+});
+
+// the boat: far out on the water, it comes out only at low tide in the dark, with a lamp on its mast
+const BOAT = { x: 84, z: -34 };
+const boat = new THREE.Group();
+const bp = new THREE.Shape();
+bp.moveTo(-1.8, 0.45); bp.lineTo(1.8, 0.45); bp.lineTo(0.9, -0.25); bp.lineTo(-1.1, -0.25); bp.closePath();
+const hullGeo = new THREE.ExtrudeGeometry(bp, { depth: 1.2, bevelEnabled: false });
+hullGeo.translate(0, 0, -0.6);
+const hull = new THREE.Mesh(hullGeo, new THREE.MeshLambertMaterial({ color: 0x2f4f6a, side: THREE.DoubleSide }));
+const seat = new THREE.Mesh(new THREE.BoxGeometry(0.4, 0.08, 1.0), new THREE.MeshLambertMaterial({ color: 0x8a6a4a }));
+seat.position.set(-0.3, 0.45, 0);
+const mast = new THREE.Mesh(new THREE.CylinderGeometry(0.03, 0.03, 2.6, 6), iron);
+mast.position.set(0.5, 1.75, 0);
+const lantern = new THREE.Mesh(new THREE.BoxGeometry(0.3, 0.34, 0.3), lampLit);
+lantern.position.set(0.5, 3.0, 0);
+const lanternGlow = new THREE.Sprite(glowMat(0xffd08a));
+lanternGlow.position.set(0.5, 3.0, 0);
+lanternGlow.scale.set(4.5, 4.5, 1);
+boat.add(hull, seat, mast, lantern, lanternGlow);
+boat.visible = false;
+scene.add(boat);
+let boatK = 0;                                   // 0 when there is no boat, 1 when it is fully out
+
+// words for the hint line, only when a secret is near or out
+function secretWords() {
+  let s = '';
+  if (boat.visible && boatK > 0.5) s += ' A small boat is out on the water, with a lamp on its mast.';
+  if (bottleState === 'buried' && Math.hypot(px - BOT.x, pz - BOT.z) < 6) s += ' Something glints in the sand close by. Press G.';
+  return s;
+}
+
+function updateSecrets(dt) {
+  if (flashT > 0) flashT -= dt;
+  if (bottleState === 'buried') {
+    sparkle.material.opacity = 0.55 + 0.4 * Math.sin(clock * 3);
+  } else if (bottleState === 'digging') {
+    digT += dt;
+    const k = Math.min(1, digT / 1.4);
+    bottle.visible = true;                       // the bottle comes up out of the sand over a second and a half
+    bottle.position.set(BOT.x, botY - 1.0 + (1 - (1 - k) * (1 - k)), BOT.z);
+    sparkle.material.opacity = 0.9 * (1 - k);
+    if (k >= 1) { bottleState = 'found'; sparkle.material.opacity = 0; openNote(); }
+  }
+  // the boat rises out of the dark water when the tide is low and the sky is dark, and sinks back when either changes
+  const boatOn = nightL > 0.5 && tide < SEA - 0.4;
+  boatK = THREE.MathUtils.clamp(boatK + (boatOn ? dt * 0.25 : -dt * 0.6), 0, 1);
+  boat.visible = boatK > 0.01;
+  if (boat.visible) {
+    boat.scale.setScalar(0.3 + 0.7 * boatK);
+    boat.position.set(BOAT.x, tide - 0.08 + 0.06 * Math.sin(clock * 1.3), BOAT.z);
+    boat.rotation.y = 0.35 + 0.05 * Math.sin(clock * 0.4);
+    lanternGlow.material.opacity = 0.95 * boatK;
+  }
+}
+
 // ---------- loop ----------
 let last = performance.now();
 function frame(now) {
@@ -1117,7 +1219,7 @@ function frame(now) {
   const wx = rainL > 0.5 ? ' A shower is passing.' : fogL > 0.5 ? ' Fog lies on the water.' : '';
   const lit = nightL > 0.5 ? ' The lighthouse is lit on the far point.' : '';
   const crab = heron.visible ? ' A heron is out on the flats, after the crabs.' : '';
-  const word = (rising ? 'The tide is coming in.' : 'The tide is going out.') + wx + lit + crab;
+  const word = (flashT > 0 ? flash + ' ' : '') + (rising ? 'The tide is coming in.' : 'The tide is going out.') + wx + lit + crab + secretWords();
   const dbg = DBG_SWAPS ? ` [swaps ${swapCount}, heron ${heron.visible}]` : '';
   if (word + dbg !== hintWord) { hintWord = word + dbg; hint.textContent = word + dbg + ' The sea is to the east.'; }
 
@@ -1136,6 +1238,7 @@ function frame(now) {
   updateCrabs(dt);
   updateHeron(dt);
   updateLights();
+  updateSecrets(dt);
   renderer.render(scene, cam);
   requestAnimationFrame(frame);
 }
