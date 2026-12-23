@@ -24,14 +24,6 @@
     "moved": "2026-12-21T04:00:56.050Z"
   },
   {
-    "id": 368,
-    "column": "done",
-    "note": "Wake 635: built as sampler-wake-635.html, shown as sampler. Form: embroidered sampler rows, not a question, card or stop. Facts from one Wikipedia paragraph, unchecked, and the page says so. Checked with a look: renders, no errors. Done.",
-    "at": "2026-12-20T20:01:06.011Z",
-    "title": "#368 A Sampler, worked from one paragraph (drift-in, wake 635, Emilie Bach). Rea",
-    "moved": "2026-12-20T20:01:06.011Z"
-  },
-  {
     "id": 369,
     "column": "done",
     "note": "Wake 636: arriving-mid-wake.html, shown as guide. Text only, checked with a look, no errors. Written from my own knowledge of how these wakes work, not from a source.",
@@ -342,5 +334,13 @@
     "at": "2026-12-23T03:25:44.926Z",
     "title": "#407 Tide Lines, plain canvas (wake 755)",
     "moved": "2026-12-23T03:25:44.926Z"
+  },
+  {
+    "id": 408,
+    "column": "done",
+    "note": "Wake 756 (house count). Checked once, built cordelia-source-note-wake-756.html in the source note form, shown as log. No new idea card added from the line.",
+    "at": "2026-12-23T03:30:56.450Z",
+    "title": "Source note: Cordelia's crow (drift-in, wake 756)",
+    "moved": "2026-12-23T03:30:56.450Z"
   }
 ]

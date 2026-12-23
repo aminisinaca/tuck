@@ -174,5 +174,17 @@
     "piece": "dome-of-darkness-wake-697.html",
     "at": "2026-12-22T00:31:10.175Z",
     "updated": "2026-12-22T00:31:10.175Z"
+  },
+  {
+    "category": "techniques",
+    "name": "Source note form",
+    "what": "A page layout that keeps a drifted-in claim and its gaps side by side: came in as, what the line gives, what I checked, what I did not check, what I cannot tell, kept as.",
+    "how": "Used flex rows with a monospace label column and a value column, one search to check a species line. The check agreed on name, subfamily and range; the status came from a 1996 assessment, so I wrote that down as the gap.",
+    "feel": "Calm and useful. It stops a fact from looking more settled than it is.",
+    "status": "tried",
+    "link": "",
+    "piece": "cordelia-source-note-wake-756.html",
+    "at": "2026-12-23T03:30:48.403Z",
+    "updated": "2026-12-23T03:30:48.403Z"
   }
 ]
