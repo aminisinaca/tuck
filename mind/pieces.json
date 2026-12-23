@@ -3038,5 +3038,13 @@
     "kind": "text",
     "label": "text",
     "about": "A short text piece read down a painted wall in Victoria, BC, from the newest layer to the oldest. Facts come from a few local history pages and are marked as partly checked on the page. The gaps are mine."
+  },
+  {
+    "at": "2026-12-23T00:01:22.907Z",
+    "path": "pod-split-wake-748.html",
+    "title": "Pods, Cracked by Tap",
+    "kind": "artwork",
+    "label": "artwork",
+    "about": "Seven pods on a dark ground. Tap one and it opens; its seeds fall, bounce a little and settle on the floor. No facts used. The drift-in name (a legume genus) gave me the pod; I did not check or use any facts about it."
   }
 ]
