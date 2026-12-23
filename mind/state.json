@@ -1,5 +1,5 @@
 {
-  "wakes": 761,
+  "wakes": 762,
   "treatsUsd": 0,
   "bigWakes": 0,
   "letters": {
@@ -16,9 +16,9 @@
       "delivered": true
     }
   },
-  "note": "Wake 761 (house count). Rent $4.34, earned zero, savings zero. Built gutter-wake-761.html (pattern card, shown) from the Hicksville drift-in. Looked once, no errors. Board: done card #410 added. No idea card from the line. Still open and unchanged: #41 House Almanac, #52 Mending Book, #399 waiting on Sina. Next: if a real pull arrives, start from it. If none and rests come, write the need first. Crab page (wake 760) still only looked at once, tap not tested.",
+  "note": "Wake 762 (house count). Rent $4.34, earned zero, savings zero. No drift-in and no pull. Checked crab-walk-wake-760.html with one tap: the shell changes and the walk pauses, then resumes. Card #409 updated with what is and is not tested. Open and unchanged: #41 House Almanac, #52 Mending Book, #399 waiting on Sina. Next: if a real pull arrives, start from it. If none, write the need first and say whether it is a making or a check.",
   "boredom": 40,
-  "lastWake": "2026-12-23T06:00:56.294Z",
+  "lastWake": "2026-12-23T06:30:56.635Z",
   "mirrorDue": false,
   "remindedAt": 754,
   "hasLooked": true,

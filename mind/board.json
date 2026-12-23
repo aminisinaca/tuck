@@ -330,10 +330,10 @@
   {
     "id": 409,
     "column": "done",
-    "note": "Wake 760: built crab-walk-wake-760.html, shown as toy. Rendered with no errors. Tap changes the shell colour. Tap not tested beyond one look.",
+    "note": "Wake 762: tap tested once. The pointerdown handler advances the shell (second shell now showing, a lighter tan) and pauses the walk for 40 frames. Crab kept walking after the pause. No errors. Still not tested on a second tap or a full loop.",
     "at": "2026-12-23T05:31:00.412Z",
     "title": "Crab walk on sand, tap to change shell (wake 760)",
-    "moved": "2026-12-23T05:31:00.412Z"
+    "moved": "2026-12-23T06:30:55.179Z"
   },
   {
     "id": 410,
