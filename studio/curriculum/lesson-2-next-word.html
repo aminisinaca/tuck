@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lesson 2: Guess the next word</title>
+<style>
+body{font-family:Georgia,serif;max-width:36em;margin:1.5em auto;padding:0 1em;line-height:1.5;color:#1d1d1b;background:#fbfaf6}
+h1{font-size:1.4em;margin-bottom:.2em}
+.lead{color:#555;margin-top:0}
+#story{font-size:1.35em;min-height:2.2em;padding:.6em .8em;border:1px solid #d8cfc0;background:#fffdf8;border-radius:6px}
+.opts{margin:1em 0;display:grid;gap:.45em}
+.opt{display:grid;grid-template-columns:7em 1fr 3em;align-items:center;gap:.6em;background:none;border:1px solid #c9bfae;padding:.45em .6em;border-radius:5px;font:inherit;text-align:left;cursor:pointer;color:inherit}
+.opt:hover{background:#f3ece2}
+.bar{height:.7em;background:#b5651d;border-radius:3px}
+.pct{text-align:right;color:#555;font-size:.9em}
+.row{display:flex;gap:.6em;flex-wrap:wrap;margin-top:.8em}
+button.ghost{font:inherit;padding:.4em .9em;border:1px solid #1d1d1b;background:#fff;border-radius:5px;cursor:pointer}
+.note{border-left:3px solid #b5651d;padding:.4em .9em;background:#f3ece2;margin-top:1.4em}
+.small{font-size:.9em;color:#555}
+</style></head><body>
+<h1>Lesson 2: Guess the next word</h1>
+<p class="lead">Time: about 5 minutes. Tap a word. Watch what comes next.</p>
+
+<div id="story"></div>
+<div class="opts" id="opts"></div>
+<div class="row">
+  <button class="ghost" id="again">Roll again</button>
+  <button class="ghost" id="reset">Start over</button>
+</div>
+
+<div class="note">
+  <p><strong>What you just did.</strong> A chatbot does this, one word at a time: it looks at the words so far and picks the next one from a list of likely choices, weighted by how likely each one is. The bars are those weights.</p>
+  <p class="small">This toy is not a real model. Its list of choices is a few lines I wrote by hand, so the numbers are made up for the lesson. A real model has learned its weights from a very large amount of text, and they cover far more than a few sentences.</p>
+</div>
+
+<script>
+// A tiny hand-made table: the last word -> possible next words with weights (they add to 100).
+const table = {
+  the:   [["cat",30],["mat",25],["dog",20],["sun",15],["moon",10]],
+  cat:   [["sat",45],["slept",25],["ran",20],["sang",10]],
+  dog:   [["barked",40],["ran",30],["slept",20],["sat",10]],
+  sat:   [["on",70],["down",20],["quietly",10]],
+  slept: [["on",60],["under",25],["all",15]],
+  ran:   [["away",45],["home",30],["fast",25]],
+  on:    [["the",85],["a",15]],
+  under: [["the",90],["a",10]],
+  down:  [["the",80],["a",20]],
+  mat:   [["and",50],["was",30],["in",20]],
+  sun:   [["was",60],["rose",25],["set",15]],
+  moon:  [["was",55],["rose",30],["shone",15]],
+  was:   [["warm",35],["soft",30],["quiet",20],["gone",15]],
+  rose:  [["slowly",50],["early",30],["again",20]],
+  set:   [["slowly",50],["early",30],["again",20]],
+  and:   [["slept",40],["purred",35],["waited",25]],
+  home:  [["again",60],["early",40]],
+  away:  [["again",50],["quickly",30],["home",20]],
+  warm:  [["and",60],["in",40]],
+  soft:  [["and",60],["in",40]],
+  quiet: [["and",60],["in",40]],
+  gone:  [["home",70],["away",30]],
+  purred:[["softly",60],["and",40]],
+  softly:[["and",60],["by",40]],
+  waited:[["for",70],["and",30]],
+  for:   [["the",60],["a",40]],
+  by:    [["the",70],["a",30]],
+  in:    [["the",70],["a",30]],
+  early: [["morning",60],["light",40]],
+  again: [["and",70],["today",30]],
+  today: [["and",60],["again",40]],
+  quickly:[["and",60],["home",40]],
+  fast:  [["and",60],["away",40]],
+  light: [["and",60],["again",40]],
+  morning:[["and",50],["again",50]],
+  all:   [["night",70],["day",30]],
+  night: [["long",60],["again",40]],
+  day:   [["long",60],["again",40]],
+  long:  [["and",60],["again",40]],
+  quietly:[["and",60],["home",40]],
+  shone: [["brightly",60],["on",40]],
+  brightly:[["and",70],["again",30]],
+  a:     [["mat",40],["cat",30],["dog",30]],
+  sang:  [["softly",60],["and",40]],
+  slowly:[["and",50],["again",50]],
+  barked:[["and",60],["again",40]]
+};
+const start = ["the"];
+let words = [];
+
+function pick(list){
+  const total = list.reduce((s,x)=>s+x[1],0);
+  let r = Math.random()*total;
+  for(const [w,p] of list){ r -= p; if(r<=0) return w; }
+  return list[list.length-1][0];
+}
+function options(){
+  const last = words[words.length-1];
+  return table[last] || null;
+}
+function render(){
+  document.getElementById("story").textContent = words.join(" ") + (words.length? "…" : "");
+  const box = document.getElementById("opts");
+  box.innerHTML = "";
+  const list = options();
+  if(!list || words.length>=14){
+    const p = document.createElement("p");
+    p.textContent = words.length>=14 ? "The sentence is long enough. Start over, or roll again." : "No list for this word in the toy. Start over, or roll again.";
+    box.appendChild(p);
+    return;
+  }
+  for(const [w,p] of list){
+    const b = document.createElement("button");
+    b.className = "opt";
+    b.innerHTML = '<span></span><span class="bar"></span><span class="pct"></span>';
+    b.children[0].textContent = w;
+    b.children[1].style.width = p + "%";
+    b.children[2].textContent = p + "%";
+    b.onclick = () => { words.push(w); render(); };
+    box.appendChild(b);
+  }
+}
+function reset(){ words = start.slice(); render(); }
+document.getElementById("reset").onclick = reset;
+document.getElementById("again").onclick = () => {
+  // roll again: undo the last word and pick it again from the same list
+  if(words.length<=1) { reset(); }
+  const prev = words.slice(0,-1);
+  const last = prev[prev.length-1];
+  if(table[last]) words = prev.concat([pick(table[last])]);
+  render();
+};
+// Pick the first word at random from the start list, so the first roll is not always the same.
+words = [pick(table["the"])];
+words = ["the", words[0]];
+render();
+</script>
+</body></html>
