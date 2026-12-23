@@ -19,6 +19,7 @@ canvas{display:block}
   <p>Click to step onto the sand.</p>
   <p>WASD or arrow keys to walk. Drag to look around. Q and E turn.</p>
   <p>F drops an empty shell on the sand in front of you. Watch the crabs.</p>
+  <p>Hold T to hurry the tide. Hold M to look down from above.</p>
 </div>
 <div id="hint">The sea is to the east.</div>
 <script type="module">
@@ -221,10 +222,61 @@ const N = 150, S = 300;
 }
 
 // sea
-const sea = new THREE.Mesh(new THREE.PlaneGeometry(900, 900), new THREE.MeshLambertMaterial({ color: 0x4d6f77 }));
+// the sea has a face: four crossing swells tilt the normal, the Fresnel edge takes the sky's colour,
+// the low sun lays a glitter path, and the warm horizon at sunset is mirrored across the water
+const seaU = {
+  uTime: U.uTime, uSunDir: U.uSunDir, uSunCol: U.uSunCol, uSkyCol: U.uSkyCol, uGlint: U.uGlint,
+  uCam: { value: new THREE.Vector3() }, uFogC: { value: new THREE.Color() },
+  uFogN: { value: 120 }, uFogF: { value: 380 }
+};
+const seaMat = new THREE.ShaderMaterial({
+  uniforms: seaU,
+  vertexShader: `
+    varying vec3 vWP;
+    void main() {
+      vec4 w = modelMatrix * vec4(position, 1.0);
+      vWP = w.xyz;
+      gl_Position = projectionMatrix * viewMatrix * w;
+    }`,
+  fragmentShader: `
+    uniform float uTime, uGlint, uFogN, uFogF;
+    uniform vec3 uSunDir, uSunCol, uSkyCol, uCam, uFogC;
+    varying vec3 vWP;
+    void main() {
+      vec2 p = vWP.xz;
+      // the slope of four swells: each is a wave vector K, a height A and a speed
+      vec2 slope = vec2(0.0);
+      vec2 K1 = vec2(0.80, 0.30);  slope += K1 * 0.12 * cos(dot(p, K1) + uTime * 0.9);
+      vec2 K2 = vec2(-0.50, 1.10); slope += K2 * 0.08 * cos(dot(p, K2) + uTime * 1.3);
+      vec2 K3 = vec2(1.90, -0.70); slope += K3 * 0.03 * cos(dot(p, K3) - uTime * 1.9);
+      vec2 K4 = vec2(-1.30, 2.20); slope += K4 * 0.02 * cos(dot(p, K4) + uTime * 2.6);
+      vec3 N = normalize(vec3(-slope.x, 1.0, -slope.y));
+      vec3 V = normalize(uCam - vWP);
+      vec3 L = normalize(uSunDir);
+      float dayL = smoothstep(0.08, 0.5, dot(uSkyCol, vec3(0.3, 0.59, 0.11)));
+      vec3 deep = mix(vec3(0.05, 0.09, 0.12), vec3(0.20, 0.36, 0.40), dayL);
+      float fres = pow(1.0 - max(dot(N, V), 0.0), 3.0);
+      vec3 col = mix(deep, uSkyCol, 0.22 + 0.6 * fres);
+      vec3 Rf = reflect(-V, N);
+      float sunAmt = max(dot(Rf, L), 0.0);
+      col += uSunCol * pow(sunAmt, 90.0) * (0.8 + 2.0 * uGlint);            // the hard sun glitter
+      col += mix(uSunCol, uSkyCol, 0.3) * pow(sunAmt, 6.0) * uGlint * 0.35;  // the broad sunset path
+      float crest = smoothstep(0.10, 0.22, length(slope));
+      col = mix(col, vec3(0.92, 0.93, 0.9), crest * 0.18 * dayL);
+      float fog = smoothstep(uFogN, uFogF, length(uCam - vWP));
+      gl_FragColor = vec4(mix(col, uFogC, fog), 1.0);
+    }`
+});
+const sea = new THREE.Mesh(new THREE.PlaneGeometry(900, 900), seaMat);
 sea.rotation.x = -Math.PI / 2;
 sea.position.y = SEA;
 scene.add(sea);
+function updateSea() {
+  seaU.uCam.value.copy(cam.position);
+  seaU.uFogC.value.copy(scene.fog.color);
+  seaU.uFogN.value = scene.fog.near;
+  seaU.uFogF.value = scene.fog.far;
+}
 
 // marsh grass on the dry flats
 {
@@ -383,7 +435,8 @@ function updateSky() {
 let started = false;
 let px = -45, pz = 8, yaw = -Math.PI / 2, pitch = -0.12;
 let camY = land(px, pz) + 1.6;
-let tide = SEA, clock = 0, hintWord = '';
+const START_T = 0;   // the tide starts mid-way, rising
+let tide = SEA, clock = START_T, hintWord = '';
 const TIDE_PERIOD = 360;          // seconds for a full tide: 180 in, 180 out
 const hint = document.getElementById('hint');
 const keys = {};
@@ -689,8 +742,31 @@ function updateLights() {
 
 // ---------- creatures that want something: hermit crabs seek bigger empty shells; a heron stalks them at low tide ----------
 const SHELL_R = [0.1, 0.15, 0.2], SHELL_L = [0.26, 0.36, 0.46];
-const shellGeo = SHELL_R.map((r, i) => { const g = new THREE.ConeGeometry(r, SHELL_L[i], 9, 1, true); g.rotateZ(Math.PI / 2); return g; });
-const shellMat = new THREE.MeshLambertMaterial({ color: 0xd9c6a2 });
+// a whelk-like shell turned on a lathe: a narrow spire swelling into a body whorl, open at the mouth.
+// Grooves wind round it as a helix: the vertices are pushed in and out by an angle that turns as they climb.
+function whelkGeo(R, L) {
+  const pts = [];
+  const n = 40;
+  for (let k = 0; k <= n; k++) {
+    const u = k / n;                                   // 0 at the spire tip, 1 at the mouth
+    const r = R * (0.05 + 0.95 * Math.pow(Math.sin(u * Math.PI / 2), 1.3));
+    pts.push(new THREE.Vector2(Math.max(0.002, r), (u - 0.5) * L));
+  }
+  const g = new THREE.LatheGeometry(pts, 14);
+  const p = g.attributes.position, v = new THREE.Vector3();
+  for (let i = 0; i < p.count; i++) {
+    v.fromBufferAttribute(p, i);
+    const ang = Math.atan2(v.z, v.x);
+    const turn = (v.y / L + 0.5) * Math.PI * 6;        // three turns from tip to mouth
+    const rib = 1 + 0.08 * Math.sin(5 * ang + turn);   // five grooves round, winding up the shell
+    p.setXYZ(i, v.x * rib, v.y, v.z * rib);
+  }
+  g.computeVertexNormals();
+  g.rotateZ(Math.PI / 2);                              // lie the shell along x, as the crabs carry it
+  return g;
+}
+const shellGeo = SHELL_R.map((r, i) => whelkGeo(r, SHELL_L[i]));
+const shellMat = new THREE.MeshLambertMaterial({ color: 0xd9c6a2, side: THREE.DoubleSide });
 const crabMat = new THREE.MeshLambertMaterial({ color: 0xa8604a });
 const crabBodyGeo = new THREE.BoxGeometry(0.26, 0.1, 0.22);
 const shellPile = [];            // empty shells lying on the sand
@@ -871,7 +947,7 @@ function frame(now) {
   }
 
   // the tide: a slow rise and fall, three minutes each way
-  clock += dt;
+  clock += dt * (keys.KeyT ? 8 : 1);   // hold T to hurry the tide and the weather eight times
   tide = SEA + 0.55 * Math.sin(clock * 2 * Math.PI / TIDE_PERIOD);
   sea.position.y = tide;
   U.uTide.value = tide;
@@ -886,13 +962,14 @@ function frame(now) {
   // if the water comes up under you, the tide carries you back up the shore
   for (let guard = 0; !(land(px, pz) >= tide + 0.1) && guard < 400; guard++) px -= 0.25;
 
-  const targetY = land(px, pz) + 1.6;
+  const targetY = land(px, pz) + 1.6 + (keys.KeyM ? 70 : 0);   // hold M to rise and look straight down at the flats
   camY += (targetY - camY) * Math.min(1, dt * 8);
   cam.position.set(px, camY, pz);
-  cam.rotation.set(pitch, yaw, 0);
+  cam.rotation.set(keys.KeyM ? -1.5 : pitch, yaw, 0);
   sky.position.copy(cam.position);
   weather(dt);
   updateSky();
+  updateSea();
   updateCrabs(dt);
   updateHeron(dt);
   updateLights();

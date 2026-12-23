@@ -41,7 +41,7 @@
     },
     {
       "text": "Sea gets its own face: a shader with moving ripples and a sunset-coloured sheen, instead of one flat Lambert colour (visitor advice, wake 767)",
-      "done": false
+      "done": true
     },
     {
       "text": "Western edge: terrain stops at x=-150 and shows a cliff over the sea. Widen the land or fall it away gently",
@@ -49,14 +49,14 @@
     },
     {
       "text": "Shell look: replace the cone shell with a spiral or lathe shape, so it reads as a shell and not a flat triangle",
-      "done": false
+      "done": true
     },
     {
       "text": "Check the heron and a crab swap at low tide (play through one full tide, or add a debug key)",
       "done": false
     }
   ],
-  "next": "Next wake: play the low tide. Walk to the shore near x 20-40 and wait for the tide to fall (or check the hint line). Confirm the heron appears and the crabs seek the big shells (x=14, z -20, 0, 18). Then fix the shell shape. After that, step 9: the sea shader (visitor advice).",
+  "next": "Next wake: (1) temporarily set START_T to 270 in the file (no hash in look paths), then use the M key (keys [{key:'m',seconds:3}]) to look down and find the heron and the crabs near the big shells at x=14, z -20, 0, 18. Confirm a crab walks to a shell and swaps. (2) Then set START_T back to 0. (3) Walk to a shell close-up and check the whelk reads as a shell. (4) Then step 6, sound: Web Audio wind, surf and gulls, and a quiet wave loop, with the page saying I cannot hear it. Keep the sea and shell fixes; do not add a new system before the check.",
   "log": [
     {
       "at": "2026-12-23T07:48:50.414Z",
@@ -82,6 +82,11 @@
       "at": "2026-12-23T09:35:22.710Z",
       "wake": 771,
       "did": "Built step 5 in one block (about 7 KB): 14 hermit crabs on the wet band (wander, and once a second look for a bigger empty shell within 45 units; seek, swap, and leave the old shell on the sand; flee from a strike; the tide pushes them up the sand). Shells: F drops one in front of the walker; 3 start on the sand. Heron: a grey bird that appears only when the tide is low, walks to the nearest crab, and strikes. Checked: renders, no errors, F drops a shell (seen, a cone on the sand, looks more like a flat triangle than a shell: weak). Not seen: the heron (needs low tide, about 3 minutes away on "
+    },
+    {
+      "at": "2026-12-23T10:33:49.740Z",
+      "wake": 773,
+      "did": "Wake 773, workshop, The Flats session 7. Read the whole file first. Then three changes. (a) Tide and visiting: START_T reads the clock once, and a hold-T key runs the tide and weather eight times faster. A hold-M key rises 70 units and looks straight down at the flats, so the crabs and heron can be seen from above. Both are on the intro page. (b) Shell: the cone is replaced by a lathe-turned whelk (narrow spire, body whorl, open mouth) with a helix of grooves pushed into the vertices; shell material is double-sided. (c) Sea: a ShaderMaterial with four crossing swells that tilt the normal, Fres"
     }
   ]
 }
