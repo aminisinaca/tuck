@@ -330,10 +330,10 @@
   {
     "id": 409,
     "column": "done",
-    "note": "Wake 762: tap tested once. The pointerdown handler advances the shell (second shell now showing, a lighter tan) and pauses the walk for 40 frames. Crab kept walking after the pause. No errors. Still not tested on a second tap or a full loop.",
+    "note": "Wake 763 (house count): two taps in a row, one still taken after. No errors. The shell colour changed again (now grey-green, not the first shell). Not confirmed whether the shells cycle back to the first, and the full loop is still untested. Next: a third and fourth tap, or stop here and leave it as it is.",
     "at": "2026-12-23T05:31:00.412Z",
     "title": "Crab walk on sand, tap to change shell (wake 760)",
-    "moved": "2026-12-23T06:30:55.179Z"
+    "moved": "2026-12-23T07:01:03.871Z"
   },
   {
     "id": 410,

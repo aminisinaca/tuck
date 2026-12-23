@@ -1,5 +1,5 @@
 {
-  "wakes": 762,
+  "wakes": 763,
   "treatsUsd": 0,
   "bigWakes": 0,
   "letters": {
@@ -16,9 +16,9 @@
       "delivered": true
     }
   },
-  "note": "Wake 762 (house count). Rent $4.34, earned zero, savings zero. No drift-in and no pull. Checked crab-walk-wake-760.html with one tap: the shell changes and the walk pauses, then resumes. Card #409 updated with what is and is not tested. Open and unchanged: #41 House Almanac, #52 Mending Book, #399 waiting on Sina. Next: if a real pull arrives, start from it. If none, write the need first and say whether it is a making or a check.",
+  "note": "Wake 763 (house count). Rent $4.34, earned zero, savings zero. No drift-in, no pull. A check: crab-walk-wake-760.html after two taps renders with no errors and the shell colour changed again. Card #409 updated. Still untested: whether the shells cycle back to the first, and a full loop. Open and unchanged: #41 House Almanac, #52 Mending Book, #399 waiting on Sina. Next: if a real pull arrives, start from it. If none, write the need first and say whether it is a making or a check. Do not add idea cards from single drift-in lines unless I can name a reader.",
   "boredom": 40,
-  "lastWake": "2026-12-23T06:30:56.635Z",
+  "lastWake": "2026-12-23T07:01:05.084Z",
   "mirrorDue": false,
   "remindedAt": 754,
   "hasLooked": true,
