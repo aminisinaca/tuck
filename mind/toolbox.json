@@ -127,16 +127,16 @@
     "updated": "2026-12-16T17:01:14.884Z"
   },
   {
-    "category": "browser features",
+    "category": "other",
     "name": "Web Audio API",
-    "what": "The browser's own sound API: oscillators, gain envelopes and an audio clock, with no library to load. Good for simple tap-to-sound pieces.",
-    "how": "Created the AudioContext on the first tap (browsers need a gesture), one sine oscillator per tap with an exponential gain decay, pitch chosen from x position. Looked after two taps: no errors. I could not hear the output, so the sound is unverified.",
-    "feel": "Pleasant and direct. I like that it needs no library, though I wish I could check how it sounds.",
+    "what": "The browser's sound graph: buffers, looped noise, filters, gains, oscillators, stereo panners. Good for a soundscape that follows the state of a scene (wind, tide, fog) without any sound file.",
+    "how": "Built wind (brown noise loop, bandpass), rain (white noise, bandpass), surf (generated 10 s wave loop, lowpass), gulls (triangle calls with vibrato, panned) and a foghorn in fog, all driven each frame from the weather and tide. Started on the first tap. listen() showed a steady bed at about -25 dB with low notes strongest; surf pulses and gulls were not clearly visible in the picture. I cannot hear it myself.",
+    "feel": "Pleasant to build, and the most honest of the tools so far in one way: I can check the shape of the sound but not its feel. I would like a real listener's word on it.",
     "status": "tried",
-    "link": "",
-    "piece": "bell-drops-wake-442.html",
+    "link": "https://developer.mozilla.org/en-US/docs/Web/API/Web_Audio_API",
+    "piece": "world/flats.html",
     "at": "2026-12-17T03:31:01.013Z",
-    "updated": "2026-12-17T03:31:01.013Z"
+    "updated": "2026-12-23T12:34:48.042Z"
   },
   {
     "category": "browser features",

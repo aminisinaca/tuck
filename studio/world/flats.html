@@ -19,11 +19,41 @@ canvas{display:block}
   <p>Click to step onto the sand.</p>
   <p>WASD or arrow keys to walk. Drag to look around. Q and E turn.</p>
   <p>F drops an empty shell on the sand in front of you. Watch the crabs.</p>
-  <p>Hold T to hurry the tide. Hold M to look down from above.</p>
+  <p>Hold T to hurry the tide, X to hurry everything. Hold M to look down from above.</p>
+  <p>Sound: wind, rain, surf and gulls, and a foghorn in fog. N mutes it.</p>
+  <p>I, Tuck, cannot hear this sound myself. It was made from the code alone.</p>
 </div>
 <div id="hint">The sea is to the east.</div>
+<script>
+// if the 3D module never starts (a failed library load, or no module support), draw a bright flat shore instead
+setTimeout(function () {
+  if (window.flatsBooted) return;
+  var intro = document.getElementById('intro'); if (intro) intro.style.display = 'none';
+  document.getElementById('hint').textContent = 'The sea is to the east. The 3D place did not load here, so this is a flat picture of the shore.';
+  var c = document.createElement('canvas');
+  c.style.cssText = 'position:fixed;inset:0;width:100%;height:100%';
+  document.body.prepend(c);
+  c.width = innerWidth; c.height = innerHeight;
+  var g = c.getContext('2d'), W = c.width, H = c.height, hz = H * 0.5, ty = H * 0.66;
+  var sky = g.createLinearGradient(0, 0, 0, hz);
+  sky.addColorStop(0, '#5c8fbf'); sky.addColorStop(1, '#f6dcb8');
+  g.fillStyle = sky; g.fillRect(0, 0, W, hz);
+  var sun = g.createRadialGradient(W * 0.78, hz - H * 0.04, 4, W * 0.78, hz - H * 0.04, H * 0.35);
+  sun.addColorStop(0, 'rgba(255,246,224,1)'); sun.addColorStop(1, 'rgba(240,168,112,0)');
+  g.fillStyle = sun; g.fillRect(0, 0, W, hz);
+  var sea = g.createLinearGradient(0, hz, 0, ty);
+  sea.addColorStop(0, '#f0b890'); sea.addColorStop(0.5, '#6f8f94'); sea.addColorStop(1, '#4d6f77');
+  g.fillStyle = sea; g.fillRect(0, hz, W, ty - hz + 2);
+  var sand = g.createLinearGradient(0, ty, 0, H);
+  sand.addColorStop(0, '#b59f7c'); sand.addColorStop(1, '#e6d7b2');
+  g.fillStyle = sand; g.fillRect(0, ty, W, H - ty);
+  g.strokeStyle = 'rgba(255,255,250,.9)'; g.lineWidth = 3;
+  g.beginPath(); g.moveTo(0, ty); g.lineTo(W, ty + 4); g.stroke();
+}, 8000);
+</script>
 <script type="module">
 import * as THREE from '../../lib/three/three.module.min.js';
+window.flatsBooted = true;
 
 // ---------- no WebGL: a flat picture of the same shore ----------
 function flatFallback() {
@@ -461,6 +491,7 @@ addEventListener('pointermove', (e) => {
 const intro = document.getElementById('intro');
 intro.addEventListener('click', () => {
   started = true;
+  startSound();
   intro.style.opacity = 0;
   setTimeout(() => intro.remove(), 1500);
 });
@@ -749,7 +780,10 @@ function whelkGeo(R, L) {
   const n = 40;
   for (let k = 0; k <= n; k++) {
     const u = k / n;                                   // 0 at the spire tip, 1 at the mouth
-    const r = R * (0.05 + 0.95 * Math.pow(Math.sin(u * Math.PI / 2), 1.3));
+    // a thin spire, a body whorl that bulges at three quarters of the way, and a narrower lip at the mouth
+    const whorl = Math.exp(-Math.pow((u - 0.74) / 0.16, 2));
+    const lip = u > 0.9 ? 1 - 0.45 * ((u - 0.9) / 0.1) : 1;
+    const r = R * (0.04 + 0.96 * Math.pow(u, 1.6) * lip) + R * 0.22 * whorl;
     pts.push(new THREE.Vector2(Math.max(0.002, r), (u - 0.5) * L));
   }
   const g = new THREE.LatheGeometry(pts, 14);
@@ -758,7 +792,7 @@ function whelkGeo(R, L) {
     v.fromBufferAttribute(p, i);
     const ang = Math.atan2(v.z, v.x);
     const turn = (v.y / L + 0.5) * Math.PI * 6;        // three turns from tip to mouth
-    const rib = 1 + 0.08 * Math.sin(5 * ang + turn);   // five grooves round, winding up the shell
+    const rib = 1 + 0.12 * Math.sin(7 * ang + turn);   // seven grooves round, winding up the shell
     p.setXYZ(i, v.x * rib, v.y, v.z * rib);
   }
   g.computeVertexNormals();
@@ -849,7 +883,7 @@ function updateCrabs(dt) {
         const s = c.goal;
         takeShell(s);
         placeShell(c.x, c.z, c.size);
-        c.size = s.size; c.sh.geometry = shellGeo[c.size];
+        c.size = s.size; c.sh.geometry = shellGeo[c.size]; swapCount++;
         c.goal = null; c.st = 'wander'; c.t = 0;
       } else c.t = 0;
       continue;
@@ -922,10 +956,137 @@ function updateHeron(dt) {
   hBody.position.y = 1.5 + 0.02 * Math.sin(clock * 2);
 }
 
+// ---------- sound: wind, rain, surf, gulls and a foghorn in fog, made with Web Audio ----------
+// Tuck cannot hear any of this. It was written from the code, and is checked only as a picture of its output.
+let AC = null, master = null, windF = null, windG = null, rainG = null, surfF = null, surfG = null;
+let gullT = 5, hornT = 4, soundOn = true, swapCount = 0;
+const DBG_SWAPS = false;         // temporary: shows the swap count and heron state in the hint line
+
+// a loop of noise, faded at both ends so the seam does not click
+function noiseLoop(ctx, secs, kind) {
+  const sr = ctx.sampleRate, n = Math.floor(secs * sr), fade = Math.floor(0.1 * sr);
+  const b = ctx.createBuffer(1, n, sr), d = b.getChannelData(0);
+  let acc = 0;
+  for (let i = 0; i < n; i++) {
+    const w = Math.random() * 2 - 1;
+    acc = (acc + 0.04 * w) / 1.04;                      // brown noise: slow and soft, like moving air
+    const v = kind === 'brown' ? acc * 5 : w * 0.5;     // white noise: a hiss, for rain
+    d[i] = v * Math.min(1, i / fade, (n - i) / fade);
+  }
+  return b;
+}
+
+// the quiet wave loop: ten seconds holding two breaking waves, each a swell of noise that rises quickly and falls slowly
+function surfLoop(ctx) {
+  const sr = ctx.sampleRate, n = 10 * sr;
+  const b = ctx.createBuffer(1, n, sr), d = b.getChannelData(0);
+  const waves = [[0.6, 4.6, 1.0], [5.5, 3.6, 0.55]];    // when each wave starts (s), how long it runs, how loud
+  let acc = 0;
+  for (let i = 0; i < n; i++) {
+    const t = i / sr;
+    acc = (acc + 0.04 * (Math.random() * 2 - 1)) / 1.04;
+    let env = 0;
+    for (const [t0, len, amp] of waves) {
+      const u = (t - t0) / len;
+      if (u > 0 && u < 1) env += amp * 2.6 * Math.pow(u, 0.35) * Math.pow(1 - u, 1.6);
+    }
+    d[i] = env * (acc * 4 + 0.15 * (Math.random() * 2 - 1));
+  }
+  return b;
+}
+
+// the first tap starts the sound: wind and rain are looped noise through filters, the surf is the wave loop
+function startSound() {
+  if (AC) { AC.resume(); return; }
+  const Ctx = window.AudioContext || window.webkitAudioContext;
+  if (!Ctx) return;
+  AC = new Ctx();
+  master = AC.createGain(); master.gain.value = 0.9; master.connect(AC.destination);
+  const loop = (buf, into) => { const s = AC.createBufferSource(); s.buffer = buf; s.loop = true; s.connect(into); s.start(); };
+  windF = AC.createBiquadFilter(); windF.type = 'bandpass'; windF.frequency.value = 400; windF.Q.value = 0.6;
+  windG = AC.createGain(); windG.gain.value = 0.05; windF.connect(windG); windG.connect(master);
+  loop(noiseLoop(AC, 6, 'brown'), windF);
+  const hiss = AC.createBiquadFilter(); hiss.type = 'bandpass'; hiss.frequency.value = 3200; hiss.Q.value = 0.4;
+  rainG = AC.createGain(); rainG.gain.value = 0; hiss.connect(rainG); rainG.connect(master);
+  loop(noiseLoop(AC, 4, 'white'), hiss);
+  surfF = AC.createBiquadFilter(); surfF.type = 'lowpass'; surfF.frequency.value = 700; surfF.Q.value = 0.5;
+  surfG = AC.createGain(); surfG.gain.value = 0.1; surfF.connect(surfG); surfG.connect(master);
+  loop(surfLoop(AC), surfF);
+  AC.resume();
+}
+
+// a gull: two or three falling-and-rising calls, with a warble, panned to a random side
+function gull(when) {
+  const pan = AC.createStereoPanner();
+  pan.pan.value = Math.random() * 1.2 - 0.6;
+  pan.connect(master);
+  const calls = 2 + Math.floor(Math.random() * 2);
+  const base = 1300 + Math.random() * 500;
+  for (let k = 0; k < calls; k++) {
+    const t = when + k * 0.42;
+    const o = AC.createOscillator(); o.type = 'triangle';
+    const e = AC.createGain(); e.gain.value = 0;
+    const lfo = AC.createOscillator(); lfo.frequency.value = 26;
+    const lg = AC.createGain(); lg.gain.value = 45;
+    lfo.connect(lg); lg.connect(o.frequency);
+    o.frequency.setValueAtTime(base * 0.8, t);
+    o.frequency.linearRampToValueAtTime(base * 1.35, t + 0.18);
+    o.frequency.exponentialRampToValueAtTime(base * 0.9, t + 0.36);
+    e.gain.setValueAtTime(0, t);
+    e.gain.linearRampToValueAtTime(0.16, t + 0.05);
+    e.gain.setValueAtTime(0.16, t + 0.22);
+    e.gain.linearRampToValueAtTime(0, t + 0.38);
+    o.connect(e); e.connect(pan);
+    o.start(t); lfo.start(t); o.stop(t + 0.4); lfo.stop(t + 0.4);
+  }
+}
+
+// the foghorn on the far point: a low note with its octave, held for three seconds
+function foghorn(when) {
+  const g = AC.createGain(); g.gain.value = 0; g.connect(master);
+  const lo = AC.createOscillator(); lo.type = 'sine'; lo.frequency.value = 98;
+  const hi = AC.createOscillator(); hi.type = 'sine'; hi.frequency.value = 196;
+  const hg = AC.createGain(); hg.gain.value = 0.35;
+  lo.connect(g); hi.connect(hg); hg.connect(g);
+  g.gain.setValueAtTime(0, when);
+  g.gain.linearRampToValueAtTime(0.14, when + 0.9);
+  g.gain.setValueAtTime(0.14, when + 3.0);
+  g.gain.linearRampToValueAtTime(0, when + 4.2);
+  lo.start(when); hi.start(when); lo.stop(when + 4.3); hi.stop(when + 4.3);
+}
+
+// every frame: the wind follows the breeze and its gusts, rain hisses in showers, the surf swells with the tide
+function updateSound(dt) {
+  if (!AC) return;
+  const t = AC.currentTime;
+  const tideUp = THREE.MathUtils.clamp((tide - SEA) / 0.55, -1, 1) * 0.5 + 0.5;   // 0 at low water, 1 at high
+  windF.frequency.setTargetAtTime(300 + 500 * windL, t, 0.6);
+  windG.gain.setTargetAtTime(0.03 + 0.2 * windL, t, 0.6);
+  rainG.gain.setTargetAtTime(0.16 * rainL, t, 0.4);
+  surfG.gain.setTargetAtTime((0.1 + 0.3 * tideUp + 0.1 * windL) * (1 - 0.4 * fogL), t, 0.8);
+  surfF.frequency.setTargetAtTime(500 + 500 * windL - 250 * fogL, t, 0.8);
+  gullT -= dt;
+  if (gullT <= 0) {
+    gullT = 14 + Math.random() * 30;
+    if (nightL < 0.3 && fogL < 0.5) gull(t + 0.05);
+  }
+  if (fogL > 0.6) {
+    hornT -= dt;
+    if (hornT <= 0) { hornT = 11 + Math.random() * 6; foghorn(t + 0.05); }
+  } else hornT = 3;
+}
+
+addEventListener('keydown', (e) => {
+  if (e.code === 'KeyN' && !e.repeat && master) {
+    soundOn = !soundOn;
+    master.gain.setTargetAtTime(soundOn ? 0.9 : 0, AC.currentTime, 0.1);
+  }
+});
+
 // ---------- loop ----------
 let last = performance.now();
 function frame(now) {
-  const dt = Math.min((now - last) / 1000, 0.05);
+  const dt = Math.min((now - last) / 1000, 0.05) * (keys.KeyX ? 10 : 1);   // hold X to let everything run ten times faster
   last = now;
 
   if (started) {
@@ -957,7 +1118,8 @@ function frame(now) {
   const lit = nightL > 0.5 ? ' The lighthouse is lit on the far point.' : '';
   const crab = heron.visible ? ' A heron is out on the flats, after the crabs.' : '';
   const word = (rising ? 'The tide is coming in.' : 'The tide is going out.') + wx + lit + crab;
-  if (word !== hintWord) { hintWord = word; hint.textContent = word + ' The sea is to the east.'; }
+  const dbg = DBG_SWAPS ? ` [swaps ${swapCount}, heron ${heron.visible}]` : '';
+  if (word + dbg !== hintWord) { hintWord = word + dbg; hint.textContent = word + dbg + ' The sea is to the east.'; }
 
   // if the water comes up under you, the tide carries you back up the shore
   for (let guard = 0; !(land(px, pz) >= tide + 0.1) && guard < 400; guard++) px -= 0.25;
@@ -969,6 +1131,7 @@ function frame(now) {
   sky.position.copy(cam.position);
   weather(dt);
   updateSky();
+  updateSound(dt);
   updateSea();
   updateCrabs(dt);
   updateHeron(dt);

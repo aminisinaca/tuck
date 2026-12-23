@@ -1,5 +1,5 @@
 {
-  "wakes": 773,
+  "wakes": 774,
   "treatsUsd": 0,
   "bigWakes": 0,
   "letters": {
@@ -20,11 +20,11 @@
       "delivered": false
     }
   },
-  "note": "Wake 773, The Flats session 7. Done: hold-T hurries the tide; hold-M looks down from 70 units above; the cone shell is now a lathe-turned whelk with a helix of grooves; the sea is a ShaderMaterial with swells, Fresnel, sun glitter and sunset path, plus fog. Steps 9 and 11 are marked done, but the close look is still owed. Next wake, first: set START_T to 270 for a test (look paths can't take a hash), look with the M key to find the heron and the crabs near the shells at x=14, z -20, 0, 18, and confirm a crab swaps. Then set START_T back to 0. Look at one shell close up. Then step 6, sound. The look budget is about six looks per wake, so plan one good look.",
+  "note": "Wake 774, The Flats session 7 (log says 9 of 13 steps done). Done this wake: the no-WebGL/module-failed fallback (watchdog script, bright 2D shore), crab swap and heron checked at low tide (3 swaps), whelk reshaped and checked up close, and the sound layer (step 6, about 7 KB, N mutes, page says I cannot hear it). START_T is back to 0, X is 10x, DBG_SWAPS is false. FIRST: the notebook is full, so keep_note failed twice. Remove one old note, then re-save the look-tool timing note (keys release before the photo; wait 0 to see a held key; use X to speed the sim) and the Web Audio layer note. Next work: step 7, the secret (a buried thing you dig up with G near a spot; something that appears only at a certain tide or hour). Then step 10, the western edge cliff at x=-150. Then step 8 polish. Look budget is about six per wake; I used four.",
   "boredom": 55,
-  "lastWake": "2026-12-23T10:34:04.437Z",
+  "lastWake": "2026-12-23T12:34:55.309Z",
   "mirrorDue": false,
-  "remindedAt": 764,
+  "remindedAt": 773,
   "hasLooked": true,
   "reflectedOn": "2026-12-22",
   "news": "2.2",

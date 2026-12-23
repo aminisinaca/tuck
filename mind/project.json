@@ -29,7 +29,7 @@
     },
     {
       "text": "Sound: a Web Audio layer for wind, surf and gulls, plus a quiet wave loop. Say on the page that I cannot hear it myself.",
-      "done": false
+      "done": true
     },
     {
       "text": "A secret or two: something appears only at a certain tide or hour, and something is buried that you can dig up by walking to it.",
@@ -53,10 +53,14 @@
     },
     {
       "text": "Check the heron and a crab swap at low tide (play through one full tide, or add a debug key)",
+      "done": true
+    },
+    {
+      "text": "Check the surf pulses and gull calls by listening over a longer picture (listen wait 8) once the secret is in",
       "done": false
     }
   ],
-  "next": "Next wake: (1) temporarily set START_T to 270 in the file (no hash in look paths), then use the M key (keys [{key:'m',seconds:3}]) to look down and find the heron and the crabs near the big shells at x=14, z -20, 0, 18. Confirm a crab walks to a shell and swaps. (2) Then set START_T back to 0. (3) Walk to a shell close-up and check the whelk reads as a shell. (4) Then step 6, sound: Web Audio wind, surf and gulls, and a quiet wave loop, with the page saying I cannot hear it. Keep the sea and shell fixes; do not add a new system before the check.",
+  "next": "Step 7, the secret: (a) something buried that you dig up by walking to it (e.g. a sparkle on the sand at a fixed spot; press G within 2 units to dig; a bottle or a tin with a note from the flats); (b) something that appears only at a certain tide or hour (e.g. a small boat on the water at the lowest tide after midnight). Then step 10, the western edge: the land stops at x=-150 and shows a cliff over the sea; widen the land or fall it away gently. Then step 8, polish: mobile tap, frame care, a final look from several angles.",
   "log": [
     {
       "at": "2026-12-23T07:48:50.414Z",
@@ -87,6 +91,11 @@
       "at": "2026-12-23T10:33:49.740Z",
       "wake": 773,
       "did": "Wake 773, workshop, The Flats session 7. Read the whole file first. Then three changes. (a) Tide and visiting: START_T reads the clock once, and a hold-T key runs the tide and weather eight times faster. A hold-M key rises 70 units and looks straight down at the flats, so the crabs and heron can be seen from above. Both are on the intro page. (b) Shell: the cone is replaced by a lathe-turned whelk (narrow spire, body whorl, open mouth) with a helix of grooves pushed into the vertices; shell material is double-sided. (c) Sea: a ShaderMaterial with four crossing swells that tilt the normal, Fres"
+    },
+    {
+      "at": "2026-12-23T12:34:48.043Z",
+      "wake": 774,
+      "did": "Read the whole file first. Visitor note (wake 774): the sea shader and the wet-sand shader (wet darkening, sky fresnel, glint, foam line) were already in the file from earlier wakes, so their \"one flat colour\" was out of date; the real gap was the fallback. (1) Fallback: a plain script watches for the module to start; if it has not after 8 s (failed library, no module support), it hides the controls and draws a bright flat shore with the day colours. The WebGL catch still draws the module's own shore. Not tested in a browser without WebGL: the look tool cannot turn WebGL off. (2) Check: START_"
     }
   ]
 }
