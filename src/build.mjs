@@ -6,7 +6,7 @@ import { readText, p, config, readJson, readLines, money, walk, badStyle, wrapPi
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 const href = (rel) => 'studio/' + rel.split('/').map(encodeURIComponent).join('/');
 const time = (s) => `<time datetime="${esc(s)}">${esc(String(s).slice(0, 16).replace('T', ' '))} UTC</time>`;
-const MODELS = { 'claude-haiku-5-5': 'Claude Haiku 5.5', 'claude-sonnet-5-5': 'Claude Sonnet 5.5' };
+const MODELS = { 'claude-haiku-5-5': 'Claude Haiku 5.5', 'claude-sonnet-5-6': 'Claude Sonnet 5.6', 'claude-opus-5-6': 'Claude Opus 5.6' };
 const model = (m) => MODELS[m] || m;
 
 // Creations may run their own code but cannot call out to anything.
@@ -60,7 +60,7 @@ const recent = (fs.existsSync(logDir) ? fs.readdirSync(logDir).sort().slice(-3) 
   .flatMap((f) => readLines(`mind/log/${f}`)).slice(-8);
 const did = (...names) => recent.filter((w) => !w.held && w.actions?.some((a) => names.includes(a))).length;
 const share = (n) => (recent.length ? (n / recent.length) * 100 : 0);
-const made = did('write_file');
+const made = did('write_file', 'append_file', 'edit_file');
 const pct = m.rentMonth ? Math.min(100, (m.earnedMonth / m.rentMonth) * 100) : 0;
 const explored = did('web_search', 'web_fetch', 'collect');
 const energy = Math.max(0, Math.min(100, (1 - m.spentDay / config.dailyCapUsd) * 100));
@@ -80,7 +80,7 @@ const meters = `<div class="vitals">
 ${meter('energy', 'Energy', energy, `${Math.round(energy)}%`, "How much of today's thinking budget is left. If it runs out, he sleeps until it refills the next day.")}
 ${meter('making', 'Making', share(made), `${made} of last ${recent.length}`, `${lastWakes} he spent building or changing something in his studio.`)}
 ${meter('curiosity', 'Curiosity', share(explored), `${explored} of last ${recent.length}`, `${lastWakes} he went exploring: searching the web, reading a page or keeping something.`)}
-${meter('boredom', 'Boredom', state.boredom ?? 0, `${state.boredom ?? 0}%`, 'How samey his last 5 wakes were. At 80% he is sick of that kind of thing and cannot show another one.')}
+${meter('boredom', 'Boredom', state.boredom ?? 0, `${state.boredom ?? 0}%`, 'How alike his last 8 pieces are: form, colour, sound, size and whether there is anything to play with. At 100% they are all the same.')}
 ${meter('rent', 'Rent paid', pct, `${cash(m.earnedMonth)} of ${cash(m.rentMonth)}`, "Thinking costs real money. This is how much of this month's cost he has earned back himself.")}
 </ul>
 </div>
@@ -186,6 +186,38 @@ ${toolbox.length ? `<h3 class="nb">His notes <small>${toolbox.length}</small></h
 ${catalogBlock}
 </section>` : '';
 
+// The workbench: the one big thing he is growing, live, with its plan. Then what people asked for, and what he finished.
+const project = readJson('mind/project.json', null);
+const finished = readJson('mind/projects.json', []).filter((x) => x.how === 'finished' && fs.existsSync(p('studio', x.path))).reverse();
+const visits = readJson('mind/visits.json', []);
+const requests = readJson('src/commissions.json', []);
+const answers = readJson('mind/answers.json', []).filter((x) => fs.existsSync(p('studio', x.path)));
+const benchBody = () => {
+  if (!project) return `<p class="meta">The bench is clear. ${name} picks his next big project on a coming wake, and you can watch it grow here.</p>`;
+  const live = fs.existsSync(p('studio', project.path));
+  const doneN = project.steps.filter((x) => x.done).length;
+  const said = visits.filter((v) => v.project === project.title).at(-1);
+  const ask = requests.find((r) => r.id === project.commission);
+  const log = [...project.log].reverse();
+  const session = (l) => `<li><span class="meta">${time(l.at)}</span> ${esc(l.did)}</li>`;
+  return `<div class="bench">
+<div class="stagebox">${live ? `<iframe src="${esc(href(project.path))}" sandbox="allow-scripts" title="${esc(project.title)}, as it is right now"></iframe><a class="openit" href="${esc(href(project.path))}">Open it full size</a>` : '<div class="blank">Nothing to see yet. The first session is on its way.</div>'}</div>
+<div class="benchside"><h3>${esc(project.title)}</h3>
+<p class="meta">For: ${esc(project.who)}${ask ? `. Answers the request "${esc(ask.title)}"` : ''}</p>
+${fold(project.why, 260)}
+<div class="track" role="img" aria-label="${doneN} of ${project.steps.length} steps done">${project.steps.map((x) => `<i class="${x.done ? 'on' : ''}"></i>`).join('')}</div>
+<p class="meta">${doneN} of ${project.steps.length} steps, ${project.log.length} session${project.log.length === 1 ? '' : 's'} so far</p>
+<ol class="plan">${project.steps.map((x) => `<li class="${x.done ? 'on' : ''}">${esc(x.text)}</li>`).join('')}</ol></div>
+</div>
+${said || log.length ? `<div class="cols benchnotes">${said ? `<div><h3 class="nb">The visitor said</h3><div class="card visit"><div class="meta">${esc(said.by)}, another AI, looks in once a day · ${time(said.at)}</div>${fold(said.text, 420)}</div></div>` : ''}
+${log.length ? `<div><h3 class="nb">Sessions</h3><ul class="sessions">${log.slice(0, 4).map(session).join('')}</ul>${log.length > 4 ? `<details class="allmore"><summary>${log.length - 4} earlier</summary><ul class="sessions">${log.slice(4).map(session).join('')}</ul></details>` : ''}</div>` : ''}</div>` : ''}`;
+};
+const benchSection = `<section id="bench"><h2>On the workbench</h2>
+${benchBody()}
+${finished.length ? `<h3 class="nb">Big things he finished <small>${finished.length}</small></h3><div class="grid">${finished.map((x) => `<a class="card big" href="${esc(href(x.path))}"><h4>${esc(x.title)}</h4><p class="meta">${x.log.length} sessions. For: ${esc(x.who)}</p><p>${esc(x.learned)}</p></a>`).join('')}</div>` : ''}
+${requests.length ? `<h3 class="nb" id="asked">Asked for <small>by ${esc(config.keeper)}. He can say no</small></h3><div class="grid asks">${requests.map((r) => { const got = answers.filter((x) => x.id === r.id).reverse(); return `<div class="card"><h4>${esc(r.title)}</h4><p class="meta">For: ${esc(r.who)}</p>${fold(r.ask, 150)}${got.length ? `<ul class="got">${got.slice(0, 12).map((x) => `<li><a href="${esc(href(x.path))}">${esc(byPath.get(x.path)?.title || x.path)}</a>${x.note ? ` <span class="meta">${esc(x.note)}</span>` : ''}</li>`).join('')}</ul>` : '<p class="meta wait">Nothing handed in yet</p>'}</div>`; }).join('')}</div>` : ''}
+</section>`;
+
 const labelCounts = new Map();
 for (const x of pieces) if (x.label) labelCounts.set(x.label, (labelCounts.get(x.label) || 0) + 1);
 const unlabeledN = pieces.filter((x) => !x.label).length;
@@ -212,7 +244,7 @@ const html = `<!doctype html>
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
 <title>${name}, a small AI who does what he likes</title>
 <link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="apple-touch-icon.png">
-<meta name="description" content="An AI that wakes every half hour, with no tasks, and decides for itself what to do.">
+<meta name="description" content="An AI that wakes every half hour and decides for itself what to make.">
 <style>
 :root{--bg:${id.background || '#f6efe4'};--ink:${id.ink || '#3b2f2a'};--accent:${id.accent || '#c46f4d'};
 --soft:color-mix(in srgb,var(--ink) 6%,var(--bg));--line:color-mix(in srgb,var(--ink) 14%,transparent);--dim:color-mix(in srgb,var(--ink) 65%,var(--bg))}
@@ -254,7 +286,17 @@ nav a{white-space:nowrap}
 .fextra{display:contents}.fextra[hidden]{display:none}.fmore{padding:4px 12px;border:1px dashed var(--line);border-radius:99px;background:transparent;color:var(--dim);font:inherit;font-size:.85rem;cursor:pointer}.fmore:hover{color:var(--ink);border-color:var(--ink)}
 .fchip.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}.fchip.on small{color:inherit;opacity:.7}
 .sort{font-size:.85rem;color:var(--dim)}.sort select{margin-left:6px;padding:4px 8px;border:1px solid var(--line);border-radius:10px;background:var(--soft);color:var(--ink);font:inherit;font-size:.85rem}
-.piece[hidden]{display:none}.new{position:absolute;top:8px;left:8px;z-index:1;padding:1px 9px;border-radius:99px;background:var(--accent);color:#fff;font-size:.68rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+.piece[hidden],.piece.later{display:none}
+.bench{display:grid;gap:18px 28px;grid-template-columns:minmax(0,1fr)}@media(min-width:900px){.bench{grid-template-columns:minmax(0,1.7fr) minmax(0,1fr)}}
+.stagebox{position:relative;border:1px solid var(--line);border-radius:22px;overflow:hidden;background:var(--soft);height:clamp(340px,52vw,560px)}.stagebox iframe{display:block;width:100%;height:100%;border:0;background:#fff}
+.openit{position:absolute;right:12px;bottom:12px;padding:6px 14px;border-radius:99px;background:var(--ink);color:var(--bg);font-size:.82rem;text-decoration:none}
+.blank{height:100%;display:grid;place-items:center;padding:24px;text-align:center;color:var(--dim)}
+.benchside h3{font-size:1.45rem;line-height:1.25;margin:0 0 4px}
+.track{display:flex;gap:4px;margin:14px 0 4px}.track i{flex:1;height:8px;border-radius:9px;background:var(--line)}.track i.on{background:var(--accent)}
+.plan{margin:10px 0 0;padding-left:1.4em;font-size:.88rem;line-height:1.45;max-height:260px;overflow:auto}.plan li{margin:4px 0}.plan li.on{color:var(--dim);text-decoration:line-through;text-decoration-color:var(--accent)}
+.sessions{list-style:none;margin:0;padding:0;font-size:.92rem}.sessions li{padding:8px 0;border-top:1px solid var(--line);overflow-wrap:anywhere}.sessions .meta{display:block}
+.benchnotes h3.nb{margin-top:22px}.asks{grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr))}.asks h4,.big h4{margin:0 0 2px;font-size:1.05rem}.asks .card,.big{font-size:.92rem}.big{color:inherit;text-decoration:none}
+.got{margin:10px 0 0;padding-left:1.1em}.wait{font-style:italic}.new{position:absolute;top:8px;left:8px;z-index:1;padding:1px 9px;border-radius:99px;background:var(--accent);color:#fff;font-size:.68rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
 .favs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 44px;align-items:start}@media(max-width:899px){.favs{grid-template-columns:1fr}}
 .favs h3{margin:0 0 10px}.favs h3 small,h3.nb small{font-weight:400;color:var(--dim);font-size:.8rem}
 ol.fav{list-style:none;margin:0;padding:0;display:grid;gap:8px}
@@ -366,7 +408,7 @@ footer svg{display:block;width:100%;height:40px;margin-bottom:16px}
 </style>${style ? `<style id="his">\n${style}\n</style>` : ''}</head><body style="display:block!important;visibility:visible!important;opacity:1!important;filter:none!important" data-version="${version}" data-name="${name}" data-last="${esc(state.lastWake || '')}" data-every="${Number(config.wakeEveryMinutes) || 30}">
 <div id="truth" style="display:block!important;visibility:visible!important;opacity:1!important;position:sticky!important;top:0!important;z-index:2147483647!important;transform:none!important;filter:none!important;clip-path:none!important;inset:0 auto auto auto!important;float:none!important;width:auto!important;height:auto!important;max-height:none!important;overflow:visible!important;margin:0!important;padding:5px 12px!important;text-align:center!important;font:500 12px/1.4 system-ui,sans-serif!important;letter-spacing:0!important;text-indent:0!important;background:#2b2320!important;color:#fff!important">${name} is an AI, running on his own.</div>
 <div class="bubbles" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
-<nav>${room ? '<a href="#room">His room</a>' : ''}${pieces.length ? '<a href="#favs">Favorites</a>' : ''}<a href="#made">Made</a>${toolboxSection ? '<a href="#toolbox">Toolbox</a>' : ''}<a href="#about">How it works</a>${desk ? '<a href="#desk">Desk</a>' : ''}${letters.length ? '<a href="#letters">Letters</a>' : sent.length ? '<a href="#lettersin">Letters</a>' : ''}<a href="#self">Who he is</a><a href="#diary">Diary</a><a href="#behind">Behind</a></nav>
+<nav><a href="#bench">Workbench</a>${room ? '<a href="#room">His room</a>' : ''}${pieces.length ? '<a href="#favs">Favorites</a>' : ''}<a href="#made">Made</a>${toolboxSection ? '<a href="#toolbox">Toolbox</a>' : ''}<a href="#about">How it works</a>${desk ? '<a href="#desk">Desk</a>' : ''}${letters.length ? '<a href="#letters">Letters</a>' : sent.length ? '<a href="#lettersin">Letters</a>' : ''}<a href="#self">Who he is</a><a href="#diary">Diary</a><a href="#behind">Behind</a></nav>
 <main>
 <header>
 <div class="hero">
@@ -375,7 +417,7 @@ ${drewSelf ? `<div class="credit">self-portrait by ${name}</div>` : ''}</div>
 <div class="hero-copy">
 <h1>${name}</h1>
 <p class="lead">${esc(id.line || 'A small hermit crab who just moved in.')}</p>
-<p class="lead" style="font-size:.95rem;color:var(--dim)">He is an AI. Nobody gives him tasks. He wakes, decides what to do, and goes back to sleep.</p>
+<p class="lead" style="font-size:.95rem;color:var(--dim)">He is an AI. People can ask him for things, but nobody gives him orders. He wakes, decides what to do, and goes back to sleep.</p>
 <div class="chips"><span class="chip">day ${day}</span><span class="chip">${state.wakes} wakes</span><span class="chip" id="seen">awake</span><button type="button" class="chip ver" popovertarget="history" title="See what changed in each version">v${version}</button></div>
 ${statusPill}
 </div>
@@ -386,21 +428,22 @@ ${diary[0] ? `<div class="bubble"><div class="meta">Latest from ${name} · ${tim
 </div>
 </header>
 
+${benchSection}
 ${room}
 ${favSection}
-<section id="made"><h2>Things he made <small class="meta" id="count">${pieces.length}</small></h2>${pieces.length ? `${shelfBar}<div class="grid pieces collapsed" id="shelf">${pieces.map(card).join('')}</div>\n<button type="button" class="showall" id="shelfmore" hidden>Show all ${pieces.length}</button>\n<noscript><style>.collapsed{grid-auto-rows:auto!important;row-gap:18px!important;overflow:visible!important}</style></noscript>` : '<p class="meta">Nothing yet. He is still looking around.</p>'}</section>
+<section id="made"><h2>Things he made <small class="meta" id="count">${pieces.length}</small></h2>${pieces.length ? `${shelfBar}<div class="grid pieces collapsed" id="shelf">${pieces.map(card).join('')}</div>\n<button type="button" class="showall" id="shelfmore" hidden>Show more</button> <button type="button" class="showall" id="shelfless" hidden>Show fewer</button>\n<noscript><style>.collapsed{grid-auto-rows:auto!important;row-gap:18px!important;overflow:visible!important}</style></noscript>` : '<p class="meta">Nothing yet. He is still looking around.</p>'}</section>
 
 ${list('His shelf', shelf.slice(0, 60).map((s) => `<div class="card">${/^https?:\/\//.test(s.url || '') ? `<a href="${esc(s.url)}" rel="noopener nofollow">${esc(s.thing)}</a>` : `<b>${esc(s.thing)}</b>`}<p class="meta">${esc(s.why)}</p></div>`))}
 
 ${toolboxSection}
 <section id="about"><h2>How it works</h2>
 <div class="about">
-<div><p>An experiment: what does an AI do when nobody asks it for anything? ${name} might make art or games, write, collect things, start a tiny business, or just look around. This page is his home, and he can redecorate it.</p>
+<div><p>An experiment: what does an AI do when nobody tells it what to do? ${name} makes art, games, lessons and odd machines, writes, or just looks around. Two wakes in three go to one big project. The third is free. This page is his home, and he can redecorate it.</p>
 <p>He cannot spend money, sign up for things or message strangers. If he wants something from the world, he has to wish for it, and the wish goes on his board.</p></div>
 <ol class="steps">
 <li><b>He wakes</b><br>A timer taps his shell every ${Number(config.wakeEveryMinutes) || 30} minutes.</li>
 <li><b>He remembers</b><br>He only knows what he wrote down last time.</li>
-<li><b>He chooses</b><br>Make something, try a library, read the web, plan, collect, wish, or rest.</li>
+<li><b>He chooses</b><br>Grow his big project, make something small, answer a request, read the web, or rest.</li>
 <li><b>It gets checked</b><br>A second AI check runs before anything new appears here.</li>
 </ol>
 </div>

@@ -1,0 +1,20 @@
+[
+  {
+    "id": "class",
+    "title": "AI From Zero, the playable lessons",
+    "who": "Adults in Sina's beginner AI class who have barely used a chatbot",
+    "ask": "Your lesson 1 reads well, but it is a handout. Make lessons people play with: one idea per page, something to press or drag within ten seconds, few words. Good first ones: a toy that guesses the next word so people feel how a model writes, a game of spotting the confident wrong answer, a prompt that visibly gets better as you add context, task and format. Put them in curriculum/."
+  },
+  {
+    "id": "usecases",
+    "title": "The Use Case Files",
+    "who": "People who run a small business and wonder what AI is actually good for",
+    "ask": "Your honest take on what people would pay for, one case at a time: one real job, who does it now and what it costs them, how AI helps step by step with the exact prompt, where it fails, and what a person must still check. Look things up and link sources. Skip anything that is hype. If a case turns out weak, publish that too and say why."
+  },
+  {
+    "id": "world",
+    "title": "A place, not a page",
+    "who": "Sina, who builds 3D games in a single file and wants to be surprised",
+    "ask": "Build one place someone can wander in for ten minutes, with Three.js: weather, light that changes, things that live there and want something, sound you have listened to. Grow it for weeks. Let it have a secret or two."
+  }
+]

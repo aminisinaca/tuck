@@ -62,22 +62,29 @@ if ('IntersectionObserver' in window) {
 // The shelf shows one row of his work. Sort and label filters reorder it, the button opens the rest.
 const shelf = document.getElementById('shelf');
 const more = document.getElementById('shelfmore');
+const less = document.getElementById('shelfless');
+const STEP = 24;
 if (shelf && more) {
   const all = [...shelf.children];
   const bar = document.getElementById('shelfbar');
   const count = document.getElementById('count');
-  const view = { sort: 'new', label: '*' };
+  const view = { sort: 'new', label: '*', limit: STEP };
   const order = {
     new: (a, b) => b.dataset.at.localeCompare(a.dataset.at),
     old: (a, b) => a.dataset.at.localeCompare(b.dataset.at),
     az: (a, b) => a.dataset.name.localeCompare(b.dataset.name),
   };
   const fit = () => {
-    const cards = all.filter((c) => !c.hidden);
+    // In the order they stand on the page, 24 at a time.
+    const cards = [...shelf.children].filter((c) => !c.hidden);
     const closed = shelf.classList.contains('collapsed');
-    const extra = cards.filter((c) => c.offsetTop > cards[0].offsetTop + 4);
-    more.hidden = extra.length === 0;
-    more.textContent = closed ? `Show all ${cards.length}` : 'Show fewer';
+    cards.forEach((c, i) => c.classList.toggle('later', i >= view.limit));
+    const on = cards.slice(0, view.limit);
+    const extra = on.filter((c) => c.offsetTop > on[0].offsetTop + 4);
+    const left = cards.length - on.length;
+    more.hidden = closed ? extra.length === 0 : left === 0;
+    more.textContent = closed ? `Show more of ${cards.length}` : `Show ${Math.min(STEP, left)} more, ${left} left`;
+    if (less) less.hidden = closed;
     more.setAttribute('aria-expanded', String(!closed));
     all.forEach((c) => { c.inert = closed && extra.includes(c); });
     if (count) count.textContent = cards.length === all.length ? String(all.length) : `${cards.length} of ${all.length}`;
@@ -85,6 +92,7 @@ if (shelf && more) {
   const show = () => {
     all.forEach((c) => { c.hidden = view.label !== '*' && c.dataset.label !== view.label; });
     all.slice().sort(order[view.sort]).forEach((c) => shelf.appendChild(c));
+    view.limit = STEP;
     fit();
   };
   if (bar) {
@@ -109,9 +117,15 @@ if (shelf && more) {
     });
   }
   more.addEventListener('click', () => {
-    shelf.classList.toggle('collapsed');
+    if (shelf.classList.contains('collapsed')) shelf.classList.remove('collapsed');
+    else view.limit += STEP;
     fit();
-    if (shelf.classList.contains('collapsed')) document.getElementById('made').scrollIntoView({ behavior: 'smooth' });
+  });
+  less?.addEventListener('click', () => {
+    shelf.classList.add('collapsed');
+    view.limit = STEP;
+    fit();
+    document.getElementById('made').scrollIntoView({ behavior: 'smooth' });
   });
   window.addEventListener('resize', fit);
   fit();
@@ -220,7 +234,7 @@ document.querySelectorAll('details.more, details.allmore').forEach((d) => {
   const lessOf = (d) => d.querySelector(':scope > .lessbtn');
   const where = (el) => { const h = el.closest('section')?.querySelector('h2'); return (h?.childNodes[0]?.textContent || '').trim().toLowerCase(); };
   const regions = [];
-  if (shelf && more) regions.push({ box: shelf, ctl: more, open: () => !shelf.classList.contains('collapsed') && !more.hidden, label: 'things he made' });
+  if (shelf && less) regions.push({ box: shelf, ctl: less, open: () => !shelf.classList.contains('collapsed') && !less.hidden, label: 'things he made' });
   if (notes && notesMore) regions.push({ box: notes, ctl: notesMore, open: () => !notes.classList.contains('collapsed') && !notesMore.hidden, label: 'his notes' });
   if (selfBox && selfMore) regions.push({ box: selfBox, ctl: selfMore, open: () => !selfBox.classList.contains('closed') && !selfMore.hidden, label: 'who he says he is' });
   document.querySelectorAll('details.more, details.allmore').forEach((d) => {

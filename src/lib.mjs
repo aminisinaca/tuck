@@ -16,7 +16,8 @@ export function appendLine(f, o) { fs.mkdirSync(path.dirname(p(f)), { recursive:
 // US dollars per million tokens: [input, cache write, cache read, output]
 function rates(model, promptTokens) {
   if (model.includes('haiku')) return promptTokens > 100000 ? [0.5, 0.625, 0.05, 2.5] : [0.1, 0.125, 0.01, 0.5];
-  return [2, 2.5, 0.2, 10]; // Sonnet 5.5
+  if (model.includes('opus')) return [4, 5, 0.2, 20]; // Opus 5.6
+  return [2, 2.5, 0.1, 10]; // Sonnet 5.6
 }
 export function costOf(model, u = {}) {
   const i = u.input_tokens || 0, w = u.cache_creation_input_tokens || 0, r = u.cache_read_input_tokens || 0;

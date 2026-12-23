@@ -1,13 +1,13 @@
 {
   "keeper": "Sina",
   "model": "claude-haiku-5-5",
-  "bigModel": "claude-sonnet-5-5",
+  "bigModel": "claude-sonnet-5-6",
   "effort": "medium",
   "monthlyCapUsd": 20,
-  "dailyCapUsd": 0.7,
+  "dailyCapUsd": 0.5,
   "wakeCapUsd": 0.08,
   "bigWakeCapUsd": 0.5,
-  "maxTurns": 18,
+  "maxTurns": 24,
   "searchesPerDay": 10,
   "bigWakePriceUsd": 0.5,
   "tipJarUrl": "",
@@ -17,5 +17,6 @@
   "eyes": true,
   "looksPerWake": 5,
   "timezone": "America/Toronto",
-  "reflectHour": 21
+  "reflectHour": 21,
+  "mentorModel": "claude-opus-5-6"
 }
