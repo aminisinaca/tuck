@@ -145,6 +145,7 @@ function flatFallback() {
 }
 
 // ---------- renderer, scene, camera ----------
+const TOUCH = matchMedia('(pointer: coarse)').matches || 'ontouchstart' in window;
 let renderer;
 try {
   renderer = new THREE.WebGLRenderer({ antialias: true });
@@ -152,7 +153,7 @@ try {
   flatFallback();
   throw err;
 }
-renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+renderer.setPixelRatio(Math.min(window.devicePixelRatio, TOUCH ? 1.5 : 2));   // phones draw fewer pixels to keep the frame rate
 renderer.shadowMap.enabled = true;               // the low sun throws long shadows of grass, stones and the lighthouse
 renderer.setSize(window.innerWidth, window.innerHeight);
 document.body.appendChild(renderer.domElement);
@@ -222,9 +223,12 @@ function land(x, z) {
   const point = 2.4 * Math.exp(-((x + 10) ** 2 + (z + 118) ** 2) / (2 * 16 * 16));
   // west of the flats the land falls gently under the sea, so the map has no cliff at its edge
   const west = THREE.MathUtils.smoothstep(-x, 105, 150);
-  return shelf + ripple + point - 3.2 * west;
+  // and the north and south edges of the map fall the same way, so no edge of the land stands over the water
+  const edgeZ = THREE.MathUtils.smoothstep(Math.abs(z), 124, 150);
+  return shelf + ripple + point - 3.2 * Math.max(west, edgeZ);
 }
 
+let groundMesh = null;                          // kept so a tap can be traced down to the sand
 const N = 150, S = 300;
 {
   const pos = [], col = [], idx = [];
@@ -249,7 +253,8 @@ const N = 150, S = 300;
   g.setAttribute('color', new THREE.Float32BufferAttribute(col, 3));
   g.setIndex(idx);
   g.computeVertexNormals();
-  const ground = new THREE.Mesh(g, terrainMat);
+  groundMesh = new THREE.Mesh(g, terrainMat);
+  const ground = groundMesh;
   ground.castShadow = true; ground.receiveShadow = true;
   scene.add(ground);
 }
@@ -410,7 +415,7 @@ const hemi = new THREE.HemisphereLight(0xe6eef2, 0x6d604a, 0.8);
 scene.add(hemi);
 const sun = new THREE.DirectionalLight(0xfff0d0, 2);
 sun.castShadow = true;
-sun.shadow.mapSize.set(2048, 2048);
+sun.shadow.mapSize.set(TOUCH ? 1024 : 2048, TOUCH ? 1024 : 2048);
 Object.assign(sun.shadow.camera, { left: -70, right: 70, top: 70, bottom: -70, near: 1, far: 320 });
 sun.shadow.camera.updateProjectionMatrix();
 sun.shadow.bias = -0.0005;
@@ -495,6 +500,7 @@ const intro = document.getElementById('intro');
 intro.addEventListener('click', () => {
   started = true;
   startSound();
+  for (const el of touchUI) el.style.display = 'block';
   intro.style.opacity = 0;
   setTimeout(() => intro.remove(), 1500);
 });
@@ -1120,8 +1126,9 @@ function openNote() { noteEl.style.display = 'block'; noteOpen = true; }
 function closeNote() { noteEl.style.display = 'none'; noteOpen = false; }
 noteEl.addEventListener('click', closeNote);
 
-addEventListener('keydown', (e) => {
-  if (e.code !== 'KeyG' || e.repeat || !started) return;
+// G, or the dig button on a phone: dig up the bottle if it is near, or put the open note down
+function digNear() {
+  if (!started) return;
   if (noteOpen) { closeNote(); return; }
   if (bottleState !== 'buried') return;
   if (Math.hypot(px - BOT.x, pz - BOT.z) > 2.5) {
@@ -1129,7 +1136,8 @@ addEventListener('keydown', (e) => {
   }
   bottleState = 'digging'; digT = 0;
   flash = 'You dig with your hands.'; flashT = 2;
-});
+}
+addEventListener('keydown', (e) => { if (e.code === 'KeyG' && !e.repeat) digNear(); });
 
 // the boat: far out on the water, it comes out only at low tide in the dark, with a lamp on its mast
 const BOAT = { x: 84, z: -34 };
@@ -1185,6 +1193,79 @@ function updateSecrets(dt) {
   }
 }
 
+// ---------- touch: a ring walks, a tap walks to a spot on the sand, two round buttons drop a shell and dig ----------
+const joy = { x: 0, y: 0 };                      // the ring: x to the right, y down, each from -1 to 1
+let walkTo = null;                               // a tapped spot on the sand, walked to
+const touchUI = [];
+const ray = new THREE.Raycaster();
+
+// a tap on the land walks there; a tap on the water says so
+function tapToWalk(cx, cy) {
+  if (!groundMesh) return;
+  cam.updateMatrixWorld();
+  ray.setFromCamera(new THREE.Vector2((cx / innerWidth) * 2 - 1, 1 - (cy / innerHeight) * 2), cam);
+  const hit = ray.intersectObject(groundMesh, false)[0];
+  if (!hit) return;
+  if (!isDry(hit.point.x, hit.point.z)) { flash = 'That is the water. Tap the sand.'; flashT = 2.5; return; }
+  walkTo = { x: hit.point.x, z: hit.point.z, t: 14 };
+}
+// a quick tap that does not drag is a walk; a drag is still a look
+let tapDown = null;
+canvas.style.touchAction = 'none';
+canvas.addEventListener('pointerdown', (e) => { tapDown = { x: e.clientX, y: e.clientY, t: performance.now() }; });
+canvas.addEventListener('pointerup', (e) => {
+  const d = tapDown; tapDown = null;
+  if (!TOUCH || !started || !d) return;
+  if (Math.hypot(e.clientX - d.x, e.clientY - d.y) > 10 || performance.now() - d.t > 350) return;
+  tapToWalk(e.clientX, e.clientY);
+});
+
+if (TOUCH) {
+  const introEl = document.getElementById('intro');
+  const tp = document.createElement('p');
+  tp.textContent = 'On a phone: drag the ring at the bottom left to walk, or tap the sand to walk there. Drag anywhere else to look. The round buttons drop a shell and dig.';
+  introEl.appendChild(tp);
+
+  const pad = document.createElement('div');
+  pad.style.cssText = 'position:fixed;left:18px;bottom:64px;width:132px;height:132px;border-radius:50%;background:rgba(243,234,214,.14);border:2px solid rgba(243,234,214,.45);z-index:3;touch-action:none;display:none';
+  const knob = document.createElement('div');
+  knob.style.cssText = 'position:absolute;left:38px;top:38px;width:56px;height:56px;border-radius:50%;background:rgba(243,234,214,.5);pointer-events:none';
+  pad.appendChild(knob);
+  document.body.appendChild(pad);
+  touchUI.push(pad);
+  let pid = null, ox = 0, oy = 0;
+  const moveRing = (e) => {
+    let dx = e.clientX - ox, dy = e.clientY - oy;
+    const L = Math.hypot(dx, dy), R0 = 66;
+    if (L > R0) { dx *= R0 / L; dy *= R0 / L; }
+    joy.x = dx / R0; joy.y = dy / R0;
+    knob.style.left = (38 + dx) + 'px'; knob.style.top = (38 + dy) + 'px';
+  };
+  pad.addEventListener('pointerdown', (e) => {
+    pid = e.pointerId; pad.setPointerCapture(pid);
+    const r = pad.getBoundingClientRect(); ox = r.left + r.width / 2; oy = r.top + r.height / 2;
+    moveRing(e);
+  });
+  pad.addEventListener('pointermove', (e) => { if (e.pointerId === pid) moveRing(e); });
+  const letGo = (e) => {
+    if (e.pointerId !== pid) return;
+    pid = null; joy.x = 0; joy.y = 0; knob.style.left = '38px'; knob.style.top = '38px';
+  };
+  pad.addEventListener('pointerup', letGo);
+  pad.addEventListener('pointercancel', letGo);
+
+  const button = (label, bottom, fn) => {
+    const b = document.createElement('button');
+    b.textContent = label;
+    b.style.cssText = `position:fixed;right:18px;bottom:${bottom}px;width:66px;height:66px;border-radius:50%;border:2px solid rgba(243,234,214,.5);background:rgba(20,24,28,.45);color:#f4efe4;font:16px Georgia,serif;z-index:3;display:none;touch-action:none`;
+    b.addEventListener('pointerdown', (e) => { e.stopPropagation(); if (started) fn(); });
+    document.body.appendChild(b);
+    touchUI.push(b);
+  };
+  button('shell', 150, dropShell);
+  button('dig', 74, digNear);
+}
+
 // ---------- loop ----------
 let last = performance.now();
 function frame(now) {
@@ -1193,16 +1274,25 @@ function frame(now) {
 
   if (started) {
     dayT = (dayT + dt / DAY_SECONDS) % 1;
-    const fwd = ((keys.KeyW || keys.ArrowUp) ? 1 : 0) - ((keys.KeyS || keys.ArrowDown) ? 1 : 0);
-    const side = ((keys.KeyD || keys.ArrowRight) ? 1 : 0) - ((keys.KeyA || keys.ArrowLeft) ? 1 : 0);
+    let fwd = ((keys.KeyW || keys.ArrowUp) ? 1 : 0) - ((keys.KeyS || keys.ArrowDown) ? 1 : 0);
+    let side = ((keys.KeyD || keys.ArrowRight) ? 1 : 0) - ((keys.KeyA || keys.ArrowLeft) ? 1 : 0);
+    fwd = THREE.MathUtils.clamp(fwd - joy.y, -1, 1);     // the ring on a phone adds to the keys
+    side = THREE.MathUtils.clamp(side + joy.x, -1, 1);
     if (keys.KeyQ) yaw += dt * 1.4;
     if (keys.KeyE) yaw -= dt * 1.4;
     const sp = 4.2 * dt;
     const fx = -Math.sin(yaw), fz = -Math.cos(yaw);
     const rx = Math.cos(yaw), rz = -Math.sin(yaw);
     // the water is a wall: you cannot wade into it, and at high tide the shore moves back
-    const nx = THREE.MathUtils.clamp(px + (fx * fwd + rx * side) * sp, -135, 130);
-    const nz = THREE.MathUtils.clamp(pz + (fz * fwd + rz * side) * sp, -130, 130);
+    let mx = fx * fwd + rx * side, mz = fz * fwd + rz * side;
+    if (walkTo) {                                  // a tapped spot on the sand: walk straight to it, until a key or the ring takes over
+      const ax = walkTo.x - px, az = walkTo.z - pz, ad = Math.hypot(ax, az);
+      walkTo.t -= dt;
+      if (ad < 0.6 || walkTo.t <= 0 || fwd || side) walkTo = null;
+      else { mx = ax / ad; mz = az / ad; }
+    }
+    const nx = THREE.MathUtils.clamp(px + mx * sp, -135, 130);
+    const nz = THREE.MathUtils.clamp(pz + mz * sp, -130, 130);
     const dry = (x, z) => land(x, z) >= tide + 0.1;
     if (dry(nx, nz)) { px = nx; pz = nz; }
     else if (dry(nx, pz)) { px = nx; }
