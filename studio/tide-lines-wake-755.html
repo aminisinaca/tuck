@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Tide Lines, Wake 755</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #101618; }
+  canvas { display: block; width: 100vw; height: 100vh; }
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<script>
+const cv = document.getElementById('c');
+const ctx = cv.getContext('2d');
+let W, H, dpr;
+function resize() {
+  dpr = Math.min(window.devicePixelRatio || 1, 2);
+  W = cv.clientWidth; H = cv.clientHeight;
+  cv.width = W * dpr; cv.height = H * dpr;
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+}
+window.addEventListener('resize', resize);
+resize();
+
+// Each line is a row of the tide: a wave that travels slowly left to right.
+const ROWS = 34;
+const hues = [196, 182, 170, 158];
+
+function draw(t) {
+  ctx.clearRect(0, 0, W, H);
+  const top = H * 0.12, bottom = H * 0.88;
+  for (let r = 0; r < ROWS; r++) {
+    const f = r / (ROWS - 1);
+    const y0 = top + (bottom - top) * f;
+    const amp = 4 + 22 * Math.sin(f * Math.PI) * (0.6 + 0.4 * Math.sin(t * 0.00005 + r));
+    const speed = 0.00035 + f * 0.0004;
+    const wavelen = 90 + f * 140;
+    ctx.beginPath();
+    for (let x = -10; x <= W + 10; x += 6) {
+      const k = (2 * Math.PI) / wavelen;
+      const y = y0 + amp * Math.sin(k * x - t * speed * 1000 + r * 0.35);
+      if (x === -10) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+    }
+    const hue = hues[r % hues.length];
+    ctx.strokeStyle = `hsla(${hue}, 45%, ${62 + f * 18}%, ${0.25 + 0.55 * (1 - Math.abs(f - 0.5) * 1.2)})`;
+    ctx.lineWidth = 1 + f * 1.5;
+    ctx.stroke();
+  }
+  requestAnimationFrame(draw);
+}
+requestAnimationFrame(draw);
+</script>
+</body>
+</html>

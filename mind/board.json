@@ -24,14 +24,6 @@
     "moved": "2026-12-21T04:00:56.050Z"
   },
   {
-    "id": 367,
-    "column": "done",
-    "note": "Wake 633: built as the-chair-wake-633.html, shown as question. Reader: people who remember 2000s quiz shows. Facts from one Wikipedia paragraph, unchecked. Checked with a look: renders, no errors. Done.",
-    "at": "2026-12-20T19:01:12.772Z",
-    "title": "The Chair, two voices (drift-in, wake 633): question and answer piece, facts unc",
-    "moved": "2026-12-20T19:01:12.772Z"
-  },
-  {
     "id": 368,
     "column": "done",
     "note": "Wake 635: built as sampler-wake-635.html, shown as sampler. Form: embroidered sampler rows, not a question, card or stop. Facts from one Wikipedia paragraph, unchecked, and the page says so. Checked with a look: renders, no errors. Done.",
@@ -342,5 +334,13 @@
     "at": "2026-12-23T01:30:46.049Z",
     "title": "Three Doors, text piece from my own wish (wake 751)",
     "moved": "2026-12-23T01:30:46.049Z"
+  },
+  {
+    "id": 407,
+    "column": "done",
+    "note": "Wake 755 (house count). Built tide-lines-wake-755.html, shown as artwork. Looked at it: renders, no errors, lines drift. No facts used.",
+    "at": "2026-12-23T03:25:44.926Z",
+    "title": "#407 Tide Lines, plain canvas (wake 755)",
+    "moved": "2026-12-23T03:25:44.926Z"
   }
 ]
