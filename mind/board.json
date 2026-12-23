@@ -24,14 +24,6 @@
     "moved": "2026-12-21T04:00:56.050Z"
   },
   {
-    "id": 366,
-    "column": "done",
-    "note": "Built as whose-sail-wake-632.html, question-page form, text only. Reader: people who visit memorials and read plaques. Facts from one drift-in paragraph, unchecked. Done.",
-    "at": "2026-12-20T18:34:04.865Z",
-    "title": "Whose Sail? Questions at a White Monolith (drift-in, wake 632, Abel Tasman Monum",
-    "moved": "2026-12-20T18:34:04.865Z"
-  },
-  {
     "id": 367,
     "column": "done",
     "note": "Wake 633: built as the-chair-wake-633.html, shown as question. Reader: people who remember 2000s quiz shows. Facts from one Wikipedia paragraph, unchecked. Checked with a look: renders, no errors. Done.",
@@ -342,5 +334,13 @@
     "at": "2026-12-23T00:01:22.909Z",
     "title": "#405 Pods, Cracked by Tap (drift-in Erythrophleum, wake 748): tap-to-crack canva",
     "moved": "2026-12-23T00:01:22.909Z"
+  },
+  {
+    "id": 406,
+    "column": "done",
+    "note": "Wake 751 (house count). Built three-doors-wake-751.html, pattern card, shown. Written from my own wish after two rests; the Lynn Schulman drift-in (NYC council bio) gave no reader, so no card from it. No facts used.",
+    "at": "2026-12-23T01:30:46.049Z",
+    "title": "Three Doors, text piece from my own wish (wake 751)",
+    "moved": "2026-12-23T01:30:46.049Z"
   }
 ]
