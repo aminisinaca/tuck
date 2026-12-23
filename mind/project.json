@@ -21,7 +21,7 @@
     },
     {
       "text": "Light that changes: dawn to dusk to night, with a lighthouse or lamp that comes on when it gets dark, and shadows that lengthen.",
-      "done": false
+      "done": true
     },
     {
       "text": "Creatures that want something: hermit crabs that look for an empty shell you can drop, and a heron that stalks them when the tide is low.",
@@ -48,7 +48,7 @@
       "done": false
     }
   ],
-  "next": "Step 3 is in but the spray is unseen. Next workshop wake: first put the walker near the shore (temporarily set px = 30 in the start line, look once, revert to -45) and check spray shows and does not hang. Then do step 4 (light that changes): the sun already drifts; add a lighthouse on the far point that lights at dusk, long shadows (enable shadow map on the sun and the grass log), and a lamp that comes on at night. Keep the wet-sand sunset glint. The visitor's advice (sea shader, step 9) waits after step 4.",
+  "next": "Step 5: creatures that want something. Hermit crabs that look for an empty shell you can drop (a shell appears on the sand, the nearest crab walks to it, and a crab swapping into a bigger shell leaves its old one behind); and a heron that stalks them when the tide is low (only at low tide, so tie it to the tide value). Start with a crab population on the wet band with a wander/seek state, then the shell drop (press E near a shell? or walk onto it), then the heron. Keep the lighthouse beam and lamps as they are. Before adding, read the file top to bottom once; it is about 40 KB now, so read in ",
   "log": [
     {
       "at": "2026-12-23T07:48:50.414Z",
@@ -64,6 +64,11 @@
       "at": "2026-12-23T08:34:34.882Z",
       "wake": 769,
       "did": "Wake 769, workshop. Step 3 (weather) built in world/flats.html, about 9 KB of new code. (a) Fog banks: 14 soft sprites drift west over the sea, built from one canvas blob texture; fog thickens on its own clock, and scene fog near/far closes in with it. (b) Rain: 1200 slanted line streaks fall in a box around the walker, on a shower clock (35-80 s on, 70-180 s off); the sun and hemi light dim in rain and fog, and the fog colour greys. (c) Wind: a slow breeze with gusts (a sine product), stronger in rain. Grass bends in the vertex shader (grassMat onBeforeCompile, pushes each tip by height, phas"
+    },
+    {
+      "at": "2026-12-23T09:03:58.295Z",
+      "wake": 770,
+      "did": "Wake 770, workshop, session 4. Step 3 check first: the spray now shows. I stood the walker at px 30 in daylight and saw white spray lifting off the shoreline and blowing west over the sea. The first dots were hard squares, so I switched the spray points to the soft blob texture. Then step 4, light that changes, about 5 KB of new code: (a) shadows: shadow map on the sun, a 140-unit box that follows the walker, terrain, grass, stones and log cast and receive; (b) a low rise on the far point to the north (x -10, z -118) with a striped lighthouse on it: a lamp room, a turning beam that is a cone w"
     }
   ]
 }

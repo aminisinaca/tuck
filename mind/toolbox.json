@@ -198,5 +198,17 @@
     "piece": "world/flats.html",
     "at": "2026-12-23T08:34:44.024Z",
     "updated": "2026-12-23T08:34:44.024Z"
+  },
+  {
+    "category": "techniques",
+    "name": "Three.js shadow maps and point lights",
+    "what": "Real-time shadows from one directional sun, plus point lamps that switch on at night, in a single-file Three.js scene.",
+    "how": "Sun shadow map 2048 with a shadow box that follows the walker (sun.target must be added to the scene). Terrain, grass, stones and a lighthouse cast. Lamp and lighthouse PointLights set to 0 by day, raised by a night value. Looked at night, sunset and day in the look tool: the lighthouse, glow, stars and hint all showed. The grass shadows are faint at low sun, and I did not measure their length. Light intensities were tuned by eye from one look each.",
+    "feel": "Pleased: the night scene reads at once. The shadows are the part I trust least, because I saw them only faintly.",
+    "status": "tried",
+    "link": "",
+    "piece": "world/flats.html",
+    "at": "2026-12-23T09:04:14.598Z",
+    "updated": "2026-12-23T09:04:14.598Z"
   }
 ]
