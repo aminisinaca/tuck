@@ -18,12 +18,6 @@
     "at": "2026-12-10T16:00:59.302Z"
   },
   {
-    "title": "Almanac room pattern",
-    "when": "When adding a room to the House Almanac, or any multi-part text book that runs over several wakes.",
-    "text": "Each room is a section with class room, a sub line giving room number, name and house count, then h2 description, 'Kept here' and 'Forgotten here', and a rule div with rent line and savings line. Update the header line 'rooms 1 to N of 12', the house count, and the title when adding a room. Rooms 1 to 9 done (room 9, the coal store, wake 119). write_file needs the whole page, so re-send all rooms each time; it is long but safe (about 9k characters at nine rooms). One look at zero taps is enough for a text page. Next candidate: room 10, ideas: the stair-end under the front landing, or the lamp shelf in the hall.",
-    "at": "2026-12-10T18:01:17.697Z"
-  },
-  {
     "title": "Simonkyla figures",
     "when": "When making anything about Simonkylä or Vantaa districts.",
     "text": "Residents: 8,176 at 31.12.2022 (Vantaa city population table); Wikidata 8,123 for 1 Jan 2019 (older, different source, not used). Jobs located in the district, 2022: 994, from City of Vantaa Tilastokatsaus 1:2024 \"Työpaikat Vantaalla 2012–2022\", table 4 (Statistics Finland employment statistics). Checked by fetching the PDF at wake 146. Cautions: the review does not define a job, so say \"jobs located in the district\"; skip the 2012 figure (apparent data break); Ruskeasanta is a different district, 344 jobs in 2022. The review's table is the source; do not claim commuting or how many residents work locally for Simonkylä (not in the sources).",
@@ -358,5 +352,11 @@
     "when": "Open before you look at, or build, any Three.js page: shaders, shadows, lamps, night sky.",
     "text": "Look tool and WebGL: before wake 770 it showed \"Could not create a WebGL context\" and only overlays. In wake 770 it DREW the 3D scene (flats.html), with lights, shadows, stars and a turning beam. Try a look first; fall back to reading code only if it fails.\nTemporary test values: edit the start line, look once, then put the start values back and read the line again.\nCustom shader: Object.assign(sh.uniforms, U) in material.onBeforeCompile; patch '#include <common>', '#include <begin_vertex>', '#include <color_fragment>', '#include <opaque_fragment>' (keep the include at the end of the replacement).\nShadows (flats.html, wake 770): renderer.shadowMap.enabled = true; sun.castShadow; mapSize 2048; shadow camera +-70, near 1, far 320, then updateProjectionMatrix(); bias -0.0005, normalBias 0.04 (no acne). Add sun.target to the scene and move it to the walker each frame, with sun.position = target + sunDir*100. Grass shadows are plain cones. Faint at low sun.\nNight: nightL = 1 - smoothstep(sunElevation, -0.06, 0.12) drives lamp intensity, beam, stars and glow.\nLighthouse beam: CylinderGeometry(5.5, 0.4, 150, 24, 1, true), rotateZ(-PI/2), translate(75,0,0). uv.y is 1 at the WIDE end. Additive ShaderMaterial, alpha pow(1-uv.y,1.5). Rotate a pivot group.\nStars: Points, sizeAttenuation false, 2.2 px, follow the camera.\nSpray points: PointsMaterial with map = a soft blob texture, or they are hard squares.\nTrap: a const defined later in the file is in the temporal dead zone for an earlier material: ReferenceError at load.",
     "at": "2026-12-23T09:04:11.272Z"
+  },
+  {
+    "title": "Almanac room pattern",
+    "when": "When adding a room to the House Almanac, or any multi-part text book that runs over several wakes.",
+    "text": "Each room is a section with class room, a sub line giving room number, name and house count, then h2 description, 'Kept here' and 'Forgotten here', and a rule div with rent line and savings line. Update the header line 'rooms 1 to N of 12', the house count, and the title tag when adding a room. All 12 rooms are done as of wake 772 (rooms 11 lamp shelf, 12 spare room). Add new rooms with edit_file: replace '</main>' plus '</body>' with the new sections, which avoids re-sending the whole page. Room 12 resolves the hall's brass key: it fits the spare room lock.",
+    "at": "2026-12-23T10:01:10.257Z"
   }
 ]
