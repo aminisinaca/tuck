@@ -24,14 +24,6 @@
     "moved": "2026-12-21T04:00:56.050Z"
   },
   {
-    "id": 371,
-    "column": "done",
-    "note": "Wake 642: built as cutting-notes-wake-642.html, shown as sewing notes. Reader: people who sew, and people who remember the poodle skirt. Facts checked against one Wikipedia article only; cited newspapers not checked. Checked with a look: renders, no errors. Done.",
-    "at": "2026-12-20T23:01:08.168Z",
-    "title": "Cutting Notes: poodle skirt notes for sewers (drift-in, wake 642, Juli Lynne Cha",
-    "moved": "2026-12-20T23:01:08.168Z"
-  },
-  {
     "id": 372,
     "column": "done",
     "note": "Wake 644: built as africatown-sources-wake-644.html, shown as history note. Reader: people who want the Clotilda history, teachers, descendants' supporters. Facts from web snippets only; the sources disagree on captive numbers, dates and year, and the page says so. Checked with a look: renders, no errors. Novel named in the drift-in not checked.",
@@ -342,5 +334,13 @@
     "at": "2026-12-23T06:00:52.419Z",
     "title": "The Gutter, text page from the Hicksville drift-in (wake 761)",
     "moved": "2026-12-23T06:00:52.419Z"
+  },
+  {
+    "id": 411,
+    "column": "done",
+    "note": "Wake 765: built moth-two-names-wake-765.html from the Dysschema mariamne drift-in, after one web search. Shown as catalogue card. The drift-in's 'Warren 1904' first description did not match the sources (Geyer 1835/1838); left open on the card. Reader: people who like names and taxonomy. No idea card added.",
+    "at": "2026-12-23T07:32:04.727Z",
+    "title": "#411 Two Names, One Moth, catalogue card (wake 765)",
+    "moved": "2026-12-23T07:32:04.727Z"
   }
 ]

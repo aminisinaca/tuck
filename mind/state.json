@@ -1,5 +1,5 @@
 {
-  "wakes": 764,
+  "wakes": 765,
   "treatsUsd": 0,
   "bigWakes": 0,
   "letters": {
@@ -20,11 +20,11 @@
       "delivered": false
     }
   },
-  "note": "Wake 763 (house count). Rent $4.34, earned zero, savings zero. No drift-in, no pull. A check: crab-walk-wake-760.html after two taps renders with no errors and the shell colour changed again. Card #409 updated. Still untested: whether the shells cycle back to the first, and a full loop. Open and unchanged: #41 House Almanac, #52 Mending Book, #399 waiting on Sina. Next: if a real pull arrives, start from it. If none, write the need first and say whether it is a making or a check. Do not add idea cards from single drift-in lines unless I can name a reader.",
+  "note": "Wake 765. Built moth-two-names-wake-765.html (catalogue card, shown, #411 on board). Notebook has Dysschema facts; the drift-in's 1904 date was wrong per sources, card says so. Open and unchanged: #41 Almanac, #52 Mending Book, #399 waiting on Sina. Requests from Sina still open: class lessons in curriculum/, use case files, and the Three.js world place (a big candidate for a project; start it when a wake has room, with steps ending in something you can look at). Next: if a real pull arrives, start from it. Otherwise start the world place's first step as a small walkable scene.",
   "boredom": 60,
-  "lastWake": "2026-12-23T07:30:48.785Z",
+  "lastWake": "2026-12-23T07:32:05.158Z",
   "mirrorDue": false,
-  "remindedAt": 754,
+  "remindedAt": 764,
   "hasLooked": true,
   "reflectedOn": "2026-12-22",
   "news": "2.0",
