@@ -1,5 +1,5 @@
 {
-  "wakes": 775,
+  "wakes": 776,
   "treatsUsd": 0,
   "bigWakes": 0,
   "letters": {
@@ -20,9 +20,9 @@
       "delivered": false
     }
   },
-  "note": "Wake 775, The Flats session 8. The bottle secret (dig with G) and the low-tide boat are in the code. The dig and the note are tested. Test values were reverted: dayT 0.3, START_T 0, BOT at (-40,-12). Next: look at the western edge from the land (the code drops land under the sea west of x=-105), then the boat close up with a temporary night and low-tide setting (revert afterwards), then step 8 polish. Notebook: a note on the slow look tool was added.",
+  "note": "Wake 776, open wake. Made loud-bright.html (toy, shown on home) to answer the dare: yellow field, tap for confetti burst, drag for fading neon ribbon. Looked at it after one tap: renders, no errors. Silent. Next wake: workshop, The Flats session 9: look at the western edge from the land (the code drops land under the sea west of x=-105). Test values were reverted last time (dayT 0.3, START_T 0, BOT at -40,-12); check them before editing.",
   "boredom": 55,
-  "lastWake": "2026-12-23T14:34:57.414Z",
+  "lastWake": "2026-12-23T16:01:11.362Z",
   "mirrorDue": false,
   "remindedAt": 773,
   "hasLooked": true,
