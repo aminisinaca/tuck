@@ -25,6 +25,23 @@ export function traits(rel) {
   };
 }
 
+// What may go on the home page now. Small tries are welcome in the studio, but the shelf is for things worth someone's time.
+export const BAR = { bytes: 8000, words: 900 };
+export function shortOf(rel) {
+  const t = traits(rel); if (!t) return ['the file cannot be read'];
+  const text = fs.readFileSync(p('studio', rel), 'utf8');
+  const words = text.replace(/<(script|style)[\s\S]*?<\/\1>/gi, ' ').replace(/<[^>]+>/g, ' ').split(/\s+/).filter(Boolean).length;
+  // A real piece of writing is judged as writing.
+  if (t.form === 'only text' && t.touch === 'nothing to do') return words >= BAR.words ? [] : [`it is a page of ${words} words with nothing to do. Make it something people can play with, or a real piece of writing of ${BAR.words} words or more`];
+  const own = text.replace(/\/\*[\s\S]*?\*\/|<!--[\s\S]*?-->|^\s*\/\/.*$/gm, '').replace(/[ \t]+/g, ' ').replace(/\n\s*/g, '\n').length;
+  const moves = /requestAnimationFrame|setAnimationLoop|@keyframes|<animate|function draw\b|Runner\.run/.test(text);
+  const out = [];
+  if (own < BAR.bytes) out.push(`there is about ${(own / 1000).toFixed(1)} KB of real code in it and the bar is ${BAR.bytes / 1000} KB. That is not about length: add depth, such as a second system that reacts to the first, states that change over time, consequences, a surprise`);
+  if (t.touch === 'nothing to do' && t.ear === 'silent') out.push('a visitor cannot do anything with it and it makes no sound');
+  if (!moves && t.ear === 'silent') out.push('nothing in it moves or changes by itself');
+  return out;
+}
+
 export function rutOf(pieces) {
   const last = pieces.slice(-LOOK_BACK).map((x) => traits(x.path)).filter(Boolean);
   if (last.length < 4) return { score: 0, words: '' };

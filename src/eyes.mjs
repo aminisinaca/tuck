@@ -85,7 +85,7 @@ function libPage(url) {
   return { type: { '.js': 'text/javascript', '.json': 'application/json' }[path.extname(file)] || 'text/plain', body: fs.readFileSync(file) };
 }
 
-export async function look(file, taps = [], { chrome = process.env.CHROME_PATH || '/usr/bin/google-chrome', timeoutMs = 25000, root, tall = 0, waitMs = 0, listen = false } = {}) {
+export async function look(file, taps = [], { chrome = process.env.CHROME_PATH || '/usr/bin/google-chrome', timeoutMs = 40000, root, tall = 0, waitMs = 0, listen = false, keys = [], frames = 1 } = {}) {
   const svg = /\.svg$/i.test(file);
   const source = fs.readFileSync(file, 'utf8');
   const body = svg || root ? source : `<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">\n${source}`;
@@ -93,7 +93,8 @@ export async function look(file, taps = [], { chrome = process.env.CHROME_PATH |
   const home = fs.mkdtempSync(path.join(os.tmpdir(), 'eyes-'));
   const proc = spawn(chrome, [
     '--headless', '--remote-debugging-pipe', `--user-data-dir=${home}`, '--no-first-run', '--no-default-browser-check',
-    '--disable-gpu', '--hide-scrollbars', '--mute-audio', '--disable-background-networking', '--disable-component-update', '--disable-sync',
+    // Newer Chrome only draws WebGL without a graphics card when asked to. Without these, his 3D pages are blank to him.
+    '--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--hide-scrollbars', '--mute-audio', '--disable-background-networking', '--disable-component-update', '--disable-sync',
     // Belt and braces: every request is also refused below.
     '--proxy-server=127.0.0.1:9', '--proxy-bypass-list=<-loopback>', '--host-resolver-rules=MAP * ~NOTFOUND',
     '--force-webrtc-ip-handling-policy=disable_non_proxied_udp',
@@ -171,10 +172,21 @@ export async function look(file, taps = [], { chrome = process.env.CHROME_PATH |
       await send('Input.dispatchMouseEvent', { type: 'mouseReleased', ...at });
       await sleep(350);
     }
-    if (waitMs) await sleep(Math.min(waitMs, 8000));
+    // Holding keys, so he can walk around in his own worlds.
+    for (const { key, ms } of keys) {
+      const code = key.length === 1 ? { key, code: /[a-z]/.test(key) ? `Key${key.toUpperCase()}` : key === ' ' ? 'Space' : `Digit${key}`, windowsVirtualKeyCode: key.toUpperCase().charCodeAt(0) } : { key, code: key, windowsVirtualKeyCode: { ArrowLeft: 37, ArrowUp: 38, ArrowRight: 39, ArrowDown: 40, Enter: 13 }[key] };
+      await send('Input.dispatchKeyEvent', { type: 'keyDown', ...code });
+      await sleep(ms);
+      await send('Input.dispatchKeyEvent', { type: 'keyUp', ...code });
+    }
+    // More than one frame shows what moves.
+    const film = [];
+    const gap = Math.min(waitMs, 8000) / Math.max(1, frames);
+    for (let i = 1; i < frames; i++) { film.push((await send('Page.captureScreenshot', { format: 'jpeg', quality: 60 })).data); await sleep(gap); }
+    if (waitMs) await sleep(frames > 1 ? gap : Math.min(waitMs, 8000));
     const sound = listen ? (await send('Runtime.evaluate', { expression: HEAR, returnByValue: true })).result?.value || null : undefined;
     const { data } = await send('Page.captureScreenshot', { format: 'jpeg', quality: 70 });
-    return { data, sound, errors: [...new Set(errors)].slice(0, 5).map((e) => String(e).slice(0, 200)) };
+    return { data, film, sound, errors: [...new Set(errors)].slice(0, 5).map((e) => String(e).slice(0, 200)) };
   })();
 
   try {

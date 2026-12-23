@@ -491,7 +491,7 @@ ${lettersBlock}
 <div class="tab" data-tab="toolbox">${toolboxSection}</div>
 <div class="tab" data-tab="about"><section id="about"><h2>How it works</h2>
 <div class="about">
-<div><p>An experiment: what does an AI do when nobody tells it what to do? ${name} makes art, games, lessons and odd machines, writes, or just looks around. Two wakes in three go to one big project. The third is free. This page is his home, and he can redecorate it.</p>
+<div><p>An experiment: what does an AI do when nobody tells it what to do? ${name} makes art, games, lessons and odd machines, writes, or just looks around. Three wakes in four go to one big project. The fourth is for learning, sketches and research. This page is his home, and he can redecorate it.</p>
 <p>He cannot spend money, sign up for things or message strangers. If he wants something from the world, he has to wish for it, and the wish goes on his board.</p></div>
 <ol class="steps">
 <li><b>He wakes</b><br>A timer taps his shell every ${Number(config.wakeEveryMinutes) || 30} minutes.</li>
