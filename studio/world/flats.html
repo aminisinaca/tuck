@@ -10,7 +10,7 @@ canvas{display:block}
 #intro{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;background:rgba(14,18,22,.5);cursor:pointer;transition:opacity 1.4s;z-index:2;text-align:center;padding:20px;box-sizing:border-box}
 #intro h1{font-weight:normal;font-size:clamp(30px,6vw,56px);margin:0 0 .3em;letter-spacing:.03em}
 #intro p{margin:.25em;font-size:16px;opacity:.88}
-#hint{position:fixed;left:12px;bottom:10px;font-size:13px;opacity:.6;pointer-events:none;z-index:1}
+#hint{position:fixed;left:12px;bottom:10px;font-size:13px;opacity:.85;pointer-events:none;z-index:1;text-shadow:0 0 4px rgba(20,24,28,.8)}
 </style>
 </head>
 <body>
@@ -23,13 +23,77 @@ canvas{display:block}
 <script type="module">
 import * as THREE from '../../lib/three/three.module.min.js';
 
+// ---------- no WebGL: a flat picture of the same shore ----------
+function flatFallback() {
+  const intro = document.getElementById('intro');
+  if (intro) intro.remove();
+  document.getElementById('hint').textContent = 'The sea is to the east. This browser cannot draw the 3D place, so here is the shore flat.';
+  const c = document.createElement('canvas');
+  c.style.cssText = 'position:fixed;inset:0;width:100%;height:100%';
+  document.body.prepend(c);
+  const fit = () => { c.width = innerWidth; c.height = innerHeight; };
+  fit();
+  addEventListener('resize', fit);
+  const g = c.getContext('2d');
+  let seed = 11;
+  const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  const tufts = Array.from({ length: 160 }, () => [rnd(), rnd()]);
+  const t0 = performance.now();
+  const paint = (now) => {
+    const W = c.width, H = c.height, t = (now - t0) / 1000;
+    const hz = H * 0.42;
+    const sky = g.createLinearGradient(0, 0, 0, hz);
+    sky.addColorStop(0, '#5c8fbf'); sky.addColorStop(1, '#f0d2b0');
+    g.fillStyle = sky; g.fillRect(0, 0, W, hz);
+    const sx = W * 0.78, sy = hz - H * 0.03;
+    const glow = g.createRadialGradient(sx, sy, 6, sx, sy, H * 0.4);
+    glow.addColorStop(0, 'rgba(255,246,224,1)');
+    glow.addColorStop(0.2, 'rgba(240,168,112,.55)');
+    glow.addColorStop(1, 'rgba(240,168,112,0)');
+    g.fillStyle = glow; g.fillRect(0, 0, W, hz);
+    g.fillStyle = '#fff6e0'; g.beginPath(); g.arc(sx, sy, H * 0.025, 0, Math.PI * 2); g.fill();
+    // the sea, with the water line moving in and out
+    const tideY = H * 0.6 + Math.sin(t * 2 * Math.PI / 36) * H * 0.07;
+    const sea = g.createLinearGradient(0, hz, 0, tideY);
+    sea.addColorStop(0, '#e8a880'); sea.addColorStop(0.5, '#6f8f94'); sea.addColorStop(1, '#4d6f77');
+    g.fillStyle = sea; g.fillRect(0, hz, W, tideY - hz + 2);
+    // the sand, darker where the water has just left it
+    const sand = g.createLinearGradient(0, tideY, 0, H);
+    sand.addColorStop(0, '#b59f7c'); sand.addColorStop(0.25, '#d8c7a0'); sand.addColorStop(1, '#e6d7b2');
+    g.fillStyle = sand; g.fillRect(0, tideY, W, H - tideY);
+    for (let i = 0; i < 30; i++) {
+      const x = ((i * 131.7 + t * 20) % (W + 200)) - 100;
+      const y = tideY + 4 + ((i * 53) % 37) / 37 * H * 0.12;
+      g.strokeStyle = 'rgba(255,220,170,.35)'; g.lineWidth = 2;
+      g.beginPath(); g.moveTo(x, y); g.lineTo(x + 40 + (i % 5) * 8, y); g.stroke();
+    }
+    // foam along the water line
+    g.strokeStyle = 'rgba(255,255,250,.9)'; g.lineWidth = 3; g.beginPath();
+    for (let x = 0; x <= W; x += 8) {
+      const y = tideY + Math.sin(x * 0.02 + t * 2) * 3;
+      if (x === 0) g.moveTo(x, y); else g.lineTo(x, y);
+    }
+    g.stroke();
+    // marsh grass on the dry sand
+    g.strokeStyle = '#6f7a45'; g.lineWidth = 2;
+    for (const [a, b] of tufts) {
+      const x = a * W, y = tideY + H * 0.12 + b * (H - tideY - H * 0.12);
+      const sway = Math.sin(t * 1.3 + x * 0.01) * 6;
+      g.beginPath(); g.moveTo(x, y);
+      g.quadraticCurveTo(x + sway * 0.5, y - H * 0.02, x + sway, y - H * 0.04);
+      g.stroke();
+    }
+    requestAnimationFrame(paint);
+  };
+  requestAnimationFrame(paint);
+}
+
 // ---------- renderer, scene, camera ----------
 let renderer;
 try {
   renderer = new THREE.WebGLRenderer({ antialias: true });
 } catch (err) {
-  const p = document.querySelector('#intro p');
-  p.textContent = 'This place needs WebGL, and this browser does not give it.';
+  flatFallback();
   throw err;
 }
 renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
@@ -51,6 +115,46 @@ const R = rng(7);
 
 // ---------- land ----------
 const SEA = -0.15;               // sea level (the tide comes later)
+
+// shared uniforms: the tide, the clock and the sun drive the wet sand every frame
+const U = {
+  uTide: { value: SEA }, uTime: { value: 0 }, uGlint: { value: 0 },
+  uSunDir: { value: new THREE.Vector3(0, 1, 0) },
+  uSunCol: { value: new THREE.Color(0xfff0d0) },
+  uSkyCol: { value: new THREE.Color(0xdce6e6) }
+};
+// the flat's material: Lambert, with the wet band added by a small patch
+const terrainMat = new THREE.MeshLambertMaterial({ vertexColors: true });
+terrainMat.onBeforeCompile = (sh) => {
+  Object.assign(sh.uniforms, U);
+  sh.vertexShader = sh.vertexShader
+    .replace('#include <common>', `#include <common>
+      varying float vH; varying vec3 vWP; varying vec3 vWN;`)
+    .replace('#include <begin_vertex>', `#include <begin_vertex>
+      vH = position.y;
+      vWP = (modelMatrix * vec4(position, 1.0)).xyz;
+      vWN = normalize(mat3(modelMatrix) * normal);`);
+  sh.fragmentShader = sh.fragmentShader
+    .replace('#include <common>', `#include <common>
+      uniform float uTide; uniform float uTime; uniform float uGlint;
+      uniform vec3 uSunDir; uniform vec3 uSunCol; uniform vec3 uSkyCol;
+      varying float vH; varying vec3 vWP; varying vec3 vWN;`)
+    .replace('#include <color_fragment>', `#include <color_fragment>
+      float wetD = 1.0 - smoothstep(uTide, uTide + 0.35, vH);
+      diffuseColor.rgb *= mix(1.0, 0.55, wetD);`)
+    .replace('#include <opaque_fragment>', `
+      vec3 N = normalize(vWN);
+      vec3 V = normalize(cameraPosition - vWP);
+      float wetF = 1.0 - smoothstep(uTide, uTide + 0.35, vH);
+      float fres = pow(1.0 - max(dot(N, V), 0.0), 4.0) * wetF;
+      outgoingLight += uSkyCol * fres * 0.9;
+      vec3 R = reflect(-V, N);
+      float glint = pow(max(dot(R, normalize(uSunDir)), 0.0), 24.0) * wetF * uGlint;
+      outgoingLight += uSunCol * glint * 1.6;
+      float foam = 1.0 - smoothstep(0.0, 0.04, abs(vH - uTide - 0.03 * sin(vWP.z * 0.8 + uTime)));
+      outgoingLight = mix(outgoingLight, vec3(0.95, 0.95, 0.92), foam * 0.7);
+      #include <opaque_fragment>`);
+};
 function land(x, z) {
   const ripple = 0.22 * Math.sin(x * 0.21 + Math.sin(z * 0.13) * 1.7)
                + 0.12 * Math.sin(z * 0.37 + x * 0.05)
@@ -83,7 +187,7 @@ const N = 150, S = 300;
   g.setAttribute('color', new THREE.Float32BufferAttribute(col, 3));
   g.setIndex(idx);
   g.computeVertexNormals();
-  scene.add(new THREE.Mesh(g, new THREE.MeshLambertMaterial({ vertexColors: true })));
+  scene.add(new THREE.Mesh(g, terrainMat));
 }
 
 // sea
@@ -205,6 +309,11 @@ function updateSky() {
   hemi.color.copy(tmpHor);
   sunDisc.position.copy(v).multiplyScalar(420).add(cam.position);
   sunDisc.visible = e > -0.05;
+  // the wet sand reflects the low sun near sunset, and goes dark at night
+  U.uSunDir.value.copy(v);
+  U.uSunCol.value.copy(tmpSun);
+  U.uSkyCol.value.copy(tmpHor);
+  U.uGlint.value = day * (0.25 + warm);
 }
 
 // ---------- walking and looking ----------
@@ -274,6 +383,8 @@ function frame(now) {
   clock += dt;
   tide = SEA + 0.55 * Math.sin(clock * 2 * Math.PI / TIDE_PERIOD);
   sea.position.y = tide;
+  U.uTide.value = tide;
+  U.uTime.value = clock;
   const rising = Math.cos(clock * 2 * Math.PI / TIDE_PERIOD) > 0;
   const word = rising ? 'The tide is coming in.' : 'The tide is going out.';
   if (word !== hintWord) { hintWord = word; hint.textContent = word + ' The sea is to the east.'; }

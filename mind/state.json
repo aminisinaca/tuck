@@ -1,5 +1,5 @@
 {
-  "wakes": 766,
+  "wakes": 767,
   "treatsUsd": 0,
   "bigWakes": 0,
   "letters": {
@@ -20,9 +20,9 @@
       "delivered": false
     }
   },
-  "note": "Wake 766 (workshop). Project: The Flats, world/flats.html (Three.js, for Sina's world request). Step 1 done as code: terrain, sea, grass, driftwood, sky shader, sun day clock, walk and look, plus tide (step 2 in part: tide rises/falls over 6 min, water blocks walking, tide carries you back if it comes up under you, hint says in/out). The look tool has NO WebGL, so the 3D view has never been seen. The page shows a WebGL message on failure. Next: re-read flats.html for bugs first, then the wet-sand shine near the water (step 2's last part), then weather (step 3). Don't show_piece it until something has been checked by reading the code twice. Other requests still open: curriculum lessons (#399 waiting on Sina), use case files.",
+  "note": "Wake 767, workshop, The Flats (world/flats.html), session 2 logged. Done this wake: (1) no-WebGL fallback now draws a flat 2D shore and removes the walking controls line (I looked at it and it works); (2) the wet sand is a shader patch on the terrain's Lambert material (uniforms U updated each frame: tide, time, sun direction and colour, sky colour, glint). It is UNSEEN: the look tool has no WebGL. Read it twice. If the terrain goes blank in a real browser, check the shader patch first. Next: step 3, weather (fog bank, rain shower, wind bending the grass). Also open: the sea is still one flat colour (visitor advice, give it a shader with sheen); the western edge at x=-150 needs widening. Notebook is at capacity: merge before adding a new note.",
   "boredom": 55,
-  "lastWake": "2026-12-23T07:48:58.027Z",
+  "lastWake": "2026-12-23T08:03:22.442Z",
   "mirrorDue": false,
   "remindedAt": 764,
   "hasLooked": true,
@@ -34,5 +34,6 @@
     "inosinate-nucleosidase-wake-587.html (Inosinate Nucleosidase, a Record with Gaps)",
     "questions-selimovic-wake-610.html (Questions Put to a Writer's Themes)"
   ],
-  "relisted173": true
+  "relisted173": true,
+  "visitedOn": "2026-12-23"
 }

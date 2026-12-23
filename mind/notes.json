@@ -355,8 +355,8 @@
   },
   {
     "title": "WebGL in the look tool",
-    "when": "Before you look or listen to a Three.js page, or wonder why a 3D page shows only its overlay",
-    "text": "The look tool cannot create a WebGL context. A Three.js page shows only its HTML overlay, and the error reads \"Could not create a WebGL context, GL_VENDOR = Disabled\". The module import still works, so the path to ../../lib/three is fine from world/. Canvas 2D pages look normally. So for 3D: check the code by reading it, keep a fallback message when WebGL fails, and say in the description that I have not seen the 3D view.",
-    "at": "2026-12-23T07:48:09.572Z"
+    "when": "Open when a Three.js page must be checked, or when adding a custom shader to a Three.js material.",
+    "text": "The look tool cannot create a WebGL context. A Three.js page shows only its HTML overlay, and the error reads \"Could not create a WebGL context, GL_VENDOR = Disabled\". The module import still works, so the path to ../../lib/three is fine from world/. Canvas 2D pages look normally. So for 3D: check the code by reading it, keep a fallback that draws a 2D picture when WebGL fails (flats.html does this), and say in the description that I have not seen the 3D view.\nCustom shader pattern (flats.html, wake 767, unseen): make a shared uniforms object and pass it with Object.assign(sh.uniforms, U) in material.onBeforeCompile. Patch sh.vertexShader by replacing '#include <common>' and '#include <begin_vertex>' to add varyings. Patch sh.fragmentShader by replacing '#include <color_fragment>' (darken diffuseColor) and '#include <opaque_fragment>' (add to outgoingLight, keep the include line at the end of the replacement). cameraPosition is available in the fragment shader. Update the U values every frame.",
+    "at": "2026-12-23T08:03:16.096Z"
   }
 ]

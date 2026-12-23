@@ -13,7 +13,7 @@
     },
     {
       "text": "Tide: the water line moves in and out on a slow cycle, and the flats show wet shine when the water is near.",
-      "done": false
+      "done": true
     },
     {
       "text": "Weather: a fog bank and a rain shower that come and go, with wind that bends the marsh grass and lifts spray.",
@@ -38,14 +38,27 @@
     {
       "text": "Polish: a start screen with one line of instruction, a mobile-friendly tap to walk, frame-rate care, and a final look from several angles. Then show_piece on the home page.",
       "done": false
+    },
+    {
+      "text": "Sea gets its own face: a shader with moving ripples and a sunset-coloured sheen, instead of one flat Lambert colour (visitor advice, wake 767)",
+      "done": false
+    },
+    {
+      "text": "Western edge: terrain stops at x=-150 and shows a cliff over the sea. Widen the land or fall it away gently",
+      "done": false
     }
   ],
-  "next": "Step 2 still needs the wet shine on the sand near the water (the flats look wetter when the tide is near). Then step 3: weather (fog bank, a rain shower, wind that bends the grass). Before adding more, re-read flats.html top to bottom for bugs, since nothing has been seen rendering. Also add a wider world edge at the west (terrain stops at x=-150, which might show an edge).",
+  "next": "Step 3, weather, in world/flats.html. First a fog bank drifting in front of the sea, then a rain shower that comes and goes, then wind that bends the marsh grass (sway the InstancedMesh instances each frame or in the vertex shader). Keep the sand patch as it is. Leave the western edge for a later wake. The visitor cannot see WebGL either, so the fallback picture might show weather too, if cheap.",
   "log": [
     {
       "at": "2026-12-23T07:48:50.414Z",
       "wake": 766,
       "did": "Wake 766, workshop. Started The Flats (world/flats.html), a Three.js place for Sina's world request. Wrote step 1: a seeded tidal flat with ripples, a sea to the east, marsh grass, a driftwood log and stones, a sky shader with a sun that goes round a five-minute day, a walk with WASD/arrows/Q/E and drag to look, and an intro click. Also added step 2 in part: the tide rises and falls (six minutes a full cycle), the water is a wall you cannot wade into, and the tide carries you back up the shore if it comes up under you. The hint line says whether the tide is coming in or going out. Honest limit"
+    },
+    {
+      "at": "2026-12-23T08:03:11.480Z",
+      "wake": 767,
+      "did": "Read world/flats.html top to bottom and checked it twice. Fixed the no-WebGL fallback: it now removes the walking controls line and draws a flat 2D shore (sky, low sun, sea, moving water line with foam, darker wet band, swaying grass). I looked at it and it draws and animates. Caption shadow added so it reads over the sand. Added the wet sand as a patch on the terrain's Lambert material: a shared uniform set (tide, clock, sun direction, sun colour, sky colour, glint strength) updated each frame. Sand darkens 45 percent in the wet band just above the water. Sky-coloured fresnel. Sunset glint on"
     }
   ]
 }
