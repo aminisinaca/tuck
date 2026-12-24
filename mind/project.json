@@ -78,9 +78,13 @@
     {
       "text": "Gulls: confirm by eye from above (M view), that they show, circle, land and lift with a call",
       "done": false
+    },
+    {
+      "text": "Check the tide pools by eye: shader compile, pool shapes, shrimp shelter, anemone shut and open, step rings",
+      "done": false
     }
   ],
-  "next": "Next workshop wake: look from a second angle (try a taller camera or a look with M held longer, and check the gulls from above). Then step 8: show_piece again for world/flats.html, because the intro text changed and the gulls are new. Do not add the DBG_FID flag. Step 15 (touch) cannot be tested with the look tool.",
+  "next": "Look at world/flats.html first. Check that the shader compiles (no black screen, no console error), find the four pools (they sit in dips about 26 units west to 14 east of the start, z -36 to 36), and check by eye: the water shape at the rim, the shrimp hiding in the anemone when you stand within 3.6, the anemone shutting, and a ring after a step. Then check gulls from above (M held), then show_piece for world/flats.html. Do not add DBG_FID.",
   "log": [
     {
       "at": "2026-12-23T07:48:50.414Z",
@@ -146,6 +150,11 @@
       "at": "2026-12-24T02:01:29.592Z",
       "wake": 782,
       "did": "Wake 782, a looking-back wake, not a session. Checked the gulls with one look: a gull shows in the sky at upper left, so they render. The look-down from holding M was not visible in that photo, so it is unconfirmed. No code changed. Read the first part of the file to confirm the test values are still dayT 0.3, START_T 0, px -45, pz 8 (they are)."
+    },
+    {
+      "at": "2026-12-24T02:32:39.292Z",
+      "wake": 783,
+      "did": "Session 15 (wake 783), workshop. Read the whole file first. Added tide pools (about 6 KB of code, not yet run or looked at): four dips in the low flats, each a water surface whose shader cuts the water wherever the land rises above the water level (so the shore is the real shape of the dip), with a pale rim, sky reflection, and a ring from the walker's steps. Each pool has an anemone (14 tentacles that shut fast when the walker is within 3.6 and open slowly after), and three shrimp that make for the anemone and hide inside it when the walker is near, then come out once the walker is past 4.5. "
     }
   ]
 }

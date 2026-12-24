@@ -1177,6 +1177,9 @@ function secretWords() {
   if (boat.visible && boatK > 0.5) s += ' A small boat is out on the water, with a lamp on its mast.';
   if (bottleState === 'buried' && Math.hypot(px - BOT.x, pz - BOT.z) < 6) s += ' Something glints in the sand close by. Press G.';
   if (sealK > 0.5) s += ' A seal has its head up in the surf, watching you.';
+  for (const P of pools) {
+    if (P.g.visible && Math.hypot(px - P.x, pz - P.z) < 3.6) { s += ' Shrimp are in the tide pool at your feet, and the anemone shuts when you stand near.'; break; }
+  }
   return s;
 }
 
@@ -1491,6 +1494,166 @@ function updateGulls(dt) {
   }
 }
 
+// ---------- tide pools: where the sand dips, the sea leaves water behind when it goes out. Each pool has an anemone that
+// shuts when the walker stands near, and three shrimp that make for its shelter, and come out again once the walker has gone.
+// The shader cuts the water wherever the land rises above the water level, so the shore is the true shape of the dip. ----------
+const PR = 1.7;                                  // a pool's reach from its deepest point
+const PL_GLSL = `
+  float landG(vec2 p) {
+    float x = p.x, z = p.y;
+    float ripple = 0.22 * sin(x * 0.21 + sin(z * 0.13) * 1.7) + 0.12 * sin(z * 0.37 + x * 0.05) + 0.05 * sin(x * 1.3 + z * 0.9);
+    float shelf = 1.3 - max(0.0, x - 18.0) * 0.055;
+    float pt = 2.4 * exp(-((x + 10.0) * (x + 10.0) + (z + 118.0) * (z + 118.0)) / (2.0 * 16.0 * 16.0));
+    return shelf + ripple + pt;
+  }`;
+const anemBodyGeo = new THREE.CylinderGeometry(0.13, 0.17, 0.12, 12);
+const anemMat = new THREE.MeshLambertMaterial({ color: 0xb85c7e });
+const tentGeo = new THREE.ConeGeometry(0.03, 0.3, 5);
+tentGeo.translate(0, 0.15, 0);                   // each tentacle grows up from its hinge
+const tentMat = new THREE.MeshLambertMaterial({ color: 0xe7a3bd });
+const shrimpGeo = new THREE.BoxGeometry(0.1, 0.05, 0.22);
+const shrimpMat = new THREE.MeshLambertMaterial({ color: 0xe8cdb4, transparent: true, opacity: 0.85 });
+
+// a random spot inside a pool that the water covers
+function poolSpot(x, z, L, rnd) {
+  for (let k = 0; k < 20; k++) {
+    const a = rnd() * 6.283, d = Math.sqrt(rnd()) * (PR - 0.35);
+    const sx = x + Math.cos(a) * d, sz = z + Math.sin(a) * d;
+    if (land(sx, sz) < L - 0.04) return [sx, sz];
+  }
+  return [x, z];
+}
+
+function makePool(x, z, L) {
+  const g = new THREE.Group();
+  const mat = new THREE.ShaderMaterial({
+    transparent: true, depthWrite: false,
+    uniforms: {
+      uL: { value: L }, uC: { value: new THREE.Vector2(x, z) }, uR: { value: PR },
+      uRing: { value: new THREE.Vector3(x, z, 9) },   // the ring of the walker's last step: where, and its age
+      uTime: U.uTime, uSkyCol: U.uSkyCol, uSunDir: U.uSunDir, uSunCol: U.uSunCol, uGlint: U.uGlint,
+      uCam: seaU.uCam, uFogC: seaU.uFogC, uFogN: seaU.uFogN, uFogF: seaU.uFogF
+    },
+    vertexShader: `varying vec3 vWP;
+      void main() { vec4 w = modelMatrix * vec4(position, 1.0); vWP = w.xyz; gl_Position = projectionMatrix * viewMatrix * w; }`,
+    fragmentShader: PL_GLSL + `
+      uniform float uL, uR, uTime, uGlint, uFogN, uFogF;
+      uniform vec2 uC;
+      uniform vec3 uRing, uSunDir, uSunCol, uSkyCol, uCam, uFogC;
+      varying vec3 vWP;
+      void main() {
+        vec2 p = vWP.xz;
+        float lnd = landG(p);
+        if (lnd > uL || length(p - uC) > uR) discard;
+        float rim = smoothstep(uL - 0.06, uL, lnd);          // a pale line where the water meets the sand
+        vec2 sl = 0.035 * vec2(sin(p.x * 4.1 + uTime * 1.2), cos(p.y * 3.7 - uTime * 1.0));
+        float d = length(p - uRing.xy);
+        float q = (d - uRing.z * 1.7) * 6.0;
+        float ring = exp(-q * q) * max(0.0, 1.0 - uRing.z / 1.6);
+        vec3 Nn = normalize(vec3(sl.x, 1.0, sl.y));
+        vec3 V = normalize(uCam - vWP);
+        float fres = pow(1.0 - max(dot(Nn, V), 0.0), 3.0);
+        vec3 col = mix(vec3(0.10, 0.20, 0.22), uSkyCol, 0.3 + 0.55 * fres);
+        vec3 Rf = reflect(-V, Nn);
+        col += uSunCol * pow(max(dot(Rf, normalize(uSunDir)), 0.0), 60.0) * (0.3 + uGlint);
+        col += ring * 0.3 * uSkyCol;
+        col = mix(col, vec3(0.86, 0.85, 0.8), rim * 0.55);
+        float fog = smoothstep(uFogN, uFogF, length(uCam - vWP));
+        gl_FragColor = vec4(mix(col, uFogC, fog), 0.72 + 0.25 * rim);
+      }`
+  });
+  const plane = new THREE.Mesh(new THREE.CircleGeometry(PR + 0.2, 28), mat);
+  plane.rotation.x = -Math.PI / 2;
+  plane.position.set(x, L, z);
+  g.add(plane);
+
+  const anem = new THREE.Group();
+  anem.position.set(x, land(x, z) + 0.01, z);
+  const body = new THREE.Mesh(anemBodyGeo, anemMat);
+  body.position.y = 0.04;
+  anem.add(body);
+  const tents = [];
+  for (let k = 0; k < 14; k++) {
+    const a = k / 14 * Math.PI * 2;
+    const hinge = new THREE.Group();
+    hinge.position.set(Math.cos(a) * 0.12, 0.09, Math.sin(a) * 0.12);
+    hinge.rotation.order = 'YXZ';                // tilt first, then turn to face out from the centre
+    hinge.rotation.y = Math.PI / 2 - a;
+    hinge.add(new THREE.Mesh(tentGeo, tentMat));
+    anem.add(hinge);
+    tents.push(hinge);
+  }
+  g.add(anem);
+
+  const shrimp = [];
+  for (let k = 0; k < 3; k++) {
+    const m = new THREE.Mesh(shrimpGeo, shrimpMat);
+    const s = poolSpot(x, z, L, poolRng);
+    m.position.set(s[0], land(s[0], s[1]) + 0.05, s[1]);
+    g.add(m);
+    shrimp.push({ m, x: s[0], z: s[1], tx: s[0], tz: s[1], t: 0, spd: 0.35, goal: 'wander', hid: false });
+  }
+  scene.add(g);
+  return { x, z, L, g, mat, anem, tents, open: 1, shrimp };
+}
+
+// the pools: four dips in the low flats, each in the 'deepest point' found within reach
+const poolRng = rng(57);
+const pools = [];
+for (let guard = 0; pools.length < 4 && guard < 6000; guard++) {
+  const x0 = -26 + poolRng() * 40, z0 = -36 + poolRng() * 72;
+  const h0 = land(x0, z0);
+  if (h0 < SEA + 0.25 || h0 > SEA + 0.85) continue;
+  if (Math.hypot(x0 - 12, z0 + 4) < 7 || Math.hypot(x0 - LP.x, z0 - LP.z) < 6 || Math.hypot(x0 - BOT.x, z0 - BOT.z) < 6) continue;
+  if (pools.some((q) => Math.hypot(q.x - x0, q.z - z0) < 9)) continue;
+  let lo = 1e9, cx = x0, cz = z0;
+  for (let a = 0; a < 16; a++) for (let k = 0; k <= 4; k++) {
+    const aa = a / 16 * Math.PI * 2, rr = PR * k / 4;
+    const x = x0 + Math.cos(aa) * rr, z = z0 + Math.sin(aa) * rr, h = land(x, z);
+    if (h < lo) { lo = h; cx = x; cz = z; }
+  }
+  pools.push(makePool(cx, cz, lo + 0.12));
+}
+
+let poolPX = px, poolPZ = pz;
+function updatePools(dt) {
+  const moved = Math.hypot(px - poolPX, pz - poolPZ) > 0.6 * dt;   // the walker is stepping, not standing
+  poolPX = px; poolPZ = pz;
+  for (const P of pools) {
+    const ru = P.mat.uniforms.uRing.value;
+    ru.z = Math.min(9, ru.z + dt);
+    const dW = Math.hypot(px - P.x, pz - P.z);
+    if (moved && dW < PR + 0.6 && ru.z > 0.9) { ru.x = px; ru.y = pz; ru.z = 0; }
+    P.g.visible = tide < P.L - 0.02;                  // the sea covers the pool at high water
+    if (!P.g.visible) continue;
+    // the anemone shuts fast when the walker is near, and opens slowly once they have gone
+    const near = dW < 3.6;
+    P.open += ((near ? 0 : 1) - P.open) * Math.min(1, dt * (near ? 3 : 0.6));
+    for (const t of P.tents) t.rotation.x = 0.9 * P.open;
+    P.anem.scale.y = 0.55 + 0.45 * P.open;
+    for (const s of P.shrimp) {
+      if (s.hid) {                                    // sheltered in the anemone until the walker has gone
+        if (dW > 4.5) { s.hid = false; s.m.visible = true; s.goal = 'wander'; s.spd = 0.35; s.t = 0; }
+        continue;
+      }
+      if (dW < 3.6) { s.goal = 'shelter'; s.tx = P.x; s.tz = P.z; s.spd = 1.2; }
+      else if (s.goal === 'shelter') { s.goal = 'wander'; s.spd = 0.35; s.t = 0; }
+      if (s.goal === 'wander') {
+        s.t -= dt;
+        if (s.t <= 0) { const p2 = poolSpot(P.x, P.z, P.L, Math.random); s.tx = p2[0]; s.tz = p2[1]; s.t = 2 + Math.random() * 3; }
+      }
+      const dx = s.tx - s.x, dz = s.tz - s.z, d = Math.hypot(dx, dz);
+      if (d > 0.01) {
+        const st = Math.min(d, s.spd * dt);
+        s.x += dx / d * st; s.z += dz / d * st;
+        s.m.rotation.y = Math.atan2(dx, dz);
+      }
+      if (s.goal === 'shelter' && Math.hypot(s.x - P.x, s.z - P.z) < 0.25) { s.hid = true; s.m.visible = false; }
+      s.m.position.set(s.x, land(s.x, s.z) + 0.05, s.z);
+    }
+  }
+}
+
 // ---------- loop ----------
 let last = performance.now();
 function frame(now) {
@@ -1562,6 +1725,7 @@ function frame(now) {
   updateSecrets(dt);
   updateSeal(dt);
   updateGulls(dt);
+  updatePools(dt);
   renderer.render(scene, cam);
   requestAnimationFrame(frame);
 }
