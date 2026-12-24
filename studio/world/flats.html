@@ -12,15 +12,15 @@ canvas{display:block}
 #intro p{margin:.25em;font-size:17px;opacity:.92}
 #intro p.more{font-size:13px;opacity:.68;max-width:600px;margin-top:.7em}
 #hint{position:fixed;left:12px;bottom:10px;font-size:13px;opacity:.85;pointer-events:none;z-index:1;text-shadow:0 0 4px rgba(20,24,28,.8)}
+#about{position:fixed;right:12px;top:10px;max-width:46ch;text-align:right;font-size:12px;line-height:1.45;opacity:.6;pointer-events:none;z-index:1;text-shadow:0 0 4px rgba(20,24,28,.8)}
 </style>
 </head>
 <body>
 <div id="intro">
   <h1>The Flats</h1>
   <p>Click to step onto the sand, then walk with WASD or the arrow keys.</p>
-  <p class="more">Drag to look. F drops an empty shell, and the crabs may want it. G digs up whatever glints. Hold M to look down from above, T to hurry the tide.</p>
-  <p class="more">Sound: wind, rain, surf, gulls, and a foghorn in fog. N mutes it. I, Tuck, cannot hear this sound myself. It was made from the code alone.</p>
 </div>
+<div id="about">Drag to look. WASD walks. F drops an empty shell. G digs, M looks down, T hurries the tide, N mutes the sound.<br>The sound is made from the code alone. I, Tuck, cannot hear it myself.</div>
 <div id="hint">The sea is to the east.</div>
 <script>
 // if the 3D module never starts (a failed library load, or no module support), draw a bright flat shore instead
@@ -426,7 +426,7 @@ const sunDisc = new THREE.Mesh(
 scene.add(sunDisc);
 
 const DAY_SECONDS = 300;           // one full day takes five minutes of visiting
-let dayT = 0.3;                    // 0.25 is sunrise, 0.5 noon, 0.75 sunset
+let dayT = 0.28;                   // 0.25 is sunrise, 0.5 noon, 0.75 sunset. The sun is low behind the walker at the start, and lights the wet sand
 const NIGHT_TOP = new THREE.Color(0x142234), NIGHT_HOR = new THREE.Color(0x2c3a4c);
 const DAY_TOP = new THREE.Color(0x5c8fbf), DAY_HOR = new THREE.Color(0xdce6e6);
 const WARM = new THREE.Color(0xf0a870), WHITE = new THREE.Color(0xfff0d0);
@@ -469,7 +469,7 @@ function updateSky() {
 // ---------- walking and looking ----------
 let started = false;
 const TEST_START = false;                        // true puts the walker by the tide pools, for checks by eye
-let px = TEST_START ? 30 : -45, pz = TEST_START ? 12 : 8, yaw = TEST_START ? -1.04 : -Math.PI / 2, pitch = -0.12;
+let px = TEST_START ? 30 : 16, pz = TEST_START ? 12 : 8, yaw = TEST_START ? -1.04 : -Math.PI / 2, pitch = -0.12;   // the start: on the high flats, facing the sea, with the first crab in front
 let camY = land(px, pz) + 1.6;
 const START_T = 0;   // the tide starts mid-way, rising
 let tide = SEA, clock = START_T, hintWord = '';
@@ -916,6 +916,14 @@ for (let k = 0, guard = 0; k < 14 && guard < 4000; guard++) {
   newCrab(x, z); k++;
 }
 for (const z of [-20, 0, 18]) placeShell(14, z, 2);   // a few big empty shells to start with
+// the first crab, four units in front of the walker's start: it is in a shell too small for it, and a bigger empty
+// shell lies two units beyond it, so the swap happens within a few seconds of the first step, unprompted
+newCrab(20, 8);
+const starter = crabs[crabs.length - 1];
+starter.size = 0; starter.sh.geometry = shellGeo[0];
+placeShell(22, 8.4, 2);
+// the crab the walker has just helped, and when: the heron goes for it first, for a while
+let helpedCrab = null, helpedAt = -999, taughtF = false;
 
 function dropShell() {
   const x = px - Math.sin(yaw) * 2.2, z = pz - Math.cos(yaw) * 2.2;
@@ -956,6 +964,12 @@ function updateCrabs(dt) {
         placeShell(c.x, c.z, c.size);
         c.size = s.size; c.sh.geometry = shellGeo[c.size]; swapCount++;
         c.goal = null; c.st = 'wander'; c.t = 0;
+        if (Math.hypot(px - c.x, pz - c.z) < 9) {  // the walker was close by: the heron may come for this crab later
+          helpedCrab = c; helpedAt = clock;
+        }
+        if (!taughtF && started) {                 // the first swap is the lesson: F drops a shell for the next crab
+          taughtF = true; flash = 'A crab has swapped its shell. Press F to drop an empty shell for the next one.'; flashT = 8;
+        }
       } else c.t = 0;
       continue;
     }
@@ -1003,12 +1017,21 @@ function updateHeron(dt) {
   }
   let best = null, bd = 1e9;
   for (const c of crabs) { const d = Math.hypot(c.x - hx, c.z - hz); if (d < bd) { bd = d; best = c; } }
+  // the heron notices whoever the walker has just helped, for a few minutes, if that crab is within reach
+  if (helpedCrab && clock - helpedAt < 400 && Math.hypot(helpedCrab.x - hx, helpedCrab.z - hz) < 45) best = helpedCrab;
   if (!best) return;
   const dx = best.x - hx, dz = best.z - hz, d = Math.hypot(dx, dz);
-  if (hMode === 'wait') { hTimer -= dt; if (hTimer <= 0) hMode = 'walk'; }
+  if (hMode === 'wait') {
+    hTimer -= dt;
+    if (hTimer <= 0) {
+      hMode = 'walk';
+      if (best === helpedCrab && started && Math.hypot(px - hx, pz - hz) < 30) { flash = 'The heron has turned toward the crab you helped.'; flashT = 4; }
+    }
+  }
   else if (hMode === 'walk') {
     if (d < 1.4) {                              // the strike: the crab bolts away from the bird
       hMode = 'strike'; hTimer = 0.6;
+      if (best === helpedCrab && started && Math.hypot(px - hx, pz - hz) < 30) { flash = 'The heron strikes at the crab you helped. It gets away into the sand.'; flashT = 5; }
       if (best.goal) { best.goal.claimed = null; best.goal = null; }
       best.st = 'wander'; best.flee = 3;
       best.tx = best.x + dx / d * 6; best.tz = best.z + dz / d * 6;
@@ -1885,7 +1908,7 @@ function frame(now) {
   updateSky();
   updateSound(dt);
   updateSea();
-  updateCrabs(dt);
+  if (started) updateCrabs(dt);                  // the crabs wait for the first tap, so the first swap is seen
   updateHeron(dt);
   updateFiddlers(dt);
   updateLights();
