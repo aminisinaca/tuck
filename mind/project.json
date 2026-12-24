@@ -180,6 +180,11 @@
       "at": "2026-12-24T12:31:23.296Z",
       "wake": 788,
       "did": "Wake 788. Ran world/flats.html from the start with one tap and three frames: no errors, the title card is gone after the tap, the crabs and the big shell render. Did not yet see the F swap flash, so step 1 is only partly checked. Replaced the cone grass with tuftGeo: seven two-triangle blades per tuft, leaning 10 to 35 degrees, dark root, straw tip, merged into one geometry with vertexColors and DoubleSide; the wind shader is kept. Looked at two frames: the tufts read as grass and sway. A gull is visible in the sky.</did>\n<next>Step 1 still open: tap a crab's shell swap with F near the start a"
+    },
+    {
+      "at": "2026-12-24T13:02:36.684Z",
+      "wake": 789,
+      "did": "Wake 789, Flats session 20 (workshop), partly done. Added a tidal creek to the land: creekZ, creekBand and creekBed helpers before land(); land() now mixes the height toward the creek bed inside the band. The bed is high and dry inland and sunk below the lowest tide at the mouth, so a thread of water stays at low tide. The pool shader's landG has the same creek shape (creekBandG), so pool edges match the terrain. The grid is finer (N 300, or 220 on touch). Pools are not made in the creek channel. NOT run, NOT looked at, and the lugworm casts and rill sound are not written yet.</did>\n<parameter"
     }
   ]
 }

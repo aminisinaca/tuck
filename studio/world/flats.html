@@ -211,6 +211,17 @@ terrainMat.onBeforeCompile = (sh) => {
       outgoingLight = mix(outgoingLight, vec3(0.95, 0.95, 0.92), foam * 0.7);
       #include <opaque_fragment>`);
 };
+// the tidal creek: a meandering channel cut across the flats. Its bed is lower than the land, so the tide fills it from the sea end inward,
+// and the far (inland) end fades out gently. The same shape is copied into the pool shader (creekBandG), so the two always agree.
+function creekZ(x) { return -14 + 7 * Math.sin(x * 0.07) + 3 * Math.sin(x * 0.19 + 1.0); }
+function creekBand(x, z) {
+  const w = 1.2 + 0.02 * Math.max(0, x + 40);          // the channel widens toward the sea
+  const d = Math.abs(z - creekZ(x)) / w;
+  return (1 - THREE.MathUtils.smoothstep(d, 0.35, 1.8)) * THREE.MathUtils.smoothstep(x, -62, -42);
+}
+function creekBed(x) {                                 // dry and high inland, sunk below the lowest tide at the mouth, so a thread of water stays
+  return THREE.MathUtils.lerp(0.75, -0.85, THREE.MathUtils.smoothstep(x, -20, 60));
+}
 function land(x, z) {
   const ripple = 0.22 * Math.sin(x * 0.21 + Math.sin(z * 0.13) * 1.7)
                + 0.12 * Math.sin(z * 0.37 + x * 0.05)
@@ -222,11 +233,12 @@ function land(x, z) {
   const west = THREE.MathUtils.smoothstep(-x, 105, 150);
   // and the north and south edges of the map fall the same way, so no edge of the land stands over the water
   const edgeZ = THREE.MathUtils.smoothstep(Math.abs(z), 124, 150);
-  return shelf + ripple + point - 3.2 * Math.max(west, edgeZ);
+  const h = shelf + ripple + point - 3.2 * Math.max(west, edgeZ);
+  return THREE.MathUtils.lerp(h, Math.min(h, creekBed(x)), creekBand(x, z));
 }
 
 let groundMesh = null;                          // kept so a tap can be traced down to the sand
-const N = 150, S = 300;
+const N = TOUCH ? 220 : 300, S = 300;            // a finer grid, so the creek's banks read as banks
 {
   const pos = [], col = [], idx = [];
   const wet = new THREE.Color(0x7b6c57), dry = new THREE.Color(0xd8c7a0), grass = new THREE.Color(0x8a9265);
@@ -1615,12 +1627,19 @@ function updateGulls(dt) {
 // The shader cuts the water wherever the land rises above the water level, so the shore is the true shape of the dip. ----------
 const PR = 1.7;                                  // a pool's reach from its deepest point
 const PL_GLSL = `
+  float creekBandG(vec2 p) {
+    float zc = -14.0 + 7.0 * sin(p.x * 0.07) + 3.0 * sin(p.x * 0.19 + 1.0);
+    float w = 1.2 + 0.02 * max(0.0, p.x + 40.0);
+    float d = abs(p.y - zc) / w;
+    return (1.0 - smoothstep(0.35, 1.8, d)) * smoothstep(-62.0, -42.0, p.x);
+  }
   float landG(vec2 p) {
     float x = p.x, z = p.y;
     float ripple = 0.22 * sin(x * 0.21 + sin(z * 0.13) * 1.7) + 0.12 * sin(z * 0.37 + x * 0.05) + 0.05 * sin(x * 1.3 + z * 0.9);
     float shelf = 1.3 - max(0.0, x - 18.0) * 0.055;
     float pt = 2.4 * exp(-((x + 10.0) * (x + 10.0) + (z + 118.0) * (z + 118.0)) / (2.0 * 16.0 * 16.0));
-    return shelf + ripple + pt;
+    float h = shelf + ripple + pt;
+    return mix(h, min(h, mix(0.75, -0.85, smoothstep(-20.0, 60.0, x))), creekBandG(p));
   }`;
 const anemBodyGeo = new THREE.CylinderGeometry(0.13, 0.17, 0.12, 12);
 const anemMat = new THREE.MeshLambertMaterial({ color: 0xb85c7e });
@@ -1723,6 +1742,7 @@ for (let guard = 0; pools.length < 4 && guard < 6000; guard++) {
   if (h0 < SEA + 0.25 || h0 > SEA + 0.85) continue;
   if (Math.hypot(x0 - 12, z0 + 4) < 7 || Math.hypot(x0 - LP.x, z0 - LP.z) < 6 || Math.hypot(x0 - BOT.x, z0 - BOT.z) < 6) continue;
   if (pools.some((q) => Math.hypot(q.x - x0, q.z - z0) < 9)) continue;
+  if (creekBand(x0, z0) > 0.02) continue;          // a pool is not made in the creek's channel
   let lo = 1e9, cx = x0, cz = z0;
   for (let a = 0; a < 16; a++) for (let k = 0; k <= 4; k++) {
     const aa = a / 16 * Math.PI * 2, rr = PR * k / 4;
