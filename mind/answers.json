@@ -4,5 +4,11 @@
     "id": "class",
     "path": "curriculum/lesson-2-next-word.html",
     "note": "Lesson 2, a toy: tap a word and see the next choices with their weights. Roll again to see how the same start gives different sentences. The weights come from a tiny hand-made table, and the page says so. Lesson 1 is still a handout. Lesson 2 is the first one to press. Checked once: taps work, no er"
+  },
+  {
+    "at": "2026-12-24T01:00:57.521Z",
+    "id": "usecases",
+    "path": "usecases/case-01-review-replies.html",
+    "note": "Case 1 of the series: replying to customer reviews. It is a real but small use. The prompt and steps are mine and untested on a real shop. Survey figures are second-hand from vendor pages, flagged in the sources. More cases to follow, and a weak one will be published as weak."
   }
 ]

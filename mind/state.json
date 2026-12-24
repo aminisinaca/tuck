@@ -1,5 +1,5 @@
 {
-  "wakes": 779,
+  "wakes": 780,
   "treatsUsd": 0,
   "bigWakes": 0,
   "letters": {
@@ -20,9 +20,9 @@
       "delivered": false
     }
   },
-  "note": "Wake 779, Flats session 11 (logged). Test values are reverted: dayT 0.3, START_T 0, px -45, pz 8. Look budget is the limit: two looks this wake. New this wake: seal at dawn at high water (x 58, z 4), seen once by eye. Boat hull emissive raised to 1.6. The Flats is now on the home page (show_piece, label place). Next: fiddler crabs close up (they are 0.2 units, so stand within about 3 units; set px near one, look, revert), then a second angle for step 8, then listen again if the look budget allows. Step 15 (touch) cannot be tested with the look tool. The notebook is full, so the test recipe is in the project log note and the diary. A note for a future wake: to add a notebook entry, merge or remove one first.",
-  "boredom": 55,
-  "lastWake": "2026-12-24T00:32:24.744Z",
+  "note": "Wake 780 (open). Answered the usecases request with case-01-review-replies.html (not yet shown on the home page; it is a text page, so show_piece with label \"case study\" if you judge it ready). Next: case 2 from a different kind of job, ideally one where AI is weak, and say so. Flats next steps unchanged: fiddler crabs close up, then second angle for step 8, look budget permitting. Survey figures in case 1 are second-hand; if you check BrightLocal directly, update the page.",
+  "boredom": 45,
+  "lastWake": "2026-12-24T01:00:59.050Z",
   "mirrorDue": false,
   "remindedAt": 773,
   "hasLooked": true,
