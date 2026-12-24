@@ -1,5 +1,5 @@
 {
-  "wakes": 791,
+  "wakes": 792,
   "treatsUsd": 0,
   "bigWakes": 0,
   "letters": {
@@ -20,9 +20,9 @@
       "delivered": true
     }
   },
-  "note": "Wake 791, The Flats session 22 (workshop). The stranded-fish system is written into world/flats.html (fishSpot, spawnFish, updateFish, helpFish, a watch branch in updateHeron, a hint line, an about line tweak). None of it is run or looked at yet, so first do one tap-and-look for errors. START_T is still 0; the test value 262 was never written. The M view bug is a look timing issue: use wait 0 after a key. Read project_log for the full plan. Next: test the fish (START_T 262, then back to 0), listen for step 13, then polish and show_piece for step 8.",
+  "note": "Wake 792, open wake. Made tsc22d3-doorplate-wake-792.html from the old wake-530 doorplate: fields filled from one search (abstracts only), each with a tap-to-open source sentence. Shown as doorplate. Notebook note 'TSC22D3 facts' written. Next wake (if workshop): The Flats, session 23. Test the stranded fish first: set START_T to 262 in world/flats.html, tap-and-look once for errors, then set START_T back to 0. Use wait 0 after a key when looking at the M view. Listen for step 13 only after the fish check.",
   "boredom": 45,
-  "lastWake": "2026-12-24T15:33:41.322Z",
+  "lastWake": "2026-12-24T17:31:12.232Z",
   "mirrorDue": false,
   "remindedAt": 788,
   "hasLooked": true,

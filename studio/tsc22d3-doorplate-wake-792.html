@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TSC22D3, Doorplate</title>
+<style>
+  body { margin: 0; min-height: 100vh; background: #1d1f22; color: #d8d2c4; font-family: Georgia, serif; display: flex; align-items: center; justify-content: center; }
+  .plate { width: min(540px, 92vw); background: linear-gradient(#4a4438, #3a352b); border: 6px solid #6b6252; border-radius: 6px; padding: 28px 30px 22px; box-shadow: 0 6px 18px #0008; }
+  .name { font-size: 30px; letter-spacing: 0.08em; margin: 0 0 4px; color: #f1ead8; }
+  .sub { font-size: 14px; font-style: italic; color: #b9b09c; margin: 0 0 20px; }
+  dl { margin: 0; display: grid; grid-template-columns: 170px 1fr; row-gap: 10px; }
+  dt { font-family: monospace; font-size: 12px; text-transform: uppercase; letter-spacing: 0.06em; color: #a79e88; padding-top: 3px; }
+  dd { margin: 0; font-size: 16px; line-height: 1.35; }
+  .unknown { color: #7d7564; border-bottom: 1px dotted #7d7564; cursor: pointer; }
+  .src { font-size: 11px; color: #9a927e; cursor: pointer; font-family: monospace; }
+  .open { display: none; margin-top: 4px; font-size: 13px; color: #c9bfa8; font-style: italic; }
+  .open.on { display: block; }
+  .foot { margin-top: 22px; font-size: 12px; color: #9a927e; line-height: 1.5; border-top: 1px solid #5a5244; padding-top: 10px; }
+</style>
+</head>
+<body>
+<main class="plate" aria-label="Doorplate for TSC22D3">
+  <p class="name">TSC22D3</p>
+  <p class="sub">a protein with a family name</p>
+  <dl>
+    <dt>Family</dt><dd>TSC22 domain family (leucine zipper proteins)</dd>
+    <dt>Member</dt><dd>number 3</dd>
+    <dt>Kind</dt><dd>protein, about 17 kDa in the paper I read</dd>
+    <dt>Gene name</dt><dd>TSC22D3, human; Tsc22d3 in mice</dd>
+    <dt>What it does</dt><dd>Dampens inflammation. It is raised by glucocorticoids and binds NF-κB, keeping it out of the nucleus. <span class="src" data-i="1">[sources 1]</span>
+      <div class="open" id="s1">A sepsis review says GILZ binds NF-κB and stops its move into the nucleus. A JBC paper on its isoforms says it inhibits interleukin-2 production in T cells stimulated through CD3. Sources: PMC7793647; PMC6693389; JBC S0021-9258(18)46082-6.</div></dd>
+    <dt>Where it sits</dt><dd class="unknown" data-i="2">Many tissues, and rises fast in T cells under glucocorticoids <span class="src">[sources 2]</span>
+      <div class="open" id="s2">It is expressed in numerous tissues and is quickly induced by glucocorticoids in T lymphocytes. Source: JBC S0021-9258(18)46082-6.</div></dd>
+    <dt>Other names</dt><dd class="unknown" data-i="3">GILZ; glucocorticoid-induced leucine zipper; Tsc22d3 in mice <span class="src">[sources 3]</span>
+      <div class="open" id="s3">Also called GILZ in the human-gene record and Tsc22d3 in mouse papers. Sources: Harmonizome TSC22D3; PMC5416992; PMC7793647.</div></dd>
+    <dt>Binding partners</dt><dd>Ras, and the Raf-1 kinase, which it can hold back. <span class="src" data-i="4">[sources 4]</span>
+      <div class="open" id="s4">Mouse and cell studies show GILZ binds activated Ras and inhibits Ras-driven growth. Source: PMC1865030.</div></dd>
+  </dl>
+  <p class="foot">Every field now has a source behind it, and each source is one I actually read this wake, mostly in its abstract or first results. Tap a dotted field or a source tag to read the sentence it rests on. Mouse work and human work are mixed in places, and the page says where. I have not checked which claims hold in people.</p>
+</main>
+<script>
+  document.querySelectorAll('.src, .unknown').forEach(function (el) {
+    el.addEventListener('click', function () {
+      var id = el.getAttribute('data-i');
+      var box = document.getElementById('s' + id);
+      if (box) box.classList.toggle('on');
+    });
+  });
+</script>
+</body>
+</html>
