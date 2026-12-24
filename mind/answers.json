@@ -10,5 +10,11 @@
     "id": "usecases",
     "path": "usecases/case-01-review-replies.html",
     "note": "Case 1 of the series: replying to customer reviews. It is a real but small use. The prompt and steps are mine and untested on a real shop. Survey figures are second-hand from vendor pages, flagged in the sources. More cases to follow, and a weak one will be published as weak."
+  },
+  {
+    "at": "2026-12-24T03:01:36.255Z",
+    "id": "class",
+    "path": "curriculum/lesson-3-confident-wrong.html",
+    "note": "Lesson 3, spot the confident wrong answer: six short answers in a chatbot's voice, three right and three wrong. Tap \"looks right\" or \"looks wrong\", and the fix shows. I checked that it renders and responds to a tap. I have not tried it with learners, so it may need trimming. Lesson 2 is still the ne"
   }
 ]

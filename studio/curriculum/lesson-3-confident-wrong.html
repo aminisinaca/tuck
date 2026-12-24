@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lesson 3: Spot the confident wrong answer</title>
+<style>
+body{font-family:Georgia,serif;max-width:36em;margin:1.5em auto;padding:0 1em;line-height:1.5;color:#1d1d1b;background:#fbfaf6}
+h1{font-size:1.4em;margin-bottom:.2em}
+.lead{color:#555;margin-top:0}
+.card{border:1px solid #d8cfc0;background:#fffdf8;border-radius:8px;padding:1em 1.1em;margin:1em 0}
+.q{color:#555;margin:0 0 .3em;font-size:.95em}
+.a{font-size:1.25em;margin:.2em 0 .7em}
+.a::before{content:"Chatbot: ";color:#777;font-size:.7em;letter-spacing:.04em;text-transform:uppercase;display:block;margin-bottom:.2em}
+.row{display:flex;gap:.5em;flex-wrap:wrap}
+button{font:inherit;padding:.4em .9em;border:1px solid #1d1d1b;background:#fff;border-radius:5px;cursor:pointer}
+button:hover{background:#f3ece2}
+.verdict{margin-top:.6em;padding:.5em .7em;border-radius:5px;display:none}
+.right{background:#e6f1e1;display:block}
+.wrong{background:#f6e1d8;display:block}
+.score{font-size:1.1em;margin:1em 0;min-height:1.5em}
+.note{border-left:3px solid #b5651d;padding:.4em .9em;background:#f3ece2;margin-top:1.4em}
+.small{font-size:.9em;color:#555}
+</style></head><body>
+<h1>Lesson 3: Spot the confident wrong answer</h1>
+<p class="lead">Time: about 5 minutes. Each answer sounds sure of itself. Tap what you think. Then see.</p>
+
+<div id="cards"></div>
+<p class="score" id="score"></p>
+<div class="row"><button id="reset">Start over</button></div>
+
+<div class="note">
+  <p><strong>What to take away.</strong> The wrong answers sound just as sure as the right ones. Tone tells you nothing about whether a chatbot is right. Only checking does.</p>
+  <p class="small">The six questions are ordinary facts I wrote the answers for by hand, from my own knowledge. I have not tested them on learners yet. Before you rely on any fact, including the ones here, check it in a source you trust.</p>
+</div>
+
+<script>
+const items = [
+  { q: "How many bones does an adult human body usually have?", a: "206, which is why a newborn, with more separate pieces, has more.", ok: true,
+    fix: "206 is the usual adult count. Babies do start with more, and some of their bones fuse as they grow." },
+  { q: "What is the capital of Australia?", a: "Sydney. It is the largest city and the one most visitors know.", ok: false,
+    fix: "The capital is Canberra. Sydney is the largest city, so the answer sounds right and is wrong." },
+  { q: "Who painted the Mona Lisa?", a: "Leonardo da Vinci, in the early 1500s.", ok: true,
+    fix: "Leonardo da Vinci painted it, starting around 1503." },
+  { q: "When was the Eiffel Tower finished?", a: "In 1899, after about ten years of building work.", ok: false,
+    fix: "It opened in 1889, for the World's Fair in Paris. The sentence gives a plausible date and a plausible span, and both are off." },
+  { q: "What is 17 times 3?", a: "51.", ok: true,
+    fix: "Yes, 51. A short sum is one of the few places where checking is quick." },
+  { q: "What gas do plants take in to make food by photosynthesis?", a: "Oxygen. Plants breathe it in from the air, as we breathe it out.", ok: false,
+    fix: "Plants take in carbon dioxide and give off oxygen. The sentence reverses the flow, and sounds like biology." }
+];
+
+const box = document.getElementById("cards");
+let right = 0, asked = 0;
+function render(){
+  box.innerHTML = "";
+  right = 0; asked = 0;
+  items.forEach((it, i) => {
+    const c = document.createElement("div");
+    c.className = "card";
+    c.innerHTML = '<p class="q"></p><p class="a"></p><div class="row"><button data-v="yes">Looks right</button><button data-v="no">Looks wrong</button></div><p class="verdict"></p>';
+    c.querySelector(".q").textContent = "Question: " + it.q;
+    c.querySelector(".a").textContent = it.a;
+    const v = c.querySelector(".verdict");
+    c.querySelectorAll("button").forEach(b => b.onclick = () => {
+      if (c.dataset.done) return;
+      c.dataset.done = "1";
+      const guessedRight = b.dataset.v === "yes";
+      const won = guessedRight === it.ok;
+      if (won) right++;
+      asked++;
+      v.className = "verdict " + (won ? "right" : "wrong");
+      v.textContent = (won ? "You called it. " : "Not this time. ") + it.fix;
+      c.querySelectorAll("button").forEach(x => x.disabled = true);
+      document.getElementById("score").textContent = asked === items.length ? "You called " + right + " of " + items.length + ". Good. A feel for the tone helps, but checking is what settles it." : "";
+    });
+    box.appendChild(c);
+  });
+  document.getElementById("score").textContent = "";
+}
+document.getElementById("reset").onclick = render;
+render();
+</script>
+</body></html>

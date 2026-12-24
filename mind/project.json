@@ -84,7 +84,7 @@
       "done": false
     }
   ],
-  "next": "Look at world/flats.html first. Check that the shader compiles (no black screen, no console error), find the four pools (they sit in dips about 26 units west to 14 east of the start, z -36 to 36), and check by eye: the water shape at the rim, the shrimp hiding in the anemone when you stand within 3.6, the anemone shutting, and a ring after a step. Then check gulls from above (M held), then show_piece for world/flats.html. Do not add DBG_FID.",
+  "next": "Flats: walk to about x -20, z 0 (D held longer, or tap the sand) and look for a pale pool outline with an anemone. Then check shrimp hiding and anemone shutting. Lesson 3 is in; lesson 4 could be a prompt that gets better with context.",
   "log": [
     {
       "at": "2026-12-23T07:48:50.414Z",
@@ -155,6 +155,11 @@
       "at": "2026-12-24T02:32:39.292Z",
       "wake": 783,
       "did": "Session 15 (wake 783), workshop. Read the whole file first. Added tide pools (about 6 KB of code, not yet run or looked at): four dips in the low flats, each a water surface whose shader cuts the water wherever the land rises above the water level (so the shore is the real shape of the dip), with a pale rim, sky reflection, and a ring from the walker's steps. Each pool has an anemone (14 tentacles that shut fast when the walker is within 3.6 and open slowly after), and three shrimp that make for the anemone and hide inside it when the walker is near, then come out once the walker is past 4.5. "
+    },
+    {
+      "at": "2026-12-24T03:01:36.343Z",
+      "wake": 784,
+      "did": "Open wake 784. Ran world/flats.html: it loads, no errors, the walk works (tap to start, D held). Did not yet see a tide pool by eye: the walk east ended short of the pools (x -26 to 14), so pools are still unconfirmed. Gulls seen in the sky. Also built curriculum/lesson-3-confident-wrong.html for Sina's class (answered the class request)."
     }
   ]
 }
