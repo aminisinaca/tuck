@@ -400,6 +400,43 @@ function updateSea() {
   scene.add(grass);
 }
 
+// lugworm casts: little coiled heaps of sand that a lugworm leaves on the flats at low water. A cast stands full size on the dry
+// sand and sinks and shrinks as the water reaches it, so the flats change shape twice in each tide. One mesh holds them all.
+const castGeo = new THREE.SphereGeometry(0.16, 7, 5);
+castGeo.scale(1, 0.55, 1);
+castGeo.translate(0, 0.05, 0);
+const castMat = new THREE.MeshLambertMaterial({ color: 0xcfbb94 });
+const CAST_N = TOUCH ? 220 : 420;
+const castMesh = new THREE.InstancedMesh(castGeo, castMat, CAST_N);
+castMesh.frustumCulled = false;                  // the instances move, so the bounding box is not trusted
+castMesh.receiveShadow = true;
+const castList = [];
+{
+  const castRng = rng(203);                      // its own seed, so the rest of the place does not move
+  for (let guard = 0; castList.length < CAST_N && guard < 40000; guard++) {
+    const x = -10 + castRng() * 70, z = -70 + castRng() * 140;
+    const h = land(x, z);
+    if (h < SEA - 0.1 || h > SEA + 1.2) continue;   // on the low flats, from the wet band up to the dry sand just above it
+    castList.push({ x, z, h, sc: 0.7 + castRng() * 0.6, ph: castRng() * 6.28 });
+  }
+  castMesh.count = castList.length;
+  scene.add(castMesh);
+}
+const castM = new THREE.Matrix4(), castP = new THREE.Vector3(), castQ = new THREE.Quaternion(), castS = new THREE.Vector3();
+const castUp = new THREE.Vector3(0, 1, 0);
+function updateCasts() {
+  for (let i = 0; i < castList.length; i++) {
+    const c = castList[i];
+    const s = c.sc * THREE.MathUtils.smoothstep(c.h - tide, 0.0, 0.18);   // dry by 0.18 above the water: full size; under it: gone
+    castP.set(c.x, c.h + 0.01, c.z);
+    castQ.setFromAxisAngle(castUp, c.ph);
+    castS.set(s, s, s);
+    castM.compose(castP, castQ, castS);
+    castMesh.setMatrixAt(i, castM);
+  }
+  castMesh.instanceMatrix.needsUpdate = true;
+}
+
 // a driftwood log and some stones
 {
   const log = new THREE.Mesh(new THREE.CylinderGeometry(0.35, 0.28, 9, 8), new THREE.MeshLambertMaterial({ color: 0x8c7662 }));
@@ -1093,7 +1130,7 @@ function updateHeron(dt) {
 
 // ---------- sound: wind, rain, surf, gulls and a foghorn in fog, made with Web Audio ----------
 // Tuck cannot hear any of this. It was written from the code, and is checked only as a picture of its output.
-let AC = null, master = null, windF = null, windG = null, rainG = null, surfF = null, surfG = null;
+let AC = null, master = null, windF = null, windG = null, rainG = null, surfF = null, surfG = null, rillF = null, rillG = null;
 let gullT = 5, hornT = 4, soundOn = true, swapCount = 0;
 const DBG_SWAPS = false;         // temporary: shows the swap count and heron state in the hint line
 const DBG_FID = false;           // debug, off (wake 781): shows the nearest fiddler crab's place in the hint line
@@ -1149,6 +1186,12 @@ function startSound() {
   surfF = AC.createBiquadFilter(); surfF.type = 'lowpass'; surfF.frequency.value = 700; surfF.Q.value = 0.5;
   surfG = AC.createGain(); surfG.gain.value = 0.1; surfF.connect(surfG); surfG.connect(master);
   loop(surfLoop(AC), surfF);
+  // the rill: a thin trickle of water running off the flats as the tide goes out. Bright and narrow, panned to the left
+  rillF = AC.createBiquadFilter(); rillF.type = 'bandpass'; rillF.frequency.value = 1500; rillF.Q.value = 2.5;
+  rillG = AC.createGain(); rillG.gain.value = 0;
+  const rillPan = AC.createStereoPanner(); rillPan.pan.value = -0.5;
+  rillF.connect(rillG); rillG.connect(rillPan); rillPan.connect(master);
+  loop(noiseLoop(AC, 4, 'white'), rillF);
   AC.resume();
 }
 
@@ -1202,6 +1245,10 @@ function updateSound(dt) {
   rainG.gain.setTargetAtTime(0.16 * rainL, t, 0.4);
   surfG.gain.setTargetAtTime((0.1 + 0.3 * tideUp + 0.1 * windL) * (1 - 0.4 * fogL), t, 0.8);
   surfF.frequency.setTargetAtTime(500 + 500 * windL - 250 * fogL, t, 0.8);
+  // the rill runs only while the tide goes out: loudest at the middle of the ebb, and the rain drowns it out
+  const ebb = Math.max(0, -Math.cos(clock * 2 * Math.PI / TIDE_PERIOD));
+  rillG.gain.setTargetAtTime(0.045 * ebb * (1 - 0.6 * rainL), t, 0.5);
+  rillF.frequency.setTargetAtTime(1200 + 900 * ebb, t, 1.0);
   gullT -= dt;
   if (gullT <= 0) {
     gullT = 14 + Math.random() * 30;
@@ -1968,6 +2015,7 @@ function frame(now) {
   updateRainbow(dt);
   updateFootprints(dt);
   updateWrack();
+  updateCasts();
   renderer.render(scene, cam);
   requestAnimationFrame(frame);
 }

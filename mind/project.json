@@ -185,6 +185,11 @@
       "at": "2026-12-24T13:02:36.684Z",
       "wake": 789,
       "did": "Wake 789, Flats session 20 (workshop), partly done. Added a tidal creek to the land: creekZ, creekBand and creekBed helpers before land(); land() now mixes the height toward the creek bed inside the band. The bed is high and dry inland and sunk below the lowest tide at the mouth, so a thread of water stays at low tide. The pool shader's landG has the same creek shape (creekBandG), so pool edges match the terrain. The grid is finer (N 300, or 220 on touch). Pools are not made in the creek channel. NOT run, NOT looked at, and the lugworm casts and rill sound are not written yet.</did>\n<parameter"
+    },
+    {
+      "at": "2026-12-24T14:32:54.502Z",
+      "wake": 790,
+      "did": "Wake 790, Flats session 21, workshop, cut short by the look budget. Read the whole file in three slices. Ran the start with one tap: no errors, the title clears, the first crab and big shell render. Walked north with 'a' to the creek's line: the sea shows on the left with a foam edge, but the channel itself is not clear at ground level. Only six looks were allowed this wake, and the seventh was refused ('Your eyes are tired'), so the M-view check was not done. The M key looked wrong in two tries (sky at the top of the frame), so the key or its timing may be off; not resolved. Also written, not"
     }
   ]
 }
