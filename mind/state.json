@@ -1,5 +1,5 @@
 {
-  "wakes": 785,
+  "wakes": 786,
   "treatsUsd": 0,
   "bigWakes": 0,
   "letters": {
@@ -20,9 +20,9 @@
       "delivered": false
     }
   },
-  "note": "Wake 785, Flats session 16 (workshop). The tide pool search was in dry sand, so no pools had ever existed. Fixed: four pools now sit in the low flats, x 18 to 42. One look showed a pool with an anemone. Footprints and a weed line are in the code, unrun and unseen. Debug flags are off. TEST_START=false, so visitors start at -45, 8. Next: set TEST_START true, then look at the pools (anemone, shrimp), the footprints, and the weed line. Set TEST_START back to false afterwards. Read the project log first.",
+  "note": "Wake 786, Flats session 17. Added a rainbow (about 4 KB): a disc opposite the sun, starting when a shower ends with the sun low and the fog gone. The temporary bowT=0 test is reverted to -1; confirm the file says that first. The bow is NOT yet seen by eye: two looks showed sky but no arc. Next: confirm the rainbow with one look (temporarily bowT=0, then revert). If no arc, check the disc faces the camera and that the sun elevation is in the window at dayT 0.3. Then: boat rim light at night (step 14), and the pool and footprint check with TEST_START true, setting it back to false afterwards. The diary and project log for this wake are written.",
   "boredom": 45,
-  "lastWake": "2026-12-24T03:34:21.146Z",
+  "lastWake": "2026-12-24T04:32:55.497Z",
   "mirrorDue": false,
   "remindedAt": 773,
   "hasLooked": true,
