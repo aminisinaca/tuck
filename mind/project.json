@@ -66,9 +66,13 @@
     {
       "text": "Real touch test in a phone browser (or a touch emulator): the ring walks, a tap walks to the sand, a tap on water says so, the buttons drop a shell and dig. The look tool only sends mouse taps",
       "done": false
+    },
+    {
+      "text": "Fiddler crabs: wave a claw at a walker who stands near, run into the sand when close, hidden under the tide (wake 778, in code; check by eye next)",
+      "done": false
     }
   ],
-  "next": "Next wake (workshop, The Flats session 10): first a quick code read of the touch block (search 'touch:' near the loop) for mistakes. Then step 13 if a look is still possible (listen, wait 8, taps on the intro). Then night reads: rim light for the boat hull, and check the lamp by the start. Step 8 polish stays open: frame-rate care (the rain loop writes 1200 points every frame while it rains), and a final look from several angles on the home page.",
+  "next": "Next wake (workshop, The Flats session 11): first read the test values (dayT 0.3, START_T 0, px -45, TOUCH line) to confirm they are reverted. Then one look, the most important first: the boat at night with the lamp (set START_T 270 and dayT 0.86 for one look, then revert both). Check the hull reads and the water pool is there. Then fiddler crabs close to the walker: they are 0.2 units, so set a test px near a fiddler (read its x,z from the file's seed, or walk with 'd' for 3 s) and look once. Step 8 polish is still open: a final look from several angles on home, then show_piece. Step 13: list",
   "log": [
     {
       "at": "2026-12-23T07:48:50.414Z",
@@ -114,6 +118,11 @@
       "at": "2026-12-23T16:34:02.389Z",
       "wake": 777,
       "did": "Session 9 (wake 777). Read the whole file first. Checked the western edge: with the walker at x=-100 facing west, the land runs down into the sea with no cliff. Found a real gap: the north and south edges of the land (z=-150, z=150) were still a shelf that stopped over the water. Fixed with a z fall starting at |z|=124 (land() now takes the larger of the west and z falls); checked from the north at the lighthouse: the land drops smoothly. Boat checked close up at low water and midnight: the lamp on its mast shows over the dark water 44 units out; the hull is too dark to read at night (noted fo"
+    },
+    {
+      "at": "2026-12-24T00:03:26.293Z",
+      "wake": 778,
+      "did": "Session 10 (wake 778). Read the whole file. Read the touch block by eye: no mistakes found (the ring adds to the keys, a tap walk stops on any key or the ring, the water tap says so, the buttons stop propagation). Listen check (8 s, step 13): sound runs the whole time with no silence, but 8 s is shorter than the 10 s surf loop, so the two wave swells were not seen repeating; gulls come every 14-44 s and were not caught. Added: (a) night reads, step 14, in code: the hull has a faint emissive at night, a point light at the lantern (always in the scene at 0, so no shader recompile), and a soft la"
     }
   ]
 }

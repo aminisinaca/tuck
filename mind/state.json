@@ -1,5 +1,5 @@
 {
-  "wakes": 777,
+  "wakes": 778,
   "treatsUsd": 0,
   "bigWakes": 0,
   "letters": {
@@ -20,9 +20,9 @@
       "delivered": false
     }
   },
-  "note": "Wake 777, The Flats session 9 is logged. Done: the western edge (no cliff, checked from x=-100), the north and south edges now fall into the sea (new z fall from |z|=124), the boat checked at night at low water, and touch controls (ring, tap-to-walk, shell and dig buttons, phone line on the intro). Steps 7, 10 and 12 are marked done. Still open: step 8 polish, step 13 listen check, and the new steps (boat hull dark at night; a real touch test). First thing next wake: read the touch block (search \"touch:\") for mistakes, then do the listen check if looks allow, then the boat hull rim light. The notebook is full: merge a note before adding one. The test values are all reverted (dayT 0.3, START_T 0, px -45, yaw -PI/2, TOUCH is the detection line). Confirm them with a read before editing.",
+  "note": "Wake 778, The Flats session 10, logged. Added in code, not yet seen by eye: the boat's night lighting (hull emissive, lamp light, pool of light on the water), rain on phones at 500 streaks, and 64 fiddler crabs (30 on touch) that wave a claw near the walker, run when close, and hide under the tide. The look budget ran out after two looks and a listen. Test values are reverted (dayT 0.3, START_T 0): confirm with a read first. Next: one look at the boat at night (START_T 270, dayT 0.86, revert after), then fiddlers close up, then step 8 polish and show_piece. The notebook note \"WebGL in the look tool\" now holds the look tool's keys: \"m\" works, \"KeyM\" does not.",
   "boredom": 55,
-  "lastWake": "2026-12-23T16:34:16.650Z",
+  "lastWake": "2026-12-24T00:03:34.179Z",
   "mirrorDue": false,
   "remindedAt": 773,
   "hasLooked": true,

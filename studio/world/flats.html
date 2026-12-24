@@ -552,11 +552,13 @@ for (let k = 0; k < 14; k++) {
 
 // rain: 1200 streaks that fall around the walker and slant with the wind
 const RAIN_N = 1200, RAIN_BOX = 46, RAIN_H = 26;
+const RAIN_ON = TOUCH ? 500 : RAIN_N;            // phones write fewer streaks each frame, to keep the frame rate
 const dropX = new Float32Array(RAIN_N), dropY = new Float32Array(RAIN_N), dropZ = new Float32Array(RAIN_N);
 for (let i = 0; i < RAIN_N; i++) { dropX[i] = Math.random(); dropY[i] = Math.random(); dropZ[i] = Math.random(); }
 const rainArr = new Float32Array(RAIN_N * 6);
 const rainGeo = new THREE.BufferGeometry();
 rainGeo.setAttribute('position', new THREE.BufferAttribute(rainArr, 3));
+rainGeo.setDrawRange(0, RAIN_ON * 2);            // two points per streak
 const rainMat = new THREE.LineBasicMaterial({ color: 0xc9d6de, transparent: true, opacity: 0, depthWrite: false, fog: false });
 const rain = new THREE.LineSegments(rainGeo, rainMat);
 rain.frustumCulled = false;
@@ -565,7 +567,7 @@ scene.add(rain);
 
 function updateRain(dt) {
   const fall = dt * 15 / RAIN_H;                 // about fifteen units a second
-  for (let i = 0; i < RAIN_N; i++) {
+  for (let i = 0; i < RAIN_ON; i++) {
     dropY[i] = (dropY[i] + 1 - fall) % 1;
     const x = px + (dropX[i] - 0.5) * RAIN_BOX;
     const z = pz + (dropZ[i] - 0.5) * RAIN_BOX;
@@ -1146,7 +1148,8 @@ const bp = new THREE.Shape();
 bp.moveTo(-1.8, 0.45); bp.lineTo(1.8, 0.45); bp.lineTo(0.9, -0.25); bp.lineTo(-1.1, -0.25); bp.closePath();
 const hullGeo = new THREE.ExtrudeGeometry(bp, { depth: 1.2, bevelEnabled: false });
 hullGeo.translate(0, 0, -0.6);
-const hull = new THREE.Mesh(hullGeo, new THREE.MeshLambertMaterial({ color: 0x2f4f6a, side: THREE.DoubleSide }));
+const hullMat = new THREE.MeshLambertMaterial({ color: 0x2f4f6a, emissive: 0x3d6a8c, emissiveIntensity: 0, side: THREE.DoubleSide });
+const hull = new THREE.Mesh(hullGeo, hullMat);
 const seat = new THREE.Mesh(new THREE.BoxGeometry(0.4, 0.08, 1.0), new THREE.MeshLambertMaterial({ color: 0x8a6a4a }));
 seat.position.set(-0.3, 0.45, 0);
 const mast = new THREE.Mesh(new THREE.CylinderGeometry(0.03, 0.03, 2.6, 6), iron);
@@ -1160,6 +1163,15 @@ boat.add(hull, seat, mast, lantern, lanternGlow);
 boat.visible = false;
 scene.add(boat);
 let boatK = 0;                                   // 0 when there is no boat, 1 when it is fully out
+// the lamp on the mast lights the hull from above and a pool of light on the water under it; both are always in the scene, at zero by day
+const boatLight = new THREE.PointLight(0xffd08a, 0, 14, 1.4);
+scene.add(boatLight);
+const boatGlow = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.MeshBasicMaterial({
+  map: glowTex, color: 0xffd08a, transparent: true, opacity: 0, depthWrite: false, blending: THREE.AdditiveBlending, fog: false
+}));
+boatGlow.rotation.x = -Math.PI / 2;
+boatGlow.scale.set(9, 5, 1);
+scene.add(boatGlow);
 
 // words for the hint line, only when a secret is near or out
 function secretWords() {
@@ -1190,7 +1202,14 @@ function updateSecrets(dt) {
     boat.position.set(BOAT.x, tide - 0.08 + 0.06 * Math.sin(clock * 1.3), BOAT.z);
     boat.rotation.y = 0.35 + 0.05 * Math.sin(clock * 0.4);
     lanternGlow.material.opacity = 0.95 * boatK;
+    hullMat.emissiveIntensity = 0.9 * nightL;       // a faint blue on the hull at night, so it reads against the dark water
+    boatGlow.position.set(BOAT.x, tide + 0.04, BOAT.z);
+    boatGlow.material.opacity = 0.6 * boatK * nightL;
+    const a = boat.rotation.y;                      // where the lantern hangs, turned with the boat
+    boatLight.position.set(BOAT.x + 0.5 * Math.cos(a), boat.position.y + 3.0 * boat.scale.y, BOAT.z - 0.5 * Math.sin(a));
   }
+  boatLight.intensity = 4 * boatK * nightL;
+  boatGlow.visible = boat.visible;
 }
 
 // ---------- touch: a ring walks, a tap walks to a spot on the sand, two round buttons drop a shell and dig ----------
@@ -1266,6 +1285,64 @@ if (TOUCH) {
   button('dig', 74, digNear);
 }
 
+// ---------- fiddler crabs: small crabs on the wet sand. A male waves one big orange claw at a walker who stands near,
+// and runs down into the sand, then sits still, if the walker comes close. The tide covers them and they wait out of sight. ----------
+const FID_N = TOUCH ? 30 : 64;
+const fidRng = rng(31);                          // its own seed, so the rest of the place does not move
+const fidBodyGeo = new THREE.BoxGeometry(0.11, 0.05, 0.085);
+const fidClawGeo = new THREE.BoxGeometry(0.13, 0.04, 0.04);
+fidClawGeo.translate(0.065, 0, 0);               // the claw turns from its hinge
+const fidMat = new THREE.MeshLambertMaterial({ color: 0xb4a07c });
+const fidClawMat = new THREE.MeshLambertMaterial({ color: 0xd98a3e });
+const fiddlers = [];
+for (let guard = 0; fiddlers.length < FID_N && guard < 20000; guard++) {
+  const x = -40 + fidRng() * 80, z = -70 + fidRng() * 140;
+  const h = land(x, z);
+  if (h < SEA + 0.12 || h > SEA + 0.9) continue;   // only on the wet band and the sand just above it
+  const g = new THREE.Group();
+  const body = new THREE.Mesh(fidBodyGeo, fidMat);
+  body.position.y = 0.025;
+  const hinge = new THREE.Group();
+  hinge.position.set(0.02, 0.05, 0.05);
+  hinge.add(new THREE.Mesh(fidClawGeo, fidClawMat));
+  g.add(body, hinge);
+  g.scale.setScalar(1.7);
+  g.position.set(x, h + 0.01, z);
+  g.rotation.y = fidRng() * 6.28;
+  scene.add(g);
+  fiddlers.push({ g, hinge, x, z, h, ph: fidRng() * 6.28, claw: 0, run: 0, rest: 0, dx: 0, dz: 0 });
+}
+
+function updateFiddlers(dt) {
+  for (const f of fiddlers) {
+    f.h = land(f.x, f.z);
+    const under = tide + 0.08 > f.h;             // the tide covers them: they wait under the water
+    f.g.visible = !under;
+    if (under) continue;
+    const dx = f.x - px, dz = f.z - pz, d = Math.hypot(dx, dz);
+    if (f.run <= 0 && f.rest <= 0 && d < 2.4) {  // too close: run into the sand, then sit still for a few seconds
+      f.run = 0.9; f.rest = 4 + fidRng() * 3;
+      f.dx = dx / (d || 1); f.dz = dz / (d || 1);
+    }
+    let want;
+    if (f.run > 0) {
+      f.run -= dt;
+      const nx = f.x + f.dx * 1.4 * dt, nz = f.z + f.dz * 1.4 * dt;
+      if (isDry(nx, nz)) { f.x = nx; f.z = nz; }
+      f.g.rotation.y = Math.atan2(f.dx, f.dz);
+      want = -0.5;                               // claw tucked away while running
+    } else if (f.rest > 0) {
+      f.rest -= dt;
+      want = -0.5;
+    } else if (d < 9) {                          // standing near: a slow wave of the big claw, a display to whoever is near
+      want = 0.7 + 0.5 * Math.sin(clock * 5 + f.ph);
+    } else want = 0.1 + 0.05 * Math.sin(clock * 0.8 + f.ph);
+    f.claw += (want - f.claw) * Math.min(1, dt * 8);
+    f.hinge.rotation.z = f.claw;
+    f.g.position.set(f.x, land(f.x, f.z) + 0.01, f.z);
+  }
+}
+
 // ---------- loop ----------
 let last = performance.now();
 function frame(now) {
@@ -1327,6 +1404,7 @@ function frame(now) {
   updateSea();
   updateCrabs(dt);
   updateHeron(dt);
+  updateFiddlers(dt);
   updateLights();
   updateSecrets(dt);
   renderer.render(scene, cam);
