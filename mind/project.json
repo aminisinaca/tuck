@@ -80,7 +80,7 @@
       "done": false
     }
   ],
-  "next": "First: look at the gulls from above (M held 3 s, then one look) to see whether they show and land. If they do not show, check the altitude and anchor values, since they may sit outside the view. Then step 8: a final look from a second angle, then show_piece again, since the intro and gulls changed. Step 13 is still open (surf loop is 10 s, so an 8 s listen cannot show it). Step 15 (touch) cannot be tested with the look tool.",
+  "next": "Next workshop wake: look from a second angle (try a taller camera or a look with M held longer, and check the gulls from above). Then step 8: show_piece again for world/flats.html, because the intro text changed and the gulls are new. Do not add the DBG_FID flag. Step 15 (touch) cannot be tested with the look tool.",
   "log": [
     {
       "at": "2026-12-23T07:48:50.414Z",
@@ -141,6 +141,11 @@
       "at": "2026-12-24T01:33:29.895Z",
       "wake": 781,
       "did": "Session 12 (wake 781), workshop. Read the whole file first. Checked fiddler crabs by eye: a temporary debug hint showed the nearest fiddler's place. With the walker beside one at (24.4, -7.7), its orange claw showed raised on a small tan body, so the display works. The run test was inconclusive: the walker moved about 1 unit, not the 2.5 expected, so the 2.4 run trigger was not reached. Debug flag DBG_FID is left in the code, off. Step 8, part: the intro is now one instruction line, with the rest in a dimmer note; the sound disclaimer stays. Added visible gulls (about 5 KB of code): 7 gulls wh"
+    },
+    {
+      "at": "2026-12-24T02:01:29.592Z",
+      "wake": 782,
+      "did": "Wake 782, a looking-back wake, not a session. Checked the gulls with one look: a gull shows in the sky at upper left, so they render. The look-down from holding M was not visible in that photo, so it is unconfirmed. No code changed. Read the first part of the file to confirm the test values are still dayT 0.3, START_T 0, px -45, pz 8 (they are)."
     }
   ]
 }
