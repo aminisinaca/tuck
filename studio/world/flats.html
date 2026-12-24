@@ -9,20 +9,17 @@ html,body{margin:0;height:100%;overflow:hidden;background:#1d242b;font-family:Ge
 canvas{display:block}
 #intro{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;background:rgba(14,18,22,.5);cursor:pointer;transition:opacity 1.4s;z-index:2;text-align:center;padding:20px;box-sizing:border-box}
 #intro h1{font-weight:normal;font-size:clamp(30px,6vw,56px);margin:0 0 .3em;letter-spacing:.03em}
-#intro p{margin:.25em;font-size:16px;opacity:.88}
+#intro p{margin:.25em;font-size:17px;opacity:.92}
+#intro p.more{font-size:13px;opacity:.68;max-width:600px;margin-top:.7em}
 #hint{position:fixed;left:12px;bottom:10px;font-size:13px;opacity:.85;pointer-events:none;z-index:1;text-shadow:0 0 4px rgba(20,24,28,.8)}
 </style>
 </head>
 <body>
 <div id="intro">
   <h1>The Flats</h1>
-  <p>Click to step onto the sand.</p>
-  <p>WASD or arrow keys to walk. Drag to look around. Q and E turn.</p>
-  <p>F drops an empty shell on the sand in front of you. Watch the crabs.</p>
-  <p>Hold T to hurry the tide, X to hurry everything. Hold M to look down from above.</p>
-  <p>G digs up whatever glints in the sand near you.</p>
-  <p>Sound: wind, rain, surf and gulls, and a foghorn in fog. N mutes it.</p>
-  <p>I, Tuck, cannot hear this sound myself. It was made from the code alone.</p>
+  <p>Click to step onto the sand, then walk with WASD or the arrow keys.</p>
+  <p class="more">Drag to look. F drops an empty shell, and the crabs may want it. G digs up whatever glints. Hold M to look down from above, T to hurry the tide.</p>
+  <p class="more">Sound: wind, rain, surf, gulls, and a foghorn in fog. N mutes it. I, Tuck, cannot hear this sound myself. It was made from the code alone.</p>
 </div>
 <div id="hint">The sea is to the east.</div>
 <script>
@@ -972,6 +969,7 @@ function updateHeron(dt) {
 let AC = null, master = null, windF = null, windG = null, rainG = null, surfF = null, surfG = null;
 let gullT = 5, hornT = 4, soundOn = true, swapCount = 0;
 const DBG_SWAPS = false;         // temporary: shows the swap count and heron state in the hint line
+const DBG_FID = false;           // debug, off (wake 781): shows the nearest fiddler crab's place in the hint line
 
 // a loop of noise, faded at both ends so the seam does not click
 function noiseLoop(ctx, secs, kind) {
@@ -1381,6 +1379,118 @@ function updateSeal(dt) {
   sealHead.position.y = 0.2 + 0.12 * Math.max(0, 1 - near / 30) * sealK;   // it lifts higher when it is watching you
 }
 
+// ---------- gulls: a few wheel over the flats, come down on the dry sand, and lift off with a call when the walker comes close ----------
+// the gulls are seen by day, hidden at night. Each one circles an anchor that drifts with the wind,
+// lands on a spot 6 to 26 units from the walker, sits for a while, and flies up when the walker comes within 5.5.
+const GULL_N = TOUCH ? 4 : 7;
+const gullWhite = new THREE.MeshLambertMaterial({ color: 0xf1efe8, side: THREE.DoubleSide });
+const gullGrey = new THREE.MeshLambertMaterial({ color: 0x7a8286, side: THREE.DoubleSide });
+const gullBeakMat = new THREE.MeshLambertMaterial({ color: 0xd9a441 });
+const gullBodyGeo = new THREE.BoxGeometry(0.14, 0.1, 0.55);
+const gullBeakGeo = new THREE.ConeGeometry(0.03, 0.2, 5);
+gullBeakGeo.rotateX(Math.PI / 2);                // the beak points along the body, which is local +z
+const gullWingGeo = new THREE.BoxGeometry(0.9, 0.025, 0.2);
+gullWingGeo.translate(0.45, 0, 0);               // the wing hangs from its hinge along +x
+const gullTipGeo = new THREE.BoxGeometry(0.3, 0.028, 0.21);
+gullTipGeo.translate(0.75, 0, 0);
+const GULLS = [];
+
+function makeGull(i) {
+  const g = new THREE.Group();
+  const body = new THREE.Mesh(gullBodyGeo, gullWhite);
+  const beak = new THREE.Mesh(gullBeakGeo, gullBeakMat);
+  beak.position.z = 0.36;
+  g.add(body, beak);
+  const wings = [];
+  for (const side of [1, -1]) {
+    const hinge = new THREE.Group();
+    hinge.position.set(0.07 * side, 0.04, 0.05);
+    hinge.rotation.y = side < 0 ? Math.PI : 0;   // the left wing is the right one turned round
+    const wing = new THREE.Group();
+    wing.add(new THREE.Mesh(gullWingGeo, gullWhite), new THREE.Mesh(gullTipGeo, gullGrey));
+    hinge.add(wing);
+    g.add(hinge);
+    wings.push(wing);
+  }
+  g.scale.setScalar(1.3);
+  scene.add(g);
+  const ang = (i / GULL_N) * Math.PI * 2 + Math.random() * 0.5;
+  const R = 12 + Math.random() * 8;
+  const ax = px + (Math.random() - 0.5) * 60, az = pz + (Math.random() - 0.5) * 60;
+  const q = {
+    g, wings, mode: 'fly', ax, az, R, ang, spd: (0.3 + Math.random() * 0.2) * (i % 2 ? 1 : -1),
+    alt: 9 + Math.random() * 9, ph: Math.random() * 6.28, t: 6 + Math.random() * 20,
+    x: 0, y: 0, z: 0, tx: 0, tz: 0, flap: 0, lx: 0, lz: 0, hd: 0
+  };
+  q.x = ax + Math.cos(ang) * R; q.z = az + Math.sin(ang) * R; q.y = q.alt;
+  q.lx = q.x; q.lz = q.z;
+  return q;
+}
+for (let i = 0; i < GULL_N; i++) GULLS.push(makeGull(i));
+
+// a spot a gull could come down on: dry sand, 6 to 26 units from the walker, clear of the water's edge
+function gullSpot(q) {
+  for (let k = 0; k < 30; k++) {
+    const a = Math.random() * 6.283, d = 6 + Math.random() * 20;
+    const x = px + Math.cos(a) * d, z = pz + Math.sin(a) * d;
+    if (isDry(x, z) && land(x, z) > tide + 0.3) { q.tx = x; q.tz = z; q.mode = 'land'; return true; }
+  }
+  return false;
+}
+
+function updateGulls(dt) {
+  const seen = nightL < 0.7;
+  for (const q of GULLS) {
+    q.g.visible = seen;
+    if (q.mode === 'fly') {
+      q.ang += q.spd * dt;
+      q.ax += WIND_DIR.x * dt * 0.6; q.az += WIND_DIR.y * dt * 0.6;     // the circle drifts downwind
+      if (Math.hypot(q.ax - px, q.az - pz) > 70) {                       // and comes back over the walker if it falls far behind
+        q.ax = px + (Math.random() - 0.5) * 50; q.az = pz + (Math.random() - 0.5) * 50;
+      }
+      q.x = q.ax + Math.cos(q.ang) * q.R; q.z = q.az + Math.sin(q.ang) * q.R;
+      q.y += (q.alt + 0.8 * Math.sin(clock * 0.7 + q.ph) - q.y) * Math.min(1, dt * 1.5);
+      q.flap = 0.5 * Math.sin(clock * 9 + q.ph);                         // a wingbeat
+      q.g.rotation.z = -0.35;                                             // banked into the turn
+      q.t -= dt;
+      if (q.t <= 0 && gullSpot(q)) q.t = 0; else if (q.t <= 0) q.t = 3;
+    } else if (q.mode === 'land') {
+      const dx = q.tx - q.x, dz = q.tz - q.z, d = Math.hypot(dx, dz);
+      const step = Math.min(d, 3.5 * dt);
+      q.x += dx / (d || 1) * step; q.z += dz / (d || 1) * step;
+      const ground = land(q.x, q.z) + 0.12;
+      q.y += (ground + 0.45 * d - q.y) * Math.min(1, dt * 2.5);          // glides down as it nears the spot
+      q.flap = 0.15 * Math.sin(clock * 6 + q.ph);
+      q.g.rotation.z = 0;
+      if (d < 0.4) { q.mode = 'perch'; q.t = 8 + Math.random() * 12; }
+    } else {                                                              // perched on the sand
+      q.y = land(q.x, q.z) + 0.12;
+      q.flap = 0;
+      q.g.rotation.z = 0;
+      q.t -= dt;
+      const near = Math.hypot(q.x - px, q.z - pz);
+      if (near < 5.5 || q.t <= 0) {                                       // lifts off when the walker comes close, or after a rest
+        q.mode = 'fly';
+        q.R = 12 + Math.random() * 8;
+        q.ang = Math.random() * 6.283;
+        q.ax = q.x - Math.cos(q.ang) * q.R; q.az = q.z - Math.sin(q.ang) * q.R;
+        q.alt = 9 + Math.random() * 9;
+        q.t = 15 + Math.random() * 25;
+        if (near < 5.5) {
+          if (AC && nightL < 0.3 && fogL < 0.5) gull(AC.currentTime + 0.05);   // its call, as it goes up
+          if (flashT <= 0) { flash = 'A gull lifts off the sand with a call.'; flashT = 2.5; }
+        }
+      }
+    }
+    q.g.position.set(q.x, q.y, q.z);
+    const mx = q.x - q.lx, mz = q.z - q.lz;                                // face the way it is moving
+    if (mx * mx + mz * mz > 1e-6) q.hd = Math.atan2(mx, mz);
+    q.g.rotation.y = q.hd;
+    q.lx = q.x; q.lz = q.z;
+    for (const w of q.wings) w.rotation.z = q.flap;
+  }
+}
+
 // ---------- loop ----------
 let last = performance.now();
 function frame(now) {
@@ -1425,7 +1535,12 @@ function frame(now) {
   const lit = nightL > 0.5 ? ' The lighthouse is lit on the far point.' : '';
   const crab = heron.visible ? ' A heron is out on the flats, after the crabs.' : '';
   const word = (flashT > 0 ? flash + ' ' : '') + (rising ? 'The tide is coming in.' : 'The tide is going out.') + wx + lit + crab + secretWords();
-  const dbg = DBG_SWAPS ? ` [swaps ${swapCount}, heron ${heron.visible}]` : '';
+  let dbg = DBG_SWAPS ? ` [swaps ${swapCount}, heron ${heron.visible}]` : '';
+  if (DBG_FID) {                                 // temporary: the nearest fiddler's place and distance
+    let nf = null, nd = 1e9;
+    for (const f of fiddlers) { const d = Math.hypot(f.x - px, f.z - pz); if (d < nd) { nd = d; nf = f; } }
+    if (nf) dbg += ` [fid ${nf.x.toFixed(2)} ${nf.z.toFixed(2)} d ${nd.toFixed(2)}]`;
+  }
   if (word + dbg !== hintWord) { hintWord = word + dbg; hint.textContent = word + dbg + ' The sea is to the east.'; }
 
   // if the water comes up under you, the tide carries you back up the shore
@@ -1446,6 +1561,7 @@ function frame(now) {
   updateLights();
   updateSecrets(dt);
   updateSeal(dt);
+  updateGulls(dt);
   renderer.render(scene, cam);
   requestAnimationFrame(frame);
 }

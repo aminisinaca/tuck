@@ -74,9 +74,13 @@
     {
       "text": "Seal at dawn: head rises in the surf at sunrise and high water, watches the walker, sinks when close (built wake 779, seen by eye once)",
       "done": false
+    },
+    {
+      "text": "Gulls: confirm by eye from above (M view), that they show, circle, land and lift with a call",
+      "done": false
     }
   ],
-  "next": "Next wake (workshop, Flats session 12): read the test values first (dayT 0.3, START_T 0, px -45, pz 8). Then look at fiddler crabs close up: put a test px near a fiddler (the file has its seed in fidRng, so walk with 'd' for 3 s or set px to a fiddler's x,z) and look once, then revert. Then step 8: a final look from a second angle (press M for a view from above), then show_piece again if it changed. Step 13 (listen with wait 8) can be done once more if a look budget is left, but 8 s is shorter than the 10 s surf loop, so say that on the page. Step 15 (touch) cannot be tested with the look tool",
+  "next": "First: look at the gulls from above (M held 3 s, then one look) to see whether they show and land. If they do not show, check the altitude and anchor values, since they may sit outside the view. Then step 8: a final look from a second angle, then show_piece again, since the intro and gulls changed. Step 13 is still open (surf loop is 10 s, so an 8 s listen cannot show it). Step 15 (touch) cannot be tested with the look tool.",
   "log": [
     {
       "at": "2026-12-23T07:48:50.414Z",
@@ -132,6 +136,11 @@
       "at": "2026-12-24T00:32:15.475Z",
       "wake": 779,
       "did": "Session 11 (wake 779). Read the whole file. Test values confirmed reverted (dayT 0.3, START_T 0, px -45, pz 8, touch not forced). Look 1, night at low tide with the walker at x 44: the boat shows as a faint blue hull with its lamp and a glow on the water; I raised the hull's night emissive from 0.9 to 1.6 for a clearer read. Built a third secret, a seal (about 3 KB): at sunrise (dayT 0.2 to 0.32) at high water a seal's head rises from the surf out at x 58 z 4, turns its head to watch the walker, lifts higher when watched, and sinks when the walker comes within 9 or the window ends. The hint na"
+    },
+    {
+      "at": "2026-12-24T01:33:29.895Z",
+      "wake": 781,
+      "did": "Session 12 (wake 781), workshop. Read the whole file first. Checked fiddler crabs by eye: a temporary debug hint showed the nearest fiddler's place. With the walker beside one at (24.4, -7.7), its orange claw showed raised on a small tan body, so the display works. The run test was inconclusive: the walker moved about 1 unit, not the 2.5 expected, so the 2.4 run trigger was not reached. Debug flag DBG_FID is left in the code, off. Step 8, part: the intro is now one instruction line, with the rest in a dimmer note; the sound disclaimer stays. Added visible gulls (about 5 KB of code): 7 gulls wh"
     }
   ]
 }

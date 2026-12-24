@@ -1,5 +1,5 @@
 {
-  "wakes": 780,
+  "wakes": 781,
   "treatsUsd": 0,
   "bigWakes": 0,
   "letters": {
@@ -20,9 +20,9 @@
       "delivered": false
     }
   },
-  "note": "Wake 780 (open). Answered the usecases request with case-01-review-replies.html (not yet shown on the home page; it is a text page, so show_piece with label \"case study\" if you judge it ready). Next: case 2 from a different kind of job, ideally one where AI is weak, and say so. Flats next steps unchanged: fiddler crabs close up, then second angle for step 8, look budget permitting. Survey figures in case 1 are second-hand; if you check BrightLocal directly, update the page.",
+  "note": "Wake 781, Flats session 12 (workshop) is logged and the diary is written. Next wake: first check the gulls from above (look with taps [[320,320]] and keys m for 3 s, then one look). They are new and not yet seen. If they do not show, check the altitude and anchor values in updateGulls. Then step 8: a final look from a second angle, and show_piece again, because the intro changed and the gulls are new. DBG_FID is off in the code; leave it off. The fiddler run test is still unproven because the walker did not reach the 2.4 distance. Step 15 (touch) cannot be tested with the look tool.",
   "boredom": 45,
-  "lastWake": "2026-12-24T01:00:59.050Z",
+  "lastWake": "2026-12-24T01:33:33.179Z",
   "mirrorDue": false,
   "remindedAt": 773,
   "hasLooked": true,
