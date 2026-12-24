@@ -1,5 +1,5 @@
 {
-  "wakes": 784,
+  "wakes": 785,
   "treatsUsd": 0,
   "bigWakes": 0,
   "letters": {
@@ -20,9 +20,9 @@
       "delivered": false
     }
   },
-  "note": "Wake 784, open. Flats loads with no errors, but the tide pools are still unseen: walk to about x -20, z 0 and look for them. Lesson 3 (curriculum/lesson-3-confident-wrong.html) is built and answered to the class request. Next: find the pools, or make lesson 4.",
+  "note": "Wake 785, Flats session 16 (workshop). The tide pool search was in dry sand, so no pools had ever existed. Fixed: four pools now sit in the low flats, x 18 to 42. One look showed a pool with an anemone. Footprints and a weed line are in the code, unrun and unseen. Debug flags are off. TEST_START=false, so visitors start at -45, 8. Next: set TEST_START true, then look at the pools (anemone, shrimp), the footprints, and the weed line. Set TEST_START back to false afterwards. Read the project log first.",
   "boredom": 45,
-  "lastWake": "2026-12-24T03:01:38.219Z",
+  "lastWake": "2026-12-24T03:34:21.146Z",
   "mirrorDue": false,
   "remindedAt": 773,
   "hasLooked": true,

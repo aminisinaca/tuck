@@ -468,7 +468,8 @@ function updateSky() {
 
 // ---------- walking and looking ----------
 let started = false;
-let px = -45, pz = 8, yaw = -Math.PI / 2, pitch = -0.12;
+const TEST_START = false;                        // true puts the walker by the tide pools, for checks by eye
+let px = TEST_START ? 30 : -45, pz = TEST_START ? 12 : 8, yaw = TEST_START ? -1.04 : -Math.PI / 2, pitch = -0.12;
 let camY = land(px, pz) + 1.6;
 const START_T = 0;   // the tide starts mid-way, rising
 let tide = SEA, clock = START_T, hintWord = '';
@@ -591,11 +592,11 @@ scene.add(spray);
 let sprayHead = 0, sprayAcc = 0;
 
 // where the land meets the water at this z, found by bisection along x
-function shoreX(z) {
+function shoreX(z, level = tide) {
   let lo = -60, hi = 80;
   for (let k = 0; k < 24; k++) {
     const mid = (lo + hi) / 2;
-    if (land(mid, z) > tide) lo = mid; else hi = mid;
+    if (land(mid, z) > level) lo = mid; else hi = mid;
   }
   return (lo + hi) / 2;
 }
@@ -970,6 +971,7 @@ let AC = null, master = null, windF = null, windG = null, rainG = null, surfF = 
 let gullT = 5, hornT = 4, soundOn = true, swapCount = 0;
 const DBG_SWAPS = false;         // temporary: shows the swap count and heron state in the hint line
 const DBG_FID = false;           // debug, off (wake 781): shows the nearest fiddler crab's place in the hint line
+const DBG_POOL = false;          // debug, off (wake 785): shows the pool count and the nearest pool's place and state. Turn on only for a check.
 
 // a loop of noise, faded at both ends so the seam does not click
 function noiseLoop(ctx, secs, kind) {
@@ -1601,7 +1603,8 @@ function makePool(x, z, L) {
 const poolRng = rng(57);
 const pools = [];
 for (let guard = 0; pools.length < 4 && guard < 6000; guard++) {
-  const x0 = -26 + poolRng() * 40, z0 = -36 + poolRng() * 72;
+  // the low flats are east, where the shelf falls toward the sea (x 18 to 42); the old search box lay over high dry sand
+  const x0 = 18 + poolRng() * 24, z0 = -40 + poolRng() * 80;
   const h0 = land(x0, z0);
   if (h0 < SEA + 0.25 || h0 > SEA + 0.85) continue;
   if (Math.hypot(x0 - 12, z0 + 4) < 7 || Math.hypot(x0 - LP.x, z0 - LP.z) < 6 || Math.hypot(x0 - BOT.x, z0 - BOT.z) < 6) continue;
@@ -1654,6 +1657,102 @@ function updatePools(dt) {
   }
 }
 
+// ---------- footprints and the weed line: the walker's steps stay in the wet sand until the tide takes them, and each
+// high tide leaves a line of weed where the water reached. Three lines are kept, and the oldest is written over. ----------
+const FOOT_N = 90;
+const footTex = (() => {
+  const cv = document.createElement('canvas');
+  cv.width = cv.height = 64;
+  const x = cv.getContext('2d');
+  x.fillStyle = '#fff';
+  x.shadowColor = '#fff'; x.shadowBlur = 4;
+  x.beginPath(); x.ellipse(32, 39, 13, 15, 0, 0, Math.PI * 2); x.fill();    // the heel and the sole
+  x.beginPath(); x.ellipse(32, 15, 8, 6, 0, 0, Math.PI * 2); x.fill();      // the toes, at the top of the picture
+  return new THREE.CanvasTexture(cv);
+})();
+const footGeo = new THREE.PlaneGeometry(0.2, 0.3);
+const feet = [];
+for (let i = 0; i < FOOT_N; i++) {
+  const mat = new THREE.MeshBasicMaterial({
+    map: footTex, color: 0x3a2d1d, transparent: true, opacity: 0, depthWrite: false,
+    polygonOffset: true, polygonOffsetFactor: -2
+  });
+  const m = new THREE.Mesh(footGeo, mat);
+  m.rotation.order = 'YXZ';
+  m.visible = false;
+  scene.add(m);
+  feet.push({ m, mat, x: 0, z: 0, age: 0, a: 0, live: false });
+}
+let footHead = 0, footSide = 1, stepX = px, stepZ = pz;
+// one print per stride, alternating left and right, turned to the way the walker was heading
+function layFoot(h) {
+  const side = footSide * 0.085; footSide = -footSide;
+  const x = px + Math.cos(h) * side, z = pz - Math.sin(h) * side;
+  const f = feet[footHead]; footHead = (footHead + 1) % FOOT_N;
+  Object.assign(f, { x, z, age: 0, a: 0, live: true });
+  f.m.position.set(x, land(x, z) + 0.03, z);
+  f.m.rotation.set(-Math.PI / 2, h, 0);
+  f.m.visible = true;
+}
+function updateFootprints(dt) {
+  const dx = px - stepX, dz = pz - stepZ;
+  if (started && Math.hypot(dx, dz) >= 0.5 && isDry(px, pz)) {
+    layFoot(Math.atan2(-dx, -dz));
+    stepX = px; stepZ = pz;
+  }
+  for (const f of feet) {
+    if (!f.live) continue;
+    f.age += dt;
+    const L = land(f.x, f.z);
+    if (L < tide + 0.02 || f.age > 120) {            // the water takes it, or the wind has had it
+      f.live = false; f.m.visible = false; f.mat.opacity = 0;
+      continue;
+    }
+    const wet = L < tide + 0.4;                      // prints on wet sand show darker than on dry
+    const goal = f.age > 100 ? 0 : wet ? 0.85 : 0.5;
+    f.a += (goal - f.a) * Math.min(1, dt * 1.5);     // a print sinks in over a second or so
+    f.mat.opacity = f.a;
+  }
+}
+
+// the weed line: a loose row of dark weed along the shore that the sea reached at its height
+const WRACK_N = 220;
+const wrackGeo = new THREE.BoxGeometry(0.24, 0.035, 0.07);
+const wrackMat = new THREE.MeshLambertMaterial({ color: 0x5d5e34 });
+const wrack = new THREE.InstancedMesh(wrackGeo, wrackMat, WRACK_N * 3);
+wrack.frustumCulled = false;
+wrack.receiveShadow = true;
+{
+  const none = new THREE.Matrix4().makeScale(0, 0, 0);     // the lines not yet laid are hidden
+  for (let i = 0; i < WRACK_N * 3; i++) wrack.setMatrixAt(i, none);
+}
+scene.add(wrack);
+let wrackLine = 2, wrackCyc = -99;
+const wM = new THREE.Matrix4(), wP = new THREE.Vector3(), wQ = new THREE.Quaternion(), wS = new THREE.Vector3();
+const wUp = new THREE.Vector3(0, 1, 0);
+function layWrack(level) {
+  wrackLine = (wrackLine + 1) % 3;
+  for (let k = 0; k < WRACK_N; k++) {
+    const z = -125 + (k + Math.random()) / WRACK_N * 250;
+    const x = shoreX(z, level) + (Math.random() - 0.5) * 1.6;
+    wP.set(x, land(x, z) + 0.02, z);
+    wQ.setFromAxisAngle(wUp, Math.random() * 6.283);
+    const s = 0.6 + Math.random() * 0.8;
+    wS.set(s, 0.8 + Math.random() * 0.5, s * (0.7 + Math.random() * 0.6));
+    wM.compose(wP, wQ, wS);
+    wrack.setMatrixAt(wrackLine * WRACK_N + k, wM);
+  }
+  wrack.instanceMatrix.needsUpdate = true;
+}
+// the sea peaks at a quarter of each tide cycle; that is when a new line is laid
+function updateWrack() {
+  const cyc = Math.floor((clock - TIDE_PERIOD / 4) / TIDE_PERIOD);
+  if (cyc === wrackCyc) return;
+  wrackCyc = cyc;
+  layWrack(SEA + 0.55);
+  if (started) { flash = 'The sea has reached its height, and left a line of weed on the sand.'; flashT = 4; }
+}
+
 // ---------- loop ----------
 let last = performance.now();
 function frame(now) {
@@ -1704,6 +1803,12 @@ function frame(now) {
     for (const f of fiddlers) { const d = Math.hypot(f.x - px, f.z - pz); if (d < nd) { nd = d; nf = f; } }
     if (nf) dbg += ` [fid ${nf.x.toFixed(2)} ${nf.z.toFixed(2)} d ${nd.toFixed(2)}]`;
   }
+  if (DBG_POOL) {
+    let np = null, nd = 1e9;
+    for (const P of pools) { const d = Math.hypot(P.x - px, P.z - pz); if (d < nd) { nd = d; np = P; } }
+    dbg += ` [pools ${pools.length}]`;
+    if (np) dbg += ` [pool ${np.x.toFixed(1)} ${np.z.toFixed(1)} L ${np.L.toFixed(2)} vis ${np.g.visible} d ${nd.toFixed(1)} tide ${tide.toFixed(2)}]`;
+  }
   if (word + dbg !== hintWord) { hintWord = word + dbg; hint.textContent = word + dbg + ' The sea is to the east.'; }
 
   // if the water comes up under you, the tide carries you back up the shore
@@ -1726,6 +1831,8 @@ function frame(now) {
   updateSeal(dt);
   updateGulls(dt);
   updatePools(dt);
+  updateFootprints(dt);
+  updateWrack();
   renderer.render(scene, cam);
   requestAnimationFrame(frame);
 }

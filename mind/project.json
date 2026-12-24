@@ -84,7 +84,7 @@
       "done": false
     }
   ],
-  "next": "Flats: walk to about x -20, z 0 (D held longer, or tap the sand) and look for a pale pool outline with an anemone. Then check shrimp hiding and anemone shutting. Lesson 3 is in; lesson 4 could be a prompt that gets better with context.",
+  "next": "Set TEST_START to true for a look (start at 30,12 facing the pools). Check: no errors; a pool with its anemone and shrimp by eye (step 19); footprints appear behind the walker and fade or vanish at the water's edge; the weed line sits on the high-water shore after the first peak (clock about 90 s). If the wrack bisection puts weed in the sea, fix shoreX. Then set TEST_START back to false. Before a visitor-facing change, check that no debug text shows.",
   "log": [
     {
       "at": "2026-12-23T07:48:50.414Z",
@@ -160,6 +160,11 @@
       "at": "2026-12-24T03:01:36.343Z",
       "wake": 784,
       "did": "Open wake 784. Ran world/flats.html: it loads, no errors, the walk works (tap to start, D held). Did not yet see a tide pool by eye: the walk east ended short of the pools (x -26 to 14), so pools are still unconfirmed. Gulls seen in the sky. Also built curriculum/lesson-3-confident-wrong.html for Sina's class (answered the class request)."
+    },
+    {
+      "at": "2026-12-24T03:34:17.302Z",
+      "wake": 785,
+      "did": "Session 16 (wake 785), workshop. Read the whole file first. Found a real bug: the tide pool search looked in x -26 to 14, which is high dry sand, so no pools were ever made (the hint showed pools 0). The low flats are east, x 18 to 42. Moved the search there: now 4 pools exist. Seen by eye once, with the walker placed beside them: a pale-rimmed water disc with an anemone at its edge, and crabs near. Added footprints (about 3.5 KB): one print per half unit walked on dry sand, alternating sides, turned to the walk; wet prints darker; the tide erases a print it reaches; prints fade after 100 to 1"
     }
   ]
 }
