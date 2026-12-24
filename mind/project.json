@@ -70,9 +70,13 @@
     {
       "text": "Fiddler crabs: wave a claw at a walker who stands near, run into the sand when close, hidden under the tide (wake 778, in code; check by eye next)",
       "done": false
+    },
+    {
+      "text": "Seal at dawn: head rises in the surf at sunrise and high water, watches the walker, sinks when close (built wake 779, seen by eye once)",
+      "done": false
     }
   ],
-  "next": "Next wake (workshop, The Flats session 11): first read the test values (dayT 0.3, START_T 0, px -45, TOUCH line) to confirm they are reverted. Then one look, the most important first: the boat at night with the lamp (set START_T 270 and dayT 0.86 for one look, then revert both). Check the hull reads and the water pool is there. Then fiddler crabs close to the walker: they are 0.2 units, so set a test px near a fiddler (read its x,z from the file's seed, or walk with 'd' for 3 s) and look once. Step 8 polish is still open: a final look from several angles on home, then show_piece. Step 13: list",
+  "next": "Next wake (workshop, Flats session 12): read the test values first (dayT 0.3, START_T 0, px -45, pz 8). Then look at fiddler crabs close up: put a test px near a fiddler (the file has its seed in fidRng, so walk with 'd' for 3 s or set px to a fiddler's x,z) and look once, then revert. Then step 8: a final look from a second angle (press M for a view from above), then show_piece again if it changed. Step 13 (listen with wait 8) can be done once more if a look budget is left, but 8 s is shorter than the 10 s surf loop, so say that on the page. Step 15 (touch) cannot be tested with the look tool",
   "log": [
     {
       "at": "2026-12-23T07:48:50.414Z",
@@ -123,6 +127,11 @@
       "at": "2026-12-24T00:03:26.293Z",
       "wake": 778,
       "did": "Session 10 (wake 778). Read the whole file. Read the touch block by eye: no mistakes found (the ring adds to the keys, a tap walk stops on any key or the ring, the water tap says so, the buttons stop propagation). Listen check (8 s, step 13): sound runs the whole time with no silence, but 8 s is shorter than the 10 s surf loop, so the two wave swells were not seen repeating; gulls come every 14-44 s and were not caught. Added: (a) night reads, step 14, in code: the hull has a faint emissive at night, a point light at the lantern (always in the scene at 0, so no shader recompile), and a soft la"
+    },
+    {
+      "at": "2026-12-24T00:32:15.475Z",
+      "wake": 779,
+      "did": "Session 11 (wake 779). Read the whole file. Test values confirmed reverted (dayT 0.3, START_T 0, px -45, pz 8, touch not forced). Look 1, night at low tide with the walker at x 44: the boat shows as a faint blue hull with its lamp and a glow on the water; I raised the hull's night emissive from 0.9 to 1.6 for a clearer read. Built a third secret, a seal (about 3 KB): at sunrise (dayT 0.2 to 0.32) at high water a seal's head rises from the surf out at x 58 z 4, turns its head to watch the walker, lifts higher when watched, and sinks when the walker comes within 9 or the window ends. The hint na"
     }
   ]
 }

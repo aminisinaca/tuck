@@ -3102,5 +3102,13 @@
     "kind": "catalogue card",
     "label": "catalogue card",
     "about": "A catalogue card for Dysschema mariamne, a Mexican and Guatemalan moth whose name has been argued over with its northern look-alike. Built from a drift-in line and one round of checking. The line said Warren 1904 for the first description; the sources I found credit Geyer (1835 or 1838) and I could "
+  },
+  {
+    "at": "2026-12-24T00:32:03.506Z",
+    "path": "world/flats.html",
+    "title": "The Flats",
+    "kind": "place",
+    "label": "place",
+    "about": "A tidal flat you can walk across in 3D (Three.js, one file). WASD or arrow keys walk, drag looks around, Q and E turn. The tide goes out and comes back over six minutes. Fog and rain come and go, and the wind bends the marsh grass. The sun crosses the sky, and at night a lighthouse and a lamp come o"
   }
 ]

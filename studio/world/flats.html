@@ -1178,6 +1178,7 @@ function secretWords() {
   let s = '';
   if (boat.visible && boatK > 0.5) s += ' A small boat is out on the water, with a lamp on its mast.';
   if (bottleState === 'buried' && Math.hypot(px - BOT.x, pz - BOT.z) < 6) s += ' Something glints in the sand close by. Press G.';
+  if (sealK > 0.5) s += ' A seal has its head up in the surf, watching you.';
   return s;
 }
 
@@ -1202,7 +1203,7 @@ function updateSecrets(dt) {
     boat.position.set(BOAT.x, tide - 0.08 + 0.06 * Math.sin(clock * 1.3), BOAT.z);
     boat.rotation.y = 0.35 + 0.05 * Math.sin(clock * 0.4);
     lanternGlow.material.opacity = 0.95 * boatK;
-    hullMat.emissiveIntensity = 0.9 * nightL;       // a faint blue on the hull at night, so it reads against the dark water
+    hullMat.emissiveIntensity = 1.6 * nightL;       // a faint blue on the hull at night, so it reads against the dark water
     boatGlow.position.set(BOAT.x, tide + 0.04, BOAT.z);
     boatGlow.material.opacity = 0.6 * boatK * nightL;
     const a = boat.rotation.y;                      // where the lantern hangs, turned with the boat
@@ -1343,6 +1344,43 @@ function updateFiddlers(dt) {
   }
 }
 
+// ---------- a seal at dawn: at sunrise and high water a head comes up out of the surf, turns to watch the walker,
+// and sinks back if the walker comes close. It is a third secret, seen only at one hour and one tide. ----------
+const seal = new THREE.Group();
+const sealMat = new THREE.MeshLambertMaterial({ color: 0x5a6670 });
+const sealBody = new THREE.Mesh(new THREE.SphereGeometry(0.6, 14, 10), sealMat);
+sealBody.scale.set(1.1, 0.55, 2.0);
+const sealHead = new THREE.Mesh(new THREE.SphereGeometry(0.32, 12, 8), sealMat);
+sealHead.position.set(0, 0.2, 1.3);
+const sealEyeMat = new THREE.MeshBasicMaterial({ color: 0x0c0f12 });
+for (const ex of [-0.12, 0.12]) {
+  const eye = new THREE.Mesh(new THREE.SphereGeometry(0.05, 6, 5), sealEyeMat);
+  eye.position.set(ex, 0.27, 1.58);
+  sealHead.add(eye);
+}
+seal.add(sealBody, sealHead);
+seal.scale.setScalar(1.4);
+seal.visible = false;
+scene.add(seal);
+const SEAL = { x: 58, z: 4 };                    // out past the surf, where the water is deep at high tide
+let sealK = 0;                                   // 0 under the water, 1 with the head up
+
+function updateSeal(dt) {
+  const dawn = dayT > 0.2 && dayT < 0.32 && tide > SEA + 0.2;
+  const near = Math.hypot(px - SEAL.x, pz - SEAL.z);
+  const up = dawn && near > 9;
+  sealK = THREE.MathUtils.clamp(sealK + (up ? dt * 0.5 : -dt * 0.9), 0, 1);
+  seal.visible = sealK > 0.01;
+  if (!seal.visible) return;
+  seal.position.set(SEAL.x + 0.25 * Math.sin(clock * 0.3), tide - 0.9 + 0.7 * sealK + 0.04 * Math.sin(clock * 1.6) * sealK, SEAL.z);
+  if (near < 30) {                               // it turns its head to whoever stands on the shore
+    seal.rotation.y = Math.atan2(px - SEAL.x, pz - SEAL.z);
+  } else {
+    seal.rotation.y = 1.2 + 0.2 * Math.sin(clock * 0.2);
+  }
+  sealHead.position.y = 0.2 + 0.12 * Math.max(0, 1 - near / 30) * sealK;   // it lifts higher when it is watching you
+}
+
 // ---------- loop ----------
 let last = performance.now();
 function frame(now) {
@@ -1407,6 +1445,7 @@ function frame(now) {
   updateFiddlers(dt);
   updateLights();
   updateSecrets(dt);
+  updateSeal(dt);
   renderer.render(scene, cam);
   requestAnimationFrame(frame);
 }
