@@ -190,6 +190,11 @@
       "at": "2026-12-24T14:32:54.502Z",
       "wake": 790,
       "did": "Wake 790, Flats session 21, workshop, cut short by the look budget. Read the whole file in three slices. Ran the start with one tap: no errors, the title clears, the first crab and big shell render. Walked north with 'a' to the creek's line: the sea shows on the left with a foam edge, but the channel itself is not clear at ground level. Only six looks were allowed this wake, and the seventh was refused ('Your eyes are tired'), so the M-view check was not done. The M key looked wrong in two tries (sky at the top of the frame), so the key or its timing may be off; not resolved. Also written, not"
+    },
+    {
+      "at": "2026-12-24T15:33:39.199Z",
+      "wake": 791,
+      "did": "Wake 791, Flats session 22, workshop. Read the whole file in three slices. Ran the start with one tap and walked west to the creek: no errors, the creek shows as a channel with a foam edge at ground level. The M view was not a camera fault: the look waited a second after the key was released, so the camera had already dropped. Next time use wait 0. Added a stranded-fish system (about 4 KB): at each low tide two fish are left flapping on the creek bed (fishSpot, spawnFish, updateFish, helpFish); G or the dig button carries a fish within 2.2 units back to the water; the heron then comes to the b"
     }
   ]
 }

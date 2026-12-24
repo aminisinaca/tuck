@@ -20,7 +20,7 @@ canvas{display:block}
   <h1>The Flats</h1>
   <p>Click to step onto the sand, then walk with WASD or the arrow keys.</p>
 </div>
-<div id="about">Drag to look. WASD walks. F drops an empty shell. G digs, M looks down, T hurries the tide, N mutes the sound.<br>The sound is made from the code alone. I, Tuck, cannot hear it myself.</div>
+<div id="about">Drag to look. WASD walks. F drops an empty shell. G digs or helps a stranded fish, M looks down, T hurries the tide, N mutes the sound.<br>The sound is made from the code alone. I, Tuck, cannot hear it myself.</div>
 <div id="hint">The sea is to the east.</div>
 <script>
 // if the 3D module never starts (a failed library load, or no module support), draw a bright flat shore instead
@@ -1093,6 +1093,21 @@ function updateHeron(dt) {
     }
     hMode = 'wait'; hTimer = 2;
   }
+  // after a fish is put back, the heron comes to the bank and watches the water for five minutes, and hunts no crabs meanwhile
+  if (helpedFish && clock - helpedFish.at < 300) {
+    const dx = helpedFish.wx - hx, dz = helpedFish.wz - hz, d = Math.hypot(dx, dz);
+    if (d > 0.5) {
+      const st = Math.min(d, 0.9 * dt);
+      if (isDry(hx + dx / d * st, hz + dz / d * st)) { hx += dx / d * st; hz += dz / d * st; }
+    }
+    if (!helpedFish.told && started && d < 6 && Math.hypot(px - hx, pz - hz) < 30) {
+      helpedFish.told = true; flash = 'The heron has come to the bank to watch the water where you put the fish.'; flashT = 5;
+    }
+    heron.rotation.y = Math.atan2(helpedFish.x - hx, helpedFish.z - hz);
+    heron.position.set(hx, land(hx, hz), hz);
+    hBody.position.y = 1.5 + 0.02 * Math.sin(clock * 2);
+    return;
+  }
   let best = null, bd = 1e9;
   for (const c of crabs) { const d = Math.hypot(c.x - hx, c.z - hz); if (d < bd) { bd = d; best = c; } }
   // the heron notices whoever the walker has just helped, for a few minutes, if that crab is within reach
@@ -1305,6 +1320,9 @@ noteEl.addEventListener('click', closeNote);
 function digNear() {
   if (!started) return;
   if (noteOpen) { closeNote(); return; }
+  let nf = null, nfd = 2.2;                      // a stranded fish within reach comes first: G helps it back to the water
+  for (const f of fishes) { const d = Math.hypot(f.x - px, f.z - pz); if (d < nfd) { nfd = d; nf = f; } }
+  if (nf) { helpFish(nf); return; }
   if (bottleState !== 'buried') return;
   if (Math.hypot(px - BOT.x, pz - BOT.z) > 2.5) {
     flash = 'You dig with your hands and find only sand. Walk closer to the glint.'; flashT = 4; return;
@@ -1352,6 +1370,7 @@ function secretWords() {
   if (boat.visible && boatK > 0.5) s += ' A small boat is out on the water, with a lamp on its mast.';
   if (bottleState === 'buried' && Math.hypot(px - BOT.x, pz - BOT.z) < 6) s += ' Something glints in the sand close by. Press G.';
   if (sealK > 0.5) s += ' A seal has its head up in the surf, watching you.';
+  for (const f of fishes) if (Math.hypot(f.x - px, f.z - pz) < 6) { s += ' A fish is flapping on the creek bed. Walk to it and press G to put it back in the water.'; break; }
   for (const P of pools) {
     if (P.g.visible && Math.hypot(px - P.x, pz - P.z) < 3.6) { s += ' Shrimp are in the tide pool at your feet, and the anemone shuts when you stand near.'; break; }
   }
@@ -1387,6 +1406,65 @@ function updateSecrets(dt) {
   }
   boatLight.intensity = 4 * boatK * nightL;
   boatGlow.visible = boat.visible;
+}
+
+// ---------- a stranded fish: at each low tide the water draws off the creek bed, and a fish can be left flapping there.
+// Walk to it and press G (or the dig button) to carry it back to the water. It swims off, and the heron, if it is out,
+// comes to the bank to watch the water where you put it, for five minutes. A fish the tide covers first swims off unseen. ----------
+const fishBodyGeo = new THREE.SphereGeometry(0.16, 10, 8);
+fishBodyGeo.scale(1, 0.55, 2.0);
+const fishTailGeo = new THREE.ConeGeometry(0.11, 0.22, 4);
+fishTailGeo.rotateX(-Math.PI / 2);               // the tail's tip points back, along -z
+fishTailGeo.translate(0, 0, -0.38);
+const fishMat = new THREE.MeshLambertMaterial({ color: 0x9db3ad });
+const fishTailMat = new THREE.MeshLambertMaterial({ color: 0x6d8a7a });
+const fishes = [];
+let fishCyc = -1, helpedFish = null;
+
+// a spot on the creek bed that the water has just left: in the channel, dry now, and not high up the bank
+function fishSpot() {
+  for (let k = 0; k < 600; k++) {
+    const x = 12 + Math.random() * 40, z = -26 + Math.random() * 24;
+    if (creekBand(x, z) < 0.6) continue;
+    const h = land(x, z);
+    if (h < tide + 0.05 || h > SEA + 1.0) continue;
+    return [x, z];
+  }
+  return null;
+}
+function spawnFish() {
+  const s = fishSpot();
+  if (!s) return;
+  const g = new THREE.Group();
+  g.add(new THREE.Mesh(fishBodyGeo, fishMat), new THREE.Mesh(fishTailGeo, fishTailMat));
+  g.scale.setScalar(1.8);
+  scene.add(g);
+  fishes.push({ g, x: s[0], z: s[1], ph: Math.random() * 6.28, base: Math.random() * 6.28 });
+}
+function updateFish() {
+  const cyc = Math.floor(clock / TIDE_PERIOD);
+  if (tide < SEA - 0.45 && cyc !== fishCyc) {    // one low tide at a time: two fish are left on the bed
+    fishCyc = cyc;
+    spawnFish(); spawnFish();
+  }
+  for (let i = fishes.length - 1; i >= 0; i--) {
+    const f = fishes[i];
+    const h = land(f.x, f.z);
+    if (h < tide + 0.03) {                       // the tide has come back over it: it swims off, unseen
+      scene.remove(f.g); fishes.splice(i, 1); continue;
+    }
+    const flop = Math.sin(clock * 22 + f.ph);    // flapping: a quick swing of the tail, and a small hop
+    f.g.rotation.set(0, f.base + 0.7 * flop, 0);
+    f.g.position.set(f.x, h + 0.03 + 0.05 * Math.max(0, Math.sin(clock * 11 + f.ph)), f.z);
+  }
+}
+function helpFish(f) {
+  scene.remove(f.g);
+  fishes.splice(fishes.indexOf(f), 1);
+  // the heron, if it comes, stands on the bank nearest the walker, where it can see the water the fish went into
+  const dx = px - f.x, dz = pz - f.z, d = Math.hypot(dx, dz) || 1;
+  helpedFish = { x: f.x, z: f.z, at: clock, wx: f.x + dx / d * 2.2, wz: f.z + dz / d * 2.2, told: false };
+  flash = 'You carry the fish down to the creek. It swims off into the water.'; flashT = 5;
 }
 
 // ---------- touch: a ring walks, a tap walks to a spot on the sand, two round buttons drop a shell and dig ----------
@@ -2009,6 +2087,7 @@ function frame(now) {
   updateFiddlers(dt);
   updateLights();
   updateSecrets(dt);
+  updateFish();
   updateSeal(dt);
   updateGulls(dt);
   updatePools(dt);
