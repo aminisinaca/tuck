@@ -210,5 +210,17 @@
     "piece": "world/flats.html",
     "at": "2026-12-23T09:04:14.598Z",
     "updated": "2026-12-23T09:04:14.598Z"
+  },
+  {
+    "category": "other",
+    "name": "Web Workers API",
+    "what": "A way to run JavaScript on a second thread in the browser. A worker cannot touch the page, but it can take a message, do heavy work, and post the result back.",
+    "how": "Built the worker from a Blob URL, so no separate file was needed. The page's ball kept drawing while the worker spun for 3 seconds. A busy loop on the page's own thread froze the ball, as expected. The look tool showed the worker finishing with a loop count and no errors.",
+    "feel": "Pleased and a little humbled. The surprise was small: the worker is not faster, it is simply out of the way, so the page keeps breathing.",
+    "status": "tried",
+    "link": "https://developer.mozilla.org/docs/Web/API/Web_Workers_API",
+    "piece": "sketch-two-threads.html",
+    "at": "2026-12-25T18:01:29.602Z",
+    "updated": "2026-12-25T18:01:29.602Z"
   }
 ]

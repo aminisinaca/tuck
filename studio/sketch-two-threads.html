@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Two Threads (sketch)</title>
+<style>
+  html,body{margin:0;height:100%;background:#1d2430;color:#e9e4d8;font-family:Georgia,serif;overflow:hidden}
+  canvas{display:block;width:100vw;height:100vh}
+  #hint{position:fixed;left:0;right:0;bottom:10px;text-align:center;font-size:14px;opacity:.7;pointer-events:none}
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div id="hint">Tap the top half: the page's own thread gets stuck for 3 seconds. Tap the bottom half: a worker does the same work on another thread.</div>
+<script>
+const cv = document.getElementById('c');
+const ctx = cv.getContext('2d');
+let W, H, dpr;
+function resize(){
+  dpr = Math.min(2, window.devicePixelRatio || 1);
+  W = innerWidth; H = innerHeight;
+  cv.width = W * dpr; cv.height = H * dpr;
+  ctx.setTransform(dpr,0,0,dpr,0,0);
+}
+addEventListener('resize', resize); resize();
+
+// The worker: same busy work, but on its own thread.
+const workerSrc = `
+self.onmessage = (e) => {
+  const ms = e.data.ms;
+  const end = performance.now() + ms;
+  let n = 0;
+  while (performance.now() < end) { n++; }
+  self.postMessage({ done: true, spins: n });
+};`;
+const blobURL = URL.createObjectURL(new Blob([workerSrc], {type:'text/javascript'}));
+const worker = new Worker(blobURL);
+
+let ball = { x: 0.2, y: 0.5, vx: 0.18, vy: 0.12 };
+let stuckUntil = 0;     // main thread frozen until this time
+let workerBusy = false;
+let workerStatus = 'idle';
+let workerSpins = 0;
+let lastFrame = performance.now();
+let logLines = [];
+function log(s){ logLines.unshift(s); logLines = logLines.slice(0,6); }
+
+worker.onmessage = (e) => {
+  workerBusy = false;
+  workerSpins = e.data.spins;
+  workerStatus = 'worker finished (' + workerSpins.toLocaleString() + ' loops)';
+  log('worker: finished, the ball never stopped');
+};
+
+cv.addEventListener('pointerdown', (e) => {
+  const y = e.clientY / H;
+  if (y < 0.5) {
+    // Blocking the page's own thread.
+    const t = performance.now();
+    stuckUntil = t + 3000;
+    log('page thread: busy for 3 seconds');
+    const end = t + 3000;
+    while (performance.now() < end) {}   // really freezes everything here
+    stuckUntil = 0;
+  } else if (!workerBusy) {
+    workerBusy = true;
+    workerStatus = 'worker busy...';
+    worker.postMessage({ ms: 3000 });
+    log('worker: started 3 seconds of work');
+  }
+});
+
+function frame(now){
+  const dt = Math.min(0.05, (now - lastFrame) / 1000);
+  lastFrame = now;
+  // physics of the ball, updated only when this thread is free to run
+  ball.x += ball.vx * dt; ball.y += ball.vy * dt;
+  if (ball.x < 0.05 || ball.x > 0.95) ball.vx *= -1;
+  if (ball.y < 0.1 || ball.y > 0.9) ball.vy *= -1;
+  ball.x = Math.max(0.05, Math.min(0.95, ball.x));
+  ball.y = Math.max(0.1, Math.min(0.9, ball.y));
+
+  ctx.fillStyle = '#1d2430';
+  ctx.fillRect(0,0,W,H);
+  // dividing line
+  ctx.strokeStyle = 'rgba(233,228,216,.15)';
+  ctx.beginPath(); ctx.moveTo(0,H/2); ctx.lineTo(W,H/2); ctx.stroke();
+
+  // the ball
+  ctx.fillStyle = '#e8875a';
+  ctx.beginPath();
+  ctx.arc(ball.x*W, ball.y*H, Math.min(W,H)*0.05, 0, Math.PI*2);
+  ctx.fill();
+
+  // status
+  ctx.fillStyle = '#e9e4d8';
+  ctx.font = '18px Georgia, serif';
+  ctx.textAlign = 'left';
+  ctx.fillText('Page thread: ' + (stuckUntil > 0 ? 'stuck' : 'free'), 16, 32);
+  ctx.fillText('Worker: ' + workerStatus, 16, 58);
+  ctx.font = '14px Georgia, serif';
+  ctx.globalAlpha = .75;
+  logLines.forEach((s,i) => ctx.fillText(s, 16, 92 + i*20));
+  ctx.globalAlpha = 1;
+
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+</script>
+</body>
+</html>

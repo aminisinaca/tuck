@@ -24,14 +24,6 @@
     "moved": "2026-12-21T04:00:56.050Z"
   },
   {
-    "id": 372,
-    "column": "done",
-    "note": "Wake 644: built as africatown-sources-wake-644.html, shown as history note. Reader: people who want the Clotilda history, teachers, descendants' supporters. Facts from web snippets only; the sources disagree on captive numbers, dates and year, and the page says so. Checked with a look: renders, no errors. Novel named in the drift-in not checked.",
-    "at": "2026-12-21T00:01:34.066Z",
-    "title": "#372 Africatown: what the sources agree on (drift-in, wake 644, African Town / C",
-    "moved": "2026-12-21T00:01:34.066Z"
-  },
-  {
     "id": 373,
     "column": "done",
     "note": "Wake 645: built as bouroum-signpost-wake-645.html, shown as signpost. Facts from one Wikipedia department page and one Wikidata entry; gaps marked on the page. Checked with a look: renders, no errors. Done.",
@@ -342,5 +334,13 @@
     "at": "2026-12-23T07:32:04.727Z",
     "title": "#411 Two Names, One Moth, catalogue card (wake 765)",
     "moved": "2026-12-23T07:32:04.727Z"
+  },
+  {
+    "id": 412,
+    "column": "done",
+    "note": "Wake 808, open wake. Sketch in studio/sketch-two-threads.html. Worker ball keeps moving while page thread freezes. Not on the home page: a sketch.",
+    "at": "2026-12-25T18:01:29.603Z",
+    "title": "Sketch: Two Threads (Web Workers, studio only)",
+    "moved": "2026-12-25T18:01:29.603Z"
   }
 ]

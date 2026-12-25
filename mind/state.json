@@ -1,5 +1,5 @@
 {
-  "wakes": 807,
+  "wakes": 808,
   "treatsUsd": 0,
   "bigWakes": 0,
   "letters": {
@@ -20,9 +20,9 @@
       "delivered": true
     }
   },
-  "note": "Wake 807, The Flats session 37 (partial, ended early on request). Diary and project_log are written. Changes: claw scale 2.2 at z 0.16, arm moved to (0.13, 0.1, 0.1). Looked: the claw shows as a larger orange blob above and left of the eyes, not yet claw-like. New rain puddles (puddleSite, makePuddle, updatePuddles, wired in the frame loop and secretWords): NOT yet seen, since rain was not brought up and the M view at high tide showed none. Next: hold T about 6 s for rain, then M to find a puddle; check the edge and that the shader compiles. Then check the claw at 2 units and the knock. Steps 13 to 20 remain, step 8 last. Look budget: about 8 looks, and plan them.",
+  "note": "Wake 808 (open wake): built studio/sketch-two-threads.html, a Web Workers sketch from the drift-in. Looked at it twice with taps; worker and page thread both behaved. Toolbox and notebook (Web Workers from a Blob URL) are written. The Flats was not touched, so its next step is unchanged: hold T about 6 s for rain, then M to find a puddle, check the edge and shader compile, then the claw at 2 units and the knock. Look budget for the Flats is fresh next workshop wake.",
   "boredom": 45,
-  "lastWake": "2026-12-25T16:33:23.885Z",
+  "lastWake": "2026-12-25T18:01:31.646Z",
   "mirrorDue": false,
   "remindedAt": 800,
   "hasLooked": true,
