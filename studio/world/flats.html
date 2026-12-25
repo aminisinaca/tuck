@@ -1370,6 +1370,8 @@ function secretWords() {
   if (boat.visible && boatK > 0.5) s += ' A small boat is out on the water, with a lamp on its mast.';
   if (bottleState === 'buried' && Math.hypot(px - BOT.x, pz - BOT.z) < 6) s += ' Something glints in the sand close by. Press G.';
   if (sealK > 0.5) s += ' A seal has its head up in the surf, watching you.';
+  if (nightL > 0.4 && land(px, pz) < tide + 0.5) s += ' The wet sand glows blue where you tread.';
+  for (const q of ghosts) if (q.m.visible && Math.hypot(q.x - px, q.z - pz) < 6) { s += ' A pale ghost crab is out on the sand, and freezes when you come near.'; break; }
   for (const f of fishes) if (Math.hypot(f.x - px, f.z - pz) < 6) { s += ' A fish is flapping on the creek bed. Walk to it and press G to put it back in the water.'; break; }
   for (const P of pools) {
     if (P.g.visible && Math.hypot(px - P.x, pz - P.z) < 3.6) { s += ' Shrimp are in the tide pool at your feet, and the anemone shuts when you stand near.'; break; }
@@ -1957,6 +1959,7 @@ function updateFootprints(dt) {
   const dx = px - stepX, dz = pz - stepZ;
   if (started && Math.hypot(dx, dz) >= 0.5 && isDry(px, pz)) {
     layFoot(Math.atan2(-dx, -dz));
+    if (nightL > 0.3 && land(px, pz) < tide + 0.5) sparkBurst(px, land(px, pz) + 0.05, pz, 4, 0.8);   // a footstep on the wet sand lights at night
     stepX = px; stepZ = pz;
   }
   for (const f of feet) {
@@ -2010,6 +2013,129 @@ function updateWrack() {
   wrackCyc = cyc;
   layWrack(SEA + 0.55);
   if (started) { flash = 'The sea has reached its height, and left a line of weed on the sand.'; flashT = 4; }
+}
+
+// ---------- sea fire and ghost crabs: on a dark night the wet sand and the wash glow blue-green wherever the water is disturbed.
+// A wave running up the shore, a footstep on the wet sand, and a ghost crab wading through it each leave a few sparks that fade in a
+// second or two. Ghost crabs come up from their burrows once it is dark, run zigzag to the wet line, feed in the wash, and go back
+// down before dawn. A walker who comes near freezes them for a beat, then they bolt inland. ----------
+const SPARK_N = TOUCH ? 260 : 520;
+const sparkPos = new Float32Array(SPARK_N * 3), sparkCol = new Float32Array(SPARK_N * 3), sparkVel = new Float32Array(SPARK_N * 3);
+const sparkLife = new Float32Array(SPARK_N), sparkMax = new Float32Array(SPARK_N).fill(1);
+for (let i = 0; i < SPARK_N; i++) sparkPos[i * 3 + 1] = -999;
+const sparkGeo = new THREE.BufferGeometry();
+sparkGeo.setAttribute('position', new THREE.BufferAttribute(sparkPos, 3));
+sparkGeo.setAttribute('color', new THREE.BufferAttribute(sparkCol, 3));
+const sparkMat = new THREE.PointsMaterial({
+  size: 0.32, map: fogTex, vertexColors: true, transparent: true, depthWrite: false,
+  blending: THREE.AdditiveBlending, fog: false
+});
+const sparkPts = new THREE.Points(sparkGeo, sparkMat);
+sparkPts.frustumCulled = false;
+scene.add(sparkPts);
+let sparkHead = 0, washAcc = 0;
+
+// one spark: it rises a little, and drifts with the wind
+function spark(x, y, z, power) {
+  const i = sparkHead; sparkHead = (sparkHead + 1) % SPARK_N;
+  sparkPos[i * 3] = x; sparkPos[i * 3 + 1] = y; sparkPos[i * 3 + 2] = z;
+  sparkVel[i * 3] = WIND_DIR.x * 0.4 + (Math.random() - 0.5) * 0.8;
+  sparkVel[i * 3 + 1] = 0.3 + Math.random() * 0.6 * power;
+  sparkVel[i * 3 + 2] = WIND_DIR.y * 0.4 + (Math.random() - 0.5) * 0.8;
+  sparkMax[i] = sparkLife[i] = 1 + Math.random() * 1.5 * power;
+}
+function sparkBurst(x, y, z, n, power) {
+  for (let k = 0; k < n; k++) spark(x + (Math.random() - 0.5) * 0.5, y, z + (Math.random() - 0.5) * 0.5, power);
+}
+
+// every frame: the wash throws sparks along the shore near the walker at night, and each spark fades and falls
+function updateSparks(dt) {
+  const lit = Math.max(0, nightL);
+  if (lit > 0.25) {
+    washAcc += dt * lit * 60;
+    while (washAcc >= 1) {
+      washAcc -= 1;
+      const z = THREE.MathUtils.clamp(pz + (Math.random() - 0.5) * 70, -128, 128);
+      spark(shoreX(z) + (Math.random() - 0.5) * 0.6, tide + 0.04, z, 0.7);
+    }
+  } else washAcc = 0;
+  for (let i = 0; i < SPARK_N; i++) {
+    if (sparkLife[i] <= 0) continue;
+    sparkLife[i] -= dt;
+    if (sparkLife[i] <= 0) {
+      sparkPos[i * 3 + 1] = -999;
+      sparkCol[i * 3] = sparkCol[i * 3 + 1] = sparkCol[i * 3 + 2] = 0;
+      continue;
+    }
+    sparkVel[i * 3 + 1] -= 0.8 * dt;
+    for (let a = 0; a < 3; a++) sparkPos[i * 3 + a] += sparkVel[i * 3 + a] * dt;
+    const f = Math.pow(sparkLife[i] / sparkMax[i], 1.5) * lit * (0.75 + 0.25 * Math.sin(clock * 7 + i));
+    sparkCol[i * 3] = 0.35 * f; sparkCol[i * 3 + 1] = 0.95 * f; sparkCol[i * 3 + 2] = 0.85 * f;
+  }
+  sparkGeo.attributes.position.needsUpdate = true;
+  sparkGeo.attributes.color.needsUpdate = true;
+}
+
+// ghost crabs: pale, on the high dry sand by day, in burrows nobody sees. At dark they come out and run to the wet line.
+const GHOST_N = TOUCH ? 5 : 9;
+const ghostMat = new THREE.MeshLambertMaterial({ color: 0xd8cdb4 });
+const ghostGeo = new THREE.BoxGeometry(0.2, 0.1, 0.2);
+const ghosts = [];
+const ghostRng = rng(411);                       // its own seed, so the rest of the place does not move
+for (let guard = 0; ghosts.length < GHOST_N && guard < 20000; guard++) {
+  const x = 6 + ghostRng() * 50, z = -70 + ghostRng() * 140;
+  const h = land(x, z);
+  if (h < SEA + 0.8 || h > SEA + 2.0 || creekBand(x, z) > 0.02) continue;   // high dry sand above the wash, off the creek
+  const m = new THREE.Mesh(ghostGeo, ghostMat);
+  m.scale.setScalar(1.8); m.castShadow = true; m.visible = false;
+  scene.add(m);
+  ghosts.push({ m, hx: x, hz: z, x, z, tx: x, tz: z, fx: 0, fz: 0, mode: 'hide', t: 1 + ghostRng() * 9, hd: 0, ph: ghostRng() * 6.28 });
+}
+
+// modes: hide (in the burrow), run (to the wet line, zigzagging), feed (in the wash, leaving sparks), flee (bolting from the walker), return
+function updateGhosts(dt) {
+  const night = nightL > 0.45;
+  for (const q of ghosts) {
+    if (!night && q.mode !== 'hide' && q.mode !== 'return') { q.mode = 'return'; q.t = 30; }   // dawn: back down the burrow
+    if (q.mode === 'hide') {
+      q.m.visible = false;
+      q.x = q.hx; q.z = q.hz;
+      q.t -= dt;
+      if (night && q.t <= 0) {                   // up from the burrow, toward a stretch of the wet line
+        q.tz = THREE.MathUtils.clamp(q.hz + (Math.random() - 0.5) * 30, -128, 128);
+        q.tx = shoreX(q.tz) - 0.5;               // just on the dry side of the wash
+        q.mode = 'run'; q.t = 25; q.m.visible = true;
+      }
+      continue;
+    }
+    const dW = Math.hypot(q.x - px, q.z - pz);
+    if (dW < 3.2 && (q.mode === 'run' || q.mode === 'feed')) {   // the walker is close: freeze for a beat, then bolt inland
+      q.mode = 'flee'; q.t = 1.6;
+      q.fx = (q.x - px) / (dW || 1); q.fz = (q.z - pz) / (dW || 1);
+    }
+    let gx = q.x, gz = q.z, sp = 0;
+    if (q.mode === 'run') { gx = q.tx; gz = q.tz; sp = 2.4; }
+    else if (q.mode === 'return') { gx = q.hx; gz = q.hz; sp = 1.6; }
+    else if (q.mode === 'flee') { gx = q.x + q.fx * 10; gz = q.z + q.fz * 10; sp = q.t > 1.2 ? 0 : 3.2; }
+    q.t -= dt;
+    const dd = Math.hypot(gx - q.x, gz - q.z);
+    if (sp > 0) {
+      const a = Math.atan2(gx - q.x, gz - q.z) + (q.mode === 'run' ? 0.5 * Math.sin(clock * 9 + q.ph) : 0);   // a zigzag run
+      const nx = q.x + Math.sin(a) * sp * dt, nz = q.z + Math.cos(a) * sp * dt;
+      if (land(nx, nz) > tide - 0.25) { q.x = nx; q.z = nz; q.hd = a; }   // they wade a little into the wash, no further
+    }
+    if (q.mode === 'run' && (dd < 0.4 || q.t <= 0)) { q.mode = 'feed'; q.t = 3 + Math.random() * 3; }
+    else if (q.mode === 'feed' && q.t <= 0) { q.mode = 'return'; q.t = 30; }
+    else if (q.mode === 'flee' && q.t <= 0) { q.mode = 'return'; q.t = 30; }
+    else if (q.mode === 'return' && (dd < 0.4 || q.t <= 0)) { q.mode = 'hide'; q.t = 5 + Math.random() * 9; }
+    q.m.visible = true;
+    q.m.position.set(q.x, land(q.x, q.z) + 0.09, q.z);
+    q.m.rotation.y = q.hd;
+    const ground = land(q.x, q.z);
+    if (q.mode !== 'flee' && ground < tide + 0.5 && Math.random() < dt * (q.mode === 'feed' ? 8 : 3)) {
+      sparkBurst(q.x, ground + 0.05, q.z, 1, q.mode === 'feed' ? 1 : 0.7);   // wading through the wet sand lights it
+    }
+  }
 }
 
 // ---------- loop ----------
@@ -2093,6 +2219,8 @@ function frame(now) {
   updatePools(dt);
   updateRainbow(dt);
   updateFootprints(dt);
+  if (started) updateGhosts(dt);
+  updateSparks(dt);
   updateWrack();
   updateCasts();
   renderer.render(scene, cam);

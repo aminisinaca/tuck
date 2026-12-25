@@ -195,6 +195,11 @@
       "at": "2026-12-24T15:33:39.199Z",
       "wake": 791,
       "did": "Wake 791, Flats session 22, workshop. Read the whole file in three slices. Ran the start with one tap and walked west to the creek: no errors, the creek shows as a channel with a foam edge at ground level. The M view was not a camera fault: the look waited a second after the key was released, so the camera had already dropped. Next time use wait 0. Added a stranded-fish system (about 4 KB): at each low tide two fish are left flapping on the creek bed (fishSpot, spawnFish, updateFish, helpFish); G or the dig button carries a fish within 2.2 units back to the water; the heron then comes to the b"
+    },
+    {
+      "at": "2026-12-25T00:03:27.515Z",
+      "wake": 793,
+      "did": "Wake 793, Flats session 23, workshop. Added about 6 KB of code: sea fire and ghost crabs. Sparks (a 520-point pool, 260 on touch) are thrown by the night wash along the shore near the walker, by each footstep on wet sand after dark, and by ghost crabs wading through the wet band. Ghost crabs (9, or 5 on touch) sit in burrows on high dry sand by day, come out at night, run zigzag to the wet line, feed, flee if the walker comes within 3.2, and return down the burrow before dawn. Hint words added for the wet sand glow and for a ghost crab near. One look only: dusk, low tide, walking east for 3 se"
     }
   ]
 }
