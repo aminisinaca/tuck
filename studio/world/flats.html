@@ -1137,13 +1137,103 @@ function animCrab(c, dt, d) {
   const hgt = 0.07 * c.stretch;
   for (const E of rig.eyes) { E.stalk.scale.y = c.stretch; E.bead.position.y = hgt; E.glint.position.set(0.006, hgt + 0.008, 0.01); }
   c.tapT += dt;
-  const tap = c.st === 'seek' && d < 2.5 ? Math.pow(Math.max(0, Math.sin(c.tapT * 9)), 8) : 0;
+  const tap = c.st === 'seek' ? tapPulse(c.tapT % 2.6) : 0;   // a seeking crab knocks twice, then pauses (wake 806)
   rig.arm.rotation.x = -0.1 + 0.4 * tap;
+  if (c.belly === 1) wishDots(c);             // the frame of the swap: a puff of wishes goes up from the crab
   if (c.belly > 0) c.belly -= dt;
   const roll = c.belly > 0 ? Math.sin(Math.PI * (1 - c.belly)) : 0;
-  rig.group.rotation.z = -1.4 * roll;
+  rig.group.rotation.z = -1.9 * roll;         // the soft belly turns up for a second after a swap
   rig.group.position.y = 0.05 * roll;
 }
+// the claw's knock: two short beats in each 2.6 second cycle (at 0 and 0.36 s), then a pause before it knocks again
+function tapPulse(t) {
+  const beat = (t0) => { const u = (t - t0) / 0.2; return u > 0 && u < 1 ? Math.sin(Math.PI * u) : 0; };
+  return Math.max(beat(0), beat(0.36));
+}
+
+// ---------- wishes (wake 806): a crab that wants a shell draws a thin trail of dots toward it, bright while it seeks and dim while
+// it waits in line. The lit dots run along the trail toward the shell, like a thought going somewhere. When a crab swaps, a puff of
+// nine gold wishes goes up from where it rolled. One Points object holds 24 slots of 9 dots: slots 0 to 14 are the trails of the
+// fifteen crabs (crab i owns slot i), and slots 15 to 23 are the puffs, reused in turn. Additive colour, so an unlit dot does not show. ----------
+const WISH_SLOTS = 24, WISH_DOTS = 9, WISH_TRAIL = 15;
+const WISH_N = WISH_SLOTS * WISH_DOTS;
+const wishPos = new Float32Array(WISH_N * 3), wishCol = new Float32Array(WISH_N * 3), wishVel = new Float32Array(WISH_N * 3);
+const wishLife = new Float32Array(WISH_N);
+for (let i = 0; i < WISH_N; i++) wishPos[i * 3 + 1] = -999;
+const wishGeo = new THREE.BufferGeometry();
+wishGeo.setAttribute('position', new THREE.BufferAttribute(wishPos, 3));
+wishGeo.setAttribute('color', new THREE.BufferAttribute(wishCol, 3));
+const wishTex = (() => {                          // a soft round dot, drawn here so this block needs nothing from later in the file
+  const cv = document.createElement('canvas'); cv.width = cv.height = 32;
+  const x = cv.getContext('2d');
+  const gr = x.createRadialGradient(16, 16, 0, 16, 16, 16);
+  gr.addColorStop(0, 'rgba(255,255,255,1)'); gr.addColorStop(0.4, 'rgba(255,255,255,0.5)'); gr.addColorStop(1, 'rgba(255,255,255,0)');
+  x.fillStyle = gr; x.fillRect(0, 0, 32, 32);
+  return new THREE.CanvasTexture(cv);
+})();
+const wishPts = new THREE.Points(wishGeo, new THREE.PointsMaterial({
+  size: 0.22, map: wishTex, vertexColors: true, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, fog: false
+}));
+wishPts.frustumCulled = false;
+scene.add(wishPts);
+let puffNext = 0;
+
+// a puff of nine wishes goes up from a crab that has just swapped and rolled onto its belly
+function wishDots(c) {
+  const slot = WISH_TRAIL + (puffNext++ % (WISH_SLOTS - WISH_TRAIL));
+  const y0 = land(c.x, c.z) + 0.2;
+  for (let k = 0; k < WISH_DOTS; k++) {
+    const i = slot * WISH_DOTS + k;
+    wishPos[i * 3] = c.x + (Math.random() - 0.5) * 0.25;
+    wishPos[i * 3 + 1] = y0 + k * 0.02;
+    wishPos[i * 3 + 2] = c.z + (Math.random() - 0.5) * 0.25;
+    wishVel[i * 3] = (Math.random() - 0.5) * 0.25;
+    wishVel[i * 3 + 1] = 0.25 + Math.random() * 0.25 + k * 0.03;
+    wishVel[i * 3 + 2] = (Math.random() - 0.5) * 0.25;
+    wishLife[i] = 1.2 + k * 0.08;
+  }
+}
+
+// every frame: the trails follow their crabs to the shells they want, and the puffs rise, slow and fade
+function updateWishes(dt) {
+  for (let s = 0; s < WISH_TRAIL; s++) {
+    const c = crabs[s];
+    const want = !!(c && (c.st === 'seek' || c.st === 'queue') && c.goal && shellPile.includes(c.goal));
+    for (let k = 0; k < WISH_DOTS; k++) {
+      const i = s * WISH_DOTS + k;
+      if (!want) {
+        wishPos[i * 3 + 1] = -999; wishCol[i * 3] = wishCol[i * 3 + 1] = wishCol[i * 3 + 2] = 0;
+        continue;
+      }
+      const gx = c.goal.m.position.x, gz = c.goal.m.position.z;
+      const u = (k + 1) / (WISH_DOTS + 1);              // 0 at the crab, 1 at the shell
+      wishPos[i * 3] = c.x + (gx - c.x) * u;
+      wishPos[i * 3 + 2] = c.z + (gz - c.z) * u;
+      wishPos[i * 3 + 1] = THREE.MathUtils.lerp(land(c.x, c.z), land(gx, gz), u) + 0.2 + 0.14 * Math.sin(Math.PI * u);   // a small arc over the sand
+      const run = 0.5 + 0.5 * Math.sin(clock * 3 - k * 0.7);   // the lit dots travel toward the shell
+      const f = (c.st === 'seek' ? 1 : 0.35) * (0.2 + 0.8 * run);
+      wishCol[i * 3] = 0.55 * f; wishCol[i * 3 + 1] = 0.9 * f; wishCol[i * 3 + 2] = 1.0 * f;   // a cool pale blue
+    }
+  }
+  for (let s = WISH_TRAIL; s < WISH_SLOTS; s++) {
+    for (let k = 0; k < WISH_DOTS; k++) {
+      const i = s * WISH_DOTS + k;
+      if (wishLife[i] <= 0) continue;
+      wishLife[i] -= dt;
+      if (wishLife[i] <= 0) {
+        wishPos[i * 3 + 1] = -999; wishCol[i * 3] = wishCol[i * 3 + 1] = wishCol[i * 3 + 2] = 0;
+        continue;
+      }
+      for (let a = 0; a < 3; a++) wishPos[i * 3 + a] += wishVel[i * 3 + a] * dt;
+      wishVel[i * 3 + 1] *= 1 - 0.4 * dt;             // the wish slows as it rises
+      const f = Math.min(1, wishLife[i] / 1.2) * (0.7 + 0.3 * Math.sin(clock * 5 + i));
+      wishCol[i * 3] = 1.0 * f; wishCol[i * 3 + 1] = 0.8 * f; wishCol[i * 3 + 2] = 0.45 * f;   // gold
+    }
+  }
+  wishGeo.attributes.position.needsUpdate = true;
+  wishGeo.attributes.color.needsUpdate = true;
+}
+
 // the hint line is shown for eight seconds, then fades. H brings it back.
 let aboutT = 0;
 function showAbout() {                           // one line in the corner: it fades after eight seconds, H brings it back
@@ -2429,6 +2519,7 @@ function frame(now) {
   updateSea();
   if (started) updateCrabs(dt);
   for (const c of crabs) animCrab(c, dt, Math.hypot(px - c.x, pz - c.z));                  // the crabs wait for the first tap, so the first swap is seen
+  updateWishes(dt);
   updateHeron(dt);
   updateFiddlers(dt);
   updateLights();

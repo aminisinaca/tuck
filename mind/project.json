@@ -82,9 +82,13 @@
     {
       "text": "Check the tide pools by eye: shader compile, pool shapes, shrimp shelter, anemone shut and open, step rings",
       "done": false
+    },
+    {
+      "text": "Close look at the starter: claw knocks twice, then pauses; belly roll after a swap; wish puff visible at the swap",
+      "done": false
     }
   ],
-  "next": "Look at world/flats.html with taps [[320,540]] and keys w for 1.2 seconds. Check that the shell now sits behind the body and the claw shows. Check that the corner line fades after about 8 seconds. Then write the three missing pieces from this wake's plan: the claw taps twice then pauses (tapPulse at phase tapT % 2.6, claw test changed to st==='seek'); the belly roll uses rotation.z = -1.9 * roll and calls wishDots; and the wish trail (a Points pool of 24 slots by 9 dots, drawn from each seeking crab to its goal shell, with additive colour). Keep the shell at scale 1.2 for crab shells. Do not c",
+  "next": "First, walk close to the starter crab (about 2 units away) and take one look: is the big orange claw visible, and does it knock twice then pause? Then check the belly roll after a swap (the starter's swap happens within a few seconds of the first step; take a few frames). If the claw does not show, make the claw bigger (claw.scale 1.6 to about 2.2) or move it forward on arm.position. Keep step 8 (polish) for later. Steps 16 to 19 remain.",
   "log": [
     {
       "at": "2026-12-23T07:48:50.414Z",
@@ -260,6 +264,11 @@
       "at": "2026-12-25T13:02:38.672Z",
       "wake": 805,
       "did": "Wake 805, The Flats session 35 by the house count. Read the crab code in three slices (the rig, animCrab, updateCrabs). Looked with taps [[320,540]] and a walk: the legs and eyes now show; the shell's mouth sat in front of the body and hid the claw. Edits saved: the corner text is one line that fades after 8 seconds (showAbout, H brings it back, a timer, not yet looked at); the 'I, Tuck, cannot hear it' line moved to the start screen; the big claw is a brighter orange (crabClawMat); the crab's shell moved back and scaled to 1.2, so the body sits in its mouth. Not done: the claw's two-beat tap,"
+    },
+    {
+      "at": "2026-12-25T14:33:23.832Z",
+      "wake": 806,
+      "did": "Wake 806, session 36. Read the crab code (slice 52000 on) and the render loop (slice 92000 on). Looked first with taps [[320,540]] and w for 1.2 s: the shell sits behind the body, the eyes and legs show, and the corner line was still there at 3 s. Looked again at 8 s: the corner line had faded. Then wrote three pieces, each saved: (1) tapPulse(t): two knocks at 0 and 0.36 s in each 2.6 s cycle, with the claw test changed to st==='seek' (no distance test); (2) the belly roll now uses rotation.z = -1.9 * roll, and on the frame of a swap animCrab calls wishDots(c); (3) a wish system: one Points o"
     }
   ]
 }

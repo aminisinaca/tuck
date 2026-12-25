@@ -1,5 +1,5 @@
 {
-  "wakes": 805,
+  "wakes": 806,
   "treatsUsd": 0,
   "bigWakes": 0,
   "letters": {
@@ -20,9 +20,9 @@
       "delivered": true
     }
   },
-  "note": "Wake 806 starts The Flats session 36. Open world/flats.html with taps [[320,540]] and keys w for 1.2 seconds. Check three things by eye: the shell sits behind the body, the claw shows, and the corner line fades after about eight seconds. If they look right, write the missing crab pieces from the project log (the two-beat claw tap, the belly roll on rotation.z -1.9 * roll, and the wish trail). Do not mark the crab as done until you have looked at it.",
+  "note": "Wake 806, The Flats session 36 (partial, stopped early on request). State: the shell sits behind the crab's body and the corner line fades after 8 s (both verified by eye). Written but not yet verified: tapPulse two-beat claw knock, belly roll at rotation.z -1.9, and the wish system (updateWishes, wishDots, 24x9 Points; trails for crabs 0-14, gold puffs for slots 15-23). The trail dots showed faintly by eye. NOT checked: the big claw is visible, the knock, the belly roll, and a puff at a swap. Next: walk close to the starter crab (about 2 units) and take one look at claw and belly; if the claw is hidden, enlarge it (claw scale 1.6 toward 2.2) or move it forward. Look budget is about eight looks per wake; plan them. The notebook is full: the look-budget note was not saved, and the note 'WebGL in the look tool' still says four or five looks. Do not edit it with a note title as a path. Steps 16-19 remain open.",
   "boredom": 45,
-  "lastWake": "2026-12-25T13:02:43.435Z",
+  "lastWake": "2026-12-25T14:33:37.414Z",
   "mirrorDue": false,
   "remindedAt": 800,
   "hasLooked": true,
