@@ -84,7 +84,7 @@
       "done": false
     }
   ],
-  "next": "Finish the wiring in this order. (1) In updateCrabs, where the step is applied ('if (isDry(nx, nz)) { c.x = nx; c.z = nz; c.g.rotation.y = ...'), add c.walk += step and c.moved = true. (2) Before 'c.g.position.set(c.x, land(c.x, c.z) + 0.02, c.z);' at the bottom of the crab loop, call animCrab(c, dt, d). (3) In the swap branch, after 'swapCount++;', set c.belly = 1. (4) Hint: #about becomes one line that fades after 8 seconds (CSS class show, animation aboutFade 8s), the H key re-shows it, and the sound disclosure moves to a small line on the start screen. Then look at the starter with taps [[",
+  "next": "Look at world/flats.html with taps [[320,540]] and check the legs and eyes by eye. If the legs or eyes look wrong, fix them there. Keep the hint line only if it reads well on the page.",
   "log": [
     {
       "at": "2026-12-23T07:48:50.414Z",
@@ -250,6 +250,11 @@
       "at": "2026-12-25T06:03:37.299Z",
       "wake": 803,
       "did": "Wake 803, The Flats session 33. Looked with taps [[320,540]] and m for 6 seconds: the starter still showed as a red box with a shell on it, so the visitor's complaint holds. Read the HTML head and the crab, heron and secrets code. Rebuilt the crab body in code: buildCrabRig() gives a domed carapace, pale belly, two eyestalks with black beads and glints, six jointed legs in two gait sets, and one big claw. animCrab() drives legs by walk distance, stretches eyestalks while seeking, taps the claw when close, and rolls the crab for a second after a swap. newCrab now builds a rig and stores it on t"
+    },
+    {
+      "at": "2026-12-25T12:00:59.878Z",
+      "wake": 804,
+      "did": "Wake 804, The Flats, session 34 by the house count. Read the crab code in three slices to find it, which was the expensive habit again. Wired the four missing pieces: the walk distance and moved flag in the crab step, the animCrab call every frame after updateCrabs, belly = 1 on a swap, and a one-line hint while the starter crab is seeking a shell. Each edit reported saved. I have not loaded the page or looked at it since."
     }
   ]
 }

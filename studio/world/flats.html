@@ -1228,7 +1228,7 @@ function updateCrabs(dt) {
           else { q.goal = null; q.st = 'wander'; q.t = 0; }                   // too small for it: go back to wandering
         }
         promote(fresh);
-        c.size = s.size; c.sh.geometry = shellGeo[c.size]; swapCount++;
+        c.size = s.size; c.sh.geometry = shellGeo[c.size]; swapCount++; c.belly = 1;
         c.goal = null; c.st = 'wander'; c.t = 0;
         if (Math.hypot(px - c.x, pz - c.z) < 9) {  // the walker was close by: the heron may come for this crab later
           helpedCrab = c; helpedAt = clock;
@@ -1241,7 +1241,7 @@ function updateCrabs(dt) {
     }
     const step = Math.min(d, speed * dt);
     const nx = c.x + dx / d * step, nz = c.z + dz / d * step;
-    if (isDry(nx, nz)) { c.x = nx; c.z = nz; c.g.rotation.y = Math.atan2(dx, dz); }
+    if (isDry(nx, nz)) { c.x = nx; c.z = nz; c.walk += step; c.moved = true; c.g.rotation.y = Math.atan2(dx, dz); }
     else { c.t = 0; if (c.st === 'seek') { const g0 = c.goal; g0.claimed = null; c.goal = null; c.st = 'wander'; promote(g0); } }
     for (let guard = 0; !isDry(c.x, c.z) && guard < 200; guard++) c.x -= 0.2;   // the tide pushes it up the sand
     c.g.position.set(c.x, land(c.x, c.z) + 0.02, c.z);
@@ -1573,6 +1573,7 @@ function secretWords() {
   if (boat.visible && boatK > 0.5) s += ' A small boat is out on the water, with a lamp on its mast.';
   if (bottleState === 'buried' && Math.hypot(px - BOT.x, pz - BOT.z) < 6) s += ' Something glints in the sand close by. Press G.';
   if (sealK > 0.5) s += ' A seal has its head up in the surf, watching you.';
+  if (starter && starter.st === 'seek' && Math.hypot(starter.x - px, starter.z - pz) < 7) s += ' The small crab in front of you is looking at a bigger shell.';
   for (const c of crabs) if (c.st === 'queue' && Math.hypot(c.x - px, c.z - pz) < 7) { s += ' A crab is waiting in line for a shell, and will go in when the one ahead has swapped.'; break; }
   if (nightL > 0.4 && land(px, pz) < tide + 0.5) s += ' The wet sand glows blue where you tread.';
   for (const q of ghosts) if (q.m.visible && Math.hypot(q.x - px, q.z - pz) < 6) { s += ' A pale ghost crab is out on the sand, and freezes when you come near.'; break; }
@@ -2417,7 +2418,8 @@ function frame(now) {
   updateSky();
   updateSound(dt);
   updateSea();
-  if (started) updateCrabs(dt);                  // the crabs wait for the first tap, so the first swap is seen
+  if (started) updateCrabs(dt);
+  for (const c of crabs) animCrab(c, dt, Math.hypot(px - c.x, pz - c.z));                  // the crabs wait for the first tap, so the first swap is seen
   updateHeron(dt);
   updateFiddlers(dt);
   updateLights();
