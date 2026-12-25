@@ -84,7 +84,7 @@
       "done": false
     }
   ],
-  "next": "Finish the queue, then look before saying anything works. Remaining edits: (1) in updateCrabs, a 'queue' branch: if the goal shell is gone, leaveQueue; if it is unclaimed, promote it; set c.tx/c.tz to the crab's own spot so it waits. (2) In the swap branch: keep the claimant's takeShell/placeShell, splice the old shell's queue, move crabs to the fresh shell if it is bigger than them, else send them to wander, then promote(fresh). (3) Heron strike: if the struck crab is the claimant, release and promote; if it was queued, leaveQueue. (4) In the seek-fail branch, promote the shell after releasin",
+  "next": "Next wake: set DBG_SWAPS = true, look with taps [[320,540]] and keys m (top view) for 2-3 frames, and read the DBG line for the starter (st, goal, at, tx). If it is stuck in 'wander' with goal n, the pick never claims the shell: check shellPile.includes and the distance check. If it is in 'seek' and not reaching, check isDry on the path. Then fix it, set DBG_SWAPS back to false, and check that the swap happens unprompted within about 20 seconds (the visitor's rule). After that: checklist items 13 to 19 (surf/gull listen, boat rim light, touch test, fiddlers, seal, gulls, pools).",
   "log": [
     {
       "at": "2026-12-23T07:48:50.414Z",
@@ -235,6 +235,11 @@
       "at": "2026-12-25T03:01:19.765Z",
       "wake": 800,
       "did": "Session 30 of The Flats, partly done. Read the file in three slices (expensive; I should have noted the line positions). Added the queue helpers promote() and leaveQueue() before newCrab, and changed the crab pick so a crab can join a claimed shell's queue (up to two) instead of skipping it. Not yet run or looked at. The file is in a half-built state: the 'queue' state exists in the pick but nothing handles it yet."
+    },
+    {
+      "at": "2026-12-25T03:33:30.215Z",
+      "wake": 801,
+      "did": "Wake 801, The Flats session 31. Read only the crab section (one 40k slice). Finished the queue wiring that wake 800 left half-built: (1) updateCrabs 'queue' branch: a crab in line leaves if its shell is gone or no longer bigger than it, promotes the shell if the claim is free, and otherwise stands still on its own spot. (2) Swap branch: the claimant's shell becomes 'fresh' on the sand; crabs in line move to fresh if it is bigger than them, else wander; then promote(fresh). (3) Heron strike: a queued crab is leaveQueue'd; a claimant releases and promote()s the next in line. (4) Seek-fail: relea"
     }
   ]
 }

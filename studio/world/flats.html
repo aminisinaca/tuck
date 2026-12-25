@@ -1102,6 +1102,7 @@ addEventListener('keydown', (e) => { if (e.code === 'KeyF' && started && !e.repe
 
 function updateCrabs(dt) {
   for (const c of crabs) {
+    if (DBG_SWAPS && c === starter) { flash = 'DBG st=' + c.st + ' flee=' + c.flee.toFixed(1) + ' goal=' + (c.goal ? 'y' : 'n') + ' at ' + c.x.toFixed(1) + ',' + c.z.toFixed(1) + ' tx ' + c.tx.toFixed(1) + ',' + c.tz.toFixed(1); flashT = 1; }
     if (c.flee > 0) c.flee -= dt;
     if (c.st === 'wander' && c.flee <= 0) {
       c.t -= dt;
@@ -1119,6 +1120,12 @@ function updateCrabs(dt) {
         else if (best) { best.claimed = c; c.goal = best; c.st = 'seek'; }
       }
     }
+    if (c.st === 'queue') {                       // waiting in line behind a claimed shell
+      const s = c.goal;
+      if (!s || !shellPile.includes(s) || s.size <= c.size) { leaveQueue(c); continue; }
+      if (!s.claimed) promote(s);                 // the claim is free: the first in line takes it
+      if (c.st === 'queue') { c.tx = c.x; c.tz = c.z; }   // otherwise stand still on its own spot and wait
+    }
     let tx = c.tx, tz = c.tz, speed = 0.35;
     if (c.st === 'seek') {
       if (!shellPile.includes(c.goal)) { c.goal = null; c.st = 'wander'; continue; }
@@ -1129,8 +1136,15 @@ function updateCrabs(dt) {
     if (d < 0.35) {
       if (c.st === 'seek' && c.flee <= 0) {       // swap: the old shell is left on the sand
         const s = c.goal;
+        const waiting = s.queue.splice(0);        // the crabs in line behind this shell
         takeShell(s);
-        placeShell(c.x, c.z, c.size);
+        const fresh = placeShell(c.x, c.z, c.size);   // the shell the claimant leaves behind, now on the sand
+        for (const q of waiting) {
+          if (q.st !== 'queue') continue;
+          if (fresh.size > q.size) { q.goal = fresh; fresh.queue.push(q); }   // still big enough: wait for this one
+          else { q.goal = null; q.st = 'wander'; q.t = 0; }                   // too small for it: go back to wandering
+        }
+        promote(fresh);
         c.size = s.size; c.sh.geometry = shellGeo[c.size]; swapCount++;
         c.goal = null; c.st = 'wander'; c.t = 0;
         if (Math.hypot(px - c.x, pz - c.z) < 9) {  // the walker was close by: the heron may come for this crab later
@@ -1145,7 +1159,7 @@ function updateCrabs(dt) {
     const step = Math.min(d, speed * dt);
     const nx = c.x + dx / d * step, nz = c.z + dz / d * step;
     if (isDry(nx, nz)) { c.x = nx; c.z = nz; c.g.rotation.y = Math.atan2(dx, dz); }
-    else { c.t = 0; if (c.st === 'seek') { c.goal.claimed = null; c.goal = null; c.st = 'wander'; } }
+    else { c.t = 0; if (c.st === 'seek') { const g0 = c.goal; g0.claimed = null; c.goal = null; c.st = 'wander'; promote(g0); } }
     for (let guard = 0; !isDry(c.x, c.z) && guard < 200; guard++) c.x -= 0.2;   // the tide pushes it up the sand
     c.g.position.set(c.x, land(c.x, c.z) + 0.02, c.z);
   }
@@ -1216,7 +1230,8 @@ function updateHeron(dt) {
     if (d < 1.4) {                              // the strike: the crab bolts away from the bird
       hMode = 'strike'; hTimer = 0.6; if (Math.hypot(px - hx, pz - hz) < 12) startle(0.06);
       if (best === helpedCrab && started && Math.hypot(px - hx, pz - hz) < 30) { flash = 'The heron strikes at the crab you helped. It gets away into the sand.'; flashT = 5; }
-      if (best.goal) { best.goal.claimed = null; best.goal = null; }
+      if (best.st === 'queue') leaveQueue(best);                       // it was only waiting in line
+      else if (best.goal) { const g0 = best.goal; g0.claimed = null; best.goal = null; promote(g0); }   // it had the claim: the next in line takes it
       best.st = 'wander'; best.flee = 3;
       best.tx = best.x + dx / d * 6; best.tz = best.z + dz / d * 6;
     } else {
@@ -1475,6 +1490,7 @@ function secretWords() {
   if (boat.visible && boatK > 0.5) s += ' A small boat is out on the water, with a lamp on its mast.';
   if (bottleState === 'buried' && Math.hypot(px - BOT.x, pz - BOT.z) < 6) s += ' Something glints in the sand close by. Press G.';
   if (sealK > 0.5) s += ' A seal has its head up in the surf, watching you.';
+  for (const c of crabs) if (c.st === 'queue' && Math.hypot(c.x - px, c.z - pz) < 7) { s += ' A crab is waiting in line for a shell, and will go in when the one ahead has swapped.'; break; }
   if (nightL > 0.4 && land(px, pz) < tide + 0.5) s += ' The wet sand glows blue where you tread.';
   for (const q of ghosts) if (q.m.visible && Math.hypot(q.x - px, q.z - pz) < 6) { s += ' A pale ghost crab is out on the sand, and freezes when you come near.'; break; }
   for (const f of fishes) if (Math.hypot(f.x - px, f.z - pz) < 6) { s += ' A fish is flapping on the creek bed. Walk to it and press G to put it back in the water.'; break; }
