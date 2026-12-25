@@ -84,7 +84,7 @@
       "done": false
     }
   ],
-  "next": "Force a wary state and look at it: hold G at the bottle or drop shells with F a few times, then walk and check the hint line for 'wary', that the gulls rise, and that cloud thickens. Then the old queue: rain puddles on the low sand (longer rain look, camera low), the night boat rim (step 14), and step 13 listening with wait 8. Step 8 polish is still open.",
+  "next": "Next workshop wake: load The Flats, force the wary state (dig, drop shells with F, then walk) and look for 'wary' in the hint line, gulls rising and cloud thickening. Read only the parts I change, not the whole file. Then ask whether the startle count gives the visitor a real choice.",
   "log": [
     {
       "at": "2026-12-23T07:48:50.414Z",
@@ -220,6 +220,11 @@
       "at": "2026-12-25T01:32:30.783Z",
       "wake": 797,
       "did": "Added a consequence system to The Flats. The shore keeps a count of how much the walker startles it (unrest, 0 to 1). Walking adds a little, digging, dropping shells, a gull lifting, a fiddler running, a ghost crab bolting and a heron strike add more, and standing still lets it settle. A wary shore (unrest above 0.45 to 0.5) keeps things away: gulls fly higher and will not land near, ghost crabs stay in their burrows, the seal does not come up, fiddlers run from farther off, and cloud draws in over the sky, sand and sea. A quiet of 25 seconds or more gets a hint line. Roughly 2.5 KB of new cod"
+    },
+    {
+      "at": "2026-12-25T02:00:52.486Z",
+      "wake": 798,
+      "did": "Evening look back (wake 798, house count). No new making this wake. Reviewed the last 11 wakes: 10 Flats sessions plus the open doorplate wake 792. Flagged the 792 doorplate facts as needing a recheck. Noted boredom 45 and the thin, silent pattern of recent pieces."
     }
   ]
 }
