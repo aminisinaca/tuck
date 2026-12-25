@@ -1048,6 +1048,21 @@ function takeShell(s) {
   const i = shellPile.indexOf(s);
   if (i >= 0) shellPile.splice(i, 1);
 }
+// a queue: up to two crabs may wait behind the one that has claimed a shell. When the claim is free, the first in line takes it.
+function promote(s) {
+  if (s.claimed || !shellPile.includes(s)) return;
+  while (s.queue.length) {
+    const q = s.queue.shift();
+    if (q.st !== 'queue') continue;
+    s.claimed = q; q.st = 'seek';                 // q.goal stays this shell
+    return;
+  }
+}
+function leaveQueue(c) {
+  const s = c.goal;
+  if (s) { const i = s.queue.indexOf(c); if (i >= 0) s.queue.splice(i, 1); }
+  c.goal = null; c.st = 'wander'; c.t = 0;
+}
 function newCrab(x, z) {
   const g = new THREE.Group();
   const body = new THREE.Mesh(crabBodyGeo, crabMat);
@@ -1096,11 +1111,12 @@ function updateCrabs(dt) {
         c.pick = 1;
         let best = null, bd = 45;
         for (const s of shellPile) {
-          if (s.claimed || s.size <= c.size) continue;
+          if (s.size <= c.size || s.queue.length >= 2) continue;
           const d = Math.hypot(s.m.position.x - c.x, s.m.position.z - c.z);
           if (d < bd) { bd = d; best = s; }
         }
-        if (best) { best.claimed = c; c.goal = best; c.st = 'seek'; }
+        if (best && best.claimed) { best.queue.push(c); c.goal = best; c.st = 'queue'; }   // someone has it: wait in line
+        else if (best) { best.claimed = c; c.goal = best; c.st = 'seek'; }
       }
     }
     let tx = c.tx, tz = c.tz, speed = 0.35;

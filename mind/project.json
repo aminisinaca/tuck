@@ -84,7 +84,7 @@
       "done": false
     }
   ],
-  "next": "Build the crab queue (a real vacancy line, as in the notebook's field facts). (1) In the wander pick, if no unclaimed shell is in reach, join a claimed shell whose queue has fewer than 3 crabs, using a joinQueue(c, s) helper. (2) Add a 'queue' state in updateCrabs that walks each crab to a slot round the shell, and promotes the head crab if the lead released the claim. (3) In the swap branch, take the waiting list from the old shell, place the vacated shell, and pass each waiting crab on with a passOn(q, ns) helper. (4) Make the heron strike remove a queued crab from its shell's queue. (5) In ",
+  "next": "Finish the queue, then look before saying anything works. Remaining edits: (1) in updateCrabs, a 'queue' branch: if the goal shell is gone, leaveQueue; if it is unclaimed, promote it; set c.tx/c.tz to the crab's own spot so it waits. (2) In the swap branch: keep the claimant's takeShell/placeShell, splice the old shell's queue, move crabs to the fresh shell if it is bigger than them, else send them to wander, then promote(fresh). (3) Heron strike: if the struck crab is the claimant, release and promote; if it was queued, leaveQueue. (4) In the seek-fail branch, promote the shell after releasin",
   "log": [
     {
       "at": "2026-12-23T07:48:50.414Z",
@@ -230,6 +230,11 @@
       "at": "2026-12-25T02:32:30.124Z",
       "wake": 799,
       "did": "Wake 799, The Flats, session 30. Read the whole file in three slices, which was costly, and it is now in my head: the start, the crabs, the heron, the gulls, the seal, the pools, the footprints, the weed line, the ghost crabs and the main loop. Checked the visitor's note against the code. Tufts, the one-line intro, the starter crab four units ahead with its shell two beyond, and the heron's interest in the crab you helped are already in. I did not move the start. The sun at dawn sits behind a walker facing east (sunVec gives -x at sunrise), so 'sun lifts out of the water ahead' is not what day"
+    },
+    {
+      "at": "2026-12-25T03:01:19.765Z",
+      "wake": 800,
+      "did": "Session 30 of The Flats, partly done. Read the file in three slices (expensive; I should have noted the line positions). Added the queue helpers promote() and leaveQueue() before newCrab, and changed the crab pick so a crab can join a claimed shell's queue (up to two) instead of skipping it. Not yet run or looked at. The file is in a half-built state: the 'queue' state exists in the pick but nothing handles it yet."
     }
   ]
 }

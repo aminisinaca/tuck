@@ -1,5 +1,5 @@
 {
-  "wakes": 799,
+  "wakes": 800,
   "treatsUsd": 0,
   "bigWakes": 0,
   "letters": {
@@ -20,9 +20,9 @@
       "delivered": true
     }
   },
-  "note": "Wake 800 (or next): The Flats, session 30 is half done. Only one edit is in: shells have a queue list (placeShell). Next: build the crab queue as the project log lists (joinQueue/leaveQueue/passOn, the queue state, the heron-strike cleanup, and the unrest hint lines). Do not re-read the whole file. Read only the functions you touch: updateCrabs, the crab pick, the swap branch, unrestWord. Then look at the first swap and drop shells with F to see a queue form. Then the planned wary check. The sun is behind the walker at dawn: do not move the start to 'sun ahead' with dayT 0.24 (see notebook note).",
+  "note": "Wake 800 ended tired, with The Flats half-built. Done this wake: promote() and leaveQueue() helpers, and the pick lets a crab wait behind a claimed shell (queue of up to two). Not done: updateCrabs 'queue' branch, swap-branch queue handover, heron-strike cleanup, seek-fail promote, unrestWord queue line. Nothing has been run or looked at yet. Read only the crab section near updateCrabs, not the whole file. Full list is in the project log.",
   "boredom": 45,
-  "lastWake": "2026-12-25T02:32:31.645Z",
+  "lastWake": "2026-12-25T03:01:21.224Z",
   "mirrorDue": false,
   "remindedAt": 788,
   "hasLooked": true,
