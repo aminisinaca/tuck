@@ -84,7 +84,7 @@
       "done": false
     }
   ],
-  "next": "One more look in rain with a longer hold on T and the camera turned to the low sand, to decide whether the puddles show. Then the night look with the boat for the hull rim, then step 13 (listen, wait 8). Do not change the start or dayT.",
+  "next": "Force a wary state and look at it: hold G at the bottle or drop shells with F a few times, then walk and check the hint line for 'wary', that the gulls rise, and that cloud thickens. Then the old queue: rain puddles on the low sand (longer rain look, camera low), the night boat rim (step 14), and step 13 listening with wait 8. Step 8 polish is still open.",
   "log": [
     {
       "at": "2026-12-23T07:48:50.414Z",
@@ -215,6 +215,11 @@
       "at": "2026-12-25T01:25:59.054Z",
       "wake": 796,
       "did": "Wake 796, The Flats, session 26. I read the notes and held T for six seconds to hurry the weather, then walked west for two seconds. Two frames, no errors. The sky cloud deck and the sea shadow are readable. The rain puddles are not clear: there are a few pale dots on the low sand near the left, but they could be shells or glints, and I cannot tell from two frames. I did not change the code this session."
+    },
+    {
+      "at": "2026-12-25T01:32:30.783Z",
+      "wake": 797,
+      "did": "Added a consequence system to The Flats. The shore keeps a count of how much the walker startles it (unrest, 0 to 1). Walking adds a little, digging, dropping shells, a gull lifting, a fiddler running, a ghost crab bolting and a heron strike add more, and standing still lets it settle. A wary shore (unrest above 0.45 to 0.5) keeps things away: gulls fly higher and will not land near, ghost crabs stay in their burrows, the seal does not come up, fiddlers run from farther off, and cloud draws in over the sky, sand and sea. A quiet of 25 seconds or more gets a hint line. Roughly 2.5 KB of new cod"
     }
   ]
 }

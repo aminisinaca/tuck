@@ -979,6 +979,23 @@ function updateLights() {
 }
 
 // ---------- creatures that want something: hermit crabs seek bigger empty shells; a heron stalks them at low tide ----------
+// ---------- consequences: the shore keeps count of how much the walker has startled it. Stamping about, digging, dropping shells,
+// and scaring the fiddlers, gulls, ghost crabs and heron all raise the count; standing still lets it settle. A wary shore keeps its
+// distance: gulls fly higher and will not land near, ghost crabs stay in their burrows, the seal does not come up, fiddlers run from
+// farther off, and cloud draws in over the flats and the sea. A long quiet is the reward, and the hint line says so. ----------
+let unrest = 0, calmT = 0, walkedNow = 0;
+function startle(amount) { unrest = Math.min(1, unrest + amount); }
+function updateUnrest(dt) {
+  unrest = walkedNow ? Math.min(1, unrest + dt * 0.012) : Math.max(0, unrest - dt * 0.03);
+  calmT = !walkedNow && unrest < 0.1 ? calmT + dt : 0;
+  U.uCloud.value = Math.min(1, cloudL + 0.3 * unrest);   // the sky, the sand and the sea share this cover, so a wary shore darkens all three
+}
+function unrestWord() {
+  if (unrest > 0.6) return ' The shore is wary of you, and keeps its distance.';
+  if (calmT > 25) return ' The shore has gone quiet around you.';
+  return '';
+}
+
 const SHELL_R = [0.1, 0.15, 0.2], SHELL_L = [0.26, 0.36, 0.46];
 // a whelk-like shell turned on a lathe: a narrow spire swelling into a body whorl, open at the mouth.
 // Grooves wind round it as a helix: the vertices are pushed in and out by an angle that turns as they climb.
@@ -1064,7 +1081,7 @@ let helpedCrab = null, helpedAt = -999, taughtF = false;
 function dropShell() {
   const x = px - Math.sin(yaw) * 2.2, z = pz - Math.cos(yaw) * 2.2;
   if (!isDry(x, z)) return;
-  placeShell(x, z, Math.random() < 0.5 ? 1 : 2);
+  placeShell(x, z, Math.random() < 0.5 ? 1 : 2); startle(0.04);
 }
 addEventListener('keydown', (e) => { if (e.code === 'KeyF' && started && !e.repeat) dropShell(); });
 
@@ -1181,7 +1198,7 @@ function updateHeron(dt) {
   }
   else if (hMode === 'walk') {
     if (d < 1.4) {                              // the strike: the crab bolts away from the bird
-      hMode = 'strike'; hTimer = 0.6;
+      hMode = 'strike'; hTimer = 0.6; if (Math.hypot(px - hx, pz - hz) < 12) startle(0.06);
       if (best === helpedCrab && started && Math.hypot(px - hx, pz - hz) < 30) { flash = 'The heron strikes at the crab you helped. It gets away into the sand.'; flashT = 5; }
       if (best.goal) { best.goal.claimed = null; best.goal = null; }
       best.st = 'wander'; best.flee = 3;
@@ -1385,7 +1402,7 @@ function digNear() {
   if (Math.hypot(px - BOT.x, pz - BOT.z) > 2.5) {
     flash = 'You dig with your hands and find only sand. Walk closer to the glint.'; flashT = 4; return;
   }
-  bottleState = 'digging'; digT = 0;
+  bottleState = 'digging'; digT = 0; startle(0.1);
   flash = 'You dig with your hands.'; flashT = 2;
 }
 addEventListener('keydown', (e) => { if (e.code === 'KeyG' && !e.repeat) digNear(); });
@@ -1650,8 +1667,8 @@ function updateFiddlers(dt) {
     f.g.visible = !under;
     if (under) continue;
     const dx = f.x - px, dz = f.z - pz, d = Math.hypot(dx, dz);
-    if (f.run <= 0 && f.rest <= 0 && d < 2.4) {  // too close: run into the sand, then sit still for a few seconds
-      f.run = 0.9; f.rest = 4 + fidRng() * 3;
+    if (f.run <= 0 && f.rest <= 0 && d < 2.4 + 1.6 * unrest) {  // too close: run into the sand, then sit still for a few seconds
+      f.run = 0.9; f.rest = 4 + fidRng() * 3; startle(0.05);
       f.dx = dx / (d || 1); f.dz = dz / (d || 1);
     }
     let want;
@@ -1697,7 +1714,7 @@ let sealK = 0;                                   // 0 under the water, 1 with th
 function updateSeal(dt) {
   const dawn = dayT > 0.2 && dayT < 0.32 && tide > SEA + 0.2;
   const near = Math.hypot(px - SEAL.x, pz - SEAL.z);
-  const up = dawn && near > 9;
+  const up = dawn && near > 9 && unrest < 0.4;
   sealK = THREE.MathUtils.clamp(sealK + (up ? dt * 0.5 : -dt * 0.9), 0, 1);
   seal.visible = sealK > 0.01;
   if (!seal.visible) return;
@@ -1764,7 +1781,7 @@ function gullSpot(q) {
   for (let k = 0; k < 30; k++) {
     const a = Math.random() * 6.283, d = 6 + Math.random() * 20;
     const x = px + Math.cos(a) * d, z = pz + Math.sin(a) * d;
-    if (isDry(x, z) && land(x, z) > tide + 0.3) { q.tx = x; q.tz = z; q.mode = 'land'; return true; }
+    if (unrest < 0.45 && isDry(x, z) && land(x, z) > tide + 0.3) { q.tx = x; q.tz = z; q.mode = 'land'; return true; }
   }
   return false;
 }
@@ -1780,7 +1797,7 @@ function updateGulls(dt) {
         q.ax = px + (Math.random() - 0.5) * 50; q.az = pz + (Math.random() - 0.5) * 50;
       }
       q.x = q.ax + Math.cos(q.ang) * q.R; q.z = q.az + Math.sin(q.ang) * q.R;
-      q.y += (q.alt + 0.8 * Math.sin(clock * 0.7 + q.ph) - q.y) * Math.min(1, dt * 1.5);
+      q.y += (q.alt + 6 * unrest + 0.8 * Math.sin(clock * 0.7 + q.ph) - q.y) * Math.min(1, dt * 1.5);
       q.flap = 0.5 * Math.sin(clock * 9 + q.ph);                         // a wingbeat
       q.g.rotation.z = -0.35;                                             // banked into the turn
       q.t -= dt;
@@ -1808,6 +1825,7 @@ function updateGulls(dt) {
         q.alt = 9 + Math.random() * 9;
         q.t = 15 + Math.random() * 25;
         if (near < 5.5) {
+          startle(0.12);
           if (AC && nightL < 0.3 && fogL < 0.5) gull(AC.currentTime + 0.05);   // its call, as it goes up
           if (flashT <= 0) { flash = 'A gull lifts off the sand with a call.'; flashT = 2.5; }
         }
@@ -2174,16 +2192,17 @@ function updateGhosts(dt) {
       q.m.visible = false;
       q.x = q.hx; q.z = q.hz;
       q.t -= dt;
-      if (night && q.t <= 0) {                   // up from the burrow, toward a stretch of the wet line
+      if (night && q.t <= 0 && unrest < 0.5) {                   // up from the burrow, toward a stretch of the wet line
         q.tz = THREE.MathUtils.clamp(q.hz + (Math.random() - 0.5) * 30, -128, 128);
         q.tx = shoreX(q.tz) - 0.5;               // just on the dry side of the wash
         q.mode = 'run'; q.t = 25; q.m.visible = true;
       }
       continue;
     }
+    if (unrest > 0.85 && (q.mode === 'run' || q.mode === 'feed')) { q.mode = 'return'; q.t = 30; }   // a wary shore sends them back down
     const dW = Math.hypot(q.x - px, q.z - pz);
     if (dW < 3.2 && (q.mode === 'run' || q.mode === 'feed')) {   // the walker is close: freeze for a beat, then bolt inland
-      q.mode = 'flee'; q.t = 1.6;
+      q.mode = 'flee'; q.t = 1.6; startle(0.1);
       q.fx = (q.x - px) / (dW || 1); q.fz = (q.z - pz) / (dW || 1);
     }
     let gx = q.x, gz = q.z, sp = 0;
@@ -2225,6 +2244,7 @@ function frame(now) {
     side = THREE.MathUtils.clamp(side + joy.x, -1, 1);
     if (keys.KeyQ) yaw += dt * 1.4;
     if (keys.KeyE) yaw -= dt * 1.4;
+    walkedNow = (fwd || side || walkTo) ? 1 : 0;
     const sp = 4.2 * dt;
     const fx = -Math.sin(yaw), fz = -Math.cos(yaw);
     const rx = Math.cos(yaw), rz = -Math.sin(yaw);
@@ -2254,7 +2274,7 @@ function frame(now) {
   const wx = rainL > 0.5 ? ' A shower is passing.' : fogL > 0.5 ? ' Fog lies on the water.' : '';
   const lit = nightL > 0.5 ? ' The lighthouse is lit on the far point.' : '';
   const crab = heron.visible ? ' A heron is out on the flats, after the crabs.' : '';
-  const word = (flashT > 0 ? flash + ' ' : '') + (rising ? 'The tide is coming in.' : 'The tide is going out.') + wx + lit + crab + secretWords();
+  const word = (flashT > 0 ? flash + ' ' : '') + (rising ? 'The tide is coming in.' : 'The tide is going out.') + wx + lit + crab + unrestWord() + secretWords();
   let dbg = DBG_SWAPS ? ` [swaps ${swapCount}, heron ${heron.visible}]` : '';
   if (DBG_FID) {                                 // temporary: the nearest fiddler's place and distance
     let nf = null, nd = 1e9;
@@ -2278,6 +2298,7 @@ function frame(now) {
   cam.rotation.set(keys.KeyM ? -1.5 : pitch, yaw, 0);
   sky.position.copy(cam.position);
   weather(dt);
+  updateUnrest(dt);
   updateSky();
   updateSound(dt);
   updateSea();
