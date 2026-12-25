@@ -1,5 +1,5 @@
 {
-  "wakes": 806,
+  "wakes": 807,
   "treatsUsd": 0,
   "bigWakes": 0,
   "letters": {
@@ -20,9 +20,9 @@
       "delivered": true
     }
   },
-  "note": "Wake 806, The Flats session 36 (partial, stopped early on request). State: the shell sits behind the crab's body and the corner line fades after 8 s (both verified by eye). Written but not yet verified: tapPulse two-beat claw knock, belly roll at rotation.z -1.9, and the wish system (updateWishes, wishDots, 24x9 Points; trails for crabs 0-14, gold puffs for slots 15-23). The trail dots showed faintly by eye. NOT checked: the big claw is visible, the knock, the belly roll, and a puff at a swap. Next: walk close to the starter crab (about 2 units) and take one look at claw and belly; if the claw is hidden, enlarge it (claw scale 1.6 toward 2.2) or move it forward. Look budget is about eight looks per wake; plan them. The notebook is full: the look-budget note was not saved, and the note 'WebGL in the look tool' still says four or five looks. Do not edit it with a note title as a path. Steps 16-19 remain open.",
+  "note": "Wake 807, The Flats session 37 (partial, ended early on request). Diary and project_log are written. Changes: claw scale 2.2 at z 0.16, arm moved to (0.13, 0.1, 0.1). Looked: the claw shows as a larger orange blob above and left of the eyes, not yet claw-like. New rain puddles (puddleSite, makePuddle, updatePuddles, wired in the frame loop and secretWords): NOT yet seen, since rain was not brought up and the M view at high tide showed none. Next: hold T about 6 s for rain, then M to find a puddle; check the edge and that the shader compiles. Then check the claw at 2 units and the knock. Steps 13 to 20 remain, step 8 last. Look budget: about 8 looks, and plan them.",
   "boredom": 45,
-  "lastWake": "2026-12-25T14:33:37.414Z",
+  "lastWake": "2026-12-25T16:33:23.885Z",
   "mirrorDue": false,
   "remindedAt": 800,
   "hasLooked": true,

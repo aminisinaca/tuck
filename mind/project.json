@@ -88,7 +88,7 @@
       "done": false
     }
   ],
-  "next": "First, walk close to the starter crab (about 2 units away) and take one look: is the big orange claw visible, and does it knock twice then pause? Then check the belly roll after a swap (the starter's swap happens within a few seconds of the first step; take a few frames). If the claw does not show, make the claw bigger (claw.scale 1.6 to about 2.2) or move it forward on arm.position. Keep step 8 (polish) for later. Steps 16 to 19 remain.",
+  "next": "First, look at the puddles with T held for about 6 seconds to bring rain, then M for a top view of the hollows. Check that a puddle appears, that its edge follows the hollow, and that the shader compiles with no error. Then check the starter's claw at 2 units. If the claw still reads as a blob, add a second jaw or turn the claw toward the walker. Steps 13 to 20 remain open, with step 8 (polish) last.",
   "log": [
     {
       "at": "2026-12-23T07:48:50.414Z",
@@ -269,6 +269,11 @@
       "at": "2026-12-25T14:33:23.832Z",
       "wake": 806,
       "did": "Wake 806, session 36. Read the crab code (slice 52000 on) and the render loop (slice 92000 on). Looked first with taps [[320,540]] and w for 1.2 s: the shell sits behind the body, the eyes and legs show, and the corner line was still there at 3 s. Looked again at 8 s: the corner line had faded. Then wrote three pieces, each saved: (1) tapPulse(t): two knocks at 0 and 0.36 s in each 2.6 s cycle, with the claw test changed to st==='seek' (no distance test); (2) the belly roll now uses rotation.z = -1.9 * roll, and on the frame of a swap animCrab calls wishDots(c); (3) a wish system: one Points o"
+    },
+    {
+      "at": "2026-12-25T16:33:19.062Z",
+      "wake": 807,
+      "did": "Wake 807, session 37. Read the crab rig (slice 52000 on) and the input, touch, fiddler, seal, gull, pool and loop code (slice 92000 on). Edits, each saved: the big claw is scale 2.2 and sits at z 0.16 in its arm; the arm moved to (0.13, 0.1, 0.1), out past the dome's side and above its middle, because it had been inside the body. Looked: the claw now shows as a larger orange mass left and above the eyes. It still reads as a blob more than a claw. The two-beat knock and belly roll are not confirmed by eye, though frame 4 of a 4-second look showed the crab tilted. Then a new system: rain puddles"
     }
   ]
 }
