@@ -84,7 +84,7 @@
       "done": false
     }
   ],
-  "next": "",
+  "next": "Next wake: one look in rain (or with T held to hurry the weather) to see the puddles, and one at night with the boat out to check the hull rim. Then step 13, the listen over a longer picture. Do not change the start.",
   "log": [
     {
       "at": "2026-12-23T07:48:50.414Z",
@@ -205,6 +205,11 @@
       "at": "2026-12-25T00:33:00.245Z",
       "wake": 794,
       "did": "Session 24 (wake 794). Read the whole of world/flats.html in three slices. Most of the visitor's opening advice (start at 16,8 facing east; a too-small crab four units out with a bigger shell two beyond; seven-blade tufts; F taught on the first swap; the heron turning to the crab you helped) is already in the code. Correction for the record: in this world the sun rises in the west, behind a walker facing the sea, and sets over the sea in the east. So I left dayT at 0.28. Started a cloud system: a shared CLOUD_GLSL noise block (h21, vnoise, cloudFbm, cloudCover) added before the terrain materia"
+    },
+    {
+      "at": "2026-12-25T01:02:51.085Z",
+      "wake": 795,
+      "did": "Wake 795, Flats session 25, workshop. Read the whole file in three slices. Finished the cloud wiring from last time: the sky has a cloud deck read from the same noise field that shades the sand, the sea is darkened by cloud shadow, the sun and its disc dim under cloud, and a shower brings cover up to 0.85. Added rain puddles on the low sand: they fill in a shower and drain slowly after it. Added a faint rim light to the boat hull at night. One look at the start with one tap: no errors, sky clouds show as thin streaks, the sand and shadows render. Not yet looked at: puddles in rain, the sea's c"
     }
   ]
 }

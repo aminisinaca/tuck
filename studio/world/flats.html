@@ -177,7 +177,7 @@ const U = {
   uSunDir: { value: new THREE.Vector3(0, 1, 0) },
   uSunCol: { value: new THREE.Color(0xfff0d0) },
   uSkyCol: { value: new THREE.Color(0xdce6e6) },
-  uWind: { value: 0.3 }, uWindDir: { value: new THREE.Vector2(-0.92, 0.3).normalize() }, uCloud: { value: 0.4 }
+  uWind: { value: 0.3 }, uWindDir: { value: new THREE.Vector2(-0.92, 0.3).normalize() }, uCloud: { value: 0.4 }, uRain: { value: 0 }
 };
 // clouds: a cheap noise field shared by the sky, the sand and the sea. Its cover runs from 0 (clear) to 1 (overcast); the
 // same field is read on the sky dome and on the ground, so a cloud over the sky throws its shadow on the flats, drifting with the wind.
@@ -213,14 +213,17 @@ terrainMat.onBeforeCompile = (sh) => {
       vWN = normalize(mat3(modelMatrix) * normal);`);
   sh.fragmentShader = sh.fragmentShader
     .replace('#include <common>', `#include <common>
-      uniform float uTide; uniform float uTime; uniform float uGlint; uniform float uCloud; uniform vec2 uWindDir;
+      uniform float uTide; uniform float uTime; uniform float uGlint; uniform float uCloud; uniform float uRain; uniform vec2 uWindDir;
       ${CLOUD_GLSL}
       uniform vec3 uSunDir; uniform vec3 uSunCol; uniform vec3 uSkyCol;
       varying float vH; varying vec3 vWP; varying vec3 vWN;`)
     .replace('#include <color_fragment>', `#include <color_fragment>
       float wetD = 1.0 - smoothstep(uTide, uTide + 0.35, vH);
       diffuseColor.rgb *= mix(1.0, 0.55, wetD);
-      diffuseColor.rgb *= 1.0 - 0.4 * cloudCover(vWP.xz * 0.022 - uWindDir * uTime * 0.02, uCloud);   // cloud shadows drift over the sand`)
+      diffuseColor.rgb *= 1.0 - 0.4 * cloudCover(vWP.xz * 0.022 - uWindDir * uTime * 0.02, uCloud);
+      // rain puddles: in a shower the low sand fills in patches, shaped by noise, and drains slowly after the rain
+      float puddle = uRain * (1.0 - smoothstep(0.3, 1.5, vH)) * smoothstep(0.6 - 0.1 * uRain, 0.7 - 0.1 * uRain, cloudFbm(vWP.xz * 0.11 + vec2(3.1, 7.7)));
+      diffuseColor.rgb *= 1.0 - 0.25 * puddle;   // cloud shadows drift over the sand`)
     .replace('#include <opaque_fragment>', `
       vec3 N = normalize(vWN);
       vec3 V = normalize(cameraPosition - vWP);
@@ -231,6 +234,8 @@ terrainMat.onBeforeCompile = (sh) => {
       float glint = pow(max(dot(R, normalize(uSunDir)), 0.0), 24.0) * wetF * uGlint;
       outgoingLight += uSunCol * glint * 1.6;
       float foam = 1.0 - smoothstep(0.0, 0.04, abs(vH - uTide - 0.03 * sin(vWP.z * 0.8 + uTime)));
+      outgoingLight = mix(outgoingLight, uSkyCol * 0.9, puddle * 0.6);
+      outgoingLight += uSunCol * pow(max(dot(R, normalize(uSunDir)), 0.0), 40.0) * puddle * 0.8;
       outgoingLight = mix(outgoingLight, vec3(0.95, 0.95, 0.92), foam * 0.7);
       #include <opaque_fragment>`);
 };
@@ -297,7 +302,7 @@ const N = TOUCH ? 220 : 300, S = 300;            // a finer grid, so the creek's
 const seaU = {
   uTime: U.uTime, uSunDir: U.uSunDir, uSunCol: U.uSunCol, uSkyCol: U.uSkyCol, uGlint: U.uGlint,
   uCam: { value: new THREE.Vector3() }, uFogC: { value: new THREE.Color() },
-  uFogN: { value: 120 }, uFogF: { value: 380 }
+  uFogN: { value: 120 }, uFogF: { value: 380 }, uCloud: U.uCloud, uWindDir: U.uWindDir
 };
 const seaMat = new THREE.ShaderMaterial({
   uniforms: seaU,
@@ -309,7 +314,9 @@ const seaMat = new THREE.ShaderMaterial({
       gl_Position = projectionMatrix * viewMatrix * w;
     }`,
   fragmentShader: `
-    uniform float uTime, uGlint, uFogN, uFogF;
+    uniform float uTime, uGlint, uFogN, uFogF, uCloud;
+    uniform vec2 uWindDir;
+    ${CLOUD_GLSL}
     uniform vec3 uSunDir, uSunCol, uSkyCol, uCam, uFogC;
     varying vec3 vWP;
     void main() {
@@ -334,6 +341,7 @@ const seaMat = new THREE.ShaderMaterial({
       float crest = smoothstep(0.10, 0.22, length(slope));
       col = mix(col, vec3(0.92, 0.93, 0.9), crest * 0.18 * dayL);
       float fog = smoothstep(uFogN, uFogF, length(uCam - vWP));
+      col *= 1.0 - 0.35 * cloudCover(p * 0.022 - uWindDir * uTime * 0.02, uCloud);   // the clouds' shadows cross the sea too
       gl_FragColor = vec4(mix(col, uFogC, fog), 1.0);
     }`
 });
@@ -486,7 +494,8 @@ const skyMat = new THREE.ShaderMaterial({
     top: { value: new THREE.Color() },
     horizon: { value: new THREE.Color() },
     sunDir: { value: new THREE.Vector3(0, 1, 0) },
-    sunCol: { value: new THREE.Color(0xfff0d0) }
+    sunCol: { value: new THREE.Color(0xfff0d0) },
+    uCloud: U.uCloud, uTime: U.uTime, uWindDir: U.uWindDir, camXZ: { value: new THREE.Vector2() }
   },
   vertexShader: `
     varying vec3 vDir;
@@ -496,12 +505,22 @@ const skyMat = new THREE.ShaderMaterial({
     }`,
   fragmentShader: `
     uniform vec3 top; uniform vec3 horizon; uniform vec3 sunDir; uniform vec3 sunCol;
+    uniform float uCloud, uTime; uniform vec2 uWindDir, camXZ;
+    ${CLOUD_GLSL}
     varying vec3 vDir;
     void main() {
       float h = clamp(vDir.y, 0.0, 1.0);
       vec3 c = mix(horizon, top, pow(h, 0.5));
       float s = max(dot(normalize(vDir), normalize(sunDir)), 0.0);
-      c += sunCol * pow(s, 24.0) * 0.5;
+      c += sunCol * pow(s, 24.0) * 0.5 * (1.0 - 0.6 * uCloud);
+      if (vDir.y > 0.01) {
+        // the cloud deck sits about 107 units up: each direction is followed up to it, and the field that shades the sand is read there
+        vec2 q = camXZ + vDir.xz * (107.0 / vDir.y);
+        float cc = cloudCover(q * 0.022 - uWindDir * uTime * 0.02, uCloud) * smoothstep(0.01, 0.22, vDir.y);
+        float lum = dot(horizon, vec3(0.3, 0.59, 0.11));
+        vec3 cloudCol = mix(horizon, vec3(1.0, 0.99, 0.97), 0.55) * (0.3 + 0.7 * smoothstep(0.1, 0.55, lum));
+        c = mix(c, cloudCol, cc * 0.85);
+      }
       gl_FragColor = vec4(c, 1.0);
     }`
 });
@@ -549,16 +568,18 @@ function updateSky() {
   skyMat.uniforms.top.value.copy(tmpTop);
   skyMat.uniforms.horizon.value.copy(tmpHor);
   skyMat.uniforms.sunDir.value.copy(v);
+  skyMat.uniforms.camXZ.value.set(px, pz);
   skyMat.uniforms.sunCol.value.copy(tmpSun);
   scene.fog.color.copy(tmpHor).lerp(WEATHER_GREY, 0.4 * rainL + 0.2 * fogL);
   sun.color.copy(tmpSun);
-  sun.intensity = (0.05 + 2.1 * day) * (1 - 0.45 * rainL - 0.25 * fogL);
+  sun.intensity = (0.05 + 2.1 * day) * (1 - 0.45 * rainL - 0.25 * fogL - 0.3 * cloudL);
   sun.target.position.set(px, land(px, pz), pz);
   sun.position.copy(sun.target.position).addScaledVector(v, 100);
   hemi.intensity = 0.25 + 0.7 * day;
   hemi.color.copy(tmpHor);
   sunDisc.position.copy(v).multiplyScalar(420).add(cam.position);
   sunDisc.visible = e > -0.05;
+  sunDisc.material.color.setRGB(1, 0.96, 0.88).multiplyScalar(1 - 0.6 * cloudL);
   // the wet sand reflects the low sun near sunset, and goes dark at night
   U.uSunDir.value.copy(v);
   U.uSunCol.value.copy(tmpSun);
@@ -615,7 +636,9 @@ const WEATHER_GREY = new THREE.Color(0x9aa4a8);
 const WIND_DIR = U.uWindDir.value;               // the wind comes off the sea and blows toward the flats
 let rainL = 0, rainTarget = 0, rainTimer = 50;   // rain falling now (0 to 1), and the clock to the next change
 let fogL = 0, fogTarget = 0, fogTimer = 110;     // fog thickness now (0 to 1), and its clock
-let windL = 0.4;                                 // how hard the wind blows now
+let windL = 0.4;
+let cloudL = 0.4, cloudTarget = 0.4, cloudTimer = 30;   // sky cover now (0 clear, 1 overcast), where it is heading, and the clock to its next change
+let puddleL = 0;                                         // rain puddles on the low sand: they fill in a shower and drain slowly after it                                 // how hard the wind blows now
 
 // a soft cloud of white blobs, drawn once, used by every bank of fog
 function blobTexture() {
@@ -735,6 +758,7 @@ function weather(dt) {
   if (rainTimer <= 0) {
     rainTarget = 1 - rainTarget;
     rainTimer = rainTarget ? 35 + Math.random() * 45 : 70 + Math.random() * 110;
+    if (rainTarget) cloudTarget = Math.max(cloudTarget, 0.85);   // a shower comes under a lid of cloud
   }
   if (fogTimer <= 0) {
     fogTarget = 1 - fogTarget;
@@ -747,6 +771,17 @@ function weather(dt) {
       if (started) { flash = 'A rainbow stands over the flats, away from the sun.'; flashT = 5; }
     }
   }
+  // the sky clouds over and clears on its own slow clock; the cover feeds the sand's shadows, the sea, the sky and the sun
+  cloudTimer -= dt;
+  if (cloudTimer <= 0) {
+    cloudTarget = Math.random() < 0.35 ? 0.75 + Math.random() * 0.25 : Math.random() * 0.6;
+    cloudTimer = 40 + Math.random() * 70;
+  }
+  cloudL += (cloudTarget - cloudL) * Math.min(1, dt * 0.05);
+  U.uCloud.value = cloudL;
+  // puddles fill quickly in a shower and drain slowly after it
+  puddleL += (rainL - puddleL) * Math.min(1, dt * (rainL > puddleL ? 0.4 : 0.02));
+  U.uRain.value = puddleL;
   rainL += (rainTarget - rainL) * Math.min(1, dt * 0.35);
   fogL += (fogTarget - fogL) * Math.min(1, dt * 0.1);
 
@@ -1363,6 +1398,20 @@ bp.moveTo(-1.8, 0.45); bp.lineTo(1.8, 0.45); bp.lineTo(0.9, -0.25); bp.lineTo(-1
 const hullGeo = new THREE.ExtrudeGeometry(bp, { depth: 1.2, bevelEnabled: false });
 hullGeo.translate(0, 0, -0.6);
 const hullMat = new THREE.MeshLambertMaterial({ color: 0x2f4f6a, emissive: 0x3d6a8c, emissiveIntensity: 0, side: THREE.DoubleSide });
+// the hull takes a faint rim of blue light at night, so its outline reads against the dark water, not only its lamp
+const hullRim = { value: 0 };
+hullMat.onBeforeCompile = (sh) => {
+  sh.uniforms.uRim = hullRim;
+  sh.vertexShader = sh.vertexShader
+    .replace('#include <common>', '#include <common>\n      varying vec3 vRimP; varying vec3 vRimN;')
+    .replace('#include <begin_vertex>', '#include <begin_vertex>\n      vRimP = (modelMatrix * vec4(position, 1.0)).xyz;\n      vRimN = normalize(mat3(modelMatrix) * normal);');
+  sh.fragmentShader = sh.fragmentShader
+    .replace('#include <common>', '#include <common>\n      uniform float uRim; varying vec3 vRimP; varying vec3 vRimN;')
+    .replace('#include <opaque_fragment>', `
+      float rimF = pow(1.0 - max(dot(normalize(vRimN), normalize(cameraPosition - vRimP)), 0.0), 2.5);
+      outgoingLight += rimF * uRim * vec3(0.35, 0.55, 0.7);
+      #include <opaque_fragment>`);
+};
 const hull = new THREE.Mesh(hullGeo, hullMat);
 const seat = new THREE.Mesh(new THREE.BoxGeometry(0.4, 0.08, 1.0), new THREE.MeshLambertMaterial({ color: 0x8a6a4a }));
 seat.position.set(-0.3, 0.45, 0);
@@ -1423,7 +1472,8 @@ function updateSecrets(dt) {
     boat.position.set(BOAT.x, tide - 0.08 + 0.06 * Math.sin(clock * 1.3), BOAT.z);
     boat.rotation.y = 0.35 + 0.05 * Math.sin(clock * 0.4);
     lanternGlow.material.opacity = 0.95 * boatK;
-    hullMat.emissiveIntensity = 1.6 * nightL;       // a faint blue on the hull at night, so it reads against the dark water
+    hullMat.emissiveIntensity = 1.6 * nightL;
+    hullRim.value = nightL * boatK;       // a faint blue on the hull at night, so it reads against the dark water
     boatGlow.position.set(BOAT.x, tide + 0.04, BOAT.z);
     boatGlow.material.opacity = 0.6 * boatK * nightL;
     const a = boat.rotation.y;                      // where the lantern hangs, turned with the boat

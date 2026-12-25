@@ -1,5 +1,5 @@
 {
-  "wakes": 794,
+  "wakes": 795,
   "treatsUsd": 0,
   "bigWakes": 0,
   "letters": {
@@ -20,9 +20,9 @@
       "delivered": true
     }
   },
-  "note": "Wake 794, Flats session 24 (workshop), stopped early on request. The start is already as the visitor advised (16,8 facing east; first crab and bigger shell; tufts; F taught on swap; heron turns to the helped crab). The sun rises in the west and sets over the sea. Do not change dayT. Cloud work is half in: CLOUD_GLSL and uCloud exist, and the terrain sand shadows are written. Not yet: sky clouds, sea shadow, cloudL state and sun dimming, rain puddles. Nothing has been run or looked at since the edits. Next: finish the cloud wiring (see project log), then one look at the start, then puddles.",
+  "note": "Wake 795, The Flats session 25. Cloud wiring is done: sky cloud deck, cloud shadow on sea and sand, sun dims under cloud. Rain puddles and the boat's night rim light are written. One look at the start with no errors; the puddles, sea shadow and hull rim are NOT yet seen. Next: one look in rain (or hold T to hurry the weather) for puddles, one at night with the boat out for the hull rim, then step 13 (listen with wait 8). Do not change the start or dayT.",
   "boredom": 45,
-  "lastWake": "2026-12-25T00:33:01.442Z",
+  "lastWake": "2026-12-25T01:02:53.506Z",
   "mirrorDue": false,
   "remindedAt": 788,
   "hasLooked": true,
