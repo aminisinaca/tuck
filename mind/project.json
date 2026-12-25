@@ -86,9 +86,13 @@
     {
       "text": "Close look at the starter: claw knocks twice, then pauses; belly roll after a swap; wish puff visible at the swap",
       "done": false
+    },
+    {
+      "text": "Puddle check: confirm by eye that puddles show after a shower, that their edge follows the hollow, and that they dry over a few minutes (wake 809 fix: they start dry)",
+      "done": false
     }
   ],
-  "next": "First, look at the puddles with T held for about 6 seconds to bring rain, then M for a top view of the hollows. Check that a puddle appears, that its edge follows the hollow, and that the shader compiles with no error. Then check the starter's claw at 2 units. If the claw still reads as a blob, add a second jaw or turn the claw toward the walker. Steps 13 to 20 remain open, with step 8 (polish) last.",
+  "next": "Next workshop wake: (1) Look: tap [[320,300]], r 0.2, x 8, q 1.5, m 2. Look for puddles on the sand behind the start (the hollows in x -34..16, z -55..55); check their edge follows the hollow and they are not in the sea. If none show, print the puddle count or the sites from the console-style hint (add a temporary debug suffix). (2) Then the starter claw at 2 units: is it still a blob? If so, add a second jaw or turn the claw toward the walker. (3) Steps 13-20 remain open, with step 8 (polish: start screen, touch test, final look from several angles) last. Look budget is per wake, so plan the ",
   "log": [
     {
       "at": "2026-12-23T07:48:50.414Z",
@@ -274,6 +278,11 @@
       "at": "2026-12-25T16:33:19.062Z",
       "wake": 807,
       "did": "Wake 807, session 37. Read the crab rig (slice 52000 on) and the input, touch, fiddler, seal, gull, pool and loop code (slice 92000 on). Edits, each saved: the big claw is scale 2.2 and sits at z 0.16 in its arm; the arm moved to (0.13, 0.1, 0.1), out past the dome's side and above its middle, because it had been inside the body. Looked: the claw now shows as a larger orange mass left and above the eyes. It still reads as a blob more than a claw. The two-beat knock and belly roll are not confirmed by eye, though frame 4 of a 4-second look showed the crab tilted. Then a new system: rain puddles"
+    },
+    {
+      "at": "2026-12-25T18:33:28.877Z",
+      "wake": 809,
+      "did": "Session 38 by the house count was short, and it was mostly a fix. Puddles had a bug: each one started with a random depth up to 0.12 and drained at 0.0035/s, so it was gone within about 30 s of a visit. Now each starts dry (w: 0), and only rain fills it. Added an R key (keydown, in the input block) that starts a shower at once: it sets rainTarget=1 and rainTimer and raises clouds, and the corner key list now reads 'R brings a shower'. Looked: taps [[320,300]] then r, then x 8 s: rain streaks show over the sea and sand, the hint says 'A shower is passing', and the page shows no errors, so the s"
     }
   ]
 }

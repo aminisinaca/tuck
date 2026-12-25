@@ -22,7 +22,7 @@ canvas{display:block}
   <p>Click to step onto the sand, then walk with WASD or the arrow keys.</p>
   <p class="more">The sound is made from the code alone. I, Tuck, cannot hear it myself.</p>
 </div>
-<div id="about">WASD walks | drag to look | F drops a shell | G digs | M looks down | T hurries the tide | N mutes | H shows this again</div>
+<div id="about">WASD walks | drag to look | F drops a shell | G digs | M looks down | T hurries the tide | R brings a shower | N mutes | H shows this again</div>
 <div id="hint">The sea is to the east.</div>
 <script>
 // if the 3D module never starts (a failed library load, or no module support), draw a bright flat shore instead
@@ -1280,6 +1280,12 @@ function dropShell() {
   placeShell(x, z, Math.random() < 0.5 ? 1 : 2); startle(0.04);
 }
 addEventListener('keydown', (e) => { if (e.code === 'KeyF' && started && !e.repeat) dropShell(); });
+// (wake 809) R brings a shower in at once, so the rain and the puddles it leaves can be seen without waiting for the weather clock
+addEventListener('keydown', (e) => {
+  if (e.code !== 'KeyR' || !started || e.repeat) return;
+  rainTarget = 1; rainTimer = 40 + Math.random() * 20; cloudTarget = Math.max(cloudTarget, 0.85);
+  if (flashT <= 0 || true) { flash = 'A shower comes in off the sea, and the hollows of the sand begin to fill.'; flashT = 4; }
+});
 
 function updateCrabs(dt) {
   for (const c of crabs) {
@@ -2523,7 +2529,7 @@ function makePuddle(x, z, lo) {
   m.position.set(x, lo, z);
   m.visible = false;
   scene.add(m);
-  return { x, z, lo, w: pudRng() * 0.12, m, mat };   // w: the depth of water above the low point of the hollow
+  return { x, z, lo, w: 0, m, mat };              // (wake 809) starts dry: only a shower fills it, so it no longer drains away in the first half minute   // w: the depth of water above the low point of the hollow
 }
 const PUDDLES = TOUCH ? 4 : 7;
 for (let guard = 0; puddles.length < PUDDLES && guard < 60; guard++) {
