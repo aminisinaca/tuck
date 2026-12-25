@@ -1089,7 +1089,8 @@ for (const z of [-20, 0, 18]) placeShell(14, z, 2);   // a few big empty shells 
 newCrab(20, 8);
 const starter = crabs[crabs.length - 1];
 starter.size = 0; starter.sh.geometry = shellGeo[0];
-placeShell(22, 8.4, 2);
+const starterShell = placeShell(22, 8.4, 2);
+starterShell.claimed = starter; starter.goal = starterShell; starter.st = 'seek';   // claimed from the start, so no other crab can take it first (wake 802)
 // the crab the walker has just helped, and when: the heron goes for it first, for a while
 let helpedCrab = null, helpedAt = -999, taughtF = false;
 
@@ -1102,17 +1103,17 @@ addEventListener('keydown', (e) => { if (e.code === 'KeyF' && started && !e.repe
 
 function updateCrabs(dt) {
   for (const c of crabs) {
-    if (DBG_SWAPS && c === starter) { flash = 'DBG st=' + c.st + ' flee=' + c.flee.toFixed(1) + ' goal=' + (c.goal ? 'y' : 'n') + ' at ' + c.x.toFixed(1) + ',' + c.z.toFixed(1) + ' tx ' + c.tx.toFixed(1) + ',' + c.tz.toFixed(1); flashT = 1; }
+    if (DBG_SWAPS && c === starter) { flash = 'DBG st=' + c.st + ' flee=' + c.flee.toFixed(1) + ' goal=' + (c.goal ? 'y' : 'n') + ' at ' + c.x.toFixed(1) + ',' + c.z.toFixed(1) + ' tx ' + c.tx.toFixed(1) + ',' + c.tz.toFixed(1) + ' tide ' + tide.toFixed(2) + ' sea ' + SEA.toFixed(2) + ' pile ' + shellPile.length + ' dry22 ' + isDry(22, 8.4) + ' landHere ' + land(20, 8).toFixed(2) + ' picks ' + (c.picks || 0) + ' sh ' + shellPile.map(s => s.size + '@' + s.m.position.x.toFixed(0) + ',' + s.m.position.z.toFixed(0) + (s.claimed ? (s.claimed === starter ? 'MINE' : 'by' + crabs.indexOf(s.claimed) + s.claimed.st.slice(0, 2)) : '')).join(' ') + ' starterIdx ' + crabs.indexOf(starter); flashT = 1; }
     if (c.flee > 0) c.flee -= dt;
     if (c.st === 'wander' && c.flee <= 0) {
       c.t -= dt;
       if (c.t <= 0) { c.t = 3 + R() * 5; c.tx = c.x + (R() - 0.5) * 14; c.tz = c.z + (R() - 0.5) * 14; }
       c.pick -= dt;
       if (c.pick <= 0) {            // once a second: is there a bigger empty shell near?
-        c.pick = 1;
+        c.pick = 1; if (c === starter) starter.picks = (starter.picks || 0) + 1;
         let best = null, bd = 45;
         for (const s of shellPile) {
-          if (s.size <= c.size || s.queue.length >= 2) continue;
+          if (s.size <= c.size || s.queue.length >= 2 || !isDry(s.m.position.x, s.m.position.z)) continue;   // a shell the water covers cannot be reached
           const d = Math.hypot(s.m.position.x - c.x, s.m.position.z - c.z);
           if (d < bd) { bd = d; best = s; }
         }

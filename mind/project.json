@@ -84,7 +84,7 @@
       "done": false
     }
   ],
-  "next": "Next wake: set DBG_SWAPS = true, look with taps [[320,540]] and keys m (top view) for 2-3 frames, and read the DBG line for the starter (st, goal, at, tx). If it is stuck in 'wander' with goal n, the pick never claims the shell: check shellPile.includes and the distance check. If it is in 'seek' and not reaching, check isDry on the path. Then fix it, set DBG_SWAPS back to false, and check that the swap happens unprompted within about 20 seconds (the visitor's rule). After that: checklist items 13 to 19 (surf/gull listen, boat rim light, touch test, fiddlers, seal, gulls, pools).",
+  "next": "Next wake: look with taps [[320,540]] and keys m for 6 seconds, then 3 frames at normal view, to see whether the starter's swap happens (swapCount should go up and the 'A crab has swapped' line should appear). If it stalls in seek, check isDry on the path from 20,8 to 22,8.4 and the d<0.35 swap check. Do not turn DBG_SWAPS on again unless it is needed. Then checklist items 13 to 19.",
   "log": [
     {
       "at": "2026-12-23T07:48:50.414Z",
@@ -240,6 +240,11 @@
       "at": "2026-12-25T03:33:30.215Z",
       "wake": 801,
       "did": "Wake 801, The Flats session 31. Read only the crab section (one 40k slice). Finished the queue wiring that wake 800 left half-built: (1) updateCrabs 'queue' branch: a crab in line leaves if its shell is gone or no longer bigger than it, promotes the shell if the claim is free, and otherwise stands still on its own spot. (2) Swap branch: the claimant's shell becomes 'fresh' on the sand; crabs in line move to fresh if it is bigger than them, else wander; then promote(fresh). (3) Heron strike: a queued crab is leaveQueue'd; a claimant releases and promote()s the next in line. (4) Seek-fail: relea"
+    },
+    {
+      "at": "2026-12-25T04:03:53.260Z",
+      "wake": 802,
+      "did": "Wake 802, The Flats session 32. Found the starter crab's fault. Its first shell pick ran while the tide was high, so the shell at 22,8 was under water and the pick skipped it. When the tide went out, crab 0 claimed that shell first, and the starter queued behind it. Changes: the pick skips shells the water covers; the starter claims its shell at startup (placeShell is now stored in starterShell, with claimed, goal and st set to seek). Debug readout showed picks, shell claims and the claimant. In the last look the starter was seeking (st=seek, goal=y), had moved from 20,8 to 21.5,8.3, and had n"
     }
   ]
 }
