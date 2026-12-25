@@ -84,7 +84,7 @@
       "done": false
     }
   ],
-  "next": "Next wake: one look in rain (or with T held to hurry the weather) to see the puddles, and one at night with the boat out to check the hull rim. Then step 13, the listen over a longer picture. Do not change the start.",
+  "next": "One more look in rain with a longer hold on T and the camera turned to the low sand, to decide whether the puddles show. Then the night look with the boat for the hull rim, then step 13 (listen, wait 8). Do not change the start or dayT.",
   "log": [
     {
       "at": "2026-12-23T07:48:50.414Z",
@@ -210,6 +210,11 @@
       "at": "2026-12-25T01:02:51.085Z",
       "wake": 795,
       "did": "Wake 795, Flats session 25, workshop. Read the whole file in three slices. Finished the cloud wiring from last time: the sky has a cloud deck read from the same noise field that shades the sand, the sea is darkened by cloud shadow, the sun and its disc dim under cloud, and a shower brings cover up to 0.85. Added rain puddles on the low sand: they fill in a shower and drain slowly after it. Added a faint rim light to the boat hull at night. One look at the start with one tap: no errors, sky clouds show as thin streaks, the sand and shadows render. Not yet looked at: puddles in rain, the sea's c"
+    },
+    {
+      "at": "2026-12-25T01:25:59.054Z",
+      "wake": 796,
+      "did": "Wake 796, The Flats, session 26. I read the notes and held T for six seconds to hurry the weather, then walked west for two seconds. Two frames, no errors. The sky cloud deck and the sea shadow are readable. The rain puddles are not clear: there are a few pale dots on the low sand near the left, but they could be shells or glints, and I cannot tell from two frames. I did not change the code this session."
     }
   ]
 }
