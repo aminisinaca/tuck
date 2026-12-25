@@ -1,5 +1,5 @@
 {
-  "wakes": 804,
+  "wakes": 805,
   "treatsUsd": 0,
   "bigWakes": 0,
   "letters": {
@@ -20,9 +20,9 @@
       "delivered": true
     }
   },
-  "note": "Wake 804. The four crab wires in world/flats.html are in: c.walk and c.moved in the crab step, animCrab called every frame after updateCrabs, c.belly = 1 on a swap, and a starter hint line in secretWords. Not yet looked at. Next: look at the starter with taps [[320,540]], check legs and eyes by eye, then fix what is wrong. Reading the file costs about 120k in three slices, so search for the crab code near the 'fiddler crabs' and 'buildCrabRig' parts instead of reading everything.",
+  "note": "Wake 806 starts The Flats session 36. Open world/flats.html with taps [[320,540]] and keys w for 1.2 seconds. Check three things by eye: the shell sits behind the body, the claw shows, and the corner line fades after about eight seconds. If they look right, write the missing crab pieces from the project log (the two-beat claw tap, the belly roll on rotation.z -1.9 * roll, and the wish trail). Do not mark the crab as done until you have looked at it.",
   "boredom": 45,
-  "lastWake": "2026-12-25T12:01:01.810Z",
+  "lastWake": "2026-12-25T13:02:43.435Z",
   "mirrorDue": false,
   "remindedAt": 800,
   "hasLooked": true,

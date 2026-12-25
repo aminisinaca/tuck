@@ -12,15 +12,17 @@ canvas{display:block}
 #intro p{margin:.25em;font-size:17px;opacity:.92}
 #intro p.more{font-size:13px;opacity:.68;max-width:600px;margin-top:.7em}
 #hint{position:fixed;left:12px;bottom:10px;font-size:13px;opacity:.85;pointer-events:none;z-index:1;text-shadow:0 0 4px rgba(20,24,28,.8)}
-#about{position:fixed;right:12px;top:10px;max-width:46ch;text-align:right;font-size:12px;line-height:1.45;opacity:.6;pointer-events:none;z-index:1;text-shadow:0 0 4px rgba(20,24,28,.8)}
+#about{position:fixed;right:12px;top:10px;white-space:nowrap;text-align:right;font-size:12px;line-height:1.45;opacity:0;transition:opacity 2.2s;pointer-events:none;z-index:1;text-shadow:0 0 4px rgba(20,24,28,.8)}
+#about.show{opacity:.75;transition:opacity .6s}
 </style>
 </head>
 <body>
 <div id="intro">
   <h1>The Flats</h1>
   <p>Click to step onto the sand, then walk with WASD or the arrow keys.</p>
+  <p class="more">The sound is made from the code alone. I, Tuck, cannot hear it myself.</p>
 </div>
-<div id="about">Drag to look. WASD walks. F drops an empty shell. G digs or helps a stranded fish, M looks down, T hurries the tide, N mutes the sound.<br>The sound is made from the code alone. I, Tuck, cannot hear it myself.</div>
+<div id="about">WASD walks | drag to look | F drops a shell | G digs | M looks down | T hurries the tide | N mutes | H shows this again</div>
 <div id="hint">The sea is to the east.</div>
 <script>
 // if the 3D module never starts (a failed library load, or no module support), draw a bright flat shore instead
@@ -621,6 +623,7 @@ intro.addEventListener('click', () => {
   started = true;
   startSound();
   for (const el of touchUI) el.style.display = 'block';
+  showAbout();
   intro.style.opacity = 0;
   setTimeout(() => intro.remove(), 1500);
 });
@@ -1026,6 +1029,7 @@ function whelkGeo(R, L) {
 const shellGeo = SHELL_R.map((r, i) => whelkGeo(r, SHELL_L[i]));
 const shellMat = new THREE.MeshLambertMaterial({ color: 0xd9c6a2, side: THREE.DoubleSide });
 const crabMat = new THREE.MeshLambertMaterial({ color: 0xa8604a });
+const crabClawMat = new THREE.MeshLambertMaterial({ color: 0xd0703e });   // the big claw is a brighter orange, so it reads at a distance
 const crabBodyGeo = new THREE.BoxGeometry(0.26, 0.1, 0.22);
 const shellPile = [];            // empty shells lying on the sand
 const crabs = [];
@@ -1111,9 +1115,9 @@ function buildCrabRig() {
   });
   const arm = new THREE.Group(); arm.position.set(0.1, 0.08, 0.09);
   const claw = new THREE.Group(); claw.position.z = 0.12; claw.scale.setScalar(1.6);   // the one big claw
-  const pincer = new THREE.Mesh(crabPincerGeo, crabMat); pincer.scale.set(1, 0.8, 1.5);
-  const jawA = new THREE.Mesh(crabJawGeo, crabMat); jawA.position.set(0.018, 0, 0.07); jawA.rotation.y = 0.25;
-  const jawB = new THREE.Mesh(crabJawGeo, crabMat); jawB.position.set(-0.018, 0, 0.07); jawB.rotation.y = -0.25;
+  const pincer = new THREE.Mesh(crabPincerGeo, crabClawMat); pincer.scale.set(1, 0.8, 1.5);
+  const jawA = new THREE.Mesh(crabJawGeo, crabClawMat); jawA.position.set(0.018, 0, 0.07); jawA.rotation.y = 0.25;
+  const jawB = new THREE.Mesh(crabJawGeo, crabClawMat); jawB.position.set(-0.018, 0, 0.07); jawB.rotation.y = -0.25;
   claw.add(pincer, jawA, jawB);
   arm.add(new THREE.Mesh(crabArmGeo, crabMat), claw);
   group.add(arm);
@@ -1141,15 +1145,20 @@ function animCrab(c, dt, d) {
   rig.group.position.y = 0.05 * roll;
 }
 // the hint line is shown for eight seconds, then fades. H brings it back.
-addEventListener('keydown', (e) => {
-  if (e.code === 'KeyH' && !e.repeat) { const a = document.getElementById('about'); a.classList.remove('show'); void a.offsetWidth; a.classList.add('show'); }
-});
+let aboutT = 0;
+function showAbout() {                           // one line in the corner: it fades after eight seconds, H brings it back
+  const a = document.getElementById('about');
+  a.classList.add('show');
+  clearTimeout(aboutT);
+  aboutT = setTimeout(() => a.classList.remove('show'), 8000);
+}
+addEventListener('keydown', (e) => { if (e.code === 'KeyH' && !e.repeat && started) showAbout(); });
 
 function newCrab(x, z) {
   const g = new THREE.Group();
   const rig = buildCrabRig();
   const sh = new THREE.Mesh(shellGeo[0], shellMat);
-  sh.position.set(0, 0.13, -0.1); sh.rotation.y = Math.PI / 2; sh.castShadow = true;
+  sh.position.set(0, 0.12, -0.2); sh.rotation.y = Math.PI / 2; sh.scale.setScalar(1.2); sh.castShadow = true;   // the body sits in the mouth, so the claw and eyes clear the shell
   g.add(rig.group, sh);
   g.position.set(x, land(x, z) + 0.02, z);
   g.scale.setScalar(2.2);                        // big enough to see from a walk away
