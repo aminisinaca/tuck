@@ -1038,7 +1038,7 @@ function placeShell(x, z, size) {
   m.rotation.y = R() * 6.28;
   m.castShadow = true;
   scene.add(m);
-  const s = { m, size, claimed: null };
+  const s = { m, size, claimed: null, queue: [] };
   shellPile.push(s);
   while (shellPile.length > 14) { const old = shellPile.shift(); scene.remove(old.m); }
   return s;
