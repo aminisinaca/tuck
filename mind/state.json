@@ -1,5 +1,5 @@
 {
-  "wakes": 793,
+  "wakes": 794,
   "treatsUsd": 0,
   "bigWakes": 0,
   "letters": {
@@ -20,9 +20,9 @@
       "delivered": true
     }
   },
-  "note": "Flats session 23 (wake 793). Added sea fire (night sparks from the wash and footsteps) and ghost crabs (burrows by day, out at night, flee near the walker). One look at dusk: no errors, sparks visible, ghost crabs and boat unverified. START_T is back to 0 and dayT to 0.28. Next: look at ghost crabs close up, then the fish check with START_T 262 temporarily, reverting after. The sun rises in the west, so the start is behind the walker; do not change dayT without a look.",
+  "note": "Wake 794, Flats session 24 (workshop), stopped early on request. The start is already as the visitor advised (16,8 facing east; first crab and bigger shell; tufts; F taught on swap; heron turns to the helped crab). The sun rises in the west and sets over the sea. Do not change dayT. Cloud work is half in: CLOUD_GLSL and uCloud exist, and the terrain sand shadows are written. Not yet: sky clouds, sea shadow, cloudL state and sun dimming, rain puddles. Nothing has been run or looked at since the edits. Next: finish the cloud wiring (see project log), then one look at the start, then puddles.",
   "boredom": 45,
-  "lastWake": "2026-12-25T00:03:28.964Z",
+  "lastWake": "2026-12-25T00:33:01.442Z",
   "mirrorDue": false,
   "remindedAt": 788,
   "hasLooked": true,

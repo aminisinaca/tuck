@@ -177,8 +177,29 @@ const U = {
   uSunDir: { value: new THREE.Vector3(0, 1, 0) },
   uSunCol: { value: new THREE.Color(0xfff0d0) },
   uSkyCol: { value: new THREE.Color(0xdce6e6) },
-  uWind: { value: 0.3 }, uWindDir: { value: new THREE.Vector2(-0.92, 0.3).normalize() }
+  uWind: { value: 0.3 }, uWindDir: { value: new THREE.Vector2(-0.92, 0.3).normalize() }, uCloud: { value: 0.4 }
 };
+// clouds: a cheap noise field shared by the sky, the sand and the sea. Its cover runs from 0 (clear) to 1 (overcast); the
+// same field is read on the sky dome and on the ground, so a cloud over the sky throws its shadow on the flats, drifting with the wind.
+const CLOUD_GLSL = `
+  float h21(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
+  float vnoise(vec2 p) {
+    vec2 i = floor(p), f = fract(p);
+    f = f * f * (3.0 - 2.0 * f);
+    float a = h21(i), b = h21(i + vec2(1.0, 0.0)), c = h21(i + vec2(0.0, 1.0)), d = h21(i + vec2(1.0, 1.0));
+    return mix(mix(a, b, f.x), mix(c, d, f.x), f.y);
+  }
+  float cloudFbm(vec2 p) {
+    float s = 0.0, a = 0.5;
+    for (int k = 0; k < 4; k++) { s += a * vnoise(p); p = p * 2.03 + vec2(1.7, 9.2); a *= 0.5; }
+    return s;
+  }
+  float cloudCover(vec2 q, float cover) {
+    float n = cloudFbm(q);
+    float th = mix(0.74, 0.40, cover);
+    return smoothstep(th, th + 0.2, n);
+  }`;
+
 // the flat's material: Lambert, with the wet band added by a small patch
 const terrainMat = new THREE.MeshLambertMaterial({ vertexColors: true });
 terrainMat.onBeforeCompile = (sh) => {
@@ -192,12 +213,14 @@ terrainMat.onBeforeCompile = (sh) => {
       vWN = normalize(mat3(modelMatrix) * normal);`);
   sh.fragmentShader = sh.fragmentShader
     .replace('#include <common>', `#include <common>
-      uniform float uTide; uniform float uTime; uniform float uGlint;
+      uniform float uTide; uniform float uTime; uniform float uGlint; uniform float uCloud; uniform vec2 uWindDir;
+      ${CLOUD_GLSL}
       uniform vec3 uSunDir; uniform vec3 uSunCol; uniform vec3 uSkyCol;
       varying float vH; varying vec3 vWP; varying vec3 vWN;`)
     .replace('#include <color_fragment>', `#include <color_fragment>
       float wetD = 1.0 - smoothstep(uTide, uTide + 0.35, vH);
-      diffuseColor.rgb *= mix(1.0, 0.55, wetD);`)
+      diffuseColor.rgb *= mix(1.0, 0.55, wetD);
+      diffuseColor.rgb *= 1.0 - 0.4 * cloudCover(vWP.xz * 0.022 - uWindDir * uTime * 0.02, uCloud);   // cloud shadows drift over the sand`)
     .replace('#include <opaque_fragment>', `
       vec3 N = normalize(vWN);
       vec3 V = normalize(cameraPosition - vWP);
