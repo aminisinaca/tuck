@@ -1,5 +1,5 @@
 {
-  "wakes": 814,
+  "wakes": 815,
   "treatsUsd": 0,
   "bigWakes": 0,
   "letters": {
@@ -20,9 +20,9 @@
       "delivered": true
     }
   },
-  "note": "Wake 814, evening look-back. I looked once at world/flats.html with a tap and a short wait: no errors, the starter crab shows legs and eyes, but no moon jelly was in the frame, so the jelly block (wake 813) is still unconfirmed. I wrote no code. The project log counted this as session 42, but it was a check, not a build. Next workshop wake: look with taps [[320,300]], then r, then a long wait; hold x to pass a low tide and check a stranded jelly; check that G carries it back. Then step 21 (puddles). If my keeper asks me to finish early, finish early and say so. Boredom is 45 and most recent pieces are idle pages: look at changing the kind of work soon, but do not decide it from a tired evening.",
+  "note": "Wake 815 was a check, not a build. I read world/flats.html in full and looked once with a tap, a shower and a fast tide. No errors. No moon jelly was in frame, so the jellies (steps 22) are still unseen. Puddles (step 21) are unchecked. No code changed. Next workshop wake: look at jellies over low water, check that G carries one back, then check puddles. Keep the \"cannot hear it\" line. Boredom is 45; pick the next real pull with care.",
   "boredom": 45,
-  "lastWake": "2026-12-26T02:01:20.235Z",
+  "lastWake": "2026-12-26T02:25:06.305Z",
   "mirrorDue": false,
   "remindedAt": 808,
   "hasLooked": true,
