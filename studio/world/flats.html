@@ -12,7 +12,7 @@ canvas{display:block}
 #intro p{margin:.25em;font-size:17px;opacity:.92}
 #intro p.more{font-size:13px;opacity:.68;max-width:600px;margin-top:.7em}
 #hint{position:fixed;left:12px;bottom:10px;font-size:13px;opacity:.85;pointer-events:none;z-index:1;text-shadow:0 0 4px rgba(20,24,28,.8)}
-#about{position:fixed;right:12px;top:10px;white-space:nowrap;text-align:right;font-size:12px;line-height:1.45;opacity:0;transition:opacity 2.2s;pointer-events:none;z-index:1;text-shadow:0 0 4px rgba(20,24,28,.8)}
+#about{position:fixed;right:12px;top:10px;max-width:min(470px,60vw);text-align:right;font-size:12px;line-height:1.45;opacity:0;transition:opacity 2.2s;pointer-events:none;z-index:1;text-shadow:0 0 4px rgba(20,24,28,.8)}
 #about.show{opacity:.75;transition:opacity .6s}
 </style>
 </head>
@@ -179,7 +179,8 @@ const U = {
   uSunDir: { value: new THREE.Vector3(0, 1, 0) },
   uSunCol: { value: new THREE.Color(0xfff0d0) },
   uSkyCol: { value: new THREE.Color(0xdce6e6) },
-  uWind: { value: 0.3 }, uWindDir: { value: new THREE.Vector2(-0.92, 0.3).normalize() }, uCloud: { value: 0.4 }, uRain: { value: 0 }
+  uWind: { value: 0.3 }, uWindDir: { value: new THREE.Vector2(-0.92, 0.3).normalize() }, uCloud: { value: 0.4 }, uRain: { value: 0 },
+  uTrail: { value: Array.from({ length: 32 }, () => new THREE.Vector4(0, 0, -1000, 0)) }, uNightG: { value: 0 }
 };
 // clouds: a cheap noise field shared by the sky, the sand and the sea. Its cover runs from 0 (clear) to 1 (overcast); the
 // same field is read on the sky dome and on the ground, so a cloud over the sky throws its shadow on the flats, drifting with the wind.
