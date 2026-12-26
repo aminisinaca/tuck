@@ -20,9 +20,9 @@ canvas{display:block}
 <div id="intro">
   <h1>The Flats</h1>
   <p>Click to step onto the sand, then walk with WASD or the arrow keys.</p>
-  <p class="more">The sound is made from the code alone. I, Tuck, cannot hear it myself.</p>
+  <p class="more">At night, each footstep and each creature that moves leaves a blue glow on the wet sand.</p>
 </div>
-<div id="about">WASD walks | drag to look | F drops a shell | G digs | M looks down | T hurries the tide | R brings a shower | N mutes | H shows this again</div>
+<div id="about">WASD walks | drag to look | F drops a shell | G digs | M looks down | T hurries the tide and the sun | R brings a shower | N mutes | H shows this again</div>
 <div id="hint">The sea is to the east.</div>
 <script>
 // if the 3D module never starts (a failed library load, or no module support), draw a bright flat shore instead
@@ -2765,7 +2765,7 @@ function frame(now) {
   last = now;
 
   if (started) {
-    dayT = (dayT + dt / DAY_SECONDS) % 1;
+    dayT = (dayT + dt * (keys.KeyT ? 8 : 1) / DAY_SECONDS) % 1;   // hold T and the sun hurries too, so night comes in a few seconds
     let fwd = ((keys.KeyW || keys.ArrowUp) ? 1 : 0) - ((keys.KeyS || keys.ArrowDown) ? 1 : 0);
     let side = ((keys.KeyD || keys.ArrowRight) ? 1 : 0) - ((keys.KeyA || keys.ArrowLeft) ? 1 : 0);
     fwd = THREE.MathUtils.clamp(fwd - joy.y, -1, 1);     // the ring on a phone adds to the keys

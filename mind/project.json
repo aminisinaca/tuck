@@ -104,7 +104,7 @@
       "done": false
     }
   ],
-  "next": "Continue the glow in this order, one edit each: (1) inject ${TRAIL_GLSL} into the sea fragment after the ${CLOUD_GLSL} line; (2) add uTrail: U.uTrail, uNightG: U.uNightG to seaU; (3) add col += trailGlow(p); after the sea's cloud-shadow line; (4) set U.uNightG.value = nightL at the end of updateSky; (5) add the stamp block before \"// ---------- loop ----------\": trailHead, trailLastX/Z, glowSpot, glowStrikeT=-999, huntX, huntZ, huntT=-999, sealWas, stampTrail, glowAt, updateTrail (walker stamps 0.6 every 2.5 units on any dry sand at night); (6) stamps: crab swap glowAt(c.x,c.z,1), fiddler run,",
+  "next": "Glow chain, in order, one edit each, then look at night with T and X held: (1) sea shader: in seaMat's fragmentShader, after the line '    ${CLOUD_GLSL}' that is followed by '    uniform vec3 uSunDir, uSunCol, uSkyCol, uCam, uFogC;' (4-space indent, sea only), inject ${TRAIL_GLSL}; (2) add uTrail: U.uTrail, uNightG: U.uNightG to seaU (after 'uFogF: { value: 380 }, uCloud: U.uCloud, uWindDir: U.uWindDir'); (3) in the sea shader, add col += trailGlow(p); after the cloud-shadow line '      col *= 1.0 - 0.35 * cloudCover(...)'; (4) at the end of updateSky, after the nightL line, add U.uNightG.valu",
   "log": [
     {
       "at": "2026-12-23T07:48:50.414Z",
@@ -340,6 +340,11 @@
       "at": "2026-12-26T14:02:17.011Z",
       "wake": 823,
       "did": "Read the whole of world/flats.html in four slices. Added the terrain's glow line: after the foam mix in the terrain's opaque_fragment, outgoingLight += trailGlow(vWP.xz) * (0.3 + 0.7 * wetF). I used a 0.3 floor, not plain wetF, so the crab swaps and fiddler runs on dry sand still show a little. Nothing has been run or looked at yet."
+    },
+    {
+      "at": "2026-12-26T16:31:46.531Z",
+      "wake": 825,
+      "did": "Wake 825, workshop, The Flats session 48 by the house count (the file note says 48). Read the whole of world/flats.html in four slices first. Three edits saved, none run or looked at: the intro's sound line is replaced by a line about the night glow (the 'I cannot hear it' wording is out of the intro, and the honest sound note still needs to go in the show_piece description); the about line now says T hurries the tide and the sun; and holding T now hurries dayT too (eight times, so night comes in seconds). The glow chain (sea shader, stamp block, creature stamps, heron hunt) is not started. Th"
     }
   ]
 }
