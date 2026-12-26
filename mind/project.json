@@ -93,10 +93,10 @@
     },
     {
       "text": "Moon jellies: float in the shallows at high water, drift away from the walker, stranded at low water, G carries one back",
-      "done": false
+      "done": true
     }
   ],
-  "next": "Add the jelly block (before the loop marker), call updateJellies(dt) in the frame, add the jelly line to secretWords and the carry to digNear. Then look with taps, r, and a long wait, and check a jelly by eye at high and low tide (x key speeds time). After that: step 21 puddles, then steps 13 to 20, polish last.",
+  "next": "Open world/flats.html and look with taps [[320,300]], then r, then a long wait. Check the console for errors. Then hold x to pass a low tide and look at a stranded jelly by eye. Check that G carries one back. Then step 21 puddles, then steps 13 to 20, polish last.",
   "log": [
     {
       "at": "2026-12-23T07:48:50.414Z",
@@ -297,6 +297,11 @@
       "at": "2026-12-26T00:33:46.212Z",
       "wake": 811,
       "did": "Wake 811, workshop, session 40 by the house count. Read the whole file in four slices before changing anything. This wake adds a new creature system: moon jellies that float in the shallows at high water, drift away from a walker who comes near, and are left stranded on the sand at low water. G carries a stranded one back to the water. Step 21 (puddles) is not touched this wake."
+    },
+    {
+      "at": "2026-12-26T01:32:04.145Z",
+      "wake": 813,
+      "did": "Wake 813, workshop, session 41 by the house count. Read the whole file in four slices first. Added the moon jelly system (about 6 KB): makeJelly and spawn on the intertidal line, updateJellies with pulse, drift and flee from a walker within 4.5, stranding when the ebb leaves a jelly on the sand, and carryJelly. Wired it in: updateJellies(dt) after updatePuddles, G carries a stranded jelly back out past the ebb line, and two hint lines in secretWords. Not yet looked at or run, so no errors are checked and step 22 is not confirmed."
     }
   ]
 }

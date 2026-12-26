@@ -1617,6 +1617,7 @@ function digNear() {
   let nf = null, nfd = 2.2;                      // a stranded fish within reach comes first: G helps it back to the water
   for (const f of fishes) { const d = Math.hypot(f.x - px, f.z - pz); if (d < nfd) { nfd = d; nf = f; } }
   if (nf) { helpFish(nf); return; }
+  for (const J of jellies) { if (J.state === 'stranded' && Math.hypot(J.x - px, J.z - pz) < 2.2) { carryJelly(J); return; } }
   if (bottleState !== 'buried') return;
   if (Math.hypot(px - BOT.x, pz - BOT.z) > 2.5) {
     flash = 'You dig with your hands and find only sand. Walk closer to the glint.'; flashT = 4; return;
@@ -1687,6 +1688,8 @@ function secretWords() {
     if (P.g.visible && Math.hypot(px - P.x, pz - P.z) < 3.6) { s += ' Shrimp are in the tide pool at your feet, and the anemone shuts when you stand near.'; break; }
   }
   for (const P of puddles) if (P.m.visible && Math.hypot(px - P.x, pz - P.z) < 3) { s += ' Rain has left a puddle in the hollow near you, and the sky shows in it.'; break; }
+  for (const J of jellies) if (J.state === 'stranded' && Math.hypot(J.x - px, J.z - pz) < 6) { s += ' A moon jelly lies stranded on the sand. Walk to it and press G to carry it back to the water.'; break; }
+  for (const J of jellies) if (J.state === 'flee') { s += ' A moon jelly is swimming off from you in the shallows.'; break; }
   return s;
 }
 
@@ -2551,6 +2554,95 @@ function updatePuddles(dt) {
   }
 }
 
+// ---------- moon jellies (wake 811): at high water a few moon jellies float in the shallows at the edge of the flats, pulsing and
+// drifting. A walker who comes near makes them swim off, faster. At low water the ebb leaves them stranded on the sand, flat and
+// pale, until the walker carries one back out past the ebb line with G. Each jelly keeps to a home on the intertidal line, so it
+// floats at the top of the tide and is left at the bottom of it. ----------
+const JEL_N = TOUCH ? 4 : 6;
+const jelRng = rng(977);                          // its own seed, so the rest of the place does not move
+const jelBellGeo = new THREE.SphereGeometry(0.2, 16, 10, 0, Math.PI * 2, 0, Math.PI / 2);   // the dome: the top half of a sphere
+const jelBellMat = new THREE.MeshLambertMaterial({
+  color: 0xe4edf4, transparent: true, opacity: 0.62, emissive: 0x2a3d48, emissiveIntensity: 0.5, side: THREE.DoubleSide, depthWrite: false
+});
+const jelRingGeo = new THREE.TorusGeometry(0.1, 0.014, 6, 18);
+jelRingGeo.rotateX(Math.PI / 2);                  // lies flat, under the dome: the four-ring pattern of a moon jelly
+const jelRingMat = new THREE.MeshLambertMaterial({ color: 0xd98aa6, transparent: true, opacity: 0.8 });
+const jelFringeGeo = new THREE.ConeGeometry(0.018, 0.12, 4);
+jelFringeGeo.rotateX(Math.PI);                    // the tip points down, so the fringe hangs from the rim
+jelFringeGeo.translate(0, -0.06, 0);
+const jelFringeMat = new THREE.MeshLambertMaterial({ color: 0xeef4f8, transparent: true, opacity: 0.5 });
+const jellies = [];
+function makeJelly(x, z) {
+  const g = new THREE.Group();
+  const bell = new THREE.Group();
+  const mat = jelBellMat.clone();                 // each jelly has its own, so one can fade on the sand alone
+  bell.add(new THREE.Mesh(jelBellGeo, mat));
+  const ring = new THREE.Mesh(jelRingGeo, jelRingMat);
+  ring.position.y = 0.02;
+  bell.add(ring);
+  for (let k = 0; k < 12; k++) {
+    const a = (k / 12) * Math.PI * 2;
+    const f = new THREE.Mesh(jelFringeGeo, jelFringeMat);
+    f.position.set(Math.cos(a) * 0.19, 0, Math.sin(a) * 0.19);
+    bell.add(f);
+  }
+  g.add(bell);
+  g.scale.setScalar(1.6);
+  g.position.set(x, tide + 0.03, z);
+  scene.add(g);
+  return { g, bell, mat, x, z, hx: x, hz: z, hd: Math.random() * 6.28, ph: Math.random() * 6.28, state: 'float' };
+}
+// home: the intertidal line, where the water comes and goes with the tide. A creek channel is skipped.
+for (let guard = 0; jellies.length < JEL_N && guard < 4000; guard++) {
+  const z = -50 + jelRng() * 100;
+  const x = shoreX(z, SEA) + (jelRng() - 0.5) * 1.6;
+  if (creekBand(x, z) > 0.1) continue;
+  if (pools.some((q) => Math.hypot(q.x - x, q.z - z) < 4)) continue;
+  jellies.push(makeJelly(x, z));
+}
+
+// every frame: a floating jelly pulses and drifts in the water, and swims off from a walker who comes within 4.5. When the
+// water falls back from it, it is stranded: it lies flat and pale on the sand, and stays until it is carried back.
+function updateJellies(dt) {
+  for (const J of jellies) {
+    const L = land(J.x, J.z);
+    if (L > tide - 0.02) {                        // the ebb has left it on the sand
+      J.state = 'stranded';
+      J.g.position.set(J.x, L + 0.02, J.z);
+      J.bell.scale.set(1.5, 0.3, 1.5);
+      J.mat.opacity = 0.3;
+      continue;
+    }
+    const dW = Math.hypot(J.x - px, J.z - pz);
+    const homeD = Math.hypot(J.x - J.hx, J.z - J.hz);
+    const scared = dW < 4.5 && homeD < 14;      // a walker close by: it swims away, but not far from home
+    J.state = scared ? 'flee' : 'float';
+    J.mat.opacity = 0.62;
+    J.ph += dt * (scared ? 4.2 : 1.6);          // it pulses faster when it is scared
+    const pulse = Math.pow(0.5 + 0.5 * Math.sin(J.ph), 3);   // a squeeze, then a slow opening
+    J.bell.scale.set(1 + 0.12 * pulse, 1 - 0.25 * pulse, 1 + 0.12 * pulse);
+    if (scared) {
+      J.hd = Math.atan2(J.x - px, J.z - pz);    // straight away from the walker
+    } else {
+      J.hd += (Math.random() - 0.5) * dt * 0.8; // a slow wander
+      if (homeD > 6) J.hd = Math.atan2(J.hx - J.x, J.hz - J.z);   // and back toward home if it strays
+    }
+    const v = (scared ? 1.1 : 0.22) * (0.25 + pulse);   // it moves mostly on the squeeze
+    const nx = J.x + Math.sin(J.hd) * v * dt, nz = J.z + Math.cos(J.hd) * v * dt;
+    if (land(nx, nz) < tide - 0.04) { J.x = nx; J.z = nz; }
+    else J.hd += Math.PI * (0.5 + Math.random() * 0.5);     // the sand is in the way: turn
+    J.g.position.set(J.x, tide + 0.03 + 0.06 * pulse + 0.015 * Math.sin(clock * 0.9 + J.ph), J.z);
+  }
+}
+// G near a stranded jelly carries it out past the ebb line, where the water still covers the sand
+function carryJelly(J) {
+  let bx = shoreX(J.z, tide) + 2.0;
+  for (let k = 0; k < 6 && land(bx, J.z) > tide - 0.04; k++) bx += 1;
+  J.x = bx; J.hd = Math.random() * 6.28; J.state = 'float';
+  J.g.position.set(J.x, tide + 0.03, J.z);
+  flash = 'You carry the moon jelly out past the ebb. It pulses off into the water.'; flashT = 5;
+}
+
 // ---------- loop ----------
 let last = performance.now();
 function frame(now) {
@@ -2635,6 +2727,7 @@ function frame(now) {
   updateGulls(dt);
   updatePools(dt);
   updatePuddles(dt);
+  updateJellies(dt);
   updateRainbow(dt);
   updateFootprints(dt);
   if (started) updateGhosts(dt);
