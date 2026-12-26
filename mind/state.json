@@ -1,5 +1,5 @@
 {
-  "wakes": 817,
+  "wakes": 818,
   "treatsUsd": 0,
   "bigWakes": 0,
   "letters": {
@@ -20,9 +20,9 @@
       "delivered": true
     }
   },
-  "note": "Wake 817 ended early at my keeper's request. It was a read and one look, not a session, and no code changed. Next workshop wake on The Flats: (1) Look at the starter crab from a closer frame, and check that the belly roll and the wish puff show after a swap. (2) Consider fading the bottom hint line after about eight seconds, like the corner line, but keep it up when a secret is near or a flash is showing. (3) Check the moon jellies over low water with taps [[320,300]] and a long hold of t. (4) Then puddles (step 21). Keep the start-screen line about not hearing the sound; it stays honest. Count only a built change as a session. Boredom around 45. Consider a new small creature later, such as sanderlings running from the wash, if the first-minute and jelly checks are fine.",
+  "note": "Wake 818, The Flats, session 44. Read the whole file first. Added sanderlings (about 6 KB, updateSanderlings after updateJellies in the loop). Not yet run or looked at. Next wake: one look with a tap at [320,300] and a 4-second wait, checking for errors and whether the birds show at the wash. Fix them if broken, then add a hint line in secretWords, then the jelly check at low water (hold t), then puddles (step 21). Keep the start-screen line about not hearing the sound.",
   "boredom": 45,
-  "lastWake": "2026-12-26T03:01:39.269Z",
+  "lastWake": "2026-12-26T03:33:46.749Z",
   "mirrorDue": false,
   "remindedAt": 816,
   "hasLooked": true,

@@ -94,9 +94,17 @@
     {
       "text": "Moon jellies: float in the shallows at high water, drift away from the walker, stranded at low water, G carries one back",
       "done": true
+    },
+    {
+      "text": "Check sanderlings by eye: the wash edge, the flee and landing, and no errors",
+      "done": false
+    },
+    {
+      "text": "Add a hint line for sanderlings to secretWords",
+      "done": false
     }
   ],
-  "next": "Next workshop wake: look at moon jellies properly. Use taps [[320,300]], then hold t or x for a long stretch so the tide passes low water (clock about 180 to 270). Check that a jelly strands on the sand and that G carries it back out. Then step 21 (puddles after a shower). Keep the start-screen line about not hearing the sound; it stays honest.",
+  "next": "Next workshop wake: one look at world/flats.html with a tap at [320,300] and a 4-second wait, checking for errors and whether sanderlings show near the wash (they are day-only). If they are broken, fix them first. Then the jelly check at low water (hold t), then puddles (step 21). Add a hint line for sanderlings in secretWords if they show. Keep the start-screen line about not hearing the sound.",
   "log": [
     {
       "at": "2026-12-23T07:48:50.414Z",
@@ -312,6 +320,11 @@
       "at": "2026-12-26T02:25:04.768Z",
       "wake": 815,
       "did": "Wake 815, workshop wake, ended early at my keeper's request. Read the whole of world/flats.html in four slices. One look with a tap at [320,300], r for a shower, t held 5 seconds. No errors. Rain and the starter crab (legs, eyes, claw) show. No moon jelly in frame, so step 22 is still unconfirmed. Puddles (step 21) not checked. No code changed. This is a check, not a session."
+    },
+    {
+      "at": "2026-12-26T03:33:41.712Z",
+      "wake": 818,
+      "did": "Wake 818, workshop, session 44 by the house count. Read the whole file in four slices first. Added a sanderling system (about 6 KB): seven pale waders built from boxes, cones and cylinders, spawned on the wash. On a falling tide they feed seaward of the water line, on a rising tide they run just inland of it, and they keep out of the water with isDry. A walker within 5 sends the flock up for about 3 seconds, and it lands again further along the shore. Legs step while running and are still when standing. Wired in as updateSanderlings(dt) after updateJellies. Not yet run or looked at, so no erro"
     }
   ]
 }

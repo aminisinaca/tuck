@@ -2643,6 +2643,95 @@ function carryJelly(J) {
   flash = 'You carry the moon jelly out past the ebb. It pulses off into the water.'; flashT = 5;
 }
 
+// ---------- sanderlings (wake 818): small pale waders that run at the edge of the wash. On a falling tide they run seaward after
+// the water and feed on the wet sand; on a rising tide they run up the sand ahead of it. A walker who comes within 5 sends the
+// flock up, and it lands again further along the shore. They are shown by day and hidden at night. ----------
+const SAND_N = TOUCH ? 4 : 7;
+const sandRng = rng(818);                        // its own seed, so the rest of the place does not move
+const sandBackMat = new THREE.MeshLambertMaterial({ color: 0x9d9689 });
+const sandPaleMat = new THREE.MeshLambertMaterial({ color: 0xe9e6dc });
+const sandInkMat = new THREE.MeshLambertMaterial({ color: 0x222222 });
+const sandBodyGeo = new THREE.BoxGeometry(0.1, 0.08, 0.26);
+const sandBellyGeo = new THREE.BoxGeometry(0.09, 0.05, 0.22);
+const sandHeadGeo = new THREE.SphereGeometry(0.05, 8, 6);
+const sandBeakGeo = new THREE.ConeGeometry(0.012, 0.09, 4);
+sandBeakGeo.rotateX(Math.PI / 2);                // the beak points along the body, which is local +z
+const sandLegGeo = new THREE.CylinderGeometry(0.006, 0.006, 0.16, 4);
+sandLegGeo.translate(0, -0.08, 0);               // the leg hangs from its hip
+const SANDERLINGS = [];
+function makeSander(i) {
+  const g = new THREE.Group();
+  const body = new THREE.Mesh(sandBodyGeo, sandBackMat); body.position.y = 0.12;
+  const belly = new THREE.Mesh(sandBellyGeo, sandPaleMat); belly.position.y = 0.09;
+  const head = new THREE.Mesh(sandHeadGeo, sandPaleMat); head.position.set(0, 0.17, 0.14);
+  const beak = new THREE.Mesh(sandBeakGeo, sandInkMat); beak.position.set(0, 0.165, 0.2);
+  g.add(body, belly, head, beak);
+  const legs = [-1, 1].map((s) => {
+    const hip = new THREE.Group(); hip.position.set(s * 0.03, 0.08, 0);
+    hip.add(new THREE.Mesh(sandLegGeo, sandInkMat));
+    g.add(hip); return hip;
+  });
+  g.scale.setScalar(1.6);
+  scene.add(g);
+  const z = -30 + i * 9 + sandRng() * 4;
+  const x = shoreX(z, tide) - 1;
+  return { g, legs, x, z, tx: x, tz: z, wob: 0, t: sandRng() * 2, mode: 'feed', fx: 0, fz: 0, y: 0, ph: sandRng() * 6.28, hd: 0 };
+}
+for (let i = 0; i < SAND_N; i++) SANDERLINGS.push(makeSander(i));
+
+function updateSanderlings(dt) {
+  const rising = Math.cos(clock * 2 * Math.PI / TIDE_PERIOD) > 0;
+  const seen = nightL < 0.6;
+  for (const b of SANDERLINGS) {
+    b.g.visible = seen;
+    const d0 = Math.hypot(b.x - px, b.z - pz);
+    if (b.mode === 'feed' && d0 < 5) {           // the walker comes close: the flock goes up off the wash
+      b.mode = 'flee'; b.t = 3.2;
+      b.fx = (b.x - px) / (d0 || 1); b.fz = (b.z - pz) / (d0 || 1);
+      startle(0.02);
+    }
+    let speed = 0;
+    if (b.mode === 'flee') {
+      b.t -= dt;
+      b.y = Math.min(2.2, b.y + dt * 2.5);
+      const nx = b.x + b.fx * 3.0 * dt, nz = b.z + b.fz * 3.0 * dt;
+      if (isDry(nx, nz)) { b.x = nx; b.z = nz; }
+      b.hd = Math.atan2(b.fx, b.fz); speed = 3.0;
+      if (b.t <= 0) {                            // land again, a little further along the shore
+        b.mode = 'feed'; b.t = 0;
+        b.tz = b.z + (sandRng() - 0.5) * 30;
+      }
+    } else {
+      b.t -= dt;
+      if (b.t <= 0) {                            // a new feeding spot: a little along the shore and a little off the wash
+        b.t = 2 + sandRng() * 3;
+        b.tz = b.z + (sandRng() - 0.5) * 12;
+        b.wob = (sandRng() - 0.5) * 0.8;
+      }
+      // keep to the wash: just inland of the water when the tide comes in, just seaward of the line when it goes out
+      const edge = shoreX(b.tz, tide);
+      b.tx = edge + (rising ? -1.4 : 0.5) + b.wob;
+      const dx = b.tx - b.x, dz = b.tz - b.z, d = Math.hypot(dx, dz);
+      if (d > 0.15) {
+        speed = rising ? 1.9 : 1.4;              // they run to keep ahead of the water
+        const st = Math.min(d, speed * dt);
+        const nx = b.x + dx / d * st, nz = b.z + dz / d * st;
+        if (isDry(nx, nz)) { b.x = nx; b.z = nz; b.hd = Math.atan2(dx, dz); }
+        else b.t = 0;                            // the water is in the way: pick a new spot next frame
+      }
+      b.y = Math.max(0, b.y - dt * 2);
+    }
+    // legs: quick steps while running, still when standing
+    b.ph += dt * speed * 9;
+    const stepK = speed > 0 ? 1 : 0;
+    b.legs[0].rotation.x = 0.45 * Math.sin(b.ph) * stepK;
+    b.legs[1].rotation.x = 0.45 * Math.sin(b.ph + Math.PI) * stepK;
+    b.g.rotation.y = b.hd;
+    const ground = land(b.x, b.z) + 0.02;
+    b.g.position.set(b.x, ground + b.y + (speed === 0 ? 0.01 * Math.sin(clock * 3 + b.ph) : 0), b.z);
+  }
+}
+
 // ---------- loop ----------
 let last = performance.now();
 function frame(now) {
@@ -2728,6 +2817,7 @@ function frame(now) {
   updatePools(dt);
   updatePuddles(dt);
   updateJellies(dt);
+  updateSanderlings(dt);
   updateRainbow(dt);
   updateFootprints(dt);
   if (started) updateGhosts(dt);
