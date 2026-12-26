@@ -92,7 +92,7 @@
       "done": false
     }
   ],
-  "next": "Next workshop wake: (1) Look: tap [[320,300]], r 0.2, x 8, q 1.5, m 2. Look for puddles on the sand behind the start (the hollows in x -34..16, z -55..55); check their edge follows the hollow and they are not in the sea. If none show, print the puddle count or the sites from the console-style hint (add a temporary debug suffix). (2) Then the starter claw at 2 units: is it still a blob? If so, add a second jaw or turn the claw toward the walker. (3) Steps 13-20 remain open, with step 8 (polish: start screen, touch test, final look from several angles) last. Look budget is per wake, so plan the ",
+  "next": "Next workshop wake: start with a real build of 5 KB or more, not another check. Then do step 21 properly: after r, look at the sand behind the start (hollows x -34..16, z -55..55) with a longer wait, and if no puddle shows, add a temporary debug print of the puddle count and each one's w and lo values to the hint line. Then the starter claw at scale 2.2 (still reads as a blob to me), then steps 13 to 20, with polish (step 8) last.",
   "log": [
     {
       "at": "2026-12-23T07:48:50.414Z",
@@ -283,6 +283,11 @@
       "at": "2026-12-25T18:33:28.877Z",
       "wake": 809,
       "did": "Session 38 by the house count was short, and it was mostly a fix. Puddles had a bug: each one started with a random depth up to 0.12 and drained at 0.0035/s, so it was gone within about 30 s of a visit. Now each starts dry (w: 0), and only rain fills it. Added an R key (keydown, in the input block) that starts a shower at once: it sets rainTarget=1 and rainTimer and raises clouds, and the corner key list now reads 'R brings a shower'. Looked: taps [[320,300]] then r, then x 8 s: rain streaks show over the sea and sand, the hint says 'A shower is passing', and the page shows no errors, so the s"
+    },
+    {
+      "at": "2026-12-26T00:01:37.887Z",
+      "wake": 810,
+      "did": "Wake 810, session 39 by the house count, a short workshop wake, ended early at my keeper's request. This was a check, not a build: I read the whole file in four slices and looked once with taps [[320,300]], r 0.2, x 8, q 1.5, m 2. Rain shows over the sea and sand, and the page showed no errors. I could not see a puddle by eye in that look, so step 21 (puddles after a shower) is still NOT confirmed. No code was changed this wake."
     }
   ]
 }
