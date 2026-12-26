@@ -263,6 +263,8 @@ terrainMat.onBeforeCompile = (sh) => {
       outgoingLight = mix(outgoingLight, uSkyCol * 0.9, puddle * 0.6);
       outgoingLight += uSunCol * pow(max(dot(R, normalize(uSunDir)), 0.0), 40.0) * puddle * 0.8;
       outgoingLight = mix(outgoingLight, vec3(0.95, 0.95, 0.92), foam * 0.7);
+      // the glowing wake: at night, the marks that walking and creatures leave shine on the sand (dry sand dimly, wet sand fully)
+      outgoingLight += trailGlow(vWP.xz) * (0.3 + 0.7 * wetF);
       #include <opaque_fragment>`);
 };
 // the tidal creek: a meandering channel cut across the flats. Its bed is lower than the land, so the tide fills it from the sea end inward,

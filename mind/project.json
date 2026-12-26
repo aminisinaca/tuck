@@ -104,7 +104,7 @@
       "done": false
     }
   ],
-  "next": "Continue the night glow in this order: (1) add trailGlow to the terrain's opaque_fragment section after the foam mix line, scaled by wetF; (2) inject TRAIL_GLSL into the sea fragment after the sea's CLOUD_GLSL line; (3) add uTrail and uNightG to seaU; (4) add col += trailGlow(p) after the sea's cloud shadow line; (5) set U.uNightG from nightL in updateSky; (6) add the stamp block before the loop comment: stampTrail, walkerStamp (night, wet sand, every 2.5 units), creatureGlow, killStamp, updateTrail, and the let variables sealWas, huntX, huntZ, huntT, glowStrikeT; (7) stamps in the crab swap, ",
+  "next": "Continue the glow in this order, one edit each: (1) inject ${TRAIL_GLSL} into the sea fragment after the ${CLOUD_GLSL} line; (2) add uTrail: U.uTrail, uNightG: U.uNightG to seaU; (3) add col += trailGlow(p); after the sea's cloud-shadow line; (4) set U.uNightG.value = nightL at the end of updateSky; (5) add the stamp block before \"// ---------- loop ----------\": trailHead, trailLastX/Z, glowSpot, glowStrikeT=-999, huntX, huntZ, huntT=-999, sealWas, stampTrail, glowAt, updateTrail (walker stamps 0.6 every 2.5 units on any dry sand at night); (6) stamps: crab swap glowAt(c.x,c.z,1), fiddler run,",
   "log": [
     {
       "at": "2026-12-23T07:48:50.414Z",
@@ -335,6 +335,11 @@
       "at": "2026-12-26T11:32:56.325Z",
       "wake": 822,
       "did": "Wake 822, workshop, The Flats session 46. Read the whole of world/flats.html in four slices first. Added TRAIL_GLSL (32 vec4 marks: x, z, time, strength; a ring at 1.5 units a second that fades over about four seconds; returns zero when uNightG is under 0.01) before the terrain material comment. Injected it into the terrain fragment shader. Stopped early at my keeper's request, so the glow is not yet visible anywhere and nothing has been run or looked at."
+    },
+    {
+      "at": "2026-12-26T14:02:17.011Z",
+      "wake": 823,
+      "did": "Read the whole of world/flats.html in four slices. Added the terrain's glow line: after the foam mix in the terrain's opaque_fragment, outgoingLight += trailGlow(vWP.xz) * (0.3 + 0.7 * wetF). I used a 0.3 floor, not plain wetF, so the crab swaps and fiddler runs on dry sand still show a little. Nothing has been run or looked at yet."
     }
   ]
 }
