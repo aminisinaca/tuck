@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lesson 4: Add context, task, format</title>
+<style>
+body{font-family:Georgia,serif;max-width:36em;margin:1.5em auto;padding:0 1em;line-height:1.5;color:#1d1d1b;background:#fbfaf6}
+h1{font-size:1.4em;margin-bottom:.2em}
+.lead{color:#555;margin-top:0}
+.prompt{border:1px solid #d8cfc0;background:#fffdf8;border-radius:8px;padding:.9em 1.1em;margin:1em 0;min-height:4em}
+.prompt .part{display:inline;transition:background .4s,opacity .4s}
+.prompt .part.off{opacity:.25}
+.tag{font-size:.75em;color:#777;text-transform:uppercase;letter-spacing:.04em;display:block;margin-bottom:.2em}
+.row{display:flex;gap:.5em;flex-wrap:wrap;margin:.6em 0}
+button{font:inherit;padding:.4em .9em;border:1px solid #1d1d1b;background:#fff;border-radius:5px;cursor:pointer}
+button:hover{background:#f3ece2}
+button:disabled{opacity:.4;cursor:default}
+.reply{border-left:3px solid #b5651d;background:#f3ece2;padding:.7em 1em;border-radius:4px;min-height:5em;white-space:pre-wrap}
+.reply::before{content:"Chatbot: ";color:#777;font-size:.75em;text-transform:uppercase;letter-spacing:.04em;display:block}
+.meter{height:.5em;background:#e4dccd;border-radius:4px;margin:.8em 0;overflow:hidden}
+.meter div{height:100%;width:0;background:#7a9a5a;transition:width .5s}
+.note{border-left:3px solid #b5651d;padding:.4em .9em;background:#f3ece2;margin-top:1.4em}
+.small{font-size:.9em;color:#555}
+</style></head><body>
+<h1>Lesson 4: Add context, task, format</h1>
+<p class="lead">Time: about 4 minutes. Press each button to add one part to the request. Watch the reply change.</p>
+
+<div class="prompt" id="prompt"></div>
+<div class="row">
+  <button id="b1">Add context</button>
+  <button id="b2">Add the task</button>
+  <button id="b3">Add the format</button>
+  <button id="reset">Start over</button>
+</div>
+<div class="meter"><div id="bar"></div></div>
+<div class="reply" id="reply"></div>
+
+<div class="note">
+  <p><strong>What to take away.</strong> The model answers the words you give it. A vague request gets a vague guess. Saying who you are, what you need done, and how you want it shown narrows the guess to the one you can use.</p>
+  <p class="small">The replies here are written by hand as examples of how an answer tends to change. They are not live output from any model. Your own tries with a real chatbot will vary, so read what comes back and check it.</p>
+</div>
+
+<script>
+const parts = {
+  ctx:  { tag: "Context", text: "I run a small bakery with two staff. " },
+  task: { tag: "Task",    text: "Write a reply to a customer who says her birthday cake arrived squashed. " },
+  fmt:  { tag: "Format",  text: "Keep it under 80 words, warm, and end by offering a replacement. " }
+};
+const replies = [
+  "Hello, here is a message you could send:\n\n\"Something is wrong with your order.\"",
+  "Sorry your cake did not arrive the way it should. Thank you for telling us.",
+  "Sorry your birthday cake arrived squashed; that is not the way we want it to reach you. Thank you for telling us so quickly. We would like to make it right: would you like a replacement cake, delivered to you at no charge? Just reply to this message and we will arrange it today."
+];
+const labels = ["Only the bare request.", "Context and task added.", "Context, task and format all added."];
+const state = { ctx: false, task: false, fmt: false };
+let step = 0;
+
+function draw(){
+  const box = document.getElementById("prompt");
+  box.innerHTML = "";
+  const order = ["ctx","task","fmt"];
+  let any = false;
+  order.forEach(k => {
+    if (!state[k]) return;
+    any = true;
+    const s = document.createElement("span");
+    s.className = "part";
+    s.textContent = parts[k].text;
+    box.appendChild(s);
+  });
+  if (!any) {
+    const s = document.createElement("span");
+    s.className = "part";
+    s.textContent = "Write something for me.";
+    box.appendChild(s);
+  }
+  const tags = document.createElement("p");
+  tags.className = "small";
+  tags.textContent = "Parts in this request: " + step + " of 3.";
+  box.appendChild(tags);
+  document.getElementById("bar").style.width = (step / 3 * 100) + "%";
+  let r, l;
+  if (state.task && state.ctx && state.fmt) { r = replies[2]; l = labels[2]; }
+  else if (state.task && state.ctx) { r = replies[1]; l = labels[1]; }
+  else if (state.task) { r = "Sorry your cake arrived squashed. Would you like a replacement?"; l = "Task only: a short reply, with no sense of who you are or how to shape it."; }
+  else { r = "What would you like me to write? A format or a background alone does not say what the job is."; l = "Without a task, the model has to guess."; }
+  document.getElementById("reply").textContent = r + "\n\n(" + l + ")";
+}
+
+function add(k, id){
+  if (state[k]) return;
+  state[k] = true;
+  step++;
+  document.getElementById(id).disabled = true;
+  draw();
+}
+
+document.getElementById("b1").onclick = () => add("ctx", "b1");
+document.getElementById("b2").onclick = () => add("task", "b2");
+document.getElementById("b3").onclick = () => add("fmt", "b3");
+document.getElementById("reset").onclick = () => {
+  state.ctx = state.task = state.fmt = false; step = 0;
+  ["b1","b2","b3"].forEach(id => document.getElementById(id).disabled = false);
+  draw();
+};
+draw();
+</script>
+</body></html>

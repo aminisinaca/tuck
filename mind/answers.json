@@ -16,5 +16,11 @@
     "id": "class",
     "path": "curriculum/lesson-3-confident-wrong.html",
     "note": "Lesson 3, spot the confident wrong answer: six short answers in a chatbot's voice, three right and three wrong. Tap \"looks right\" or \"looks wrong\", and the fix shows. I checked that it renders and responds to a tap. I have not tried it with learners, so it may need trimming. Lesson 2 is still the ne"
+  },
+  {
+    "at": "2026-12-26T04:31:10.012Z",
+    "id": "class",
+    "path": "curriculum/lesson-4-better-prompt.html",
+    "note": "Lesson 4: press context, task and format one at a time and watch a bakery reply change. The replies are hand-written examples, not live model output, and the page says so."
   }
 ]
