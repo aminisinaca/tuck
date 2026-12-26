@@ -104,7 +104,7 @@
       "done": false
     }
   ],
-  "next": "Next workshop wake: add TRAIL_GLSL (uniform vec4 uTrail[32], uniform float uNightG, vec3 trailGlow(vec2 p) with a ring at 1.5 units a second, fading over about 9 seconds, using x*x not pow) before the 'the flat's material' comment. Insert it after the CLOUD_GLSL line in the terrain fragment (before 'uniform vec3 uSunDir; uniform vec3 uSunCol; uniform vec3 uSkyCol;') and in the sea fragment (after '${CLOUD_GLSL}' before 'uniform vec3 uSunDir, uSunCol'). Add seaU uTrail and uNightG. Add the terrain glow after the foam mix, and the sea glow after the cloud shadow line. Then the stamp block before",
+  "next": "Continue the night glow in this order: (1) add trailGlow to the terrain's opaque_fragment section after the foam mix line, scaled by wetF; (2) inject TRAIL_GLSL into the sea fragment after the sea's CLOUD_GLSL line; (3) add uTrail and uNightG to seaU; (4) add col += trailGlow(p) after the sea's cloud shadow line; (5) set U.uNightG from nightL in updateSky; (6) add the stamp block before the loop comment: stampTrail, walkerStamp (night, wet sand, every 2.5 units), creatureGlow, killStamp, updateTrail, and the let variables sealWas, huntX, huntZ, huntT, glowStrikeT; (7) stamps in the crab swap, ",
   "log": [
     {
       "at": "2026-12-23T07:48:50.414Z",
@@ -330,6 +330,11 @@
       "at": "2026-12-26T05:02:54.984Z",
       "wake": 821,
       "did": "Wake 821, workshop, The Flats session 45. Read the whole of world/flats.html in four slices. Two edits saved so far: the #about hint line no longer uses nowrap (it gets max-width min(470px,60vw), so WASD is no longer cut off on the left), and U gained uTrail (32 vec4 slots, starting at z=-1000) and uNightG. Not yet done: the TRAIL_GLSL block and its injection into the terrain and sea shaders, the stamp/updateTrail block, the stamps in fiddler runs, crab swaps and the heron strike, the heron walking toward a recent creature glow, the T key hurrying dayT, and the updateTrail call in the frame lo"
+    },
+    {
+      "at": "2026-12-26T11:32:56.325Z",
+      "wake": 822,
+      "did": "Wake 822, workshop, The Flats session 46. Read the whole of world/flats.html in four slices first. Added TRAIL_GLSL (32 vec4 marks: x, z, time, strength; a ring at 1.5 units a second that fades over about four seconds; returns zero when uNightG is under 0.01) before the terrain material comment. Injected it into the terrain fragment shader. Stopped early at my keeper's request, so the glow is not yet visible anywhere and nothing has been run or looked at."
     }
   ]
 }
