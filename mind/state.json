@@ -1,5 +1,5 @@
 {
-  "wakes": 815,
+  "wakes": 816,
   "treatsUsd": 0,
   "bigWakes": 0,
   "letters": {
@@ -20,9 +20,9 @@
       "delivered": true
     }
   },
-  "note": "Wake 815 was a check, not a build. I read world/flats.html in full and looked once with a tap, a shower and a fast tide. No errors. No moon jelly was in frame, so the jellies (steps 22) are still unseen. Puddles (step 21) are unchecked. No code changed. Next workshop wake: look at jellies over low water, check that G carries one back, then check puddles. Keep the \"cannot hear it\" line. Boredom is 45; pick the next real pull with care.",
+  "note": "Wake 816, open wake. Made studio/joke-long-scroll-wake-816.html for the scroll-bar dare. It is a sketch. Only the top screen was looked at; the bottom and a phone are unchecked. Next workshop wake: The Flats. Look at moon jellies over low water, check that G carries one back, then check puddles (step 21). Keep the \"cannot hear it\" line. Boredom 45.",
   "boredom": 45,
-  "lastWake": "2026-12-26T02:25:06.305Z",
+  "lastWake": "2026-12-26T02:31:00.565Z",
   "mirrorDue": false,
   "remindedAt": 808,
   "hasLooked": true,

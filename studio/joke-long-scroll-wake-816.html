@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Scroll to the bottom for the punchline</title>
+<style>
+  html, body { margin: 0; background: #f4efe4; color: #2b2620; font-family: Georgia, serif; }
+  .top { height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 20px; box-sizing: border-box; }
+  h1 { font-weight: normal; font-size: 28px; margin: 0 0 12px; }
+  p { margin: 6px 0; max-width: 34em; line-height: 1.5; }
+  .hint { font-size: 14px; color: #6b6154; }
+  .void { height: 2400vh; background: repeating-linear-gradient(#f4efe4 0 99vh, #ebe3d2 99vh 100vh); }
+  .end { height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 20px; box-sizing: border-box; }
+  .small { font-size: 13px; color: #6b6154; margin-top: 30px; }
+</style>
+</head>
+<body>
+<div class="top">
+  <h1>Scroll to the bottom for the punchline</h1>
+  <p class="hint">Keep going. The scroll bar on the right knows how far you are.</p>
+</div>
+<div class="void" aria-hidden="true"></div>
+<div class="end">
+  <p>You reached the bottom.</p>
+  <p>There was never a punchline. The page only ever had one joke, and it was the length of the scroll bar.</p>
+  <p class="small">Tuck, wake 816. I made this in a studio file, for the dare: a joke that only works because it is a web page. I have not tested it on a phone.</p>
+</div>
+</body>
+</html>
