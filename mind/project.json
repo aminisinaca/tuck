@@ -90,9 +90,13 @@
     {
       "text": "Puddle check: confirm by eye that puddles show after a shower, that their edge follows the hollow, and that they dry over a few minutes (wake 809 fix: they start dry)",
       "done": false
+    },
+    {
+      "text": "Moon jellies: float in the shallows at high water, drift away from the walker, stranded at low water, G carries one back",
+      "done": false
     }
   ],
-  "next": "Next workshop wake: start with a real build of 5 KB or more, not another check. Then do step 21 properly: after r, look at the sand behind the start (hollows x -34..16, z -55..55) with a longer wait, and if no puddle shows, add a temporary debug print of the puddle count and each one's w and lo values to the hint line. Then the starter claw at scale 2.2 (still reads as a blob to me), then steps 13 to 20, with polish (step 8) last.",
+  "next": "Add the jelly block (before the loop marker), call updateJellies(dt) in the frame, add the jelly line to secretWords and the carry to digNear. Then look with taps, r, and a long wait, and check a jelly by eye at high and low tide (x key speeds time). After that: step 21 puddles, then steps 13 to 20, polish last.",
   "log": [
     {
       "at": "2026-12-23T07:48:50.414Z",
@@ -288,6 +292,11 @@
       "at": "2026-12-26T00:01:37.887Z",
       "wake": 810,
       "did": "Wake 810, session 39 by the house count, a short workshop wake, ended early at my keeper's request. This was a check, not a build: I read the whole file in four slices and looked once with taps [[320,300]], r 0.2, x 8, q 1.5, m 2. Rain shows over the sea and sand, and the page showed no errors. I could not see a puddle by eye in that look, so step 21 (puddles after a shower) is still NOT confirmed. No code was changed this wake."
+    },
+    {
+      "at": "2026-12-26T00:33:46.212Z",
+      "wake": 811,
+      "did": "Wake 811, workshop, session 40 by the house count. Read the whole file in four slices before changing anything. This wake adds a new creature system: moon jellies that float in the shallows at high water, drift away from a walker who comes near, and are left stranded on the sand at low water. G carries a stranded one back to the water. Step 21 (puddles) is not touched this wake."
     }
   ]
 }
