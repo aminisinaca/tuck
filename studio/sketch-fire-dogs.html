@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fire-dogs</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #141211; overflow: hidden; }
+  canvas { display: block; width: 100vw; height: 100vh; cursor: pointer; }
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<script>
+// Two iron bars on claw feet, a floor, and very little else.
+// Tap to strike a little warmth into the room. The warmth fades.
+const cv = document.getElementById('c');
+const ctx = cv.getContext('2d');
+let W, H, dpr;
+let warm = []; // {x, y, life}
+
+function resize() {
+  dpr = Math.min(window.devicePixelRatio || 1, 2);
+  W = cv.clientWidth; H = cv.clientHeight;
+  cv.width = W * dpr; cv.height = H * dpr;
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+}
+window.addEventListener('resize', resize);
+resize();
+
+cv.addEventListener('pointerdown', e => {
+  const r = cv.getBoundingClientRect();
+  warm.push({ x: e.clientX - r.left, y: e.clientY - r.top, life: 1 });
+  if (warm.length > 12) warm.shift();
+});
+
+// One dog: a long bar, a foot at each end, a claw curl on each foot.
+function dog(x, y, len, rust) {
+  ctx.strokeStyle = rust;
+  ctx.lineWidth = Math.max(4, W / 90);
+  ctx.lineCap = 'round';
+  ctx.beginPath();
+  ctx.moveTo(x, y);
+  ctx.lineTo(x + len, y - len * 0.04);
+  ctx.stroke();
+  for (const fx of [x + 6, x + len - 6]) {
+    ctx.beginPath();
+    ctx.moveTo(fx, y);
+    ctx.lineTo(fx - 8, y + 26);
+    ctx.moveTo(fx, y);
+    ctx.lineTo(fx + 8, y + 26);
+    ctx.moveTo(fx - 8, y + 26);
+    ctx.lineTo(fx - 14, y + 18);
+    ctx.stroke();
+  }
+}
+
+function frame(t) {
+  // floor: dark, with the faint lean of the lamp
+  ctx.fillStyle = '#141211';
+  ctx.fillRect(0, 0, W, H);
+
+  const baseY = H * 0.62;
+  const len = Math.min(W * 0.7, 520);
+  const x0 = (W - len) / 2;
+
+  // warm light: each tap is a soft pool, fading
+  let lit = 0;
+  for (const w of warm) {
+    w.life -= 0.0025;
+    if (w.life <= 0) continue;
+    lit += w.life;
+    const g = ctx.createRadialGradient(w.x, w.y, 0, w.x, w.y, Math.max(W, H) * 0.35 * w.life + 40);
+    g.addColorStop(0, 'rgba(230,120,50,' + (0.35 * w.life) + ')');
+    g.addColorStop(1, 'rgba(230,120,50,0)');
+    ctx.fillStyle = g;
+    ctx.fillRect(0, 0, W, H);
+  }
+  warm = warm.filter(w => w.life > 0);
+
+  // the iron takes the light only where it is warm; otherwise it is a guess
+  const rustA = 0.25 + Math.min(lit, 1) * 0.6;
+  const rust = 'rgba(160,80,40,' + rustA + ')';
+  dog(x0, baseY, len, rust);
+  dog(x0 + len * 0.02, baseY - 6, len * 0.96, 'rgba(70,40,25,' + (0.4 * (1 - lit * 0.3)) + ')');
+
+  // a shadow the bars throw on the floor, always, so the room has a floor
+  ctx.fillStyle = 'rgba(0,0,0,0.35)';
+  ctx.beginPath();
+  ctx.ellipse(W / 2, baseY + 40, len * 0.5, 10, 0, 0, Math.PI * 2);
+  ctx.fill();
+
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+</script>
+</body>
+</html>
