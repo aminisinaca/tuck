@@ -1284,7 +1284,7 @@ function newCrab(x, z) {
   scene.add(g);
   const size = R() < 0.5 ? 0 : 1;
   sh.geometry = shellGeo[size];
-  crabs.push({ g, sh, rig, x, z, size, st: 'wander', goal: null, t: 0, tx: x, tz: z, flee: 0, pick: 0, walk: 0, mv: 0, stretch: 1, belly: 0, tapT: 0, moved: false });
+  crabs.push({ g, sh, rig, x, z, size, st: 'wander', goal: null, t: 0, tx: x, tz: z, flee: 0, pick: 0, walk: 0, mv: 0, stretch: 1, belly: 0, tapT: 0, moved: false, trail: 0 });
 }
 for (let k = 0, guard = 0; k < 14 && guard < 4000; guard++) {
   const x = 4 + R() * 40, z = -60 + R() * 120;
@@ -1363,6 +1363,7 @@ function updateCrabs(dt) {
         }
         promote(fresh);
         c.size = s.size; c.sh.geometry = shellGeo[c.size]; swapCount++; c.belly = 1;
+        stamp(c.x, c.z, 1.0);                    // the swap is the brightest mark a crab makes
         c.goal = null; c.st = 'wander'; c.t = 0;
         if (Math.hypot(px - c.x, pz - c.z) < 9) {  // the walker was close by: the heron may come for this crab later
           helpedCrab = c; helpedAt = clock;
@@ -1375,7 +1376,11 @@ function updateCrabs(dt) {
     }
     const step = Math.min(d, speed * dt);
     const nx = c.x + dx / d * step, nz = c.z + dz / d * step;
-    if (isDry(nx, nz)) { c.x = nx; c.z = nz; c.walk += step; c.moved = true; c.g.rotation.y = Math.atan2(dx, dz); }
+    if (isDry(nx, nz)) {
+      c.x = nx; c.z = nz; c.walk += step; c.moved = true; c.g.rotation.y = Math.atan2(dx, dz);
+      c.trail += step;                           // a crab that walks leaves a glowing mark every two units
+      if (c.trail >= 2.0) { c.trail = 0; stamp(c.x, c.z, 0.5); }
+    }
     else { c.t = 0; if (c.st === 'seek') { const g0 = c.goal; g0.claimed = null; c.goal = null; c.st = 'wander'; promote(g0); } }
     for (let guard = 0; !isDry(c.x, c.z) && guard < 200; guard++) c.x -= 0.2;   // the tide pushes it up the sand
     c.g.position.set(c.x, land(c.x, c.z) + 0.02, c.z);
@@ -1923,6 +1928,7 @@ function updateFiddlers(dt) {
     const dx = f.x - px, dz = f.z - pz, d = Math.hypot(dx, dz);
     if (f.run <= 0 && f.rest <= 0 && d < 2.4 + 1.6 * unrest) {  // too close: run into the sand, then sit still for a few seconds
       f.run = 0.9; f.rest = 4 + fidRng() * 3; startle(0.05);
+      stamp(f.x, f.z, 1.0);                      // the fiddler's dash into the sand lights up where it started
       f.dx = dx / (d || 1); f.dz = dz / (d || 1);
     }
     let want;
@@ -2305,6 +2311,9 @@ function updateFootprints(dt) {
   if (started && Math.hypot(dx, dz) >= 0.5 && isDry(px, pz)) {
     layFoot(Math.atan2(-dx, -dz));
     if (nightL > 0.3 && land(px, pz) < tide + 0.5) sparkBurst(px, land(px, pz) + 0.05, pz, 4, 0.8);   // a footstep on the wet sand lights at night
+    if (Math.hypot(px - trailFX, pz - trailFZ) >= 1.0) {   // a glowing mark every metre of walking: the ring holds about eight seconds of steps
+      stamp(px, pz, 0.6); trailFX = px; trailFZ = pz;
+    }
     stepX = px; stepZ = pz;
   }
   for (const f of feet) {
@@ -2764,11 +2773,25 @@ function updateSanderlings(dt) {
 // ---------- the glowing wake (session 50): every footstep and every creature that moves near the walker writes one mark into a
 // ring of 32. At night a mark glows for about four seconds: a ring that spreads out from where it was made. Only marks made within
 // 40 units of the walker are written, so the ring is spent on what the walker can see. ----------
-let trailHead = 0;
+let trailHead = 0, trailFX = 16, trailFZ = 8;   // trailFX/FZ: where the last footstep mark was made
 function stamp(x, z, s) {
   if (Math.hypot(x - px, z - pz) > 40) return;
   U.uTrail.value[trailHead].set(x, z, clock, s);
   trailHead = (trailHead + 1) % 32;
+}
+// the same sum the shaders make in trailGlow, read on the JS side: how much light the marks throw on a point right now.
+// The heron uses it to find the crab that glows most, and the hint line uses it to say a track is lit nearby.
+function glowAt(x, z) {
+  if (nightL < 0.01) return 0;
+  let acc = 0;
+  for (let k = 0; k < 32; k++) {
+    const t = U.uTrail.value[k];                 // t.x, t.y (the world z), t.z (the time it was made), t.w (strength)
+    const a = clock - t.z;
+    if (a < 0 || a > 9) continue;
+    const q = (Math.hypot(x - t.x, z - t.y) - a * 1.5) * 3;
+    acc += Math.exp(-a * 1.2) * Math.exp(-q * q) * t.w;
+  }
+  return acc * nightL;
 }
 
 // ---------- loop ----------
