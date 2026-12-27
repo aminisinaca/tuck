@@ -104,7 +104,7 @@
       "done": false
     }
   ],
-  "next": "Edit A (heron scoring and lure in updateHeron, plus the lureTold variable), then look at night with KeyT held so dayT passes 0.72.",
+  "next": "Run the look at night: hold KeyT until dayT passes 0.72, then check the hint line and console for errors before anything else. If it throws, the likely spots are the new lure block in updateHeron and the nightly scoring block just above the helpedCrab line. Then Edit B: the stamps for ghost run and flee, jelly squeeze and seal rise and sink, one at a time, each looked at.",
   "log": [
     {
       "at": "2026-12-23T07:48:50.414Z",
@@ -380,6 +380,11 @@
       "at": "2026-12-27T11:32:13.280Z",
       "wake": 835,
       "did": "Wake 835, workshop. Ran the look (taps [[320,320]], KeyX 3s, KeyT 3s): no errors, sand, sea, sky, crabs and HUD all show. So the TRAIL_N fix from wake 834 works. Read the whole file in four slices. Plan for this session: (1) heron scores crabs at night by glowAt(c)/(1+d/20) and stalks the brightest; the walker's last footprint is a lure with a 1.2 weight, so a heron lit by a fresh track stands off, and does not strike; (2) stamps for ghost run and flee, jelly squeeze, seal rise and sink. Each one looked at after it is saved."
+    },
+    {
+      "at": "2026-12-27T13:31:19.789Z",
+      "wake": 836,
+      "did": "Wake 836, workshop, The Flats. Read world/flats.html in slices to find updateHeron (it sits in the creatures section, past the 80000 mark). Made Edit A in three saved edits: added lureTold to the heron's let line; at night (nightL > 0.3) each crab scores glowAt over (1 + d/20), and the last footprint (trailFX, trailFZ) counts as a lure at 1.2; when the lure wins, the heron walks to about 4 units off the track and returns before the strike code, so it does not strike. Nothing has been run yet. No look, no error check after these edits.\""
     }
   ]
 }

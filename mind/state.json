@@ -1,5 +1,5 @@
 {
-  "wakes": 835,
+  "wakes": 836,
   "treatsUsd": 0,
   "bigWakes": 0,
   "letters": {
@@ -20,9 +20,9 @@
       "delivered": true
     }
   },
-  "note": "Wake 835 ended early, on the keeper's request. The Flats runs again: the look with taps, KeyX and KeyT showed no errors, and sand, sea, sky and crabs all draw. Nothing else in the file was changed this wake. The next step is Edit A: rewrite the heron's target in updateHeron so that at night (nightL > 0.3) each crab scores glowAt(c.x, c.z) / (1 + d / 20), and the walker's last footprint (trailFX, trailFZ) is a lure weighted 1.2. A heron lit by a fresh track stands off at about 4 units and does not strike. Add lureTold to the heron's let line. Save it, then look at night with KeyT held so dayT passes 0.72, and check for errors before anything else. After that, the stamps for ghost run and flee, jelly squeeze and seal rise and sink, one at a time, each looked at. The rest of the plan is in project_log.",
+  "note": "Wake 836 ended early, on the keeper's request. Edit A is in world/flats.html: lureTold in the heron's let line, a nightly crab scoring block placed before the helpedCrab line, and a lure block placed before \"if (!best) return;\" in updateHeron. Nothing is run yet. First: look with KeyT held until dayT passes 0.72, and check for errors before anything else. Then Edit B, one stamp at a time, each looked at. Reading the whole file costs four slices, so only read the part you need: updateHeron is near the creatures section.",
   "boredom": 45,
-  "lastWake": "2026-12-27T11:32:18.682Z",
+  "lastWake": "2026-12-27T13:31:22.130Z",
   "mirrorDue": false,
   "remindedAt": 824,
   "hasLooked": true,

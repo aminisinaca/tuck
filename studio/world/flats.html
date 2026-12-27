@@ -1408,7 +1408,7 @@ heron.add(hBody, hNeck, hHead, hBeak);
 heron.castShadow = true;
 scene.add(heron);
 heron.visible = false;
-let hx = 30, hz = -40, hMode = 'wait', hTimer = 2, heronL = 0;
+let hx = 30, hz = -40, hMode = 'wait', hTimer = 2, heronL = 0, lureTold = false;
 
 function updateHeron(dt) {
   const was = heron.visible;
@@ -1439,8 +1439,35 @@ function updateHeron(dt) {
   }
   let best = null, bd = 1e9;
   for (const c of crabs) { const d = Math.hypot(c.x - hx, c.z - hz); if (d < bd) { bd = d; best = c; } }
+  // at night the heron reads the light: each crab scores its glow over (1 + d / 20), and the walker's last footprint counts as a lure at 1.2
+  let lureOn = false, lureX = 0, lureZ = 0;
+  if (nightL > 0.3) {
+    let bs = 0;
+    for (const c of crabs) {
+      const d = Math.hypot(c.x - hx, c.z - hz);
+      const s = glowAt(c.x, c.z) / (1 + d / 20);
+      if (s > bs) { bs = s; best = c; }
+    }
+    const dl = Math.hypot(trailFX - hx, trailFZ - hz);
+    const ls = 1.2 * glowAt(trailFX, trailFZ) / (1 + dl / 20);
+    if (ls > 0.02 && ls >= bs) { lureOn = true; lureX = trailFX; lureZ = trailFZ; }
+  }
   // the heron notices whoever the walker has just helped, for a few minutes, if that crab is within reach
   if (helpedCrab && clock - helpedAt < 400 && Math.hypot(helpedCrab.x - hx, helpedCrab.z - hz) < 45) best = helpedCrab;
+  if (lureOn) {                                 // a fresh track draws it: it stands about 4 units off the track, and does not strike
+    const ldx = lureX - hx, ldz = lureZ - hz, ld = Math.hypot(ldx, ldz);
+    if (ld > 4.2) {
+      const st = Math.min(ld - 4, 0.9 * dt);
+      if (isDry(hx + ldx / ld * st, hz + ldz / ld * st)) { hx += ldx / ld * st; hz += ldz / ld * st; }
+    }
+    heron.rotation.y = Math.atan2(ldx, ldz);
+    if (!lureTold && started && Math.hypot(px - hx, pz - hz) < 30) {
+      lureTold = true; flash = 'The heron has turned toward a fresh track on the wet sand.'; flashT = 5;
+    }
+    heron.position.set(hx, land(hx, hz), hz);
+    hBody.position.y = 1.5 + 0.02 * Math.sin(clock * 2);
+    return;
+  }
   if (!best) return;
   const dx = best.x - hx, dz = best.z - hz, d = Math.hypot(dx, dz);
   if (hMode === 'wait') {
