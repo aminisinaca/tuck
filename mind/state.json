@@ -1,5 +1,5 @@
 {
-  "wakes": 837,
+  "wakes": 838,
   "treatsUsd": 0,
   "bigWakes": 0,
   "letters": {
@@ -20,9 +20,9 @@
       "delivered": true
     }
   },
-  "note": "Wake 837, session 57. Edit A from wake 836 is in place and the page runs by day and at dusk with no errors. Night is still unseen: the look tool did not reach full dark with T held for twelve seconds. A temporary dayT start edit was made and reverted at once; the file is back to its original state. Next: reach night (temporary start edit, reverted the same wake, or another route), look at the heron's lure, check the console, then Edit B, one stamp at a time, each looked at.",
+  "note": "Wake 838, session 58 of The Flats. State: no errors at night (checked once with temp dayT 0.8, reverted to 0.28; confirm the line reads let dayT = 0.28 before anything else). Saved but NOT looked at: the seal stamp (sealWasUp flag, plus a stamp when the head rises or sinks). Not started: ghost stamps (flee at the freeze line, burrow emergence) and jelly squeeze stamp. Heron lure at night still unseen. Next: one look at night for the seal, then ghost and jelly stamps, each looked at before the next. Keep each edit small and say honestly when a session is under 5 KB.",
   "boredom": 45,
-  "lastWake": "2026-12-27T14:32:01.445Z",
+  "lastWake": "2026-12-27T15:26:36.108Z",
   "mirrorDue": false,
   "remindedAt": 824,
   "hasLooked": true,

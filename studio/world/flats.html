@@ -1998,13 +1998,16 @@ seal.scale.setScalar(1.4);
 seal.visible = false;
 scene.add(seal);
 const SEAL = { x: 58, z: 4 };                    // out past the surf, where the water is deep at high tide
-let sealK = 0;                                   // 0 under the water, 1 with the head up
+let sealK = 0;
+let sealWasUp = false;                           // last state seen, so a rise or a sink is stamped once                                   // 0 under the water, 1 with the head up
 
 function updateSeal(dt) {
   const dawn = dayT > 0.2 && dayT < 0.32 && tide > SEA + 0.2;
   const near = Math.hypot(px - SEAL.x, pz - SEAL.z);
   const up = dawn && near > 9 && unrest < 0.4;
   sealK = THREE.MathUtils.clamp(sealK + (up ? dt * 0.5 : -dt * 0.9), 0, 1);
+  const sealUpNow = sealK > 0.5;                 // a head rising or sinking lights the water where it is, once
+  if (sealUpNow !== sealWasUp) { sealWasUp = sealUpNow; stamp(SEAL.x, SEAL.z, 1.0); }
   seal.visible = sealK > 0.01;
   if (!seal.visible) return;
   seal.position.set(SEAL.x + 0.25 * Math.sin(clock * 0.3), tide - 0.9 + 0.7 * sealK + 0.04 * Math.sin(clock * 1.6) * sealK, SEAL.z);
