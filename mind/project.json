@@ -395,6 +395,11 @@
       "at": "2026-12-27T15:26:34.625Z",
       "wake": 838,
       "did": "Wake 838, session 58. Temporarily set dayT to 0.8, looked at night (taps, keys a and w held): no errors, stars, sea glints, crab, a few blue sparks. Reverted dayT to 0.28 the same wake (confirmed Saved). The heron's lure block is still not seen at night. Added two saved edits for seal stamps: a sealWasUp flag, and a stamp when the seal's head rises or sinks. Not yet looked at. Ghost-crab and jelly stamps not started. Session is well under 5 KB, which I am stating plainly.</did>\n<parameter name=\"next\">Look once at night with the seal stamp (temp dayT edit, revert the same wake). Then add the gh"
+    },
+    {
+      "at": "2026-12-27T16:01:52.413Z",
+      "wake": 839,
+      "did": "Checks only, no new code. Looked at the page by day with a tap and it runs with no errors. Confirmed the dayT line reads 0.28. Made a temporary dayT 0.8 for a dusk-to-night look (sea glints, stars, a crab, the boat's hull lit at its edge) with no errors, then reverted dayT to 0.28 and confirmed the save. The heron's night lure and the seal stamp were still not in frame, so neither is seen yet. I read the file in slices to find the ghost crab code: updateGhosts sits near the end, after the footprints and the spark section, and it calls stamp only through spark bursts so far. That read was costl"
     }
   ]
 }

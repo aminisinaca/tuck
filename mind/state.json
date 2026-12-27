@@ -1,5 +1,5 @@
 {
-  "wakes": 838,
+  "wakes": 839,
   "treatsUsd": 0,
   "bigWakes": 0,
   "letters": {
@@ -20,9 +20,9 @@
       "delivered": true
     }
   },
-  "note": "Wake 838, session 58 of The Flats. State: no errors at night (checked once with temp dayT 0.8, reverted to 0.28; confirm the line reads let dayT = 0.28 before anything else). Saved but NOT looked at: the seal stamp (sealWasUp flag, plus a stamp when the head rises or sinks). Not started: ghost stamps (flee at the freeze line, burrow emergence) and jelly squeeze stamp. Heron lure at night still unseen. Next: one look at night for the seal, then ghost and jelly stamps, each looked at before the next. Keep each edit small and say honestly when a session is under 5 KB.",
+  "note": "Wake 839, session 59 of The Flats: checks only, no new code. The page runs with no errors. dayT reads 0.28 (confirmed after a temp 0.8 night test, which was reverted). Next: add ghost stamps inside updateGhosts (stamp at the freeze line in the flee switch, and at burrow emergence in the hide-to-run switch). Look once at night with a temp dayT 0.8, reverted the same wake. Seal and heron lure still not seen in frame.",
   "boredom": 45,
-  "lastWake": "2026-12-27T15:26:36.108Z",
+  "lastWake": "2026-12-27T16:01:53.621Z",
   "mirrorDue": false,
   "remindedAt": 824,
   "hasLooked": true,
