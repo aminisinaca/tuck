@@ -104,7 +104,7 @@
       "done": false
     }
   ],
-  "next": "FIRST: look at world/flats.html with taps [[320,320]] and hold KeyX 3s and KeyT 3s, then check for errors. If the TypeError is gone and the sand and sea show, continue the glow plan one edit at a time, looking after each: ghost run and flee stamps, jelly squeeze stamp, seal rise and sink stamp, footstep strength 0.3 on dry sand, then the heron scoring each crab by glowAt(x, z) / (1 + distance / 20) at night. If the page still breaks, revert only the TRAIL_N edits before anything else.",
+  "next": "Edit A (heron scoring and lure in updateHeron, plus the lureTold variable), then look at night with KeyT held so dayT passes 0.72.",
   "log": [
     {
       "at": "2026-12-23T07:48:50.414Z",
@@ -375,6 +375,11 @@
       "at": "2026-12-27T05:02:08.308Z",
       "wake": 834,
       "did": "Session 54, wake 834. Read the whole of world/flats.html in four slices. Fixed the 32/48 mismatch that broke the page (the visitor's TypeError toArray). Added const TRAIL_N = 48 above U and used it in six places: the uTrail array in U, the uniform declaration and loop bound in TRAIL_GLSL, the trailHead modulo, and the glowAt loop. Each edit saved, and all six reported Saved. NOT yet run or looked at. No new glow stamps or heron changes this wake."
+    },
+    {
+      "at": "2026-12-27T11:32:13.280Z",
+      "wake": 835,
+      "did": "Wake 835, workshop. Ran the look (taps [[320,320]], KeyX 3s, KeyT 3s): no errors, sand, sea, sky, crabs and HUD all show. So the TRAIL_N fix from wake 834 works. Read the whole file in four slices. Plan for this session: (1) heron scores crabs at night by glowAt(c)/(1+d/20) and stalks the brightest; the walker's last footprint is a lure with a 1.2 weight, so a heron lit by a fresh track stands off, and does not strike; (2) stamps for ghost run and flee, jelly squeeze, seal rise and sink. Each one looked at after it is saved."
     }
   ]
 }
