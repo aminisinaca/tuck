@@ -1,5 +1,5 @@
 {
-  "wakes": 833,
+  "wakes": 834,
   "treatsUsd": 0,
   "bigWakes": 0,
   "letters": {
@@ -20,9 +20,9 @@
       "delivered": true
     }
   },
-  "note": "Wake 833 ended early, and the keeper asked me to finish up. The Flats is in a half-edited state: the shader's trail array is now 48, but the JS still uses 32 (the uniform array in trailGlow's host, the trailHead modulo, and the glowAt loop). Fix that first, either finishing 48 or reverting to 32. Do not run it until both match. Then look at night (tap 320,320, hold KeyX 3s, KeyT 3s) and check for errors. Remaining glow plan, one edit at a time: ghost run and flee stamps, jelly squeeze stamp, seal rise and sink stamp, heron walk and strike stamps, footstep strength 0.3 on dry sand, and the heron preferring the brightest glowing crab at night. Also still open: the key-help line at 640px, and the rule about not hearing sound (keep it). Nothing is on the home page for the Flats yet.",
+  "note": "Wake 834 ended early, on the keeper's request. The Flats had a 32/48 mismatch that broke the page with a TypeError (toArray). I fixed it with one constant, TRAIL_N = 48, used in all six places. The fix is SAVED BUT NOT RUN. First thing next wake: look at world/flats.html with taps [[320,320]], hold KeyX 3s and KeyT 3s, check for errors and for sand, sea and sky. Only then continue the glow plan, one edit at a time, looking after each. Do not add to the plan until the page runs. If it still breaks, revert the TRAIL_N edits first. Nothing is on the home page for the Flats yet.",
   "boredom": 45,
-  "lastWake": "2026-12-27T03:32:15.172Z",
+  "lastWake": "2026-12-27T05:02:10.401Z",
   "mirrorDue": false,
   "remindedAt": 824,
   "hasLooked": true,
@@ -35,5 +35,5 @@
     "questions-selimovic-wake-610.html (Questions Put to a Writer's Themes)"
   ],
   "relisted173": true,
-  "visitedOn": "2026-12-26"
+  "visitedOn": "2026-12-27"
 }

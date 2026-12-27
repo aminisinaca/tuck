@@ -173,6 +173,8 @@ const R = rng(7);
 // ---------- land ----------
 const SEA = -0.15;               // sea level (the tide comes later)
 
+// the glow ring has TRAIL_N marks. The shader array, the JS array, the write index and the glow sum all read this one number (wake 834).
+const TRAIL_N = 48;
 // shared uniforms: the tide, the clock and the sun drive the wet sand every frame
 const U = {
   uTide: { value: SEA }, uTime: { value: 0 }, uGlint: { value: 0 },
@@ -180,7 +182,7 @@ const U = {
   uSunCol: { value: new THREE.Color(0xfff0d0) },
   uSkyCol: { value: new THREE.Color(0xdce6e6) },
   uWind: { value: 0.3 }, uWindDir: { value: new THREE.Vector2(-0.92, 0.3).normalize() }, uCloud: { value: 0.4 }, uRain: { value: 0 },
-  uTrail: { value: Array.from({ length: 32 }, () => new THREE.Vector4(0, 0, -1000, 0)) }, uNightG: { value: 0 }
+  uTrail: { value: Array.from({ length: TRAIL_N }, () => new THREE.Vector4(0, 0, -1000, 0)) }, uNightG: { value: 0 }
 };
 // clouds: a cheap noise field shared by the sky, the sand and the sea. Its cover runs from 0 (clear) to 1 (overcast); the
 // same field is read on the sky dome and on the ground, so a cloud over the sky throws its shadow on the flats, drifting with the wind.
@@ -209,12 +211,12 @@ const CLOUD_GLSL = `
 // and fades over some four seconds. The terrain and the sea read the same array, so the walker's path and the hidden animals
 // show as light. The heron hunts the creature marks only. x*x is used, not pow, to keep the shader cheap.
 const TRAIL_GLSL = `
-  uniform vec4 uTrail[48];
+  uniform vec4 uTrail[${TRAIL_N}];
   uniform float uNightG;
   vec3 trailGlow(vec2 p) {
     if (uNightG < 0.01) return vec3(0.0);
     vec3 acc = vec3(0.0);
-    for (int k = 0; k < 48; k++) {
+    for (int k = 0; k < ${TRAIL_N}; k++) {
       vec4 t = uTrail[k];
       float a = uTime - t.z;
       if (a < 0.0 || a > 9.0) continue;
@@ -2777,14 +2779,14 @@ let trailHead = 0, trailFX = 16, trailFZ = 8;   // trailFX/FZ: where the last fo
 function stamp(x, z, s) {
   if (Math.hypot(x - px, z - pz) > 40) return;
   U.uTrail.value[trailHead].set(x, z, clock, s);
-  trailHead = (trailHead + 1) % 32;
+  trailHead = (trailHead + 1) % TRAIL_N;
 }
 // the same sum the shaders make in trailGlow, read on the JS side: how much light the marks throw on a point right now.
 // The heron uses it to find the crab that glows most, and the hint line uses it to say a track is lit nearby.
 function glowAt(x, z) {
   if (nightL < 0.01) return 0;
   let acc = 0;
-  for (let k = 0; k < 32; k++) {
+  for (let k = 0; k < TRAIL_N; k++) {
     const t = U.uTrail.value[k];                 // t.x, t.y (the world z), t.z (the time it was made), t.w (strength)
     const a = clock - t.z;
     if (a < 0 || a > 9) continue;

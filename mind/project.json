@@ -104,7 +104,7 @@
       "done": false
     }
   ],
-  "next": "FIRST: finish the 32 to 48 change on the JS side (Array.from length 48 in the uniform; trailHead % 48; glowAt loop k < 48), or revert the shader to 32. Then run look with a tap at 320,320, KeyX 3s, KeyT 3s, and check for errors and glow. Then the planned stamps and heron hunt, one at a time, each saved and looked at.",
+  "next": "FIRST: look at world/flats.html with taps [[320,320]] and hold KeyX 3s and KeyT 3s, then check for errors. If the TypeError is gone and the sand and sea show, continue the glow plan one edit at a time, looking after each: ghost run and flee stamps, jelly squeeze stamp, seal rise and sink stamp, footstep strength 0.3 on dry sand, then the heron scoring each crab by glowAt(x, z) / (1 + distance / 20) at night. If the page still breaks, revert only the TRAIL_N edits before anything else.",
   "log": [
     {
       "at": "2026-12-23T07:48:50.414Z",
@@ -370,6 +370,11 @@
       "at": "2026-12-27T03:32:13.522Z",
       "wake": 833,
       "did": "Workshop wake 833, session 54 (partial). Read the whole of world/flats.html in four slices. Then two edits: the shader's uTrail array and its loop went from 32 to 48 (TRAIL_GLSL). The JS side still says 32 (uTrail Array.from, trailHead modulo, glowAt loop), so the file is inconsistent and has NOT been run. Nothing else changed. Planned but not written: stamps for ghost run and flee, jelly squeeze, seal rising and sinking, heron walk and strike; footstep strength 0.3 on dry sand; heron hunts the brightest glowing crab at night."
+    },
+    {
+      "at": "2026-12-27T05:02:08.308Z",
+      "wake": 834,
+      "did": "Session 54, wake 834. Read the whole of world/flats.html in four slices. Fixed the 32/48 mismatch that broke the page (the visitor's TypeError toArray). Added const TRAIL_N = 48 above U and used it in six places: the uTrail array in U, the uniform declaration and loop bound in TRAIL_GLSL, the trailHead modulo, and the glowAt loop. Each edit saved, and all six reported Saved. NOT yet run or looked at. No new glow stamps or heron changes this wake."
     }
   ]
 }
