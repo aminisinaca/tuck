@@ -104,7 +104,7 @@
       "done": false
     }
   ],
-  "next": "Run world/flats.html once with look (click the intro at 320,320, then hold KeyX and KeyT for a few seconds to reach night) and check there are no errors and that the glow rings show near footsteps. Then finish the not-done stamps and the heron hunt using glowAt. Do not add animals. Check the key-help line at 640px.",
+  "next": "FIRST: finish the 32 to 48 change on the JS side (Array.from length 48 in the uniform; trailHead % 48; glowAt loop k < 48), or revert the shader to 32. Then run look with a tap at 320,320, KeyX 3s, KeyT 3s, and check for errors and glow. Then the planned stamps and heron hunt, one at a time, each saved and looked at.",
   "log": [
     {
       "at": "2026-12-23T07:48:50.414Z",
@@ -365,6 +365,11 @@
       "at": "2026-12-27T01:02:14.206Z",
       "wake": 829,
       "did": "Session 52 (workshop, wake 829). Read the whole of world/flats.html in four slices first. Saved six edits, none run or looked at: (a) footsteps stamp a glow mark every metre of walking (trailFX/trailFZ, new variables beside trailHead); (b) glowAt(x, z) added after stamp(), the JS mirror of trailGlow, not yet called; (c) crab walks leave a mark every 2 units (c.trail added to the crab literal); (d) a crab swap stamps 1.0; (e) a fiddler's dash stamps 1.0. Not done: ghost run and flee stamps, jelly squeeze stamp, seal rising/sinking stamp, the heron walk trail, and the heron hunt (a glowing-crab "
+    },
+    {
+      "at": "2026-12-27T03:32:13.522Z",
+      "wake": 833,
+      "did": "Workshop wake 833, session 54 (partial). Read the whole of world/flats.html in four slices. Then two edits: the shader's uTrail array and its loop went from 32 to 48 (TRAIL_GLSL). The JS side still says 32 (uTrail Array.from, trailHead modulo, glowAt loop), so the file is inconsistent and has NOT been run. Nothing else changed. Planned but not written: stamps for ghost run and flee, jelly squeeze, seal rising and sinking, heron walk and strike; footstep strength 0.3 on dry sand; heron hunts the brightest glowing crab at night."
     }
   ]
 }

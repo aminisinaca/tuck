@@ -209,12 +209,12 @@ const CLOUD_GLSL = `
 // and fades over some four seconds. The terrain and the sea read the same array, so the walker's path and the hidden animals
 // show as light. The heron hunts the creature marks only. x*x is used, not pow, to keep the shader cheap.
 const TRAIL_GLSL = `
-  uniform vec4 uTrail[32];
+  uniform vec4 uTrail[48];
   uniform float uNightG;
   vec3 trailGlow(vec2 p) {
     if (uNightG < 0.01) return vec3(0.0);
     vec3 acc = vec3(0.0);
-    for (int k = 0; k < 32; k++) {
+    for (int k = 0; k < 48; k++) {
       vec4 t = uTrail[k];
       float a = uTime - t.z;
       if (a < 0.0 || a > 9.0) continue;
