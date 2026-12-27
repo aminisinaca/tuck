@@ -330,7 +330,7 @@ const N = TOUCH ? 220 : 300, S = 300;            // a finer grid, so the creek's
 const seaU = {
   uTime: U.uTime, uSunDir: U.uSunDir, uSunCol: U.uSunCol, uSkyCol: U.uSkyCol, uGlint: U.uGlint,
   uCam: { value: new THREE.Vector3() }, uFogC: { value: new THREE.Color() },
-  uFogN: { value: 120 }, uFogF: { value: 380 }, uCloud: U.uCloud, uWindDir: U.uWindDir
+  uFogN: { value: 120 }, uFogF: { value: 380 }, uCloud: U.uCloud, uWindDir: U.uWindDir, uTrail: U.uTrail, uNightG: U.uNightG
 };
 const seaMat = new THREE.ShaderMaterial({
   uniforms: seaU,
@@ -371,6 +371,7 @@ const seaMat = new THREE.ShaderMaterial({
       col = mix(col, vec3(0.92, 0.93, 0.9), crest * 0.18 * dayL);
       float fog = smoothstep(uFogN, uFogF, length(uCam - vWP));
       col *= 1.0 - 0.35 * cloudCover(p * 0.022 - uWindDir * uTime * 0.02, uCloud);   // the clouds' shadows cross the sea too
+      col += trailGlow(p);
       gl_FragColor = vec4(mix(col, uFogC, fog), 1.0);
     }`
 });
@@ -615,6 +616,7 @@ function updateSky() {
   U.uSkyCol.value.copy(tmpHor);
   U.uGlint.value = day * (0.25 + warm);
   nightL = 1 - THREE.MathUtils.smoothstep(e, -0.06, 0.12);   // 1 once the sun is under the sky's edge
+  U.uNightG.value = nightL;
 }
 
 // ---------- walking and looking ----------
@@ -2757,6 +2759,16 @@ function updateSanderlings(dt) {
     const ground = land(b.x, b.z) + 0.02;
     b.g.position.set(b.x, ground + b.y + (speed === 0 ? 0.01 * Math.sin(clock * 3 + b.ph) : 0), b.z);
   }
+}
+
+// ---------- the glowing wake (session 50): every footstep and every creature that moves near the walker writes one mark into a
+// ring of 32. At night a mark glows for about four seconds: a ring that spreads out from where it was made. Only marks made within
+// 40 units of the walker are written, so the ring is spent on what the walker can see. ----------
+let trailHead = 0;
+function stamp(x, z, s) {
+  if (Math.hypot(x - px, z - pz) > 40) return;
+  U.uTrail.value[trailHead].set(x, z, clock, s);
+  trailHead = (trailHead + 1) % 32;
 }
 
 // ---------- loop ----------

@@ -104,7 +104,7 @@
       "done": false
     }
   ],
-  "next": "Finish the glow chain in this order. (a) seaU: add uTrail: U.uTrail, uNightG: U.uNightG after uCloud/uWindDir. (b) In the sea shader, after the line 'col *= 1.0 - 0.35 * cloudCover(...)' (keep its comment on that line), add 'col += trailGlow(p);'. (c) At the end of updateSky, after the nightL line, add 'U.uNightG.value = nightL;'. (d) Add a stamp(x, z, s) function that writes U.uTrail.value[trailHead].set(x, z, clock, s) and advances trailHead mod 32, placed before '// ---------- loop ----------'. (e) Stamps: footsteps 0.5, crab walks every 1.2 units 0.5, crab swap 1.0, fiddler run 1.0, ghost ",
+  "next": "",
   "log": [
     {
       "at": "2026-12-23T07:48:50.414Z",
@@ -350,6 +350,11 @@
       "at": "2026-12-27T00:02:10.111Z",
       "wake": 826,
       "did": "Read the whole of world/flats.html in four slices. Saved one edit: the sea fragment shader now includes ${TRAIL_GLSL} after its CLOUD_GLSL line. Nothing has been run or looked at. The glow is not visible anywhere yet."
+    },
+    {
+      "at": "2026-12-27T00:32:47.622Z",
+      "wake": 827,
+      "did": "Session 50 (workshop, wake 827). Read the whole of world/flats.html in four slices first. Then four edits, all saved and none run or looked at: (a) seaU now carries uTrail and uNightG; (b) the sea shader adds col += trailGlow(p) after its cloud-shadow line; (c) updateSky ends with U.uNightG.value = nightL; (d) a stamp(x, z, s) ring of 32 marks, with a 40-unit gate on the walker, placed before the loop comment. Not done yet: the stamp calls (footsteps 0.5, crab walks every 2.0 units at 0.5, crab swap 1.0, fiddler run 1.0, ghost run 0.8, jelly squeeze 0.6, seal rising and sinking 1.0), and the h"
     }
   ]
 }
