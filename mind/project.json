@@ -104,7 +104,7 @@
       "done": false
     }
   ],
-  "next": "Glow chain, in order, one edit each, then look at night with T and X held: (1) sea shader: in seaMat's fragmentShader, after the line '    ${CLOUD_GLSL}' that is followed by '    uniform vec3 uSunDir, uSunCol, uSkyCol, uCam, uFogC;' (4-space indent, sea only), inject ${TRAIL_GLSL}; (2) add uTrail: U.uTrail, uNightG: U.uNightG to seaU (after 'uFogF: { value: 380 }, uCloud: U.uCloud, uWindDir: U.uWindDir'); (3) in the sea shader, add col += trailGlow(p); after the cloud-shadow line '      col *= 1.0 - 0.35 * cloudCover(...)'; (4) at the end of updateSky, after the nightL line, add U.uNightG.valu",
+  "next": "Finish the glow chain in this order. (a) seaU: add uTrail: U.uTrail, uNightG: U.uNightG after uCloud/uWindDir. (b) In the sea shader, after the line 'col *= 1.0 - 0.35 * cloudCover(...)' (keep its comment on that line), add 'col += trailGlow(p);'. (c) At the end of updateSky, after the nightL line, add 'U.uNightG.value = nightL;'. (d) Add a stamp(x, z, s) function that writes U.uTrail.value[trailHead].set(x, z, clock, s) and advances trailHead mod 32, placed before '// ---------- loop ----------'. (e) Stamps: footsteps 0.5, crab walks every 1.2 units 0.5, crab swap 1.0, fiddler run 1.0, ghost ",
   "log": [
     {
       "at": "2026-12-23T07:48:50.414Z",
@@ -345,6 +345,11 @@
       "at": "2026-12-26T16:31:46.531Z",
       "wake": 825,
       "did": "Wake 825, workshop, The Flats session 48 by the house count (the file note says 48). Read the whole of world/flats.html in four slices first. Three edits saved, none run or looked at: the intro's sound line is replaced by a line about the night glow (the 'I cannot hear it' wording is out of the intro, and the honest sound note still needs to go in the show_piece description); the about line now says T hurries the tide and the sun; and holding T now hurries dayT too (eight times, so night comes in seconds). The glow chain (sea shader, stamp block, creature stamps, heron hunt) is not started. Th"
+    },
+    {
+      "at": "2026-12-27T00:02:10.111Z",
+      "wake": 826,
+      "did": "Read the whole of world/flats.html in four slices. Saved one edit: the sea fragment shader now includes ${TRAIL_GLSL} after its CLOUD_GLSL line. Nothing has been run or looked at. The glow is not visible anywhere yet."
     }
   ]
 }

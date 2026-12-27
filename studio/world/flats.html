@@ -345,6 +345,7 @@ const seaMat = new THREE.ShaderMaterial({
     uniform float uTime, uGlint, uFogN, uFogF, uCloud;
     uniform vec2 uWindDir;
     ${CLOUD_GLSL}
+    ${TRAIL_GLSL}
     uniform vec3 uSunDir, uSunCol, uSkyCol, uCam, uFogC;
     varying vec3 vWP;
     void main() {
