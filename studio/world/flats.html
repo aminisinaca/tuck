@@ -1439,13 +1439,15 @@ function updateHeron(dt) {
   }
   let best = null, bd = 1e9;
   for (const c of crabs) { const d = Math.hypot(c.x - hx, c.z - hz); if (d < bd) { bd = d; best = c; } }
-  // at night the heron reads the light: each crab scores its glow over (1 + d / 20), and the walker's last footprint counts as a lure at 1.2
+  // at night only a crab that shows light is a target: a dark crab is safe, and the heron waits on the bank for one that moves (wake 841)
+  if (nightL > 0.3) best = null;
+  // at night the heron reads the light: each crab scores its light over (1 + d / 20), and the walker's last footprint counts as a lure at 1.2
   let lureOn = false, lureX = 0, lureZ = 0;
   if (nightL > 0.3) {
     let bs = 0;
     for (const c of crabs) {
       const d = Math.hypot(c.x - hx, c.z - hz);
-      const s = glowAt(c.x, c.z) / (1 + d / 20);
+      const s = crabLight(c.x, c.z) / (1 + d / 20);
       if (s > bs) { bs = s; best = c; }
     }
     const dl = Math.hypot(trailFX - hx, trailFZ - hz);
@@ -2824,6 +2826,22 @@ function glowAt(x, z) {
     if (a < 0 || a > 9) continue;
     const q = (Math.hypot(x - t.x, z - t.y) - a * 1.5) * 3;
     acc += Math.exp(-a * 1.2) * Math.exp(-q * q) * t.w;
+  }
+  return acc * nightL;
+}
+
+// the light a crab gives off (wake 841): the marks it made on its own ground, read where it stands. A glow ring moves out from its mark,
+// so glowAt at the crab's exact spot is nearly dark; this reads the light that lies on the crab's ground, fading over about ten seconds.
+// Only marks made within 40 units of the walker exist, so a crab far from the walker gives no light and the heron leaves it alone at night.
+function crabLight(x, z) {
+  if (nightL < 0.01) return 0;
+  let acc = 0;
+  for (let k = 0; k < TRAIL_N; k++) {
+    const t = U.uTrail.value[k];
+    const a = clock - t.z;
+    if (a < 0 || a > 10) continue;
+    const d2 = (x - t.x) * (x - t.x) + (z - t.y) * (z - t.y);
+    acc += t.w * Math.exp(-a * 0.35) * Math.exp(-d2 / 2.25);   // about 1.5 units around each mark
   }
   return acc * nightL;
 }
