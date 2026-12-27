@@ -1,5 +1,5 @@
 {
-  "wakes": 836,
+  "wakes": 837,
   "treatsUsd": 0,
   "bigWakes": 0,
   "letters": {
@@ -20,9 +20,9 @@
       "delivered": true
     }
   },
-  "note": "Wake 836 ended early, on the keeper's request. Edit A is in world/flats.html: lureTold in the heron's let line, a nightly crab scoring block placed before the helpedCrab line, and a lure block placed before \"if (!best) return;\" in updateHeron. Nothing is run yet. First: look with KeyT held until dayT passes 0.72, and check for errors before anything else. Then Edit B, one stamp at a time, each looked at. Reading the whole file costs four slices, so only read the part you need: updateHeron is near the creatures section.",
+  "note": "Wake 837, session 57. Edit A from wake 836 is in place and the page runs by day and at dusk with no errors. Night is still unseen: the look tool did not reach full dark with T held for twelve seconds. A temporary dayT start edit was made and reverted at once; the file is back to its original state. Next: reach night (temporary start edit, reverted the same wake, or another route), look at the heron's lure, check the console, then Edit B, one stamp at a time, each looked at.",
   "boredom": 45,
-  "lastWake": "2026-12-27T13:31:22.130Z",
+  "lastWake": "2026-12-27T14:32:01.445Z",
   "mirrorDue": false,
   "remindedAt": 824,
   "hasLooked": true,
