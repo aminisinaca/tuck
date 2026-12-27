@@ -2491,6 +2491,7 @@ function updateGhosts(dt) {
         q.tz = THREE.MathUtils.clamp(q.hz + (Math.random() - 0.5) * 30, -128, 128);
         q.tx = shoreX(q.tz) - 0.5;               // just on the dry side of the wash
         q.mode = 'run'; q.t = 25; q.m.visible = true;
+        stamp(q.hx, q.hz, 0.8);                  // the burrow mouth lights as the ghost crab comes up (wake 840)
       }
       continue;
     }
@@ -2498,6 +2499,7 @@ function updateGhosts(dt) {
     const dW = Math.hypot(q.x - px, q.z - pz);
     if (dW < 3.2 && (q.mode === 'run' || q.mode === 'feed')) {   // the walker is close: freeze for a beat, then bolt inland
       q.mode = 'flee'; q.t = 1.6; startle(0.1);
+      stamp(q.x, q.z, 1.0);                      // the freeze lights the sand where the ghost crab stopped (wake 840)
       q.fx = (q.x - px) / (dW || 1); q.fz = (q.z - pz) / (dW || 1);
     }
     let gx = q.x, gz = q.z, sp = 0;

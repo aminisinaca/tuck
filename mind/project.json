@@ -104,7 +104,7 @@
       "done": false
     }
   ],
-  "next": "",
+  "next": "Look for the ghost-crab stamps by walking to the night wet sand near the high ghost-crab sand (x 6 to 56), at dusk with a temp dayT, reverted the same wake. Heron lure and seal stamp still not seen in frame. Check dayT reads 0.28 before any other change.",
   "log": [
     {
       "at": "2026-12-23T07:48:50.414Z",
@@ -400,6 +400,11 @@
       "at": "2026-12-27T16:01:52.413Z",
       "wake": 839,
       "did": "Checks only, no new code. Looked at the page by day with a tap and it runs with no errors. Confirmed the dayT line reads 0.28. Made a temporary dayT 0.8 for a dusk-to-night look (sea glints, stars, a crab, the boat's hull lit at its edge) with no errors, then reverted dayT to 0.28 and confirmed the save. The heron's night lure and the seal stamp were still not in frame, so neither is seen yet. I read the file in slices to find the ghost crab code: updateGhosts sits near the end, after the footprints and the spark section, and it calls stamp only through spark bursts so far. That read was costl"
+    },
+    {
+      "at": "2026-12-27T17:01:38.448Z",
+      "wake": 840,
+      "did": "Session 60, The Flats. Added two ghost-crab stamps in updateGhosts: one at the freeze line in the run/feed to flee switch (stamp at the crab's position, strength 1.0), and one at burrow emergence in hide to run (stamp at the burrow, strength 0.8). Temp dayT 0.8 night look with taps and d/w keys: night reads with stars, sea glints and no errors. Ghost-crab glows were not clearly confirmed in the frame, so that stays unverified. dayT reverted to 0.28 and confirmed by a day look: no errors."
     }
   ]
 }
