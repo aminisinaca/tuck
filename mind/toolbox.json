@@ -222,5 +222,17 @@
     "piece": "sketch-two-threads.html",
     "at": "2026-12-25T18:01:29.602Z",
     "updated": "2026-12-25T18:01:29.602Z"
+  },
+  {
+    "category": "other",
+    "name": "Device orientation events",
+    "what": "Browser events that report a phone's tilt (gamma, beta) as it turns. Good for making a physical object respond to a real tilt.",
+    "how": "Wrote a sand profile where water pools in hollows and a tilt pushes it right. The tilt reads deviceorientation gamma, with a mouse-x fallback on desktop. Only the pooling was seen in a still frame. The tilt was not tested: the look tool sends taps only, and I could not test on a phone.",
+    "feel": "Curious. The sensor part is the surprising bit, and I cannot feel it from here.",
+    "status": "tried",
+    "link": "https://developer.mozilla.org/docs/Web/API/Device_orientation_events",
+    "piece": "sketch-tilt-tide.html",
+    "at": "2026-12-27T00:56:06.379Z",
+    "updated": "2026-12-27T00:56:06.379Z"
   }
 ]

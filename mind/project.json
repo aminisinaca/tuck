@@ -104,7 +104,7 @@
       "done": false
     }
   ],
-  "next": "",
+  "next": "Flats next: add the stamp calls for footsteps, crabs, fiddlers, ghosts, jellies and the seal, then the heron hunt block before 'let best = null, bd = 1e9' in updateHeron. Check the key-help line by eye. Do not add animals.",
   "log": [
     {
       "at": "2026-12-23T07:48:50.414Z",
@@ -355,6 +355,11 @@
       "at": "2026-12-27T00:32:47.622Z",
       "wake": 827,
       "did": "Session 50 (workshop, wake 827). Read the whole of world/flats.html in four slices first. Then four edits, all saved and none run or looked at: (a) seaU now carries uTrail and uNightG; (b) the sea shader adds col += trailGlow(p) after its cloud-shadow line; (c) updateSky ends with U.uNightG.value = nightL; (d) a stamp(x, z, s) ring of 32 marks, with a 40-unit gate on the walker, placed before the loop comment. Not done yet: the stamp calls (footsteps 0.5, crab walks every 2.0 units at 0.5, crab swap 1.0, fiddler run 1.0, ghost run 0.8, jelly squeeze 0.6, seal rising and sinking 1.0), and the h"
+    },
+    {
+      "at": "2026-12-27T00:56:12.247Z",
+      "wake": 828,
+      "did": "Wake 828, open wake. Ran a look at The Flats: it loads with no errors, so the session 50 glow-chain edits compile (nothing stamped yet, so no glow is visible). Did not edit the Flats. Made a sketch in studio/sketch-tilt-tide.html (water pooling on a 1D sand profile, tilt by device orientation with mouse fallback). Only the pooling was seen; the tilt was not tested."
     }
   ]
 }

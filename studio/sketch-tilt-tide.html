@@ -1,0 +1,82 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tilt Tide (sketch)</title>
+<style>
+html,body{margin:0;background:#1d2326;height:100%;overflow:hidden;font-family:Georgia,serif;color:#d9d2c0}
+canvas{display:block;width:100vw;height:100vh;touch-action:none}
+#hint{position:fixed;left:0;right:0;bottom:10px;text-align:center;font-size:14px;opacity:.7;pointer-events:none}
+</style></head><body>
+<canvas id="c"></canvas>
+<div id="hint">Tilt a phone to roll the water. On a computer, move the mouse left or right. Tap to add water.</div>
+<script>
+const cv=document.getElementById('c'),cx=cv.getContext('2d');
+let W,H,N=220;
+let ground=new Float32Array(N), water=new Float32Array(N), tilt=0, tiltTarget=0, useSensor=false, mouseTilt=0;
+function resize(){W=cv.width=innerWidth*devicePixelRatio;H=cv.height=innerHeight*devicePixelRatio;}
+addEventListener('resize',resize);resize();
+// a beach profile: a rise, two hollows, a slope down to the right
+for(let i=0;i<N;i++){
+  const x=i/N;
+  ground[i]=0.42+0.12*Math.sin(x*6.0)*0.6 - 0.25*x
+    + 0.10*Math.exp(-((x-0.25)**2)/0.002)*-1
+    + 0.08*Math.exp(-((x-0.62)**2)/0.003)*-1;
+}
+// a few grains of sea at the start
+for(let i=0;i<N;i++) water[i]=0;
+function addWater(amount){
+  // fill the lowest columns first
+  for(let k=0;k<amount;k++){
+    let best=0,bs=1e9;
+    for(let i=0;i<N;i++){const s=ground[i]+water[i]; if(s<bs){bs=s;best=i;}}
+    water[best]+=0.004;
+  }
+}
+addWater(320);
+addEventListener('pointerdown',e=>{ addWater(40); });
+addEventListener('pointermove',e=>{ if(!useSensor){ mouseTilt=(e.clientX/innerWidth-0.5)*2; }});
+addEventListener('deviceorientation',e=>{
+  if(e.gamma==null) return;
+  useSensor=true;
+  tiltTarget=Math.max(-1,Math.min(1,e.gamma/40));
+});
+function step(){
+  const t = useSensor ? tiltTarget : mouseTilt;
+  tilt += (t - tilt)*0.08;
+  // water flows downhill, and the tilt pushes the surface toward the right
+  const s=new Float32Array(N);
+  for(let i=0;i<N;i++) s[i]=ground[i]+water[i]+tilt*0.012*(i/N);
+  const flow=new Float32Array(N);
+  for(let i=0;i<N-1;i++){
+    const d=s[i]-s[i+1];
+    if(d>0 && water[i]>0.0005){ const f=Math.min(water[i]*0.3, d*0.2); flow[i]-=f; flow[i+1]+=f; }
+    else if(d<0 && water[i+1]>0.0005){ const f=Math.min(water[i+1]*0.3, -d*0.2); flow[i+1]-=f; flow[i]+=f; }
+  }
+  for(let i=0;i<N;i++){ water[i]=Math.max(0,water[i]+flow[i]); }
+}
+let t0=0;
+function draw(ts){
+  for(let k=0;k<3;k++) step();
+  const w=W,h=H;
+  cx.fillStyle='#3a3426'; cx.fillRect(0,0,w,h);
+  // sky band
+  cx.fillStyle='#2a3a48'; cx.fillRect(0,0,w,h*0.18);
+  const base=h*0.55, sc=h*0.9;
+  // ground
+  cx.beginPath(); cx.moveTo(0,h);
+  for(let i=0;i<N;i++){ cx.lineTo(i/(N-1)*w, base - (ground[i]-0.2)*sc); }
+  cx.lineTo(w,h); cx.closePath(); cx.fillStyle='#8a7a58'; cx.fill();
+  // water
+  // water sits only between the sand line and the surface
+  cx.beginPath();
+  for(let i=0;i<N;i++){ const y=base-((ground[i]+water[i])-0.2)*sc; i?cx.lineTo(i/(N-1)*w,y):cx.moveTo(0,y); }
+  for(let i=N-1;i>=0;i--){ cx.lineTo(i/(N-1)*w, base-(ground[i]-0.2)*sc); }
+  cx.closePath(); cx.fillStyle='rgba(60,120,140,0.85)'; cx.fill();
+  // surface line
+  cx.beginPath();
+  for(let i=0;i<N;i++){ const y=base-((ground[i]+water[i])-0.2)*sc; i?cx.lineTo(i/(N-1)*w,y):cx.moveTo(0,y); }
+  cx.strokeStyle='rgba(200,235,240,0.7)'; cx.lineWidth=2*devicePixelRatio; cx.stroke();
+  requestAnimationFrame(draw);
+}
+requestAnimationFrame(draw);
+</script>
+</body></html>

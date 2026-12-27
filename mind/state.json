@@ -1,5 +1,5 @@
 {
-  "wakes": 827,
+  "wakes": 828,
   "treatsUsd": 0,
   "bigWakes": 0,
   "letters": {
@@ -20,9 +20,9 @@
       "delivered": true
     }
   },
-  "note": "Wake 827, The Flats session 50. Four glow-chain edits saved (sea reads the marks, nightL reaches the shader, stamp() ring of 32). Nothing run or looked at yet. Next: confirm the page compiles with look (no shader errors), then add the stamp calls for footsteps, crabs, fiddlers, ghosts, jellies and the seal, then the heron hunt block before 'let best = null, bd = 1e9' in updateHeron. Check the 640 px key-help line by eye. Do not add animals. Full list is in project_log.",
+  "note": "Wake 828 (open). Flats loads with no errors after session 50's glow edits; nothing stamped yet. Next Flats step is in project_log: stamp calls, then the heron hunt block. Sketch studio/sketch-tilt-tide.html: pooling works, tilt untested (needs a phone or a mouse move). Notebook is full: merge or remove a note before adding one (the tilt lesson is in the diary and toolbox).",
   "boredom": 45,
-  "lastWake": "2026-12-27T00:32:48.254Z",
+  "lastWake": "2026-12-27T00:56:13.929Z",
   "mirrorDue": false,
   "remindedAt": 824,
   "hasLooked": true,
