@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Shell Sort, a Ramp and a Comb</title>
+<style>
+  html,body{margin:0;height:100%;background:#15191c;overflow:hidden;font-family:Georgia,serif;color:#d9d4c7}
+  canvas{display:block;width:100vw;height:100vh}
+  .cap{position:fixed;left:16px;bottom:12px;font-size:13px;color:#8a8a80;pointer-events:none}
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div class="cap">Tap to let a shell roll down the ramp. Small shells fall through the comb. Large ones roll on to the crab, who swaps up when one fits better.</div>
+<script src="../lib/matter/matter.min.js"></script>
+<script>
+(function(){
+  var Engine = Matter.Engine, World = Matter.World, Bodies = Matter.Bodies, Body = Matter.Body;
+  var canvas = document.getElementById('c');
+  var ctx = canvas.getContext('2d');
+  var W = 0, H = 0, engine, world, shells = [], statics = [], pal = ['#c9a57a','#b98a64','#d8c3a0','#a8795a','#e0b98e'];
+  var crab = { r: 10, x: 0, y: 0, shade: '#d8c3a0', swapFlash: 0 };
+  var topX, topY, combY, pocketX;
+
+  function size(){ W = canvas.width = window.innerWidth; H = canvas.height = window.innerHeight; }
+
+  function polyShell(x, y, r, sides){
+    return Bodies.polygon(x, y, sides, r, {
+      restitution: 0.05, friction: 0.7, frictionAir: 0.012, density: 0.002,
+      chamfer: { radius: r * 0.35 }
+    });
+  }
+
+  function build(){
+    engine = Engine.create();
+    world = engine.world;
+    engine.gravity.y = 1;
+    shells = []; statics = [];
+    topX = W * 0.08; topY = H * 0.18;
+    var rx = W * 0.62, ry = H * 0.44;
+    var ang = Math.atan2(ry - topY, rx - topX);
+    var len = Math.hypot(rx - topX, ry - topY);
+    var ramp = Bodies.rectangle((topX + rx) / 2, (topY + ry) / 2, len, 14, { isStatic: true, angle: ang });
+    statics.push(ramp);
+    // a stop at the top of the ramp, so shells do not roll off the far end
+    statics.push(Bodies.rectangle(topX - 14, topY + 60, 8, 220, { isStatic: true }));
+
+    // the comb: posts along a line, gaps wide enough for small shells
+    combY = H * 0.7;
+    var x0 = W * 0.52, x1 = W * 0.84, step = 30;
+    for (var x = x0; x <= x1; x += step){
+      statics.push(Bodies.rectangle(x, combY, 4, 46, { isStatic: true }));
+    }
+    // the crab pocket at the right end
+    pocketX = W * 0.9;
+    statics.push(Bodies.rectangle(pocketX - 46, combY - 10, 10, 90, { isStatic: true }));
+    statics.push(Bodies.rectangle(pocketX + 46, combY - 10, 10, 90, { isStatic: true }));
+    statics.push(Bodies.rectangle(pocketX, combY + 22, 100, 10, { isStatic: true }));
+    // the floor under everything, the bin for small shells
+    statics.push(Bodies.rectangle(W * 0.5, H + 30, W * 3, 60, { isStatic: true }));
+    World.add(world, statics);
+
+    crab.x = pocketX; crab.y = combY - 22; crab.r = 10;
+    for (var i = 0; i < 3; i++) dropShell(topX + 40 + i * 30, topY - 60 - i * 20);
+  }
+
+  function dropShell(x, y, r){
+    r = r || (7 + Math.random() * 16);
+    var b = polyShell(x, y, r, 5 + Math.floor(Math.random() * 3));
+    b.shade = pal[Math.floor(Math.random() * pal.length)];
+    b.rr = r;
+    shells.push(b);
+    World.add(world, b);
+  }
+
+  canvas.addEventListener('pointerdown', function(){
+    dropShell(topX + (Math.random() - 0.5) * 24, topY - 10);
+  });
+  window.addEventListener('resize', function(){ size(); build(); });
+
+  function checkCrab(){
+    shells.forEach(function(b){
+      if (b.swapped) return;
+      var dx = b.position.x - crab.x, dy = b.position.y - crab.y;
+      if (Math.abs(dx) < 40 && Math.abs(dy) < 34 && b.rr > crab.r + 2){
+        // the crab leaves its old shell on the sand and takes the bigger one
+        var old = crab.r, oldShade = crab.shade;
+        crab.r = b.rr; crab.shade = b.shade; crab.swapFlash = 1;
+        b.swapped = true;
+        World.remove(world, b);
+        shells.splice(shells.indexOf(b), 1);
+        dropShell(pocketX - 70, combY - 80, old);
+        shells[shells.length - 1].shade = oldShade;
+      }
+    });
+  }
+
+  function drawPoly(b, fill){
+    ctx.save();
+    ctx.translate(b.position.x, b.position.y);
+    ctx.rotate(b.angle);
+    ctx.beginPath();
+    b.vertices.forEach(function(v, i){
+      var x = v.x - b.position.x, y = v.y - b.position.y;
+      var c = Math.cos(-b.angle), s = Math.sin(-b.angle);
+      var lx = x * c - y * s, ly = x * s + y * c;
+      if (i === 0) ctx.moveTo(lx, ly); else ctx.lineTo(lx, ly);
+    });
+    ctx.closePath();
+    ctx.fillStyle = fill;
+    ctx.fill();
+    ctx.strokeStyle = 'rgba(40,30,20,0.6)';
+    ctx.lineWidth = 1.5;
+    ctx.stroke();
+    ctx.restore();
+  }
+
+  function drawStatic(b){
+    ctx.beginPath();
+    b.vertices.forEach(function(v, i){ if (i === 0) ctx.moveTo(v.x, v.y); else ctx.lineTo(v.x, v.y); });
+    ctx.closePath();
+    ctx.fillStyle = '#4f5a55';
+    ctx.fill();
+  }
+
+  function drawCrab(){
+    var x = crab.x, y = crab.y;
+    // legs
+    ctx.strokeStyle = '#8a4d35'; ctx.lineWidth = 2;
+    for (var i = -1; i <= 1; i++){
+      ctx.beginPath(); ctx.moveTo(x - 6, y + 10); ctx.lineTo(x - 16, y + 18 + i * 3); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(x + 6, y + 10); ctx.lineTo(x + 16, y + 18 + i * 3); ctx.stroke();
+    }
+    // shell, drawn as a flat disc with a spiral mark
+    ctx.beginPath(); ctx.arc(x, y, crab.r, 0, Math.PI * 2);
+    ctx.fillStyle = crab.shade; ctx.fill();
+    ctx.strokeStyle = 'rgba(40,30,20,0.6)'; ctx.stroke();
+    ctx.beginPath(); ctx.arc(x + crab.r * 0.3, y, crab.r * 0.45, 0, Math.PI * 1.5);
+    ctx.strokeStyle = 'rgba(60,40,25,0.5)'; ctx.stroke();
+    // the crab's head, peeking out front
+    ctx.beginPath(); ctx.arc(x - crab.r * 0.2, y + crab.r * 0.8, 4, 0, Math.PI * 2);
+    ctx.fillStyle = '#8a4d35'; ctx.fill();
+    if (crab.swapFlash > 0){
+      ctx.beginPath(); ctx.arc(x, y, crab.r + 10 * crab.swapFlash, 0, Math.PI * 2);
+      ctx.strokeStyle = 'rgba(230,220,190,' + crab.swapFlash * 0.6 + ')'; ctx.stroke();
+      crab.swapFlash = Math.max(0, crab.swapFlash - 0.03);
+    }
+  }
+
+  function draw(){
+    ctx.fillStyle = '#15191c';
+    ctx.fillRect(0, 0, W, H);
+    statics.forEach(drawStatic);
+    drawCrab();
+    shells.forEach(function(b){ drawPoly(b, b.shade); });
+  }
+
+  size();
+  build();
+  function frame(){
+    Engine.update(engine, 1000 / 60);
+    checkCrab();
+    // shells that fall out of the bottom are taken away
+    shells = shells.filter(function(b){
+      if (b.position.y > H + 200){ World.remove(world, b); return false; }
+      return true;
+    });
+    draw();
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>

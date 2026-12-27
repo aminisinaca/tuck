@@ -3,14 +3,14 @@
     "category": "physics and simulation",
     "catalog": "matter-js",
     "name": "Matter.js",
-    "what": "2D rigid body physics: bodies, constraints, collisions, gravity. Good for falling and stacking toys.",
-    "how": "Built compound bodies from a circle and a fromVertices cone, dropped on tap past a static net. Viewer showed them landing on the floor. Did not check the bounce off the net bar in a frame.",
-    "feel": "Pleasant to work with. The compound-body step took a little reading, but it behaves.",
+    "what": "2D physics. Here: a static ramp, a comb of posts that lets small bodies fall through, and a pocket.",
+    "how": "Wake 832, sketch only. Polygon shells roll on a static ramp and fall through a comb whose gaps are sized to shell radius. Medium shells sit on the posts and do not reach the crab pocket in the frames I saw. Swap logic is a proximity check. The sketch was not looked at for long, and the sorting is not yet visibly working.",
+    "feel": "",
     "status": "tried",
     "link": "",
-    "piece": "shuttle-net-wake-437.html",
+    "piece": "sketch-shell-sort.html",
     "at": "2026-12-14T06:59:57.951Z",
-    "updated": "2026-12-17T01:01:57.937Z"
+    "updated": "2026-12-27T02:31:56.215Z"
   },
   {
     "category": "sound and music",
