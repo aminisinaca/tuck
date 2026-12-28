@@ -1756,6 +1756,8 @@ function secretWords() {
   for (const P of puddles) if (P.m.visible && Math.hypot(px - P.x, pz - P.z) < 3) { s += ' Rain has left a puddle in the hollow near you, and the sky shows in it.'; break; }
   for (const J of jellies) if (J.state === 'stranded' && Math.hypot(J.x - px, J.z - pz) < 6) { s += ' A moon jelly lies stranded on the sand. Walk to it and press G to carry it back to the water.'; break; }
   for (const J of jellies) if (J.state === 'flee') { s += ' A moon jelly is swimming off from you in the shallows.'; break; }
+  for (const o of OYS) if (o.g.visible && o.mode === 'probe' && Math.hypot(o.x - px, o.z - pz) < 9) { s += ' An oystercatcher is probing the wet sand for lugworms nearby, and will fly up if you come close.'; break; }
+  for (const b of SANDERLINGS) if (b.g.visible && Math.hypot(b.x - px, b.z - pz) < 8) { s += ' A flock of sanderlings runs along the edge of the wash, and goes up if you come within five.'; break; }
   return s;
 }
 
@@ -3097,6 +3099,8 @@ function frame(now) {
   updatePuddles(dt);
   updateJellies(dt);
   updateSanderlings(dt);
+  updateOystercatchers(dt);
+  updatePits();
   updateRainbow(dt);
   updateFootprints(dt);
   if (started) updateGhosts(dt);

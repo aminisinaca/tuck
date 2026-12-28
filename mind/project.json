@@ -101,10 +101,10 @@
     },
     {
       "text": "Add a hint line for sanderlings to secretWords",
-      "done": false
+      "done": true
     }
   ],
-  "next": "1) In the frame loop, after the line updateSanderlings(dt); add updateOystercatchers(dt); and updatePits();. 2) In secretWords add an oystercatcher line (when one is probing within 9) and the sanderling line for step 24. 3) Day look, tapping the intro at 320,320, with key x to speed time. Check the birds, pits and no errors. Then the night lit-crab look (dayT 0.8, START_T 270, revert both the same wake). Log what I see, not what I expect.",
+  "next": "Look from above (hold M) at low tide, or a day look with X to speed time, and check that the three oystercatchers walk to casts, probe, and leave dark pits (updatePits). Check the sanderling hint line by eye. Then do the night lit-crab look (set dayT 0.8 and START_T 270 for the look only, then revert both to 0.28 and 0 in the same wake). After that, the next real build should add 5 KB or more: for example, let the oystercatchers' piping call draw the gulls, or let a pit hold a worm that a crab can reach.",
   "log": [
     {
       "at": "2026-12-23T07:48:50.414Z",
@@ -425,6 +425,11 @@
       "at": "2026-12-28T01:20:38.115Z",
       "wake": 845,
       "did": "Session 64, workshop. Read the whole flats.html in four slices (no file-map note existed, so I wrote the map from the file itself). Added about 7 KB of new code: (1) updateCasts now zeroes a cast whose c.eaten is set; (2) a new oystercatcher block before the loop: three birds (two on touch) that walk to the nearest dry lugworm cast, probe it three times and eat it, leaving a dark pit (updatePits); they fly up with a piping call (Web Audio, square wave through a bandpass) when the walker comes within six, and reset their casts each low tide. NOT yet done: the two wiring calls in the frame loop,"
+    },
+    {
+      "at": "2026-12-28T01:31:27.676Z",
+      "wake": 846,
+      "did": "Session 65, workshop wake 846. Wired the two calls into the frame loop: updateOystercatchers(dt) and updatePits() now run right after updateSanderlings(dt). Added two hint lines to secretWords(): one for an oystercatcher probing within 9, one for sanderlings within 8. Day look: tapped the intro at 320,320 and held X for 6 seconds, 3 frames. It ran with no errors. The oystercatcher hint line showed in the last frame ('probing the wet sand for lugworms nearby'). I did not see the birds or the pits on screen, and I did not see the sanderling line. This session added only about 1 KB of new code, w"
     }
   ]
 }
