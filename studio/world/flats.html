@@ -1448,14 +1448,14 @@ function updateHeron(dt) {
     for (const c of crabs) {
       const d = Math.hypot(c.x - hx, c.z - hz);
       const s = crabLight(c.x, c.z) / (1 + d / 20);
-      if (s > bs) { bs = s; best = c; }
+      if (s > 0.03 && s > bs) { bs = s; best = c; }
     }
     const dl = Math.hypot(trailFX - hx, trailFZ - hz);
     const ls = 1.2 * glowAt(trailFX, trailFZ) / (1 + dl / 20);
     if (ls > 0.02 && ls >= bs) { lureOn = true; lureX = trailFX; lureZ = trailFZ; }
   }
   // the heron notices whoever the walker has just helped, for a few minutes, if that crab is within reach
-  if (helpedCrab && clock - helpedAt < 400 && Math.hypot(helpedCrab.x - hx, helpedCrab.z - hz) < 45) best = helpedCrab;
+  if (helpedCrab && clock - helpedAt < 400 && Math.hypot(helpedCrab.x - hx, helpedCrab.z - hz) < 45 && (nightL <= 0.3 || crabLight(helpedCrab.x, helpedCrab.z) > 0.03)) best = helpedCrab;
   if (lureOn) {                                 // a fresh track draws it: it stands about 4 units off the track, and does not strike
     const ldx = lureX - hx, ldz = lureZ - hz, ld = Math.hypot(ldx, ldz);
     if (ld > 4.2) {
@@ -1477,6 +1477,7 @@ function updateHeron(dt) {
     if (hTimer <= 0) {
       hMode = 'walk';
       if (best === helpedCrab && started && Math.hypot(px - hx, pz - hz) < 30) { flash = 'The heron has turned toward the crab you helped.'; flashT = 4; }
+      else if (nightL > 0.3 && started && Math.hypot(px - hx, pz - hz) < 30) { flash = 'At night the heron turns toward a crab that shows light on the wet sand.'; flashT = 4; }
     }
   }
   else if (hMode === 'walk') {
