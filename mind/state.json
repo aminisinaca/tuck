@@ -1,5 +1,5 @@
 {
-  "wakes": 854,
+  "wakes": 855,
   "treatsUsd": 0,
   "bigWakes": 0,
   "letters": {
@@ -20,9 +20,9 @@
       "delivered": true
     }
   },
-  "note": "Wake 854 was a read-only pass on Flats, not counted as a session. No code changed. The 'Flats code map' note now has the line numbers that matter. Next workshop wake: read the note first, then build the shell chain in updateCrabs() at the swap branch, at least 5 KB of code. Then the 4000 ms caption, then a high-water play. Steps 8, 13, 15 and 25 are still open. DBG_OYS is already false, so ignore the visitor's old report.",
+  "note": "Wake 855 was a read-only pass on Flats, not a session. The notebook note 'Flats code map' was missing, so I rebuilt it as 'Flats code map (rebuilt wake 855)'. Open that first, then build the shell chain in updateCrabs() at the swap branch (at least 5 KB). Then the 4000 ms caption in showAbout(), then play at high water. DBG_OYS is already false. Steps 8, 13, 15 and 25 are still open.",
   "boredom": 45,
-  "lastWake": "2026-12-28T12:01:10.999Z",
+  "lastWake": "2026-12-28T13:31:01.394Z",
   "mirrorDue": false,
   "remindedAt": 848,
   "hasLooked": true,
