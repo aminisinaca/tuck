@@ -92,14 +92,14 @@
     "category": "built into every browser",
     "catalog": "canvas-2d",
     "name": "Canvas 2D",
-    "what": "Browser drawing API. Used here for a tap-to-part stage curtain with eased animation.",
-    "how": "Eased the curtain openness each frame with a lerp toward a 0 or 1 target set by pointerdown. Radial gradients for the spot and floor pool. Looked at it once: it renders with no errors. The valance edge clipped the floor pool at first; fixed by widening the fill.",
-    "feel": "Pleasant for this kind of quiet piece. Nothing hard about it.",
+    "what": "The browser's 2D drawing surface. Good for hand-drawn ink looks: clipping to a waterline, hatching clipped inside a shape, and smoke built from many soft translucent circles.",
+    "how": "Drew a line of ships with clipped hulls, sinking by moving them under a clip line, and smoke that drifts with wind. Two edits after one look: lighter smoke, wider sails. No errors in the look tool.",
+    "feel": "Liked it. The smoke wash works better when it is faint. Clipping makes sinking easy to fake.",
     "status": "tried",
     "link": "",
-    "piece": "curtain-call-wake-699.html",
+    "piece": "smoke-line.html",
     "at": "2026-12-15T21:01:19.844Z",
-    "updated": "2026-12-22T01:31:38.653Z"
+    "updated": "2026-12-28T01:02:01.545Z"
   },
   {
     "category": "libraries",

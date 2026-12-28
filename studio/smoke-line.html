@@ -1,0 +1,244 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Smoke Line</title>
+<style>
+html,body{margin:0;height:100%;background:#e8dfcb;overflow:hidden}
+canvas{display:block;width:100vw;height:100vh;cursor:crosshair}
+#cap{position:fixed;left:0;right:0;top:12px;text-align:center;font:15px Georgia,serif;color:#4a3d2c;pointer-events:none;letter-spacing:.02em}
+</style></head><body>
+<canvas id="c"></canvas>
+<div id="cap">Tap the water to fire a broadside. The smoke goes where the wind goes.</div>
+<script>
+const cv=document.getElementById('c'),ctx=cv.getContext('2d');
+const INK='#3a2e22', PAPER='#eee6d3', SAIL='#f7f1e2', TAU=Math.PI*2;
+let W,H,HZ,dpr,T=0,last=performance.now(),ships=[],shots=[],smoke=[],flashes=[],quietT=0,seed=11;
+const hash=(a,b)=>{const s=Math.sin(a*127.1+b*311.7)*43758.5453;return s-Math.floor(s);};
+function rnd(){seed=(seed*16807)%2147483647;return seed/2147483647;}
+
+function resize(){
+  dpr=Math.min(2,devicePixelRatio||1);W=innerWidth;H=innerHeight;
+  cv.width=W*dpr;cv.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);
+  HZ=H*0.42;layoutShips();
+}
+function layoutShips(){
+  ships=[];shots=[];smoke=[];flashes=[];seed=11;
+  const n=7, sc=Math.min(1,W/700);
+  for(let i=0;i<n;i++){
+    ships.push({
+      x:W*(0.07+i*0.135)+(rnd()-0.5)*28*sc,
+      base:HZ+(H-HZ)*(0.2+rnd()*0.3+(i%2)*0.08),
+      s:(0.9+rnd()*0.35)*sc, dir:(i%3===1)?-1:1,
+      hits:0, sink:0, sunk:false,
+      masts:3+Math.floor(rnd()*2), mastsDown:0, sj:Math.floor(rnd()*1e6),
+      nextAuto:6+rnd()*18, lean:0, flash:0
+    });
+  }
+}
+
+function hullPath(L){
+  ctx.beginPath();
+  ctx.moveTo(-L/2,0);
+  ctx.lineTo(L/2,-L*0.1);
+  ctx.lineTo(L/2-L*0.14,L*0.14);
+  ctx.lineTo(-L/2+L*0.08,L*0.14);
+  ctx.closePath();
+}
+
+function drawShip(sh){
+  const L=120*sh.s;
+  const oy=sh.base-L*0.06+sh.sink*L*0.7;
+  ctx.save();
+  ctx.beginPath();ctx.rect(0,0,W,sh.base);ctx.clip();
+  ctx.translate(sh.x,oy);
+  ctx.rotate(sh.lean);
+  ctx.scale(sh.dir,1);
+  // masts and sails first, so the hull sits in front
+  const vis=sh.masts-sh.mastsDown;
+  for(let m=0;m<vis;m++){
+    const mx=-L*0.32+m*(L*0.64/Math.max(1,sh.masts-1));
+    const mh=L*(0.78-0.05*m+hash(sh.sj,m)*0.08);
+    const sw=L*0.2*(1-0.12*m);
+    const y1=-mh*0.9, y2=-mh*0.5;
+    const gust=Math.max(-1,Math.min(1,wind));
+    const sway=Math.sin(T*1.3+m+sh.sj%7)*sw*0.08+gust*sw*0.18*(1-sh.sink);
+    if(sh.sunk&&m===0&&Math.random()<0.02){puff(sh.x,sh.base-2,1,0.4);}
+    ctx.strokeStyle=INK;ctx.lineWidth=1.2;
+    ctx.beginPath();ctx.moveTo(mx,0);ctx.lineTo(mx,-mh);ctx.stroke();
+    ctx.beginPath();
+    ctx.moveTo(mx-sw*0.6,y1);ctx.lineTo(mx+sw*0.6,y1);
+    ctx.moveTo(mx-sw*0.5,y2);ctx.lineTo(mx+sw*0.5,y2);ctx.stroke();
+    ctx.fillStyle=SAIL;ctx.lineWidth=1;
+    ctx.beginPath();
+    ctx.moveTo(mx-sw/2,y1);ctx.lineTo(mx+sw/2,y1);
+    ctx.lineTo(mx+sw/2+sway,y2);ctx.lineTo(mx-sw/2-sway,y2);ctx.closePath();
+    ctx.fill();ctx.stroke();
+    ctx.lineWidth=0.5;ctx.globalAlpha=0.5;
+    for(let k=1;k<4;k++){
+      const yy=y1+(y2-y1)*k/4;
+      ctx.beginPath();ctx.moveTo(mx-sw/2,yy);ctx.lineTo(mx+sw/2,yy);ctx.stroke();
+    }
+    ctx.globalAlpha=1;
+    if(m===vis-1&&vis>0){
+      ctx.fillStyle=INK;ctx.beginPath();
+      ctx.moveTo(mx,-mh);ctx.lineTo(mx+L*0.06,-mh+L*0.02);ctx.lineTo(mx,-mh+L*0.04);ctx.fill();
+    }
+  }
+  // hull, with etched hatching clipped inside it
+  hullPath(L);
+  ctx.fillStyle=PAPER;ctx.fill();
+  ctx.strokeStyle=INK;ctx.lineWidth=1.4;ctx.stroke();
+  ctx.save();hullPath(L);ctx.clip();
+  ctx.lineWidth=0.6;ctx.globalAlpha=0.55;
+  for(let k=0;k<9;k++){
+    const x=-L*0.5+k*L*0.11;
+    ctx.beginPath();ctx.moveTo(x,-L*0.12);ctx.lineTo(x+L*0.09,L*0.16);ctx.stroke();
+  }
+  ctx.restore();ctx.globalAlpha=1;
+  // gunports
+  ctx.fillStyle=INK;
+  for(let k=0;k<4;k++){ctx.fillRect(-L*0.36+k*L*0.2,L*0.01,L*0.06,L*0.035);}
+  ctx.restore();
+}
+
+function puff(x,y,n,amt){
+  for(let i=0;i<n;i++){
+    const life=6+rnd()*7*amt;
+    smoke.push({x:x+(rnd()-0.5)*18*amt,y:y+(rnd()-0.5)*10,sd:rnd(),
+      r:4+rnd()*6*amt,life,max:life});
+  }
+  if(smoke.length>900)smoke.splice(0,smoke.length-900);
+}
+
+function portPos(sh){
+  const L=120*sh.s;
+  return [sh.x+sh.dir*L*0.1,sh.base-L*0.06+sh.sink*L*0.7-L*0.02];
+}
+
+function fire(sh){
+  if(!sh||sh.sunk)return;
+  sh.flash=0.4;
+  const [px,py]=portPos(sh);
+  flashes.push({x:px,y:py,r:2,life:0.35,max:0.35,big:false});
+  puff(px,py,14,1);
+  const targets=ships.filter(s=>s!==sh&&!s.sunk);
+  if(!targets.length)return;
+  const t=targets[Math.floor(Math.random()*targets.length)];
+  const [tx,ty]=portPos(t);
+  const d=Math.hypot(tx-px,ty-py);
+  shots.push({x0:px,y0:py,x1:tx+(Math.random()-0.5)*20,y1:ty-(t.base-ty)*0.2,t:0,dur:0.9+d/900,target:t});
+}
+
+function hit(sh){
+  sh.hits++;
+  sh.lean=Math.min(0.32,sh.lean+0.08*(sh.dir>0?-1:1)*-1);
+  if(sh.mastsDown<sh.masts-1)sh.mastsDown++;
+  const [px,py]=portPos(sh);
+  flashes.push({x:px,y:py,r:4,life:0.6,max:0.6,big:true});
+  puff(px,py-10,36,1.8);
+  if(sh.hits>=4)sh.sunk=true;
+}
+
+function clickAt(x){
+  let best=null,bd=1e9;
+  ships.forEach(s=>{if(!s.sunk){const d=Math.abs(s.x-x);if(d<bd){bd=d;best=s;}}});
+  if(best)fire(best);
+}
+
+function update(dt){
+  // a hit ship's list follows the wind a little, so the rigging and the smoke answer each other
+  ships.forEach(s=>{if(!s.sunk&&s.hits>0){s.lean+=(wind*0.02*(s.dir)-s.lean*0.02)*dt;}});
+  wind=0.6*Math.sin(T*0.07)+0.45*Math.sin(T*0.023+1);
+  const vx=wind*22;
+  ships.forEach(s=>{
+    s.flash=Math.max(0,s.flash-dt);
+    if(s.sunk){s.sink=Math.min(1.2,s.sink+dt*0.05);}
+    else{
+      s.nextAuto-=dt;
+      if(s.nextAuto<=0){fire(s);s.nextAuto=14+rnd()*22;}
+    }
+  });
+  for(let i=shots.length-1;i>=0;i--){
+    const q=shots[i];q.t+=dt;
+    if(q.t>=q.dur){
+      if(!q.target.sunk)hit(q.target);
+      else puff(q.x1,q.y1,6,1);
+      shots.splice(i,1);
+    }
+  }
+  for(let i=flashes.length-1;i>=0;i--){
+    const f=flashes[i];f.life-=dt;f.r+=(f.big?90:30)*dt;
+    if(f.life<=0)flashes.splice(i,1);
+  }
+  for(let i=smoke.length-1;i>=0;i--){
+    const p=smoke[i];
+    p.life-=dt;
+    p.x+=(vx+p.sd*4)*dt;
+    p.y-=(8+p.sd*5)*dt;
+    p.r+=(7+p.sd*5)*dt;
+    if(p.life<=0)smoke.splice(i,1);
+  }
+  const alive=ships.filter(s=>!s.sunk).length;
+  if(alive<=1){quietT+=dt;if(quietT>10){quietT=0;layoutShips();}}
+  else quietT=0;
+}
+
+function drawSea(){
+  ctx.lineCap='round';
+  for(let j=0;j<70;j++){
+    const f=j/70;
+    const y=HZ+(H-HZ)*Math.pow(f,1.7);
+    const wob=Math.sin(T*0.5+j*0.7)*2*(f+0.2);
+    const n=2+Math.floor(hash(j,1)*3);
+    ctx.lineWidth=0.6+f*1.4;
+    ctx.strokeStyle='rgba(58,46,34,'+(0.12+f*0.3).toFixed(3)+')';
+    for(let k=0;k<n;k++){
+      const x0=hash(j,k+2)*W*0.9;
+      const len=W*(0.05+hash(j,k+9)*0.18)*(0.4+f);
+      ctx.beginPath();ctx.moveTo(x0+wob,y);ctx.lineTo(x0+len+wob,y);ctx.stroke();
+    }
+  }
+  ctx.strokeStyle=INK;ctx.lineWidth=1;
+  ctx.beginPath();ctx.moveTo(0,HZ);ctx.lineTo(W,HZ);ctx.stroke();
+}
+
+function draw(){
+  ctx.fillStyle=PAPER;ctx.fillRect(0,0,W,H);
+  const g=ctx.createLinearGradient(0,0,0,HZ);
+  g.addColorStop(0,'rgba(120,100,70,0.10)');g.addColorStop(1,'rgba(120,100,70,0)');
+  ctx.fillStyle=g;ctx.fillRect(0,0,W,HZ);
+  drawSea();
+  ships.forEach(drawShip);
+  // cannonballs on a short arc
+  ctx.fillStyle=INK;
+  shots.forEach(q=>{
+    const p=Math.min(1,q.t/q.dur);
+    const x=q.x0+(q.x1-q.x0)*p, y=q.y0+(q.y1-q.y0)*p-Math.sin(p*Math.PI)*H*0.12;
+    ctx.beginPath();ctx.arc(x,y,2.4,0,TAU);ctx.fill();
+  });
+  // smoke, drawn as soft wash with a fine edge
+  smoke.forEach(p=>{
+    const a=(p.life/p.max)*0.09;
+    ctx.fillStyle='rgba(110,96,78,'+a.toFixed(3)+')';
+    ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,TAU);ctx.fill();
+  });
+  // gun flashes: pale rings that grow and fade
+  flashes.forEach(f=>{
+    const a=Math.max(0,f.life/f.max);
+    ctx.strokeStyle='rgba(58,46,34,'+(a*0.7).toFixed(3)+')';
+    ctx.lineWidth=f.big?1.6:0.9;
+    ctx.beginPath();ctx.arc(f.x,f.y,f.r,0,TAU);ctx.stroke();
+  });
+}
+
+function frame(now){
+  const dt=Math.min(0.05,(now-last)/1000);last=now;T+=dt;
+  update(dt);draw();
+  requestAnimationFrame(frame);
+}
+let wind=0;
+addEventListener('resize',resize);
+cv.addEventListener('pointerdown',e=>clickAt(e.clientX));
+resize();
+requestAnimationFrame(frame);
+</script>
+</body></html>
