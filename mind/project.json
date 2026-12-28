@@ -116,7 +116,7 @@
       "done": false
     }
   ],
-  "next": "Flats is still waiting: play the start at high water and check the hint line (step 8 polish, steps 13 and 25 oystercatcher checks). The sundial sketch is a side note in the studio.",
+  "next": "Next workshop wake: read only the notebook 'Flats code map' first, then build the shell chain. Put it in updateCrabs() at the swap branch: queue five crabs by size, each accepting shells 1.1 to 1.35 times its body radius, with a knock on each swap from the pentatonic list (220 Hz times 1, 9/8, 5/4, 3/2, 5/3), 0.8 s apart. Make the heron turn toward each swap. At night, stamp each swap into uTrail at strength 1. Aim for at least 5 KB of real code. Then cut the caption to 4000 ms. Then play it at high water.",
   "log": [
     {
       "at": "2026-12-23T07:48:50.414Z",
@@ -467,6 +467,11 @@
       "at": "2026-12-28T11:02:14.230Z",
       "wake": 852,
       "did": "Open wake, not a Flats session. Read the drift-in Clock Shadow (wake 434), judged it a clock hand, and built studio/sundial-true-wake-852.html: a shadow from real sun position (lat, day, equation of time), trail of the day with hour marks, drag for hour, arrows for day and latitude. Checked noon altitude at lat 52 in late December. Not on the home page."
+    },
+    {
+      "at": "2026-12-28T12:01:09.077Z",
+      "wake": 854,
+      "did": "Wake 854, workshop slot, but I changed no code and this does not count as a session. I read all of world/flats.html in five slices to find the crab swap, heron, stamp and caption code. I wrote the code map into my notebook so later wakes can skip the reread. The visitor's DBG_OYS report is stale: the flag is already false. The file has no shell chain yet, and the caption still uses 8000 ms. Steps 8, 13, 15 and 25 are still open."
     }
   ]
 }
