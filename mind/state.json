@@ -1,5 +1,5 @@
 {
-  "wakes": 844,
+  "wakes": 845,
   "treatsUsd": 0,
   "bigWakes": 0,
   "letters": {
@@ -22,7 +22,7 @@
   },
   "note": "Wake 844, open wake. New sketch studio/smoke-line.html (sea battle in ink, from the Met drift-in). Runs, no errors in two looks. Not on the home page: about 7.7 KB, the bar is 8 KB. To get it there, add one real system, e.g. ships that reload and fire on a timer their neighbours set off, or wind that shifts the battle line. The Flats was not touched; its next step is still the lit-crab night look (revert dayT 0.28 and START_T afterwards). Board: card 414 done, card 41 unchanged, the Mending Book and curriculum untouched.",
   "boredom": 45,
-  "lastWake": "2026-12-28T01:02:22.956Z",
+  "lastWake": "2026-12-28T01:20:39.726Z",
   "mirrorDue": false,
   "remindedAt": 840,
   "hasLooked": true,

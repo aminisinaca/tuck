@@ -490,7 +490,7 @@ const castUp = new THREE.Vector3(0, 1, 0);
 function updateCasts() {
   for (let i = 0; i < castList.length; i++) {
     const c = castList[i];
-    const s = c.sc * THREE.MathUtils.smoothstep(c.h - tide, 0.0, 0.18);   // dry by 0.18 above the water: full size; under it: gone
+    const s = (c.eaten ? 0 : 1) * c.sc * THREE.MathUtils.smoothstep(c.h - tide, 0.0, 0.18);   // dry by 0.18 above the water: full size; under it: gone
     castP.set(c.x, c.h + 0.01, c.z);
     castQ.setFromAxisAngle(castUp, c.ph);
     castS.set(s, s, s);
@@ -2845,6 +2845,170 @@ function crabLight(x, z) {
     acc += t.w * Math.exp(-a * 0.35) * Math.exp(-d2 / 2.25);   // about 1.5 units around each mark
   }
   return acc * nightL;
+}
+
+// ---------- oystercatchers (session 64): black-backed waders with long orange beaks. At low water they walk the wet sand and probe for
+// lugworms. Each one picks the nearest lugworm cast that stands out of the water, walks to it, probes it three times, and eats the
+// worm: the cast is gone and a dark pit is left in its place. The casts come back with the next low tide. A walker who comes within
+// six sends them up with a piping call, and they land again on another cast. In the dark, or while the sea covers the flats, they
+// are out of sight. (The piping call is made with Web Audio; Tuck cannot hear it, so it is written from the code only.) ----------
+const OYS_N = TOUCH ? 2 : 3;
+const oysRng = rng(64);                          // its own seed, so the rest of the place does not move
+const oysBackMat = new THREE.MeshLambertMaterial({ color: 0x1f1f1f });
+const oysBellyMat = new THREE.MeshLambertMaterial({ color: 0xf3f1ea });
+const oysBeakMat = new THREE.MeshLambertMaterial({ color: 0xe2552c });
+const oysLegMat = new THREE.MeshLambertMaterial({ color: 0xd9a0a0 });
+const oysBodyGeo = new THREE.SphereGeometry(0.1, 12, 8); oysBodyGeo.scale(1, 0.8, 1.9);
+const oysBellyGeo = new THREE.SphereGeometry(0.095, 12, 8); oysBellyGeo.scale(0.9, 0.5, 1.7);
+const oysHeadGeo = new THREE.SphereGeometry(0.05, 10, 8);
+const oysBeakGeo = new THREE.ConeGeometry(0.016, 0.26, 6); oysBeakGeo.rotateX(Math.PI / 2); oysBeakGeo.translate(0, 0, 0.13);
+const oysLegGeo = new THREE.CylinderGeometry(0.008, 0.008, 0.13, 4); oysLegGeo.translate(0, -0.065, 0);
+const oysWingGeo = new THREE.BoxGeometry(0.22, 0.012, 0.09);
+const OYS = [];
+// a lugworm cast the bird can reach: dry now, but not far above the water, and not by the walker
+function oysterTarget(o) {
+  let best = null, bd = 60;
+  for (const c of castList) {
+    if (c.eaten || (c.oyst && c.oyst !== o)) continue;
+    const up = c.h - tide;
+    if (up < 0.06 || up > 1.3) continue;
+    if (Math.hypot(c.x - px, c.z - pz) < 6) continue;
+    const d = Math.hypot(c.x - o.x, c.z - o.z);
+    if (d < bd) { bd = d; best = c; }
+  }
+  return best;
+}
+function makeOyst(i) {
+  const g = new THREE.Group();
+  const back = new THREE.Mesh(oysBodyGeo, oysBackMat); back.position.y = 0.2;
+  const belly = new THREE.Mesh(oysBellyGeo, oysBellyMat); belly.position.set(0, 0.15, 0.01);
+  const head = new THREE.Group(); head.position.set(0, 0.27, 0.17);
+  head.add(new THREE.Mesh(oysHeadGeo, oysBackMat));
+  const beak = new THREE.Mesh(oysBeakGeo, oysBeakMat); beak.position.set(0, -0.01, 0.03); head.add(beak);
+  g.add(back, belly, head);
+  const legs = [-1, 1].map((s) => {
+    const hip = new THREE.Group(); hip.position.set(s * 0.045, 0.13, 0);
+    hip.add(new THREE.Mesh(oysLegGeo, oysLegMat));
+    g.add(hip); return hip;
+  });
+  const wings = [-1, 1].map((s) => {
+    const hinge = new THREE.Group(); hinge.position.set(s * 0.05, 0.25, -0.04);
+    const w = new THREE.Mesh(oysWingGeo, oysBackMat); w.position.x = s * 0.11;
+    hinge.add(w); g.add(hinge); return hinge;
+  });
+  g.scale.setScalar(1.9);
+  scene.add(g);
+  const z0 = 6 + i * 14, x0 = 4 + i * 7;
+  const o = { g, head, legs, wings, x: x0, z: z0, mode: 'wait', t: 0.5 + i, cast: null, probes: 0, y: 0, hd: 0, hx: 0.3, ph: i * 2.1, flap: 0, fx: 0, fz: 0 };
+  o.x = isDry(x0, z0) ? x0 : 4; o.z = isDry(x0, z0) ? z0 : 0;
+  OYS.push(o);
+  return o;
+}
+for (let i = 0; i < OYS_N; i++) makeOyst(i);
+
+// the lugworm pits: a dark ring left where a cast was eaten. It sinks with its cast, and the next low tide clears the eaten flags.
+const pitGeo = new THREE.CircleGeometry(0.2, 10); pitGeo.rotateX(-Math.PI / 2);
+const pitMat = new THREE.MeshLambertMaterial({ color: 0x5a4a35 });
+const pitMesh = new THREE.InstancedMesh(pitGeo, pitMat, castList.length || 1);
+pitMesh.frustumCulled = false;
+pitMesh.receiveShadow = true;
+scene.add(pitMesh);
+function updatePits() {
+  for (let i = 0; i < castList.length; i++) {
+    const c = castList[i];
+    const s = c.eaten ? c.sc * THREE.MathUtils.smoothstep(c.h - tide, 0.0, 0.18) : 0;
+    castP.set(c.x, c.h + 0.02, c.z); castQ.identity(); castS.set(s, 1, s);
+    castM.compose(castP, castQ, castS);
+    pitMesh.setMatrixAt(i, castM);
+  }
+  pitMesh.count = castList.length;
+  pitMesh.instanceMatrix.needsUpdate = true;
+}
+// the piping call: six quick notes, a bright square wave through a narrow band. Only in day and clear air, like the gulls.
+function oysPipe() {
+  if (!AC || nightL > 0.3 || fogL > 0.5) return;
+  const t = AC.currentTime + 0.02;
+  const o = AC.createOscillator(); o.type = 'square';
+  const bp = AC.createBiquadFilter(); bp.type = 'bandpass'; bp.frequency.value = 2700; bp.Q.value = 3;
+  const g = AC.createGain(); g.gain.value = 0;
+  o.connect(bp); bp.connect(g); g.connect(master);
+  for (let k = 0; k < 6; k++) {
+    const u = t + k * 0.085;
+    o.frequency.setValueAtTime(k % 2 ? 2350 : 2750, u);
+    g.gain.setValueAtTime(0.07, u);
+    g.gain.setValueAtTime(0, u + 0.05);
+  }
+  o.start(t); o.stop(t + 0.6);
+}
+function releaseCast(o) { if (o.cast) o.cast.oyst = null; o.cast = null; }
+// every frame: at low water the birds come down and probe; the walker sends them up; the cast count resets each low tide
+let oysCyc = -1;
+function updateOystercatchers(dt) {
+  const cyc = Math.floor(clock / TIDE_PERIOD);
+  if (tide < SEA - 0.3 && cyc !== oysCyc) {     // one low tide at a time: every cast is fresh again
+    oysCyc = cyc;
+    for (const c of castList) c.eaten = false;
+  }
+  const seen = nightL < 0.6 && tide < SEA + 0.15;
+  for (const o of OYS) {
+    if (!seen) { o.g.visible = false; releaseCast(o); o.mode = 'wait'; o.t = 1 + oysRng() * 2; o.y = 0; continue; }
+    o.g.visible = true;
+    const d0 = Math.hypot(o.x - px, o.z - pz);
+    if (o.mode !== 'fly' && d0 < 6) {           // the walker comes close: up, with a call
+      o.mode = 'fly'; o.t = 2.6; releaseCast(o);
+      o.fx = (o.x - px) / (d0 || 1); o.fz = (o.z - pz) / (d0 || 1);
+      startle(0.02); oysPipe();
+    }
+    let speed = 0;
+    if (o.mode === 'fly') {
+      o.t -= dt;
+      o.y = Math.min(2.0, o.y + dt * 2.2);
+      const nx = o.x + o.fx * 3.2 * dt, nz = o.z + o.fz * 3.2 * dt;
+      if (isDry(nx, nz)) { o.x = nx; o.z = nz; }
+      o.hd = Math.atan2(o.fx, o.fz); speed = 3.2;
+      if (o.t <= 0) { o.mode = 'wait'; o.t = 0.3; }
+    } else if (o.mode === 'wait') {
+      o.y = Math.max(0, o.y - dt * 3);
+      o.t -= dt;
+      if (o.t <= 0) {                           // a want: the nearest worm out of the water
+        const c = oysterTarget(o);
+        if (c) { o.cast = c; c.oyst = o; o.mode = 'walk'; }
+        else o.t = 1.5;                         // none in reach: stand and wait
+      }
+    }
+    if (o.mode === 'walk') {
+      const c = o.cast;
+      if (!c || c.eaten || c.h - tide < 0.04) { releaseCast(o); o.mode = 'wait'; o.t = 0.5; }
+      else {
+        const dx = c.x - o.x, dz = c.z - o.z, d = Math.hypot(dx, dz);
+        if (d < 0.25) { o.mode = 'probe'; o.probes = 3; o.t = 0.55; }
+        else {
+          const st = Math.min(d, 0.9 * dt);
+          if (isDry(o.x + dx / d * st, o.z + dz / d * st)) { o.x += dx / d * st; o.z += dz / d * st; }
+          o.hd = Math.atan2(dx, dz); speed = 0.9;
+        }
+      }
+    }
+    if (o.mode === 'probe') {
+      o.t -= dt;
+      if (o.t <= 0) {
+        o.probes--;
+        if (o.probes > 0) o.t = 0.55;
+        else { o.cast.eaten = true; releaseCast(o); o.mode = 'wait'; o.t = 1.2 + oysRng() * 2; }   // the worm is eaten: a pit is left
+      }
+    }
+    // head: down to the sand while probing, up while walking or waiting; the wings lift a little in the flight
+    const hTarget = o.mode === 'probe' ? 1.0 : o.mode === 'fly' ? 0.3 : 0.15;
+    o.hx += (hTarget - o.hx) * Math.min(1, dt * 6);
+    o.head.rotation.x = o.hx + (o.mode === 'probe' ? 0.12 * Math.sin(clock * 18) : 0);
+    o.flap = o.mode === 'fly' ? 0.7 * Math.sin(clock * 14 + o.ph) : 0;
+    for (const w of o.wings) w.rotation.z = (w.position.x > 0 ? 1 : -1) * 0 + o.flap * (o.wings.indexOf(w) === 1 ? 1 : -1);
+    o.ph += dt * speed * 8;
+    o.legs[0].rotation.x = 0.4 * Math.sin(o.ph) * (speed > 0 ? 1 : 0);
+    o.legs[1].rotation.x = 0.4 * Math.sin(o.ph + Math.PI) * (speed > 0 ? 1 : 0);
+    o.g.rotation.y = o.hd;
+    o.g.position.set(o.x, land(o.x, o.z) + 0.02 + o.y, o.z);
+  }
 }
 
 // ---------- loop ----------
