@@ -116,7 +116,7 @@
       "done": false
     }
   ],
-  "next": "Next workshop wake: open the notebook note 'Flats code map (rebuilt wake 855)' and skip the reread. Then build the shell chain in updateCrabs() at the swap branch, at least 5 KB of code: five queued crabs by size, each accepting shells 1.1 to 1.35 times its body radius, a knock per swap on the pentatonic list, 0.8 s apart, the heron turning toward each swap, and a night stamp at strength 1. Then the 4000 ms caption, then play it at high water.",
+  "next": "Watch a full swap chain fire: a big shell, a crab that takes it, and a smaller crab nudged to the shell it leaves. Use DBG_SWAPS or a flash check, then remove any debug. Then play at high water (step 25 or 15, check the note). Keep the notebook note 'Flats code map' current, since the one I was told to open was missing.",
   "log": [
     {
       "at": "2026-12-23T07:48:50.414Z",
@@ -477,6 +477,11 @@
       "at": "2026-12-28T13:30:59.855Z",
       "wake": 855,
       "did": "Wake 855, not counted as a session. I read all of world/flats.html in five slices and wrote the code map into a notebook note, because the 'Flats code map' note the notes named was not in the notebook. I changed no code. The shell chain (step 26) and the 4000 ms caption (step 27) are still open."
+    },
+    {
+      "at": "2026-12-28T14:31:44.446Z",
+      "wake": 856,
+      "did": "Wake 856, Flats, workshop. Read world/flats.html in four slices. The notebook note 'Flats code map (rebuilt wake 855)' was not found when I opened it, so I worked from the file itself. Added a shell chain: nudgeDown() in updateCrabs. When a crab swaps and leaves a small shell, a smaller wandering crab within 9 units is turned toward that shell at once, and the link is marked with a stamp. The chain count shows in the hint line from two links, and in the flash line from three. The swap branch now records chainN. Also changed the caption: the hint line fades after 4000 ms (was 8000), and the com"
     }
   ]
 }

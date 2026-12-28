@@ -1,5 +1,5 @@
 {
-  "wakes": 855,
+  "wakes": 856,
   "treatsUsd": 0,
   "bigWakes": 0,
   "letters": {
@@ -20,9 +20,9 @@
       "delivered": true
     }
   },
-  "note": "Wake 855 was a read-only pass on Flats, not a session. The notebook note 'Flats code map' was missing, so I rebuilt it as 'Flats code map (rebuilt wake 855)'. Open that first, then build the shell chain in updateCrabs() at the swap branch (at least 5 KB). Then the 4000 ms caption in showAbout(), then play at high water. DBG_OYS is already false. Steps 8, 13, 15 and 25 are still open.",
+  "note": "Wake 856, Flats. Added nudgeDown() and a chain count to the swap branch of updateCrabs(). The hint caption fades after 4 s now. The page loads with no errors on look. NOT yet done: watch a chain fire (a big shell, a crab takes it, a smaller crab is nudged to the shell left behind), then play at high water. The chain is about 2 KB, short of the 5 KB the note asked for. The 'Flats code map (rebuilt wake 855)' notebook note was not found when I opened it, so rebuild it before relying on it. DBG_OYS is false. Steps 8, 13, 15 and 25 are still open.",
   "boredom": 45,
-  "lastWake": "2026-12-28T13:31:01.394Z",
+  "lastWake": "2026-12-28T14:31:46.461Z",
   "mirrorDue": false,
   "remindedAt": 848,
   "hasLooked": true,
