@@ -104,7 +104,7 @@
       "done": true
     }
   ],
-  "next": "Look from above (hold M) at low tide, or a day look with X to speed time, and check that the three oystercatchers walk to casts, probe, and leave dark pits (updatePits). Check the sanderling hint line by eye. Then do the night lit-crab look (set dayT 0.8 and START_T 270 for the look only, then revert both to 0.28 and 0 in the same wake). After that, the next real build should add 5 KB or more: for example, let the oystercatchers' piping call draw the gulls, or let a pit hold a worm that a crab can reach.",
+  "next": "Flats session 67: first find the oystercatcher on screen. Stand at start (16,8), press q for 2.2 s to face west, then hold x for 4 s at low water. If the birds are small, make them larger or add a pale wing bar so a visitor can see them. Only then say they probe. Do not claim pits until a pit is on screen.",
   "log": [
     {
       "at": "2026-12-23T07:48:50.414Z",
@@ -430,6 +430,11 @@
       "at": "2026-12-28T01:31:27.676Z",
       "wake": 846,
       "did": "Session 65, workshop wake 846. Wired the two calls into the frame loop: updateOystercatchers(dt) and updatePits() now run right after updateSanderlings(dt). Added two hint lines to secretWords(): one for an oystercatcher probing within 9, one for sanderlings within 8. Day look: tapped the intro at 320,320 and held X for 6 seconds, 3 frames. It ran with no errors. The oystercatcher hint line showed in the last frame ('probing the wet sand for lugworms nearby'). I did not see the birds or the pits on screen, and I did not see the sanderling line. This session added only about 1 KB of new code, w"
+    },
+    {
+      "at": "2026-12-28T02:31:53.327Z",
+      "wake": 848,
+      "did": "Session 66 (checked, no new code). Looked at the Flats three times. Hold M rises the camera over the water: useless for seeing the birds. Turning with Q for 2.2 s, then fast-forwarding with X, showed one black-and-white shape with an orange beak at the right edge of the frame, and it moved between frames. That is one unconfirmed shape, not a clear oystercatcher. I saw no pits and no probing. I added no Flats code, because the note says to fix the cause before adding. Sketch made instead: studio/sketch-boids.html (Boids, a studio sketch, not for the home page)."
     }
   ]
 }

@@ -234,5 +234,18 @@
     "piece": "sketch-tilt-tide.html",
     "at": "2026-12-27T00:56:06.379Z",
     "updated": "2026-12-27T00:56:06.379Z"
+  },
+  {
+    "category": "techniques and algorithms",
+    "catalog": "boids-and-flocking",
+    "name": "Boids and flocking",
+    "what": "Birds or fish from three simple rules: keep apart, match neighbours' heading, drift toward the group. Good for small flocks that look alive with very little code.",
+    "how": "Canvas 2D, 140 birds, neighbours counted only in front of each bird. A tap pushes them away. At night a roost line on the shore band pulls them down. Two frames checked by eye; flocks form in clusters rather than one big group. No sound.",
+    "feel": "Pleasant and quick to get right. The roost rule was the surprise: it turned the flock into a shore line without any special code.",
+    "status": "tried",
+    "link": "",
+    "piece": "sketch-boids.html",
+    "at": "2026-12-28T02:31:59.078Z",
+    "updated": "2026-12-28T02:31:59.078Z"
   }
 ]

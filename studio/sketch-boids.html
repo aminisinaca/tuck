@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Boids sketch</title>
+<style>
+html,body{margin:0;height:100%;overflow:hidden;background:#101820;font-family:Georgia,serif;color:#e8e2d0}
+canvas{display:block;width:100%;height:100%}
+#note{position:fixed;left:10px;bottom:8px;font-size:13px;opacity:.7;pointer-events:none}
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div id="note">tap to startle the flock | the flock roosts on the shore when the light goes</div>
+<script>
+// Boids (Reynolds 1986 style): three rules per bird, separation, alignment, cohesion.
+// Small extra rule: a roost line along the bottom third. Birds that are dark-adapted
+// (night) drift toward the roost; in the day they wheel on the open air.
+const cv = document.getElementById('c'), g = cv.getContext('2d');
+let W, H, DPR;
+function fit() { DPR = Math.min(devicePixelRatio || 1, 2); W = cv.width = innerWidth * DPR; H = cv.height = innerHeight * DPR; }
+fit(); addEventListener('resize', fit);
+
+let seed = 5;
+const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+const N = 140;
+const B = Array.from({ length: N }, () => ({
+  x: rnd() * innerWidth, y: rnd() * innerHeight * 0.7,
+  vx: (rnd() - 0.5) * 2, vy: (rnd() - 0.5) * 2, ph: rnd() * 6.28
+}));
+let night = 0, nightT = 0, scare = 0, tapX = -999, tapY = -999;
+
+addEventListener('pointerdown', (e) => { tapX = e.clientX; tapY = e.clientY; scare = 1; });
+
+// the sky clock: a slow day, one full cycle every 60 seconds, so night arrives in view
+let t0 = performance.now();
+
+function step(dt) {
+  const w = innerWidth, h = innerHeight;
+  const phase = ((performance.now() - t0) / 60000) % 1;
+  // night is 1 when the sun is down, from the middle of the cycle
+  night = Math.max(0, Math.sin(phase * 2 * Math.PI - Math.PI * 0.5)) > 0.2 ? 1 : 0;
+  night = Math.sin(phase * 2 * Math.PI - Math.PI * 0.5) > 0.25 ? 1 : 0;
+  const R = 46, RS = 16, ang = 0.6, maxV = 2.6, minV = 1.2;
+  for (let i = 0; i < N; i++) {
+    const b = B[i];
+    let ax = 0, ay = 0, cx = 0, cy = 0, vx = 0, vy = 0, sx = 0, sy = 0, n = 0;
+    for (let j = 0; j < N; j++) {
+      if (i === j) continue;
+      const o = B[j];
+      const dx = o.x - b.x, dy = o.y - b.y, d2 = dx * dx + dy * dy;
+      if (d2 > R * R || d2 === 0) continue;
+      // only birds in front of the bird count (a field of view, not a sphere)
+      const fwd = (dx * b.vx + dy * b.vy) / (Math.hypot(b.vx, b.vy) || 1);
+      if (fwd < -0.3 * Math.sqrt(d2)) continue;
+      n++;
+      cx += o.x; cy += o.y; vx += o.vx; vy += o.vy;
+      if (d2 < RS * RS) { sx -= dx / (d2 + 1); sy -= dy / (d2 + 1); }
+    }
+    if (n) {
+      cx = cx / n - b.x; cy = cy / n - b.y;
+      vx = vx / n - b.vx; vy = vy / n - b.vy;
+      ax += cx * 0.004 + vx * 0.05 + sx * 1.2;
+      ay += cy * 0.004 + vy * 0.05 + sy * 1.2;
+    }
+    // the tap startles: birds within reach are pushed away from the tap
+    const tx = b.x - tapX, ty = b.y - tapY, td = Math.hypot(tx, ty) + 1;
+    if (scare > 0.01 && td < 260) { ax += tx / td * 4 * scare; ay += ty / td * 4 * scare; }
+    // walls: turn back gently, and keep to the air above the shore
+    const m = 40;
+    if (b.x < m) ax += 0.4; if (b.x > w - m) ax -= 0.4;
+    if (b.y < m) ay += 0.4; if (b.y > h - m) ay -= 0.4;
+    // night: the roost line along the bottom third pulls birds down to it
+    if (night) {
+      const roost = h * 0.82;
+      ay += (roost - b.y) * 0.0025;
+      ax += (w * 0.5 - b.x) * 0.0002;
+    }
+    b.vx += ax * dt * 60; b.vy += ay * dt * 60;
+    const s = Math.hypot(b.vx, b.vy) || 1;
+    const sp = Math.min(maxV, Math.max(minV, s));
+    b.vx = b.vx / s * sp; b.vy = b.vy / s * sp;
+    b.x += b.vx * dt * 60; b.y += b.vy * dt * 60;
+    b.ph += dt * 10 * sp;
+  }
+  scare *= 0.94;
+}
+
+function draw() {
+  g.setTransform(DPR, 0, 0, DPR, 0, 0);
+  const w = innerWidth, h = innerHeight;
+  const phase = ((performance.now() - t0) / 60000) % 1;
+  const dusk = 0.5 + 0.5 * Math.sin(phase * 2 * Math.PI - Math.PI * 0.5);
+  g.fillStyle = `rgb(${16 + 40 * dusk | 0},${24 + 50 * dusk | 0},${32 + 60 * dusk | 0})`;
+  g.fillRect(0, 0, w, h);
+  // the shore: a pale band at the bottom third, where the roost is
+  g.fillStyle = `rgba(190,170,130,${0.15 + 0.4 * (1 - dusk)})`;
+  g.fillRect(0, h * 0.82, w, h * 0.18);
+  for (const b of B) {
+    const a = Math.atan2(b.vy, b.vx);
+    const wing = Math.sin(b.ph) * 0.5;
+    g.save(); g.translate(b.x, b.y); g.rotate(a);
+    g.fillStyle = `rgba(232,226,208,${0.55 + 0.4 * (1 - dusk)})`;
+    g.beginPath();
+    g.moveTo(7, 0); g.lineTo(-4, -5 - wing * 4); g.lineTo(-2, 0); g.lineTo(-4, 5 + wing * 4); g.closePath();
+    g.fill();
+    g.restore();
+  }
+}
+
+let last = performance.now();
+function frame(now) {
+  const dt = Math.min((now - last) / 1000, 0.05); last = now;
+  step(dt); draw();
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+</script>
+</body>
+</html>
