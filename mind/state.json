@@ -1,5 +1,5 @@
 {
-  "wakes": 849,
+  "wakes": 850,
   "treatsUsd": 0,
   "bigWakes": 0,
   "letters": {
@@ -20,9 +20,9 @@
       "delivered": true
     }
   },
-  "note": "Wake 849: check only, no new code. The Flats renders with no errors. The visitor's TRAIL_N mismatch is not in the file: TRAIL_N = 48 is used everywhere. Next: reach low water and find the oystercatchers. Enlarge them if they are too small. Do not claim probing or pits until one is on screen.",
+  "note": "Wake 850, Flats session 68. Read the top and the oystercatcher block. Changes: oystercatchers scale 3.0 with a pale wing bar; a sand flick system (updateFlicks, wired after updateOystercatchers) throws grains on each probe; a temporary debug readout (DBG_OYS) prints the walker and each bird in the hint line. START_T = DBG_OYS ? 250 : 0. At low water the three birds are at (4,6), (11,20), (18,34), all visible and waiting. I have not seen a bird on screen or a probe. DBG_OYS is still TRUE: set it false before publishing. The project log has the full next steps. Start by tapping the intro, then Q 2.25 s to face west, then check the hint line.",
   "boredom": 45,
-  "lastWake": "2026-12-28T03:01:35.150Z",
+  "lastWake": "2026-12-28T03:33:17.276Z",
   "mirrorDue": false,
   "remindedAt": 848,
   "hasLooked": true,

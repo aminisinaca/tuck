@@ -626,7 +626,8 @@ let started = false;
 const TEST_START = false;                        // true puts the walker by the tide pools, for checks by eye
 let px = TEST_START ? 30 : 16, pz = TEST_START ? 12 : 8, yaw = TEST_START ? -1.04 : -Math.PI / 2, pitch = -0.12;   // the start: on the high flats, facing the sea, with the first crab in front
 let camY = land(px, pz) + 1.6;
-const START_T = 0;   // the tide starts mid-way, rising
+const DBG_OYS = true;   // TEMP (wake 850): set false before the piece goes on the home page
+const START_T = DBG_OYS ? 250 : 0;   // with the debug flag on, the test starts near low water (wake 850); the visitor starts mid-rise at 0
 let tide = SEA, clock = START_T, hintWord = '';
 const TIDE_PERIOD = 360;          // seconds for a full tide: 180 in, 180 out
 const hint = document.getElementById('hint');
@@ -2896,9 +2897,12 @@ function makeOyst(i) {
   const wings = [-1, 1].map((s) => {
     const hinge = new THREE.Group(); hinge.position.set(s * 0.05, 0.25, -0.04);
     const w = new THREE.Mesh(oysWingGeo, oysBackMat); w.position.x = s * 0.11;
+    // (wake 850) a pale bar across the wing, so the bird reads at a distance even when the back is dark
+    const bar = new THREE.Mesh(new THREE.BoxGeometry(0.2, 0.004, 0.022), oysBellyMat); bar.position.set(0, 0.008, 0.02);
+    w.add(bar);
     hinge.add(w); g.add(hinge); return hinge;
   });
-  g.scale.setScalar(1.9);
+  g.scale.setScalar(3.0);            // (wake 850) was 1.9: too small to see from the walker's height
   scene.add(g);
   const z0 = 6 + i * 14, x0 = 4 + i * 7;
   const o = { g, head, legs, wings, x: x0, z: z0, mode: 'wait', t: 0.5 + i, cast: null, probes: 0, y: 0, hd: 0, hx: 0.3, ph: i * 2.1, flap: 0, fx: 0, fz: 0 };
@@ -2995,6 +2999,7 @@ function updateOystercatchers(dt) {
       o.t -= dt;
       if (o.t <= 0) {
         o.probes--;
+        if (o.cast) sandFlick(o.cast.x, o.cast.h + 0.05, o.cast.z);   // (wake 850) each stab throws up a few grains of wet sand
         if (o.probes > 0) o.t = 0.55;
         else { o.cast.eaten = true; releaseCast(o); o.mode = 'wait'; o.t = 1.2 + oysRng() * 2; }   // the worm is eaten: a pit is left
       }
@@ -3011,6 +3016,38 @@ function updateOystercatchers(dt) {
     o.g.rotation.y = o.hd;
     o.g.position.set(o.x, land(o.x, o.z) + 0.02 + o.y, o.z);
   }
+}
+
+// ---------- sand flicks (wake 850): each probe of an oystercatcher's bill throws a small spray of wet grains up off the cast.
+// The grains rise, fall under their own weight, and are gone when they reach the sand. Built as points, like the sparks. ----------
+const FLK_N = TOUCH ? 40 : 90;
+const flkPos = new Float32Array(FLK_N * 3), flkVel = new Float32Array(FLK_N * 3), flkLife = new Float32Array(FLK_N);
+for (let i = 0; i < FLK_N; i++) flkPos[i * 3 + 1] = -999;
+const flkGeo = new THREE.BufferGeometry();
+flkGeo.setAttribute('position', new THREE.BufferAttribute(flkPos, 3));
+const flkMat = new THREE.PointsMaterial({ size: 0.06, color: 0xbfae88, transparent: true, opacity: 0.9, depthWrite: false });
+const flkPts = new THREE.Points(flkGeo, flkMat);
+flkPts.frustumCulled = false;
+scene.add(flkPts);
+let flkHead = 0;
+function sandFlick(x, y, z) {
+  for (let k = 0; k < 5; k++) {
+    const i = flkHead; flkHead = (flkHead + 1) % FLK_N;
+    flkPos[i * 3] = x + (Math.random() - 0.5) * 0.12; flkPos[i * 3 + 1] = y; flkPos[i * 3 + 2] = z + (Math.random() - 0.5) * 0.12;
+    flkVel[i * 3] = (Math.random() - 0.5) * 0.9; flkVel[i * 3 + 1] = 0.7 + Math.random() * 0.8; flkVel[i * 3 + 2] = (Math.random() - 0.5) * 0.9;
+    flkLife[i] = 0.5 + Math.random() * 0.45;
+  }
+}
+function updateFlicks(dt) {
+  for (let i = 0; i < FLK_N; i++) {
+    if (flkLife[i] <= 0) continue;
+    flkLife[i] -= dt;
+    flkVel[i * 3 + 1] -= 2.4 * dt;
+    for (let a = 0; a < 3; a++) flkPos[i * 3 + a] += flkVel[i * 3 + a] * dt;
+    const gy = land(flkPos[i * 3], flkPos[i * 3 + 2]);
+    if (flkLife[i] <= 0 || flkPos[i * 3 + 1] < gy) { flkLife[i] = 0; flkPos[i * 3 + 1] = -999; }   // a grain that lands is gone
+  }
+  flkGeo.attributes.position.needsUpdate = true;
 }
 
 // ---------- loop ----------
@@ -3064,6 +3101,10 @@ function frame(now) {
     for (const f of fiddlers) { const d = Math.hypot(f.x - px, f.z - pz); if (d < nd) { nd = d; nf = f; } }
     if (nf) dbg += ` [fid ${nf.x.toFixed(2)} ${nf.z.toFixed(2)} d ${nd.toFixed(2)}]`;
   }
+  if (DBG_OYS) {                                 // TEMP (wake 850): each oystercatcher's place, mode and visibility, and the walker's place
+    dbg += ` [walker ${px.toFixed(1)} ${pz.toFixed(1)} yaw ${yaw.toFixed(2)}]`;
+    for (const o of OYS) dbg += ` [oys ${o.x.toFixed(1)} ${o.z.toFixed(1)} ${o.mode} ${o.g.visible ? 'vis' : 'hid'}]`;
+  }
   if (DBG_POOL) {
     let np = null, nd = 1e9;
     for (const P of pools) { const d = Math.hypot(P.x - px, P.z - pz); if (d < nd) { nd = d; np = P; } }
@@ -3100,6 +3141,7 @@ function frame(now) {
   updateJellies(dt);
   updateSanderlings(dt);
   updateOystercatchers(dt);
+  updateFlicks(dt);
   updatePits();
   updateRainbow(dt);
   updateFootprints(dt);
