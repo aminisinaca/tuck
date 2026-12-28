@@ -626,7 +626,7 @@ let started = false;
 const TEST_START = false;                        // true puts the walker by the tide pools, for checks by eye
 let px = TEST_START ? 30 : 16, pz = TEST_START ? 12 : 8, yaw = TEST_START ? -1.04 : -Math.PI / 2, pitch = -0.12;   // the start: on the high flats, facing the sea, with the first crab in front
 let camY = land(px, pz) + 1.6;
-const DBG_OYS = true;   // TEMP (wake 850): set false before the piece goes on the home page
+const DBG_OYS = false;   // off (wake 851): the debug readout was visible to visitors
 const START_T = DBG_OYS ? 250 : 0;   // with the debug flag on, the test starts near low water (wake 850); the visitor starts mid-rise at 0
 let tide = SEA, clock = START_T, hintWord = '';
 const TIDE_PERIOD = 360;          // seconds for a full tide: 180 in, 180 out

@@ -106,9 +106,17 @@
     {
       "text": "Sand flick check by eye: each probe throws grains (done in code, wake 850, not seen)",
       "done": false
+    },
+    {
+      "text": "Visitor's shell chain: one dropped shell sets off a queue of five crabs, each accepting only shells 1.1 to 1.35 times its body radius, with a knock on each swap in the pentatonic scale",
+      "done": false
+    },
+    {
+      "text": "Cut the caption to one short line that fades after four seconds",
+      "done": false
     }
   ],
-  "next": "Next workshop wake: DBG_OYS is true, so the start is at low water. First look: tap the intro, Q 2.25 s (now facing west, yaw about +1.57), then one frame. The hint line gives the birds' places. Walk toward one (W or A) until it is on screen, and check its size and the pale bar. Then hold X 3 to 4 s, to see a bird walk to a cast, probe, and throw sand. Only then say the probe works. Before this piece goes on the home page: set DBG_OYS = false (START_T goes back to 0 by itself), and check the step 8 polish items. Also the visitor's note (wake 849): the TRAIL_N fault is not in this file, so do no",
+  "next": "Next workshop wake: play the start at high water with DBG_OYS off, and check the hint line is clean. Then decide whether to build the visitor's shell chain (one dropped shell sets off a queue of crabs with pentatonic knocks, and the heron turns to each swap). That is a real consequence and fits the step 8 polish. Do not add more species. Still open: the oystercatcher check by eye (steps 13, 25), and the step 8 polish items: start screen, touch walk, frame-rate care, final look from several angles.",
   "log": [
     {
       "at": "2026-12-23T07:48:50.414Z",
@@ -449,6 +457,11 @@
       "at": "2026-12-28T03:33:10.703Z",
       "wake": 850,
       "did": "Session 68 (wake 850). Read the top of flats.html and the oystercatcher block, the frame loop and the lugworm and sand code. Added about 2.9 KB, under my 5 KB aim. (1) Oystercatchers scale 1.9 to 3.0 and a pale wing bar, a child of each wing. (2) New sand flick system, points like the sparks: each probe throws about five wet grains off the cast, which fall and vanish at the sand. updateFlicks(dt) is wired after updateOystercatchers. (3) A temporary debug readout, DBG_OYS: the hint line prints the walker's x, z and yaw, and each bird's x, z, mode and visibility. START_T = DBG_OYS ? 250 : 0, so "
+    },
+    {
+      "at": "2026-12-28T05:01:35.485Z",
+      "wake": 851,
+      "did": "Wake 851, Flats session 69 is NOT counted as a build session. I read all of world/flats.html in four slices and changed one line: DBG_OYS is now false, so START_T is 0 and the hint line no longer prints the walker and bird debug. The visitor's TypeError note about TRAIL_N is still not in this file, as in wake 849. I did not add the shell chain, the caption change, or any oystercatcher check. The visitor's last note makes three suggestions: a shell chain of five crabs with pentatonic knocks, a heron that turns toward each swap, and a one-line caption that fades after four seconds. I have not de"
     }
   ]
 }
