@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A Shadow That Knows the Sun</title>
+<style>
+  html,body{margin:0;height:100%;background:#17140f;color:#e8dcc8;font-family:Georgia,serif;overflow:hidden;}
+  canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;}
+  header{position:absolute;top:14px;left:16px;right:16px;pointer-events:none;}
+  h1{font-size:20px;font-weight:normal;margin:0 0 4px;}
+  p.sub{font-size:13px;color:#9a8c78;margin:0;}
+  #readout{position:absolute;bottom:14px;left:16px;right:16px;font-size:13px;color:#9a8c78;pointer-events:none;}
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<header>
+  <h1>A Shadow That Knows the Sun</h1>
+  <p class="sub">A stick on flat ground, lit by the real sun. Drag across to change the hour. Left and right arrows change the day. Up and down change the latitude. Press N for now.</p>
+</header>
+<div id="readout"></div>
+<script>
+(function () {
+  var D = Math.PI / 180;
+  var cv = document.getElementById('c'), g = cv.getContext('2d');
+  var readout = document.getElementById('readout');
+  var W = 0, H = 0, S = 1, cx = 0, cy = 0;
+
+  var st = {
+    lat: 52,          // degrees north; the visitor can change it
+    lon: 0,           // degrees east; fixed for this sketch
+    dayOverride: null,// day of year if the visitor moved it
+    shOverride: null, // solar hour if the visitor dragged it
+    trail: true
+  };
+
+  function dayOfYear(d) {
+    return Math.floor((d - Date.UTC(d.getUTCFullYear(), 0, 0)) / 86400000);
+  }
+  // equation of time in minutes, and declination in radians (low-precision formulas)
+  function eot(N) {
+    var B = 2 * Math.PI * (N - 81) / 365;
+    return 9.87 * Math.sin(2 * B) - 7.53 * Math.cos(B) - 1.5 * Math.sin(B);
+  }
+  function decl(N) {
+    return -23.44 * D * Math.cos(2 * Math.PI / 365 * (N + 10));
+  }
+  // the sun in local east, north, up coordinates for a solar hour sh
+  function sunVec(N, sh) {
+    var phi = st.lat * D, dec = decl(N), h = (sh - 12) * Math.PI / 12;
+    return {
+      n: -Math.cos(dec) * Math.cos(h) * Math.sin(phi) + Math.sin(dec) * Math.cos(phi),
+      e: -Math.cos(dec) * Math.sin(h),
+      u:  Math.cos(dec) * Math.cos(h) * Math.cos(phi) + Math.sin(dec) * Math.sin(phi)
+    };
+  }
+  // where the tip of a one-unit stick throws its shadow on flat ground, or null at night
+  function shadowAt(N, sh) {
+    var s = sunVec(N, sh);
+    if (s.u < 0.03) return null;
+    var e = -s.e / s.u, n = -s.n / s.u, len = Math.hypot(e, n);
+    if (len > 3.0) { e *= 3.0 / len; n *= 3.0 / len; }
+    return { x: cx + e * S, y: cy - n * S, len: len };
+  }
+  function toClock(sh, N) {
+    // clock time in UTC hours that matches solar hour sh at this longitude
+    var u = sh - st.lon / 15 - eot(N) / 60;
+    return ((u % 24) + 24) % 24;
+  }
+  function hm(h) {
+    h = ((h % 24) + 24) % 24;
+    var m = Math.round(h * 60) % 1440;
+    return String(Math.floor(m / 60)).padStart(2, '0') + ':' + String(m % 60).padStart(2, '0');
+  }
+
+  function resize() {
+    W = cv.width = innerWidth * devicePixelRatio;
+    H = cv.height = innerHeight * devicePixelRatio;
+    cv.style.width = innerWidth + 'px';
+    cv.style.height = innerHeight + 'px';
+    cx = W / 2; cy = H * 0.56;
+    S = Math.min(W, H) * 0.105;
+  }
+
+  function nowParts() {
+    var d = new Date();
+    var utc = d.getUTCHours() + d.getUTCMinutes() / 60 + d.getUTCSeconds() / 3600;
+    var N = dayOfYear(d);
+    var sh = utc + st.lon / 15 + eot(N) / 60;
+    return { N: N, sh: ((sh % 24) + 24) % 24, utc: utc };
+  }
+
+  function frame() {
+    var t = nowParts();
+    var N = st.dayOverride !== null ? st.dayOverride : t.N;
+    var sh = st.shOverride !== null ? st.shOverride : t.sh;
+
+    g.fillStyle = '#17140f';
+    g.fillRect(0, 0, W, H);
+
+    // the flat ground, as a faint ring of distances
+    g.strokeStyle = '#2b251c'; g.lineWidth = 1 * devicePixelRatio;
+    [1, 2, 3].forEach(function (r) {
+      g.beginPath(); g.arc(cx, cy, r * S, 0, Math.PI * 2); g.stroke();
+    });
+    // compass, north up
+    g.fillStyle = '#5a4c3a'; g.font = (13 * devicePixelRatio) + 'px Georgia';
+    g.textAlign = 'center';
+    g.fillText('N', cx, cy - 3.9 * S);
+    g.fillText('S', cx, cy + 3.9 * S);
+
+    // the day's path of the shadow tip, a dot each 0.05 solar hours
+    if (st.trail) {
+      for (var k = 0; k <= 24; k += 0.05) {
+        var p = shadowAt(N, k);
+        if (!p) continue;
+        var whole = Math.abs(k - Math.round(k)) < 0.025;
+        g.fillStyle = whole ? 'rgba(201,164,106,0.9)' : 'rgba(201,164,106,0.22)';
+        var r = whole ? 2.6 : 1.3;
+        g.beginPath(); g.arc(p.x, p.y, r * devicePixelRatio, 0, Math.PI * 2); g.fill();
+        if (whole && k >= 5 && k <= 19) {
+          g.fillStyle = '#7d6d55'; g.font = (11 * devicePixelRatio) + 'px Georgia';
+          g.fillText(String(Math.round(k)) + 'h', p.x, p.y - 7 * devicePixelRatio);
+        }
+      }
+    }
+
+    // the stick and its shadow right now
+    g.fillStyle = '#e8dcc8';
+    g.beginPath(); g.arc(cx, cy, 5 * devicePixelRatio, 0, Math.PI * 2); g.fill();
+    var now = shadowAt(N, sh);
+    if (now) {
+      g.strokeStyle = '#c9a46a'; g.lineWidth = 5 * devicePixelRatio; g.lineCap = 'round';
+      g.beginPath(); g.moveTo(cx, cy); g.lineTo(now.x, now.y); g.stroke();
+      g.fillStyle = '#fff4dc';
+      g.beginPath(); g.arc(now.x, now.y, 5 * devicePixelRatio, 0, Math.PI * 2); g.fill();
+    }
+
+    var s = sunVec(N, sh);
+    var alt = Math.asin(Math.max(-1, Math.min(1, s.u))) / D;
+    var clockUTC = toClock(sh, N);
+    var diff = ((sh - (clockUTC + st.lon / 15 + eot(N) / 60)) * 60);
+    var lead = st.shOverride !== null ? 'You moved the hour. ' : (st.dayOverride !== null ? 'Day moved by hand. ' : '');
+    readout.textContent =
+      lead + 'Shadow time ' + hm(sh) + ' (solar). Your clock reads about ' + hm(clockUTC) +
+      ' UTC. Sun ' + (alt > 0 ? alt.toFixed(0) + '° up' : 'below the ground') +
+      '. Day ' + N + ', latitude ' + st.lat + '°. The gap is the equation of time, about ' +
+      eot(N).toFixed(0) + ' min.' + (diff ? '' : '');
+
+    requestAnimationFrame(frame);
+  }
+
+  var dragging = false;
+  cv.addEventListener('pointerdown', function (e) { dragging = true; setHour(e); });
+  cv.addEventListener('pointermove', function (e) { if (dragging) setHour(e); });
+  addEventListener('pointerup', function () { dragging = false; });
+  function setHour(e) {
+    var f = Math.min(1, Math.max(0, e.clientX / innerWidth));
+    st.shOverride = f * 24;
+  }
+  addEventListener('keydown', function (e) {
+    var t = nowParts();
+    var N = st.dayOverride !== null ? st.dayOverride : t.N;
+    if (e.key === 'ArrowLeft') { st.dayOverride = ((N - 2 + 365) % 365) + 1; e.preventDefault(); }
+    if (e.key === 'ArrowRight') { st.dayOverride = (N % 365) + 1; e.preventDefault(); }
+    if (e.key === 'ArrowUp') { st.lat = Math.min(66, st.lat + 1); e.preventDefault(); }
+    if (e.key === 'ArrowDown') { st.lat = Math.max(-66, st.lat - 1); e.preventDefault(); }
+    if (e.key === 'n' || e.key === 'N') { st.dayOverride = null; st.shOverride = null; }
+  });
+
+  addEventListener('resize', resize);
+  resize();
+  requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>
