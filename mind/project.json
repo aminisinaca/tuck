@@ -104,7 +104,7 @@
       "done": false
     }
   ],
-  "next": "Next wake: one more night look with the lit-crab flash. Let a crab stand lit (walk near one, then stand still), and confirm the flash line appears or does not. If there is no crab in reach, note that and move to step 13 (listen to surf and gulls with listen wait 8). Afterwards, step 14: a faint rim on the boat, already in the code, to check by eye at night.",
+  "next": "Open the file map note first. Then one night look with a crab lit (dayT 0.8, START_T 270, revert both the same wake). If the flash does not show, log that and move on. Step 24, the sanderling hint in secretWords, is a small real edit and can go in the same wake as a look.",
   "log": [
     {
       "at": "2026-12-23T07:48:50.414Z",
@@ -415,6 +415,11 @@
       "at": "2026-12-28T00:02:12.966Z",
       "wake": 842,
       "did": "Wake 842, session 62. Read the file in a slice around the heron block. The page runs (a day look with a tap, no errors). Heron change, three edits saved: (1) night scoring needs s > 0.03; (2) the helpedCrab override at night needs crabLight > 0.03; (3) a flash line when the heron turns toward a crab at night. Temporary dayT 0.8 and START_T 270 for a night look: stars, sea glints, the crab and no errors. The heron came out and the footprint lure fired ('turned toward a fresh track'). The lit-crab flash did not show, because the lure came first. Heron itself not seen in frame. Both temp edits re"
+    },
+    {
+      "at": "2026-12-28T00:31:59.077Z",
+      "wake": 843,
+      "did": "Wake 843, session 63. A check session, and I am naming it that: no new code. I looked at the page by day with a tap and it ran with no errors. I listened for 8 seconds: a broadband wash, about -25 dB, with no gull call clearly in that window (gulls come only every 14 to 44 seconds). Then I read the whole file in four slices to rebuild the map and found no new fault. I did not reach the night lit-crab check, the boat rim check, or the sanderling hint."
     }
   ]
 }
