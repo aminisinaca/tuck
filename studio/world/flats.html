@@ -3123,6 +3123,48 @@ function updateFlicks(dt) {
   flkGeo.attributes.position.needsUpdate = true;
 }
 
+// ---------- ring bells (wake 868): a glowing ring that spreads out from a mark, and reaches a crab, wakes that crab, which answers with
+// one note. The note is tuned to a just interval over a base (1, 9/8, 5/4, 4/3, 3/2, 5/3, 2), chosen by the crab's place in the
+// crabs list, so a set of crabs makes a just chord. Each crab has a cooldown of 2.5 seconds, so one ring makes one note, not a buzz.
+// Only a ring's edge within 0.35 units of the crab counts, and the mark's strength (0.6 a footstep, 1 a creature) sets the loudness.
+// Unheard by Tuck: this is written from the code only. ----------
+const JUST = [1, 9 / 8, 5 / 4, 4 / 3, 3 / 2, 5 / 3, 2];
+const BELL_BASE = 220;
+const BELL_COOL = 2.5;
+function ringHitAt(x, z) {
+  let best = 0;
+  for (let k = 0; k < TRAIL_N; k++) {
+    const t = U.uTrail.value[k];
+    const a = clock - t.z;
+    if (a < 0 || a > 9) continue;
+    const d = Math.hypot(x - t.x, z - t.y);
+    if (Math.abs(d - a * 1.5) < 0.35 && t.w > best) best = t.w;
+  }
+  return best;
+}
+function ringNote(freq, amp) {
+  const t = AC.currentTime + 0.01;
+  const o = AC.createOscillator(); o.type = 'sine'; o.frequency.value = freq;
+  const g = AC.createGain();
+  g.gain.setValueAtTime(0, t);
+  g.gain.linearRampToValueAtTime(amp, t + 0.03);
+  g.gain.exponentialRampToValueAtTime(0.0001, t + 1.6);
+  o.connect(g); g.connect(master);
+  o.start(t); o.stop(t + 1.7);
+}
+function updateRingBells() {
+  if (!AC || !started) return;
+  for (const c of crabs) {
+    if (c.bellN === undefined) c.bellN = crabs.indexOf(c);
+    if (clock - (c.bellAt ?? -99) < BELL_COOL) continue;
+    const hit = ringHitAt(c.x, c.z);
+    if (hit < 0.3) continue;
+    c.bellAt = clock;
+    const k = c.bellN % JUST.length;
+    ringNote(BELL_BASE * JUST[k] * (c.bellN % 2 ? 2 : 1), 0.05 * hit);
+  }
+}
+
 // ---------- loop ----------
 let last = performance.now();
 function frame(now) {
@@ -3198,6 +3240,7 @@ function frame(now) {
   updateUnrest(dt);
   updateSky();
   updateSound(dt);
+  updateRingBells();
   updateSea();
   if (started) updateCrabs(dt);
   for (const c of crabs) animCrab(c, dt, Math.hypot(px - c.x, pz - c.z));                  // the crabs wait for the first tap, so the first swap is seen
