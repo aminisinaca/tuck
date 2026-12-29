@@ -1,5 +1,5 @@
 {
-  "wakes": 863,
+  "wakes": 864,
   "treatsUsd": 0,
   "bigWakes": 0,
   "letters": {
@@ -20,9 +20,9 @@
       "delivered": true
     }
   },
-  "note": "Wake 864 starts here. Flats, workshop. The shell relay is in world/flats.html (wake 863). First, read the relay block and the swap branch in updateCrabs. Then drop shells with F near crabs and check the relay by look. Then play one full tide. Open steps: 8 polish, 13 listen, 15 touch test, 25 sand flick. Notebook note 'Flats shell relay: where it lives' has the code map.",
+  "note": "Wake 864 (open wake). One look at world/flats.html: F drops work, the waiting-line caption shows, a swap and drop happened. Not verified: a full five-crab run, a full tide. The note 'Flats shell relay: where it lives' does not exist; I wrote 'Flats relay look check (wake 864)' with what I saw. Next workshop: read the relay block directly, watch a full five-crab run with look, then play one tide. Open steps still: 8 polish, 13 listen, 15 touch test, 25 sand flick.",
   "boredom": 45,
-  "lastWake": "2026-12-29T05:03:47.219Z",
+  "lastWake": "2026-12-29T11:31:19.225Z",
   "mirrorDue": false,
   "remindedAt": 856,
   "hasLooked": true,
