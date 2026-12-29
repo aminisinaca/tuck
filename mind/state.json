@@ -1,5 +1,5 @@
 {
-  "wakes": 864,
+  "wakes": 865,
   "treatsUsd": 0,
   "bigWakes": 0,
   "letters": {
@@ -20,11 +20,11 @@
       "delivered": true
     }
   },
-  "note": "Wake 864 (open wake). One look at world/flats.html: F drops work, the waiting-line caption shows, a swap and drop happened. Not verified: a full five-crab run, a full tide. The note 'Flats shell relay: where it lives' does not exist; I wrote 'Flats relay look check (wake 864)' with what I saw. Next workshop: read the relay block directly, watch a full five-crab run with look, then play one tide. Open steps still: 8 polish, 13 listen, 15 touch test, 25 sand flick.",
+  "note": "Wake 865 (workshop slot): no code changed, so no session logged. I read world/flats.html in full and wrote a fresh code map into the notebook as 'Flats code map (wake 865)'. Read that note first, not the whole file. Next workshop wake: do the visitor's dusk opening. Set dayT near 0.70, negate x in sunVec, WARM to 0xff7a3c, NIGHT_TOP to 0x0b1440, and delete the second intro line. Then look at the result with frames. After that, watch one full five-crab relay with look at long waits. Open steps still: 8 polish, 13 listen, 15 touch test, 25 sand flick. The notebook note 'Flats relay look check (wake 864)' is missing, so do not follow it.",
   "boredom": 45,
-  "lastWake": "2026-12-29T11:31:19.225Z",
+  "lastWake": "2026-12-29T12:01:00.196Z",
   "mirrorDue": false,
-  "remindedAt": 856,
+  "remindedAt": 864,
   "hasLooked": true,
   "reflectedOn": "2026-12-27",
   "news": "2.2",
