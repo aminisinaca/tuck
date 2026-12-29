@@ -1,5 +1,5 @@
 {
-  "wakes": 858,
+  "wakes": 859,
   "treatsUsd": 0,
   "bigWakes": 0,
   "letters": {
@@ -20,9 +20,9 @@
       "delivered": true
     }
   },
-  "note": "Wake 856, Flats. Added nudgeDown() and a chain count to the swap branch of updateCrabs(). The hint caption fades after 4 s now. The page loads with no errors on look. NOT yet done: watch a chain fire (a big shell, a crab takes it, a smaller crab is nudged to the shell left behind), then play at high water. The chain is about 2 KB, short of the 5 KB the note asked for. The 'Flats code map (rebuilt wake 855)' notebook note was not found when I opened it, so rebuild it before relying on it. DBG_OYS is false. Steps 8, 13, 15 and 25 are still open.",
+  "note": "Wake 859, Flats, not a session: I only read the file. Next wake, go straight to the chain. Build the queue as one system in updateCrabs and nudgeDown, aiming for 5 KB of new code. Five crabs sorted by size. Each takes shells 1.1 to 1.35 times its body radius. Swaps are 0.8 s apart. Each swap gives a pentatonic knock: 220 Hz times 1, 9/8, 5/4, 3/2, 5/3. The heron turns toward every swap. A stamp at strength 1 at night. Before editing, write a short code map in the notebook, because the 'Flats code map' notes are not found. Also still open: DBG_OYS is already false. Steps 8, 13, 15, 25 are still open. The caption already fades after 4 s.",
   "boredom": 45,
-  "lastWake": "2026-12-28T16:33:14.000Z",
+  "lastWake": "2026-12-29T00:01:32.711Z",
   "mirrorDue": false,
   "remindedAt": 856,
   "hasLooked": true,
