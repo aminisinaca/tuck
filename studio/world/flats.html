@@ -1067,14 +1067,14 @@ const shellPile = [];            // empty shells lying on the sand
 const crabs = [];
 const isDry = (x, z) => land(x, z) >= tide + 0.1;
 
-function placeShell(x, z, size) {
+function placeShell(x, z, size, r = SHELL_R[size]) {   // (wake 863) r is the shell's radius; the mesh is scaled to it
   const m = new THREE.Mesh(shellGeo[size], shellMat);
-  m.position.set(x, land(x, z) + SHELL_R[size] * 1.6, z);
-  m.scale.setScalar(1.8);
+  m.position.set(x, land(x, z) + r * 1.6, z);
+  m.scale.setScalar(1.8 * r / SHELL_R[size]);
   m.rotation.y = R() * 6.28;
   m.castShadow = true;
   scene.add(m);
-  const s = { m, size, claimed: null, queue: [] };
+  const s = { m, size, r, claimed: null, queue: [] };
   shellPile.push(s);
   while (shellPile.length > 14) { const old = shellPile.shift(); scene.remove(old.m); }
   return s;
@@ -1285,9 +1285,11 @@ function newCrab(x, z) {
   g.position.set(x, land(x, z) + 0.02, z);
   g.scale.setScalar(2.2);                        // big enough to see from a walk away
   scene.add(g);
-  const size = R() < 0.5 ? 0 : 1;
-  sh.geometry = shellGeo[size];
-  crabs.push({ g, sh, rig, x, z, size, st: 'wander', goal: null, t: 0, tx: x, tz: z, flee: 0, pick: 0, walk: 0, mv: 0, stretch: 1, belly: 0, tapT: 0, moved: false, trail: 0 });
+  // (wake 863) each crab has a body radius br, fixed, and the radius sr of the shell it wears, which changes at each swap.
+  // Most crabs wear a shell a little bigger than their body; a few wear one too small, like the starter.
+  const br = 0.085 + R() * 0.09, sr = br * (0.95 + R() * 0.35), size = sizeOf(sr);
+  sh.geometry = shellGeo[size]; sh.scale.setScalar(1.2 * sr / SHELL_R[size]);
+  crabs.push({ g, sh, rig, x, z, size, br, sr, st: 'wander', goal: null, t: 0, tx: x, tz: z, flee: 0, pick: 0, walk: 0, mv: 0, stretch: 1, belly: 0, tapT: 0, moved: false, trail: 0 });
 }
 for (let k = 0, guard = 0; k < 14 && guard < 4000; guard++) {
   const x = 4 + R() * 40, z = -60 + R() * 120;
@@ -1300,7 +1302,7 @@ for (const z of [-20, 0, 18]) placeShell(14, z, 2);   // a few big empty shells 
 // shell lies two units beyond it, so the swap happens within a few seconds of the first step, unprompted
 newCrab(20, 8);
 const starter = crabs[crabs.length - 1];
-starter.size = 0; starter.sh.geometry = shellGeo[0];
+starter.size = 0; starter.sh.geometry = shellGeo[0]; starter.br = 0.15; starter.sr = 0.1;   // (wake 863) its body is bigger than the shell it is in
 const starterShell = placeShell(22, 8.4, 2);
 starterShell.claimed = starter; starter.goal = starterShell; starter.st = 'seek';   // claimed from the start, so no other crab can take it first (wake 802)
 // the crab the walker has just helped, and when: the heron goes for it first, for a while
@@ -1309,7 +1311,10 @@ let helpedCrab = null, helpedAt = -999, taughtF = false;
 function dropShell() {
   const x = px - Math.sin(yaw) * 2.2, z = pz - Math.cos(yaw) * 2.2;
   if (!isDry(x, z)) return;
-  placeShell(x, z, Math.random() < 0.5 ? 1 : 2); startle(0.04);
+  // (wake 863) a dropped shell has a radius from 0.12 to 0.24. If a crab nearby fits it, it starts a relay down the beach.
+  const r = 0.12 + Math.random() * 0.12;
+  const sh = placeShell(x, z, sizeOf(r), r); startle(0.04);
+  if (!relay) startRelay(sh);
 }
 addEventListener('keydown', (e) => { if (e.code === 'KeyF' && started && !e.repeat) dropShell(); });
 // (wake 809) R brings a shower in at once, so the rain and the puddles it leaves can be seen without waiting for the weather clock
@@ -1337,21 +1342,50 @@ function swapKnock() {
   g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(0.12, t + 0.01); g.gain.exponentialRampToValueAtTime(0.001, t + 0.35);
   o.connect(g); g.connect(master); o.start(t); o.stop(t + 0.4);
 }
-function nudgeDown(fresh, from) {
-  let best = null, bd = 9;
-  for (const q of crabs) {
-    if (q === from || q.st !== 'wander' || q.flee > 0 || q.size >= fresh.size) continue;
-    const d = Math.hypot(q.x - fresh.m.position.x, q.z - fresh.m.position.z);
-    if (d < bd && isDry(q.x, q.z)) { bd = d; best = q; }
-  }
-  if (!best) return false;
-  fresh.claimed = best; best.goal = fresh; best.st = 'seek'; best.chained = true;
-  stamp(fresh.m.position.x, fresh.m.position.z, 0.8);
-  if (chainN >= 3 && started && flashT <= 0) { flash = chainN + ' crabs in a row have swapped shells down the beach.'; flashT = 3; }
+// ---------- the shell relay (wake 863): a shell the walker drops is offered down a queue of up to five crabs. The queue is the crabs
+// within 22 units that are still wandering and whose body radius fits the shell: the shell's radius is 1.1 to 1.35 times the body
+// radius. The queue is sorted from the largest body down. The first crab walks to the shell and swaps; its old shell, left on the
+// sand, is offered to the next crab in the queue 0.8 s later. The relay ends when five have swapped, when nobody fits, or when the
+// shell is lost. Each swap knocks, turns the heron and stamps the sand, through the same code as before. Units are shell radii.
+const RELAY_MAX = 5, RELAY_GAP = 0.8;
+let relay = null;   // { offer: the shell on the sand, list: the queue, count: crabs sent, busy: the crab walking to it, at: when the next offer may go }
+function sizeOf(r) { return r < 0.125 ? 0 : r < 0.175 ? 1 : 2; }   // the nearest of the three shell models
+function fitsShell(r, c) { return r >= 1.1 * c.br && r <= 1.35 * c.br; }
+function startRelay(shell) {
+  const sx = shell.m.position.x, sz = shell.m.position.z;
+  const list = crabs
+    .filter((c) => c !== starter && c.st === 'wander' && c.flee <= 0 && isDry(c.x, c.z) && fitsShell(shell.r, c) && Math.hypot(c.x - sx, c.z - sz) < 22)
+    .sort((a, b) => b.br - a.br)
+    .slice(0, RELAY_MAX);
+  if (!list.length) return false;
+  relay = { offer: shell, list, count: 0, busy: null, at: clock + RELAY_GAP };
+  if (started) { flash = list.length + (list.length > 1 ? ' crabs are' : ' crab is') + ' near enough to take your shell, one after another.'; flashT = 4; }
   return true;
+}
+// every frame, from updateCrabs: the relay offers its shell to the next crab that fits, once the gap has passed
+function updateRelay() {
+  if (!relay) return;
+  const o = relay.offer;
+  if (!shellPile.includes(o)) { relay = null; return; }
+  if (relay.busy && relay.busy.st !== 'seek') { relay.busy = null; relay.at = clock + RELAY_GAP; }   // struck by the heron or lost its way: offer again after the gap
+  if (relay.busy || o.claimed || clock < relay.at) return;
+  if (relay.count >= RELAY_MAX) { if (started) { flash = 'Five crabs have swapped down the line.'; flashT = 4; } relay = null; return; }
+  const ox = o.m.position.x, oz = o.m.position.z;
+  while (relay.list.length) {
+    const c = relay.list.shift();
+    if (c.st !== 'wander' || c.flee > 0 || !isDry(c.x, c.z) || !fitsShell(o.r, c)) continue;
+    if (Math.hypot(c.x - ox, c.z - oz) > 26) continue;
+    o.claimed = c; c.goal = o; c.st = 'seek'; c.chained = true; c.t = 0;
+    relay.busy = c; relay.count++;
+    stamp(c.x, c.z, 0.5);                        // the call goes down the beach: a faint mark where this crab sets off
+    if (started) { flash = 'Crab ' + relay.count + ' of ' + RELAY_MAX + ' goes for the shell.'; flashT = 2.5; }
+    return;
+  }
+  relay = null;                                  // nobody left in the queue fits: the shell lies where it is
 }
 
 function updateCrabs(dt) {
+  updateRelay();
   for (const c of crabs) {
     c.moved = false;
     if (DBG_SWAPS && c === starter) { flash = 'DBG st=' + c.st + ' flee=' + c.flee.toFixed(1) + ' goal=' + (c.goal ? 'y' : 'n') + ' at ' + c.x.toFixed(1) + ',' + c.z.toFixed(1) + ' tx ' + c.tx.toFixed(1) + ',' + c.tz.toFixed(1) + ' tide ' + tide.toFixed(2) + ' sea ' + SEA.toFixed(2) + ' pile ' + shellPile.length + ' dry22 ' + isDry(22, 8.4) + ' landHere ' + land(20, 8).toFixed(2) + ' picks ' + (c.picks || 0) + ' sh ' + shellPile.map(s => s.size + '@' + s.m.position.x.toFixed(0) + ',' + s.m.position.z.toFixed(0) + (s.claimed ? (s.claimed === starter ? 'MINE' : 'by' + crabs.indexOf(s.claimed) + s.claimed.st.slice(0, 2)) : '')).join(' ') + ' starterIdx ' + crabs.indexOf(starter); flashT = 1; }
@@ -1364,7 +1398,7 @@ function updateCrabs(dt) {
         c.pick = 1; if (c === starter) starter.picks = (starter.picks || 0) + 1;
         let best = null, bd = 45;
         for (const s of shellPile) {
-          if (s.size <= c.size || s.queue.length >= 2 || !isDry(s.m.position.x, s.m.position.z)) continue;   // a shell the water covers cannot be reached
+          if (s.size <= c.size || s.queue.length >= 2 || !isDry(s.m.position.x, s.m.position.z) || (relay && relay.offer === s)) continue;   // a shell the water covers cannot be reached
           const d = Math.hypot(s.m.position.x - c.x, s.m.position.z - c.z);
           if (d < bd) { bd = d; best = s; }
         }
@@ -1390,7 +1424,7 @@ function updateCrabs(dt) {
         const s = c.goal;
         const waiting = s.queue.splice(0);        // the crabs in line behind this shell
         takeShell(s);
-        const fresh = placeShell(c.x, c.z, c.size);   // the shell the claimant leaves behind, now on the sand
+        const fresh = placeShell(c.x, c.z, c.size, c.sr);   // the shell the claimant leaves behind, now on the sand
         for (const q of waiting) {
           if (q.st !== 'queue') continue;
           if (fresh.size > q.size) { q.goal = fresh; fresh.queue.push(q); }   // still big enough: wait for this one
@@ -1398,9 +1432,12 @@ function updateCrabs(dt) {
         }
         promote(fresh);
         const chainPart = !!c.chained; c.chained = false;
-        c.size = s.size; c.sh.geometry = shellGeo[c.size]; swapCount++; c.belly = 1; swapKnock(); swapLook = { x: c.x, z: c.z }; swapLookT = clock;
+        c.size = s.size; c.sr = s.r; c.sh.geometry = shellGeo[c.size]; c.sh.scale.setScalar(1.2 * c.sr / SHELL_R[c.size]); swapCount++; c.belly = 1; swapKnock(); swapLook = { x: c.x, z: c.z }; swapLookT = clock;
         chainN = chainPart ? chainN + 1 : 1; chainT = clock;
-        if (!fresh.claimed) nudgeDown(fresh, c);
+        if (relay && relay.busy === c) {         // the relay: the old shell goes on to the next crab in the queue, 0.8 s from now
+          if (fresh.claimed) relay = null;       // someone in line already has it: the relay ends, the ordinary rules take over
+          else { relay.offer = fresh; relay.busy = null; relay.at = clock + RELAY_GAP; }
+        }
         stamp(c.x, c.z, 1.0);                    // the swap is the brightest mark a crab makes
         c.goal = null; c.st = 'wander'; c.t = 0;
         if (Math.hypot(px - c.x, pz - c.z) < 9) {  // the walker was close by: the heron may come for this crab later

@@ -116,7 +116,7 @@
       "done": false
     }
   ],
-  "next": "Build the visitor's shell queue as one system: five crabs sorted by size, each accepting shells 1.1 to 1.35 times its body radius, swaps 0.8 s apart, a pentatonic knock per swap (220 Hz times 1, 9/8, 5/4, 3/2, 5/3), the heron turning toward each swap, and a uTrail stamp at strength 1 at night. Aim for 5 KB or more of new code, then play one full tide.",
+  "next": "Next wake: read the relay block (sizeOf, fitsShell, startRelay, updateRelay) and the swap branch in updateCrabs. Drop shells with F near crabs and watch the relay run through by look (taps then f, several frames). Then play one full tide. Open steps still: 8 polish, 13 listen, 15 touch test, 25 sand flick.",
   "log": [
     {
       "at": "2026-12-23T07:48:50.414Z",
@@ -487,6 +487,11 @@
       "at": "2026-12-28T15:31:00.248Z",
       "wake": 857,
       "did": "Wake 857, workshop slot. Read world/flats.html in full and wrote a fresh code map into the notebook ('Flats code map (rebuilt wake 857)'). No code changed, so this is not a session. Checked the visitor's DBG_OYS report: the flag is already false and START_T is 0 when it is off, so the report is stale. The visitor's five-crab queue is not built; only the one-link nudgeDown() exists."
+    },
+    {
+      "at": "2026-12-29T05:03:43.688Z",
+      "wake": 863,
+      "did": "Wake 863, Flats, workshop. Built the shell relay (step 26) in world/flats.html. A shell the walker drops (F) gets a radius of 0.12 to 0.24. If crabs within 22 units fit it (shell radius 1.1 to 1.35 times the crab's body radius, still wandering), they form a queue of up to five, sorted by body radius from largest down. The first walks to the shell and swaps. Its old shell goes to the next in line 0.8 s later. The relay ends after five swaps, when nobody fits, or when the shell is lost. Each crab now has a fixed body radius br and a shell radius sr that changes at each swap. Shells carry r. nudg"
     }
   ]
 }
