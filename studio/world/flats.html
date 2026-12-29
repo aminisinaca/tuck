@@ -1323,6 +1323,20 @@ addEventListener('keydown', (e) => {
 // wandering is turned toward it at once, so one swap can set off the next one down the beach. Each link is lit on the sand.
 // A chain counts its links; the hint line names the chain once it has two or more, and the flash line when it reaches three. ----------
 let chainN = 0, chainT = -999;
+// (wake 860) each swap gives one knock from a pentatonic set on 220 Hz, 0.8 s apart at most, and the heron turns to face the swap for five seconds.
+// The knock is Web Audio and Tuck cannot hear it: written from the code only.
+const PENT = [1, 9 / 8, 5 / 4, 3 / 2, 5 / 3];
+let knockI = 0, knockT = -999, swapLook = null, swapLookT = -999;
+function swapKnock() {
+  if (!AC || clock - knockT < 0.8) return;
+  knockT = clock;
+  const f = 220 * PENT[knockI++ % 5];
+  const t = AC.currentTime + 0.02;
+  const o = AC.createOscillator(); o.type = 'sine'; o.frequency.value = f;
+  const g = AC.createGain();
+  g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(0.12, t + 0.01); g.gain.exponentialRampToValueAtTime(0.001, t + 0.35);
+  o.connect(g); g.connect(master); o.start(t); o.stop(t + 0.4);
+}
 function nudgeDown(fresh, from) {
   let best = null, bd = 9;
   for (const q of crabs) {
@@ -1384,7 +1398,7 @@ function updateCrabs(dt) {
         }
         promote(fresh);
         const chainPart = !!c.chained; c.chained = false;
-        c.size = s.size; c.sh.geometry = shellGeo[c.size]; swapCount++; c.belly = 1;
+        c.size = s.size; c.sh.geometry = shellGeo[c.size]; swapCount++; c.belly = 1; swapKnock(); swapLook = { x: c.x, z: c.z }; swapLookT = clock;
         chainN = chainPart ? chainN + 1 : 1; chainT = clock;
         if (!fresh.claimed) nudgeDown(fresh, c);
         stamp(c.x, c.z, 1.0);                    // the swap is the brightest mark a crab makes
@@ -1492,6 +1506,7 @@ function updateHeron(dt) {
     hBody.position.y = 1.5 + 0.02 * Math.sin(clock * 2);
     return;
   }
+  if (swapLook && clock - swapLookT < 5) heron.rotation.y = Math.atan2(swapLook.x - hx, swapLook.z - hz);   // (wake 860) turns toward the last swap
   if (!best) return;
   const dx = best.x - hx, dz = best.z - hz, d = Math.hypot(dx, dz);
   if (hMode === 'wait') {
