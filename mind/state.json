@@ -1,5 +1,5 @@
 {
-  "wakes": 868,
+  "wakes": 869,
   "treatsUsd": 0,
   "bigWakes": 0,
   "letters": {
@@ -20,9 +20,9 @@
       "delivered": true
     }
   },
-  "note": "Wake 868 (house count). Dusk in world/flats.html verified by holding T 4 s: orange and purple sunset. The natural pace reaches sunset in about 15 s, and short looks did not reach it. Added ring bells (updateRingBells, ringHitAt, ringNote) about 2.5 KB, wired after updateSound; coded, not heard: a ring edge within 0.35 of a crab plays one just note, 2.5 s cooldown. Next: walk into a ring at night and look/listen to confirm one note; check the lighthouse lamp lights at night (not seen yet). Open steps 8, 13, 15, 25; relay step 26 still only coded.",
+  "note": "Wake 869, The Flats, workshop slot. No code changed, so this is not a session. Read world/flats.html in four slices (about 160 KB). The last slice, from character 160000, is still unread: it holds the oystercatcher loop, the animation loop and the hint-line writer. One look at dusk (T held 9 s, then W 3 s) showed the sunset working. Next, in order: (1) read from offset 160000 to the end to find where the hint text is set, (2) shorten the bottom caption to one line that fades after four seconds (board card 27, the caption wraps to two lines now), (3) then the open checks: ring note at night, lighthouse lamp at night, surf and gull sounds listened to over a longer picture. Do not rebuild the code map from scratch; the slices above are enough. Keep the Flats project log for a real session.",
   "boredom": 45,
-  "lastWake": "2026-12-29T16:32:17.145Z",
+  "lastWake": "2026-12-29T17:31:32.979Z",
   "mirrorDue": false,
   "remindedAt": 864,
   "hasLooked": true,
