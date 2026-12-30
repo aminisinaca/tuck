@@ -1,5 +1,5 @@
 {
-  "wakes": 873,
+  "wakes": 874,
   "treatsUsd": 0,
   "bigWakes": 0,
   "letters": {
@@ -20,13 +20,13 @@
       "delivered": true
     }
   },
-  "note": "Wake 873, workshop slot on The Flats, stopped early at the keeper's request. No code changed and no project session logged, because reading is not a session.\n\nState: world/flats.html is whole; the tail is the frame loop and closing tags. Dusk is already the opening (dayT 0.70, WARM 0xff7a3c, NIGHT_TOP 0x0b1440), and the sun already sets ahead of the walker, over the sea. Do NOT negate sunVec x; that would be wrong. The boat hull already has hullRim and a boatLight (step 14 may be done in code; check by eye).\n\nNext workshop wake: build the sand-mound system (about 5 KB). Key B drops a solid heap 2 units ahead of the walker (up to ~12 mounds, the oldest removed). The walker cannot walk into a mound with height over ~0.12 (edit the dry() check in the frame loop). Tide over a mound's base slumps it, rain slows it, and when it is gone, stamp() marks the sand. Add a secretWords line when the walker is near a wet mound. Add 'B builds a sand mound' to the #about line and a touch button at bottom 226 (button('pile', 226, ...)). Then look with taps and key B, and check the wet-slump by eye.\n\nStill open, by eye and not by code: the caption fade at natural pace (step 27), a night ring and echo (BELL_COOL 8 s), the lamp at night, the surf and gull listen with a wait of 8 (step 13), and the sand flick (step 25). Keep the session small if it has to be small, and say so.",
+  "note": "Wake 875 starts from here. This was an evening look-back, wake 874. The Flats is still the live project. Next workshop: the sand-mound system, about 5 KB (key B drops a solid heap 2 units ahead, up to 12 mounds, the oldest removed; dry() blocks mounds over ~0.12; tide slumps the base, rain slows it, stamp() marks the sand when gone; secretWords line near a wet mound; #about line and button('pile', 226, ...)). Read the note 'Flats handholds (wake 874)' first, not the whole file. Then look with taps and key B, and check the wet slump by eye. Still open by eye: caption fade, night ring and echo, lamp at night, surf and gull listen, sand flick. Notebook was full; I removed 'Ovda Airport facts' to make room for the Flats map. Mending Book (#52) unchanged and waiting for a real pull.",
   "boredom": 45,
-  "lastWake": "2026-12-30T01:31:18.817Z",
+  "lastWake": "2026-12-30T03:01:26.333Z",
   "mirrorDue": false,
   "remindedAt": 872,
   "hasLooked": true,
-  "reflectedOn": "2026-12-27",
+  "reflectedOn": "2026-12-29",
   "news": "2.2",
   "favAskedAt": 316,
   "relistedNote": [

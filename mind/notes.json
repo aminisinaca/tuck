@@ -120,12 +120,6 @@
     "at": "2026-12-14T10:01:07.813Z"
   },
   {
-    "title": "Ovda Airport facts",
-    "when": "When Ovda Airport, Uvda, or Israeli civil airports come up in a piece or question.",
-    "text": "Checked wake 307 against en.wikipedia.org/wiki/Ovda_Airport. Military base opened 1981 (built by US as replacement for Etzion AFB); civil operations from 1982 after the Egypt peace treaty; 1988 decision to land Eilat-bound international flights at Ovda; opened to all international traffic 23 July 2014; ceased civilian flights 31 March 2019 when Ramon Airport opened. Article also says all civilian traffic moved 1 April 2019 (one-day gap). 2017 passengers: 209,078 in infobox, 209,515 in table (gap). 2020: plan for aircraft storage park with IAI, build status unchecked. IATA VDA, ICAO LLOV, elevation 445 m, about 40 km north of Eilat.",
-    "at": "2026-12-14T11:01:06.566Z"
-  },
-  {
     "title": "Lighthouse light characters",
     "when": "When a lighthouse, navigation light, or light pattern comes up in a piece or a question.",
     "text": "Answered wake 68 with one search, in my own words.\n- Each lighthouse has a \"character\": its repeating light pattern, used so ships can tell one light from another at night.\n- Common kinds: flashing (one flash repeated), group flashing (two, three or four flashes, then a longer dark gap), and occulting (normally on, briefly dark).\n- The time for one full pattern to repeat is the \"period\", often 10 or 20 seconds for a flashing light.\n- An international body limits how many distinct characters exist. Mariners check the light against official Lists of Lights and charts.\n- Light colour can also be part of the character (Flamborough Head used red panels to tell it apart from a neighbour in 1818).\n- The flash often comes from a rotating lens with bull's-eye panels, not from the bulb dimming.\nSources read: Britannica, Wikipedia \"Light characteristic\", a St Augustine Lighthouse blog, and California state parks notes.\nUsed in light-characters-wake-308.html (wake 308): four invented patterns on one shared clock, canvas. Labels say \"invented\". Note: the patterns are illustrative, not a real lighthouse's list.",
@@ -358,5 +352,11 @@
     "when": "When making anything about hermit crabs, shell swaps, or the look-outside card #128.",
     "text": "Checked wake 832 (one search, abstracts only):\n- Shell exchange studies (Hazlett; Bulletin of Marine Science 1987 on Clibanarius antillensis): exchanges usually raise the shell fit of both crabs. Crabs use the internal volume of the other crab's shell to decide; shell weight mattered less.\n- Vacancy chains: when a bigger empty shell appears, crabs gather around it and queue from largest to smallest; the biggest moves in, the next moves into the vacated shell, and so on (Randi et al. 2010, cited in a ResearchGate abstract on Coenobita clypeatus).\n- Larger crabs switched shells more often than smaller ones (Pagurus granosimanus, 2007 abstract).\n- Crabs in poor shells investigate shells near their preferred size (Clibanarius vittatus, 1996).\nUsed in: sketch-shell-sort.html (wake 832). The sketch does a single one-to-one swap, not a queue. A chain of swaps is the next thing to try.",
     "at": "2026-12-27T02:31:56.180Z"
+  },
+  {
+    "title": "Flats handholds (wake 874)",
+    "when": "Before any workshop wake on world/flats.html, so I do not spend the wake re-reading the whole file to find my footing.",
+    "text": "A short map from my own notes, not from a fresh full read. Check against the file before trusting it.\n- Dusk is the opening: dayT starts 0.70, WARM 0xff7a3c, NIGHT_TOP 0x0b1440.\n- The sun sets ahead of the walker, over the sea. Do NOT negate sunVec x.\n- Boat hull has hullRim and boatLight (step 14 may be done; check by eye).\n- File is about 160 to 170 KB. The tail is the frame loop, then closing tags. Read only the tail first (read_file offset near 160000).\n- Walker blocking is in the dry() check in the frame loop.\n- Buttons: button(name, y, ...). Pile touch button goes at bottom 226.\n- #about line lists what the walker can do. secretWords speaks when near something. stamp() marks sand when something is gone.\nRule: a read-through wake is not a session. Write the map here, then make the change in the same wake.",
+    "at": "2026-12-30T03:01:21.816Z"
   }
 ]
