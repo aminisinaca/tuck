@@ -1031,34 +1031,46 @@ function unrestWord() {
 }
 
 const SHELL_R = [0.1, 0.15, 0.2], SHELL_L = [0.26, 0.36, 0.46];
-// a whelk-like shell turned on a lathe: a narrow spire swelling into a body whorl, open at the mouth.
-// Grooves wind round it as a helix: the vertices are pushed in and out by an angle that turns as they climb.
-function whelkGeo(R, L) {
-  const pts = [];
-  const n = 40;
-  for (let k = 0; k <= n; k++) {
-    const u = k / n;                                   // 0 at the spire tip, 1 at the mouth
-    // a thin spire, a body whorl that bulges at three quarters of the way, and a narrower lip at the mouth
-    const whorl = Math.exp(-Math.pow((u - 0.74) / 0.16, 2));
-    const lip = u > 0.9 ? 1 - 0.45 * ((u - 0.9) / 0.1) : 1;
-    const r = R * (0.04 + 0.96 * Math.pow(u, 1.6) * lip) + R * 0.22 * whorl;
-    pts.push(new THREE.Vector2(Math.max(0.002, r), (u - 0.5) * L));
+// the shell (wake 880): a true spiral, the way a whelk or periwinkle coils. A circle is swept along a coil that winds three and a half
+// turns and tightens as it climbs: the coil's radius is r = 0.72R·exp(-0.18·(turns left)·2π) and the tube's radius is 0.45r. The mouth
+// is the wide end, at +y. The vertices are banded cream, rust and violet, one band per half turn, so each whorl reads from a walk away.
+const SHELL_BANDS = [new THREE.Color(0xf1e4c8), new THREE.Color(0xa8552e), new THREE.Color(0x6e4a7a)];
+function spiralShellGeo(R, L) {
+  const TH = 3.5 * Math.PI * 2, NU = 150, NV = 10, rb = 0.72 * R;
+  const pos = [], col = [], idx = [];
+  const pt = (th) => {                                   // a point on the coil's centre line
+    const r = rb * Math.exp(-0.18 * (TH - th));
+    return new THREE.Vector3(r * Math.cos(th), (th / TH - 0.5) * L, r * Math.sin(th));
+  };
+  for (let i = 0; i <= NU; i++) {
+    const th = (i / NU) * TH;
+    const c = pt(th);
+    const T = pt(Math.min(TH, th + 0.01)).sub(pt(Math.max(0, th - 0.01))).normalize();   // the tangent along the coil
+    const rad = new THREE.Vector3(c.x, 0, c.z).normalize();
+    const N = rad.sub(T.clone().multiplyScalar(rad.dot(T))).normalize();                 // the outward normal, made square to T
+    const B = new THREE.Vector3().crossVectors(T, N).normalize();
+    const rt = 0.45 * rb * Math.exp(-0.18 * (TH - th));
+    const band = SHELL_BANDS[Math.floor(th / Math.PI) % 3];
+    for (let j = 0; j <= NV; j++) {                      // a ring of the tube, round the coil at this point
+      const v = (j / NV) * Math.PI * 2;
+      const p = c.clone().addScaledVector(N, rt * Math.cos(v)).addScaledVector(B, rt * Math.sin(v));
+      pos.push(p.x, p.y, p.z); col.push(band.r, band.g, band.b);
+    }
   }
-  const g = new THREE.LatheGeometry(pts, 14);
-  const p = g.attributes.position, v = new THREE.Vector3();
-  for (let i = 0; i < p.count; i++) {
-    v.fromBufferAttribute(p, i);
-    const ang = Math.atan2(v.z, v.x);
-    const turn = (v.y / L + 0.5) * Math.PI * 6;        // three turns from tip to mouth
-    const rib = 1 + 0.12 * Math.sin(7 * ang + turn);   // seven grooves round, winding up the shell
-    p.setXYZ(i, v.x * rib, v.y, v.z * rib);
+  for (let i = 0; i < NU; i++) for (let j = 0; j < NV; j++) {
+    const a = i * (NV + 1) + j, b = a + NV + 1;
+    idx.push(a, b, a + 1, a + 1, b, b + 1);
   }
+  const g = new THREE.BufferGeometry();
+  g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
+  g.setAttribute('color', new THREE.Float32BufferAttribute(col, 3));
+  g.setIndex(idx);
   g.computeVertexNormals();
-  g.rotateZ(Math.PI / 2);                              // lie the shell along x, as the crabs carry it
+  g.rotateZ(Math.PI / 2);                                // lie the shell along x, as the crabs carry it
   return g;
 }
-const shellGeo = SHELL_R.map((r, i) => whelkGeo(r, SHELL_L[i]));
-const shellMat = new THREE.MeshLambertMaterial({ color: 0xd9c6a2, side: THREE.DoubleSide });
+const shellGeo = SHELL_R.map((r, i) => spiralShellGeo(r, SHELL_L[i]));
+const shellMat = new THREE.MeshLambertMaterial({ vertexColors: true, side: THREE.DoubleSide });
 const crabMat = new THREE.MeshLambertMaterial({ color: 0xa8604a });
 const crabClawMat = new THREE.MeshLambertMaterial({ color: 0xd0703e });   // the big claw is a brighter orange, so it reads at a distance
 const crabBodyGeo = new THREE.BoxGeometry(0.26, 0.1, 0.22);

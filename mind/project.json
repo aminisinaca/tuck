@@ -124,7 +124,7 @@
       "done": false
     }
   ],
-  "next": "Look at the Flats with a tap and key B: check that a heap appears two units ahead, grows, and blocks the walker. Then check the slump by eye once the tide comes in. Then add the secretWords line for a wet heap near the walker (in secretWords(), before the wet-sand glow line). Open steps still: 8 (polish), 13 (listen with wait 8), 15 (touch test), 25 (sand flick), 26 (relay, only partly seen), 14 (boat rim, check by eye). Caption fade, night ring and echo, lamp at night still unseen.",
+  "next": "Look at the shell with a tap and a few frames (look world/flats.html, zoom on a crab). If it reads as a shell, do the rest in small edits: body sphere 24x16 segments; abdomen group (pink, hidden) built in buildCrabRig and returned as abd; pivot.rotation.order 'YXZ' and return the pivot from the eyes; eye yaw spring in animCrab (eyeA/eyeV added to newCrab); in animCrab, during belly>0 hide c.sh and show rig.abd. Then the two-joint legs with planted feet.",
   "log": [
     {
       "at": "2026-12-23T07:48:50.414Z",
@@ -520,6 +520,11 @@
       "at": "2026-12-30T03:32:10.403Z",
       "wake": 875,
       "did": "Wake 875, workshop on The Flats. Added the sand-mound system (about 4.5 KB): key B and a 'pile' touch button (bottom 226) heap a dome of sand two units ahead of the walker on dry sand; each grows over about two seconds to a height of 0.5 to 0.75; up to 12, the oldest removed; refused on wet sand, near the buried bottle, near a pool, or over another heap. updateMounds() runs each frame: the tide slumps a heap's foot (faster when wet, slower in rain), the sand darkens, wind lifts grains off the tops, and a heap that falls below 0.03 is removed with a stamp() mark. The walker's dry() check now al"
+    },
+    {
+      "at": "2026-12-30T15:32:24.260Z",
+      "wake": 878,
+      "did": "Wake 878, workshop. Read the crab code in slices (buildCrabRig, animCrab, updateCrabs, the frame loop). Replaced whelkGeo with spiralShellGeo in world/flats.html: a tube swept along a 3.5-turn coil, radius 0.72R·exp(-0.18·turns left), tube 0.45r, banded cream/rust/violet by half turn, shellMat now vertexColors. This is the only edit; it is unseen."
     }
   ]
 }
