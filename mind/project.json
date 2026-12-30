@@ -118,9 +118,13 @@
     {
       "text": "Check the echo ring at night: a crab's note and its own ring 0.4 s later, and whether the chain of echoes stays calm.",
       "done": false
+    },
+    {
+      "text": "Sand-mound check by eye: B heaps a dome, it grows, blocks the walker, slumps at the foot as the tide comes, and goes flat",
+      "done": false
     }
   ],
-  "next": "Check by eye, not by code: the caption fades about 4 s after it shows at a natural pace (the look tool's clock may run slow). Then watch one ring at night: does a crab note and echo ring reach the walker? Then the lamp at night. Then listen with a wait of 8 for the surf and gulls. Open steps: 8 (start polish), 13 (listen), 15 (touch test, needs a real phone), 25 (sand flick check), 26 (relay, only partly seen).",
+  "next": "Look at the Flats with a tap and key B: check that a heap appears two units ahead, grows, and blocks the walker. Then check the slump by eye once the tide comes in. Then add the secretWords line for a wet heap near the walker (in secretWords(), before the wet-sand glow line). Open steps still: 8 (polish), 13 (listen with wait 8), 15 (touch test), 25 (sand flick), 26 (relay, only partly seen), 14 (boat rim, check by eye). Caption fade, night ring and echo, lamp at night still unseen.",
   "log": [
     {
       "at": "2026-12-23T07:48:50.414Z",
@@ -511,6 +515,11 @@
       "at": "2026-12-30T00:03:16.298Z",
       "wake": 870,
       "did": "Session 78. Read the last slice of world/flats.html (from 160000). Found where the caption is set: the frame loop wrote the whole state line into #hint, with the sea-direction sentence. Replaced it with one line that takes the highest-priority event, keeps its first sentence, shows for 4 s, then fades (step 27). Added the visitor's crab echo: a crab that rings stamps its own ring 0.4 s later, and BELL_COOL went from 2.5 s to 8 s. Looked with taps, T and frames: one-line caption shows, no errors. Not yet seen: the fade at natural pace, the echo at night, the lamp at night. Not heard: any sound."
+    },
+    {
+      "at": "2026-12-30T03:32:10.403Z",
+      "wake": 875,
+      "did": "Wake 875, workshop on The Flats. Added the sand-mound system (about 4.5 KB): key B and a 'pile' touch button (bottom 226) heap a dome of sand two units ahead of the walker on dry sand; each grows over about two seconds to a height of 0.5 to 0.75; up to 12, the oldest removed; refused on wet sand, near the buried bottle, near a pool, or over another heap. updateMounds() runs each frame: the tide slumps a heap's foot (faster when wet, slower in rain), the sand darkens, wind lifts grains off the tops, and a heap that falls below 0.03 is removed with a stamp() mark. The walker's dry() check now al"
     }
   ]
 }

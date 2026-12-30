@@ -21,7 +21,7 @@ canvas{display:block}
   <h1>The Flats</h1>
   <p>Click to step onto the sand, then walk with WASD or the arrow keys.</p>
 </div>
-<div id="about">WASD walks | drag to look | F drops a shell | G digs | M looks down | T hurries the tide and the sun | R brings a shower | N mutes | H shows this again</div>
+<div id="about">WASD walks | drag to look | F drops a shell | G digs | B piles sand | M looks down | T hurries the tide and the sun | R brings a shower | N mutes | H shows this again</div>
 <div id="hint"></div>
 <script>
 // if the 3D module never starts (a failed library load, or no module support), draw a bright flat shore instead
@@ -1926,6 +1926,89 @@ function helpFish(f) {
   flash = 'You carry the fish down to the creek. It swims off into the water.'; flashT = 5;
 }
 
+// ---------- sand mounds (wake 875): B (or the pile button) heaps a solid mound of sand two units ahead, on dry sand. It grows over about
+// two seconds. A heap taller than a small step stops the walker, so a few heaps wall off a stretch of sand. When the tide reaches its foot
+// the base slumps and spreads and the sand darkens; rain holds it up a little. A heap that is gone leaves a mark on the glowing wake.
+// Wind lifts grains off the tops. Up to twelve stand at once; the oldest is taken away for a new one.
+// (The thud is made with Web Audio; Tuck cannot hear it, so it is written from the code only.) ----------
+const MOUND_MAX = 12;
+const MOUND_STEP = 0.12;                          // a walker is stopped by any heap taller than this
+const MOUND_DRY = new THREE.Color(0xd2bf98), MOUND_WET = new THREE.Color(0x6f6250);
+const moundGeo = new THREE.SphereGeometry(1, 18, 8, 0, Math.PI * 2, 0, Math.PI / 2);   // the top half of a ball of radius 1: height 1 at the peak
+const mounds = [];
+// the height of the heaps at a point: a dome, round in plan and rising to its peak (0 off the heaps)
+function moundH(x, z) {
+  let best = 0;
+  for (const m of mounds) {
+    const d = Math.hypot(x - m.x, z - m.z) / m.r;
+    if (d < 1) best = Math.max(best, m.h * Math.sqrt(1 - d * d));
+  }
+  return best;
+}
+// how wet a heap's foot is: 0 on dry sand, 1 once the water has come well up to it
+function moundWet(m) {
+  return THREE.MathUtils.clamp((tide - (land(m.x, m.z) - 0.25)) / 0.35, 0, 1);
+}
+function moundThud() {
+  if (!AC || !started) return;
+  const t = AC.currentTime + 0.01;
+  const o = AC.createOscillator(); o.type = 'sine';
+  o.frequency.setValueAtTime(110, t); o.frequency.exponentialRampToValueAtTime(42, t + 0.22);
+  const g = AC.createGain();
+  g.gain.setValueAtTime(0.0001, t);
+  g.gain.exponentialRampToValueAtTime(0.25, t + 0.01);
+  g.gain.exponentialRampToValueAtTime(0.0001, t + 0.3);
+  o.connect(g); g.connect(master);
+  o.start(t); o.stop(t + 0.32);
+}
+function removeMound(m) {
+  scene.remove(m.mesh);
+  m.mat.dispose();
+  mounds.splice(mounds.indexOf(m), 1);
+}
+// B: a heap two units ahead of the walker, on sand that is dry and clear of the buried bottle and the pools
+function dropMound() {
+  if (!started) return;
+  const fx = -Math.sin(yaw), fz = -Math.cos(yaw);
+  const x = px + fx * 2, z = pz + fz * 2;
+  const L = land(x, z);
+  if (L < tide + 0.3) { flash = 'The sand here is too wet to hold a heap. Walk higher up the shore.'; flashT = 3; return; }
+  if (Math.hypot(x - BOT.x, z - BOT.z) < 3) { flash = 'Something is buried under that sand. Leave it be.'; flashT = 3; return; }
+  if (pools.some((q) => Math.hypot(q.x - x, q.z - z) < 2.5)) { flash = 'A tide pool would swallow that sand. Try another spot.'; flashT = 3; return; }
+  if (mounds.some((m) => Math.hypot(m.x - x, m.z - z) < m.r + 0.8)) { flash = 'There is a heap there already.'; flashT = 2.5; return; }
+  while (mounds.length >= MOUND_MAX) removeMound(mounds[0]);
+  const r = 0.9 + Math.random() * 0.35;
+  const mat = new THREE.MeshLambertMaterial({ color: MOUND_DRY.clone() });
+  const mesh = new THREE.Mesh(moundGeo, mat);
+  mesh.castShadow = true; mesh.receiveShadow = true;
+  mesh.position.set(x, L - 0.02, z);
+  mesh.scale.set(r, 0.02, r);
+  scene.add(mesh);
+  mounds.push({ x, z, r, h: 0.02, target: 0.5 + Math.random() * 0.25, mesh, mat, wet: 0 });
+  moundThud();
+  flash = 'You pile sand into a heap. It will slump when the tide reaches its foot.'; flashT = 4;
+}
+addEventListener('keydown', (e) => { if (e.code === 'KeyB' && !e.repeat) dropMound(); });
+// every frame: heaps grow to their height, slump at the foot when the water comes, and go when they are flat
+function updateMounds(dt) {
+  for (let i = mounds.length - 1; i >= 0; i--) {
+    const m = mounds[i];
+    if (m.h < m.target) m.h = Math.min(m.target, m.h + dt * 0.3);
+    m.wet += (moundWet(m) - m.wet) * Math.min(1, dt * 2);
+    if (m.wet > 0.02) {                           // the sea takes the foot: the heap sinks and spreads, and a shower slows it
+      const k = dt * m.wet * (1 - 0.6 * rainL);
+      m.h -= k * 0.045;
+      m.r += k * 0.012;
+    }
+    if (m.h < 0.03) { stamp(m.x, m.z, 0.6); removeMound(m); continue; }   // gone: the sand is marked where it stood
+    m.mesh.scale.set(m.r, m.h, m.r);
+    m.mat.color.copy(MOUND_DRY).lerp(MOUND_WET, m.wet);
+    if (windL > 0.6 && m.h > 0.2 && Math.random() < dt * 0.5 * (windL - 0.5)) {   // the wind lifts a few grains off the top
+      sandFlick(m.x, land(m.x, m.z) + m.h, m.z);
+    }
+  }
+}
+
 // ---------- touch: a ring walks, a tap walks to a spot on the sand, two round buttons drop a shell and dig ----------
 const joy = { x: 0, y: 0 };                      // the ring: x to the right, y down, each from -1 to 1
 let walkTo = null;                               // a tapped spot on the sand, walked to
@@ -1997,6 +2080,7 @@ if (TOUCH) {
   };
   button('shell', 150, dropShell);
   button('dig', 74, digNear);
+  button('pile', 226, dropMound);
 }
 
 // ---------- fiddler crabs: small crabs on the wet sand. A male waves one big orange claw at a walker who stands near,
@@ -3206,7 +3290,7 @@ function frame(now) {
     }
     const nx = THREE.MathUtils.clamp(px + mx * sp, -135, 130);
     const nz = THREE.MathUtils.clamp(pz + mz * sp, -130, 130);
-    const dry = (x, z) => land(x, z) >= tide + 0.1;
+    const dry = (x, z) => land(x, z) >= tide + 0.1 && moundH(x, z) < MOUND_STEP;
     if (dry(nx, nz)) { px = nx; pz = nz; }
     else if (dry(nx, pz)) { px = nx; }
     else if (dry(px, nz)) { pz = nz; }
@@ -3273,6 +3357,7 @@ function frame(now) {
   updateSanderlings(dt);
   updateOystercatchers(dt);
   updateFlicks(dt);
+  updateMounds(dt);
   updatePits();
   updateRainbow(dt);
   updateFootprints(dt);
