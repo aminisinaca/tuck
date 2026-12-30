@@ -1114,8 +1114,8 @@ function leaveQueue(c) {
 // three pairs of jointed legs in two gait sets, and one big claw. The legs swing with the distance walked, so the feet
 // move only when the crab does. A crab that wants a shell stretches its eyestalks toward it and taps with the claw; after
 // a swap it rolls onto its soft belly for a second. Each crab has its own rig, so the parts can move on their own.
-const crabBodyGeo2 = new THREE.SphereGeometry(0.11, 14, 10);
-const crabBellyGeo = new THREE.SphereGeometry(0.095, 12, 8);
+const crabBodyGeo2 = new THREE.SphereGeometry(0.11, 24, 16);   // (wake 880) smoother carapace: 24 by 16, not faceted
+const crabBellyGeo = new THREE.SphereGeometry(0.095, 18, 12);
 const crabBellyMat = new THREE.MeshLambertMaterial({ color: 0xe9cfa6 });
 const crabStalkGeo = (() => { const g = new THREE.CylinderGeometry(0.009, 0.012, 0.07, 6); g.translate(0, 0.035, 0); return g; })();
 const crabBeadGeo = new THREE.SphereGeometry(0.02, 8, 6);
@@ -1145,16 +1145,16 @@ function buildCrabRig() {
     const knee = new THREE.Group(); knee.position.x = 0.11; knee.rotation.z = -0.5;
     knee.add(new THREE.Mesh(crabShinGeo, crabMat));
     hip.add(thigh, knee); group.add(hip);
-    return { hip, knee, phase };
+    return { hip, knee, phase, side, zz, set: phase ? 1 : 0 };   // set: the tripod this leg belongs to
   });
   const eyes = [1, -1].map((side) => {
     const pivot = new THREE.Group();
-    pivot.position.set(side * 0.035, 0.12, 0.1); pivot.rotation.x = -0.2;
+    pivot.position.set(side * 0.035, 0.12, 0.1); pivot.rotation.order = 'YXZ'; pivot.rotation.x = -0.2;   // yaw first, then the tilt
     const stalk = new THREE.Mesh(crabStalkGeo, crabMat);
     const bead = new THREE.Mesh(crabBeadGeo, crabEyeMat);
     const glint = new THREE.Mesh(crabGlintGeo, crabGlintMat);
     pivot.add(stalk, bead, glint); group.add(pivot);
-    return { stalk, bead, glint };
+    return { stalk, bead, glint, pivot };
   });
   const arm = new THREE.Group(); arm.position.set(0.13, 0.1, 0.1);   // out past the dome's side and above its middle, so the claw clears the body (wake 807)
   const claw = new THREE.Group(); claw.position.z = 0.16; claw.scale.setScalar(2.2);   // the one big claw, larger and set further forward so it clears the shell (wake 807)

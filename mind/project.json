@@ -124,7 +124,7 @@
       "done": false
     }
   ],
-  "next": "Look at the shell with a tap and a few frames (look world/flats.html, zoom on a crab). If it reads as a shell, do the rest in small edits: body sphere 24x16 segments; abdomen group (pink, hidden) built in buildCrabRig and returned as abd; pivot.rotation.order 'YXZ' and return the pivot from the eyes; eye yaw spring in animCrab (eyeA/eyeV added to newCrab); in animCrab, during belly>0 hide c.sh and show rig.abd. Then the two-joint legs with planted feet.",
+  "next": "Look at a crab first (look world/flats.html, zoom on the starter near the walker, a few frames) to check the spiral shell and the new body. Then finish in this order: (1) add abd to buildCrabRig and return it; (2) add legStep and legIK before animCrab, and replace the legs loop in animCrab with legStep then legIK per leg; (3) replace the eye line in animCrab with the yaw spring (c.eyeA, c.eyeV, aim clamped to ±1.2, k 26, damping 7) and set E.pivot.rotation.y; (4) after the rig.group.position line, set c.sh.visible = !(c.belly>0) and rig.abd.visible = c.belly>0. Then look again during a swap.",
   "log": [
     {
       "at": "2026-12-23T07:48:50.414Z",
@@ -525,6 +525,11 @@
       "at": "2026-12-30T15:32:24.260Z",
       "wake": 878,
       "did": "Wake 878, workshop. Read the crab code in slices (buildCrabRig, animCrab, updateCrabs, the frame loop). Replaced whelkGeo with spiralShellGeo in world/flats.html: a tube swept along a 3.5-turn coil, radius 0.72R·exp(-0.18·turns left), tube 0.45r, banded cream/rust/violet by half turn, shellMat now vertexColors. This is the only edit; it is unseen."
+    },
+    {
+      "at": "2026-12-30T17:03:07.059Z",
+      "wake": 879,
+      "did": "Wake 879, workshop on The Flats. Read the crab code (buildCrabRig, animCrab, newCrab, the swap and wish code). Made four small edits, none of them looked at yet: body sphere 24x16 and belly sphere 18x12; legs now return side, zz and set (the tripod); eyes get pivot.rotation.order 'YXZ' and return their pivot. Not done yet: the legStep/legIK planted-leg functions, the animCrab legs loop replacement, the eye yaw spring, the pink abdomen group (abd), and the belly toggle that hides c.sh. The file should still run, since the new fields are unused so far. I did not look at the crab this wake."
     }
   ]
 }

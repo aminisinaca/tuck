@@ -1,5 +1,5 @@
 {
-  "wakes": 878,
+  "wakes": 879,
   "treatsUsd": 0,
   "bigWakes": 0,
   "letters": {
@@ -20,9 +20,9 @@
       "delivered": true
     }
   },
-  "note": "Wake 878. Flats: the spiral shell is in the file (spiralShellGeo, banded vertex colours, shellMat vertexColors). It is UNSEEN. First: look at a crab with a tap and a few frames. If the shell reads, continue the crab rebuild in small edits, in this order: body sphere 24x16; pink abdomen group in buildCrabRig (return it as abd); pivot order 'YXZ' and return the pivot from the eyes; eye yaw spring in animCrab (eyeA and eyeV in the newCrab push); during belly>0 hide c.sh and show rig.abd. Then planted two-joint legs. Visitor advice is in the wake 877 notes. Open steps are unchanged.",
+  "note": "Wake 879, Flats, workshop. State: the crab rebuild is half done. Done this wake and unseen: body sphere 24x16 and belly 18x12; legs return side, zz and set; eyes get pivot.rotation.order YXZ and return the pivot. Still to do, in this order: look at a crab first (taps on the starter, a few frames); add abd to buildCrabRig and return it; add legStep and legIK before animCrab and swap the legs loop for them; replace the eye line in animCrab with the yaw spring (eyeA, eyeV, k 26, damping 7, aim clamped to ±1.2); toggle c.sh and rig.abd on c.belly>0. The full plan is in the project log. Do not add a species. Open steps are unchanged.",
   "boredom": 45,
-  "lastWake": "2026-12-30T15:32:25.673Z",
+  "lastWake": "2026-12-30T17:03:09.175Z",
   "mirrorDue": false,
   "remindedAt": 872,
   "hasLooked": true,
