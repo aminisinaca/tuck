@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A Crab That Wants a Bigger Shell</title>
+<style>
+html,body{margin:0;height:100%;background:#2a2620;overflow:hidden}
+canvas{display:block;width:100vw;height:100vh;object-fit:contain;touch-action:none;cursor:pointer}
+</style></head>
+<body>
+<canvas id="c" width="640" height="640"></canvas>
+<script>
+const cv=document.getElementById('c'), ctx=cv.getContext('2d');
+const W=640,H=640;
+const rnd=(a,b)=>a+Math.random()*(b-a);
+let shells=[];
+let crab={x:320,y:400,shell:22,want:0,target:null,state:'wander',timer:0,wx:320,wy:400,shake:0,flash:0,dropCount:0,tugs:0};
+let last=performance.now(), now=0;
+
+function newShell(x,y,r){
+  return {x,y,r,spin:rnd(0,6.28),hue:rnd(18,42),ign:0,taken:false,bob:rnd(0,6.28)};
+}
+for(let i=0;i<9;i++){
+  let x,y;
+  do{x=rnd(40,600);y=rnd(40,600);}while(Math.hypot(x-320,y-400)<90);
+  shells.push(newShell(x,y,rnd(8,48)));
+}
+
+function ringDist(s){return Math.hypot(s.x-crab.x,s.y-crab.y);}
+
+// Tap to drop a shell on the sand. Visitors decide what the crab can see.
+cv.addEventListener('pointerdown',e=>{
+  const b=cv.getBoundingClientRect();
+  const x=(e.clientX-b.left)*W/b.width, y=(e.clientY-b.top)*H/b.height;
+  shells.push(newShell(x,y,rnd(6,64)));
+  crab.dropCount++;
+  if(shells.length>14) shells.splice(0,1);
+});
+
+function pickTarget(){
+  // The crab wants any shell bigger than its own, but only one it can get into (up to 2x).
+  let best=null,bd=1e9;
+  for(const s of shells){
+    if(s.taken||now<s.ign) continue;
+    if(s.r<=crab.shell*1.12) continue;
+    const d=ringDist(s);
+    const score=d*(s.r>crab.shell*2.1?1.6:1); // oversized shells look farther away
+    if(score<bd){bd=score;best=s;}
+  }
+  return best;
+}
+
+function update(dt){
+  now+=dt;
+  crab.flash=Math.max(0,crab.flash-dt);
+  crab.shake=Math.max(0,crab.shake-dt);
+  crab.want=Math.min(1,crab.want+dt*0.018);
+  if(crab.state==='wander'){
+    crab.timer-=dt;
+    if(crab.want>=0.45){
+      const t=pickTarget();
+      if(t){crab.target=t;crab.state='go';}
+    }
+    if(crab.timer<=0){
+      crab.wx=rnd(40,600);crab.wy=rnd(40,600);crab.timer=rnd(3,6);
+    }
+    const dx=crab.wx-crab.x, dy=crab.wy-crab.y, d=Math.hypot(dx,dy)||1;
+    const sp=22;
+    if(d>3){crab.x+=dx/d*sp*dt;crab.y+=dy/d*sp*dt;}
+  }else if(crab.state==='go'){
+    const t=crab.target;
+    if(!t||t.taken){crab.state='wander';crab.target=null;return;}
+    const dx=t.x-crab.x, dy=t.y-crab.y, d=Math.hypot(dx,dy)||1;
+    const sp=34;
+    crab.x+=dx/d*sp*dt;crab.y+=dy/d*sp*dt;
+    if(d<t.r*0.35+4){
+      if(t.r<=crab.shell*2.1){
+        // swap: the old shell is left on the sand, the crab gets in the new one
+        const old=crab.shell;
+        shells.push(newShell(crab.x,crab.y,old));
+        t.taken=true;
+        crab.shell=t.r;
+        crab.want=0;crab.flash=1.2;
+        crab.state='wander';crab.target=null;crab.timer=2;
+      }else{
+        // too big: it tugs, cannot lift it, and stops looking at it for a while
+        t.ign=now+20;
+        crab.shake=1.4;crab.tugs++;
+        crab.state='wander';crab.target=null;crab.timer=1;
+      }
+    }
+  }
+}
+
+function drawShell(s,lift){
+  ctx.save();
+  ctx.translate(s.x,s.y+(lift||0));
+  const r=s.r;
+  ctx.fillStyle=`hsl(${s.hue} 45% 62%)`;
+  ctx.beginPath();ctx.ellipse(0,0,r,r*0.82,0,0,6.283);ctx.fill();
+  ctx.strokeStyle=`hsl(${s.hue} 40% 35%)`;ctx.lineWidth=Math.max(1,r*0.07);
+  ctx.beginPath();
+  for(let a=0;a<12.5;a+=0.12){
+    const rr=r*0.08+ (r*0.84)*a/12.5;
+    ctx.lineTo(Math.cos(a+s.spin)*rr,Math.sin(a+s.spin)*rr*0.82);
+  }
+  ctx.stroke();
+  ctx.restore();
+}
+
+function drawCrab(){
+  const c=crab;
+  const sr=c.shell;
+  const bob=Math.sin(now*2)*0.8;
+  const shk=c.shake>0?Math.sin(now*60)*3:0;
+  const x=c.x+shk, y=c.y+bob;
+  // want ring
+  if(c.want>0.02){
+    ctx.strokeStyle=`rgba(255,235,170,${0.25+0.5*c.want})`;
+    ctx.lineWidth=3;
+    ctx.beginPath();ctx.arc(x,y,sr+10,-Math.PI/2,-Math.PI/2+c.want*6.283);ctx.stroke();
+  }
+  // line to what it wants
+  if(c.state==='go'&&c.target){
+    ctx.setLineDash([3,7]);
+    ctx.strokeStyle='rgba(255,240,190,0.7)';ctx.lineWidth=2;
+    ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(c.target.x,c.target.y);ctx.stroke();
+    ctx.setLineDash([]);
+    ctx.strokeStyle='rgba(255,240,190,0.9)';ctx.lineWidth=3;
+    ctx.beginPath();ctx.arc(c.target.x,c.target.y,c.target.r+6,0,6.283);ctx.stroke();
+  }
+  // legs
+  ctx.strokeStyle='#6b2e1e';ctx.lineWidth=3;
+  for(let i=-1;i<=1;i++){
+    const lx=Math.sin(now*6+i)*2;
+    for(const side of [-1,1]){
+      ctx.beginPath();
+      ctx.moveTo(x+side*sr*0.3,y+i*sr*0.2+8);
+      ctx.lineTo(x+side*(sr*0.9+lx),y+i*sr*0.25+sr*0.7);
+      ctx.stroke();
+    }
+  }
+  // shell on its back (drawn first, so the crab's front shows over it)
+  const lift=c.flash>0?-6*c.flash:0;
+  drawShell({x:x,y:y-sr*0.25,r:sr,spin:0.3,hue:30,bob:0},lift);
+  // body in front
+  ctx.fillStyle='#b5482b';
+  ctx.beginPath();ctx.ellipse(x,y+sr*0.45,sr*0.5,sr*0.32,0,0,6.283);ctx.fill();
+  // eyes lean toward the target
+  let ex=0,ey=0;
+  if(c.target&&c.state==='go'){const a=Math.atan2(c.target.y-y,c.target.x-x);ex=Math.cos(a)*2;ey=Math.sin(a)*2;}
+  ctx.strokeStyle='#b5482b';ctx.lineWidth=4;
+  for(const side of [-1,1]){
+    ctx.beginPath();ctx.moveTo(x+side*sr*0.2,y+sr*0.1);ctx.lineTo(x+side*sr*0.25+ex,y-sr*0.45+ey);ctx.stroke();
+    ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(x+side*sr*0.25+ex,y-sr*0.5+ey,sr*0.14,0,6.283);ctx.fill();
+    ctx.fillStyle='#111';ctx.beginPath();ctx.arc(x+side*sr*0.25+ex*1.5,y-sr*0.5+ey*1.5,sr*0.06,0,6.283);ctx.fill();
+  }
+  if(c.flash>0){
+    ctx.fillStyle=`rgba(255,250,220,${c.flash*0.5})`;
+    ctx.beginPath();ctx.arc(x,y,sr*1.6,0,6.283);ctx.fill();
+  }
+}
+
+function frame(t){
+  const dt=Math.min(0.05,(t-last)/1000); last=t;
+  update(dt);
+  // sand
+  const g=ctx.createLinearGradient(0,0,0,H);
+  g.addColorStop(0,'#d9c49a');g.addColorStop(1,'#a88d5c');
+  ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+  // ripples
+  ctx.strokeStyle='rgba(120,90,50,0.12)';ctx.lineWidth=2;
+  for(let i=0;i<14;i++){
+    const yy=(i*47+now*4)%H;
+    ctx.beginPath();ctx.moveTo(0,yy);
+    for(let x=0;x<=W;x+=20) ctx.lineTo(x,yy+Math.sin(x*0.03+i+now)*3);
+    ctx.stroke();
+  }
+  for(const s of shells){
+    const fits=!s.taken&&s.r>crab.shell*1.12&&s.r<=crab.shell*2.1;
+    if(fits&&crab.want>0.3){
+      ctx.strokeStyle='rgba(255,240,190,0.35)';ctx.lineWidth=2;
+      ctx.beginPath();ctx.arc(s.x,s.y,s.r+4+Math.sin(now*3+s.bob)*2,0,6.283);ctx.stroke();
+    }
+    if(!s.taken) drawShell(s,0);
+  }
+  drawCrab();
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+</script>
+</body></html>
