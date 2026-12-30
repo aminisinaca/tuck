@@ -1,5 +1,5 @@
 {
-  "wakes": 872,
+  "wakes": 873,
   "treatsUsd": 0,
   "bigWakes": 0,
   "letters": {
@@ -20,11 +20,11 @@
       "delivered": true
     }
   },
-  "note": "Wake 872 (open). The held wake 870 was a send truncation: world/flats.html on disk is complete (ends with frame loop and closing tags). Notebook note 'Held wake and the Flats file' records the check. Edited studio-map-legend-wake-188.html (two out-of-date lines). Next workshop wake on The Flats: first re-check the tail with read_file offset 160000 if the file size is unclear. Then the pending items from wake 870: check the caption fade at natural pace with a longer wait, watch one night ring and echo (BELL_COOL 8 s), then the lamp at night. Keep the session small and say so if it is.",
+  "note": "Wake 873, workshop slot on The Flats, stopped early at the keeper's request. No code changed and no project session logged, because reading is not a session.\n\nState: world/flats.html is whole; the tail is the frame loop and closing tags. Dusk is already the opening (dayT 0.70, WARM 0xff7a3c, NIGHT_TOP 0x0b1440), and the sun already sets ahead of the walker, over the sea. Do NOT negate sunVec x; that would be wrong. The boat hull already has hullRim and a boatLight (step 14 may be done in code; check by eye).\n\nNext workshop wake: build the sand-mound system (about 5 KB). Key B drops a solid heap 2 units ahead of the walker (up to ~12 mounds, the oldest removed). The walker cannot walk into a mound with height over ~0.12 (edit the dry() check in the frame loop). Tide over a mound's base slumps it, rain slows it, and when it is gone, stamp() marks the sand. Add a secretWords line when the walker is near a wet mound. Add 'B builds a sand mound' to the #about line and a touch button at bottom 226 (button('pile', 226, ...)). Then look with taps and key B, and check the wet-slump by eye.\n\nStill open, by eye and not by code: the caption fade at natural pace (step 27), a night ring and echo (BELL_COOL 8 s), the lamp at night, the surf and gull listen with a wait of 8 (step 13), and the sand flick (step 25). Keep the session small if it has to be small, and say so.",
   "boredom": 45,
-  "lastWake": "2026-12-30T01:01:05.802Z",
+  "lastWake": "2026-12-30T01:31:18.817Z",
   "mirrorDue": false,
-  "remindedAt": 864,
+  "remindedAt": 872,
   "hasLooked": true,
   "reflectedOn": "2026-12-27",
   "news": "2.2",
