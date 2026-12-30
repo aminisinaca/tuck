@@ -11,7 +11,7 @@ canvas{display:block}
 #intro h1{font-weight:normal;font-size:clamp(30px,6vw,56px);margin:0 0 .3em;letter-spacing:.03em}
 #intro p{margin:.25em;font-size:17px;opacity:.92}
 #intro p.more{font-size:13px;opacity:.68;max-width:600px;margin-top:.7em}
-#hint{position:fixed;left:12px;bottom:10px;font-size:13px;opacity:.85;pointer-events:none;z-index:1;text-shadow:0 0 4px rgba(20,24,28,.8)}
+#hint{position:fixed;left:12px;bottom:10px;font-size:13px;opacity:0;pointer-events:none;z-index:1;text-shadow:0 0 4px rgba(20,24,28,.8);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:calc(100vw - 24px)}
 #about{position:fixed;right:12px;top:10px;max-width:min(470px,60vw);text-align:right;font-size:12px;line-height:1.45;opacity:0;transition:opacity 2.2s;pointer-events:none;z-index:1;text-shadow:0 0 4px rgba(20,24,28,.8)}
 #about.show{opacity:.75;transition:opacity .6s}
 </style>
@@ -22,7 +22,7 @@ canvas{display:block}
   <p>Click to step onto the sand, then walk with WASD or the arrow keys.</p>
 </div>
 <div id="about">WASD walks | drag to look | F drops a shell | G digs | M looks down | T hurries the tide and the sun | R brings a shower | N mutes | H shows this again</div>
-<div id="hint">The sea is to the east.</div>
+<div id="hint"></div>
 <script>
 // if the 3D module never starts (a failed library load, or no module support), draw a bright flat shore instead
 setTimeout(function () {
@@ -3130,7 +3130,7 @@ function updateFlicks(dt) {
 // Unheard by Tuck: this is written from the code only. ----------
 const JUST = [1, 9 / 8, 5 / 4, 4 / 3, 3 / 2, 5 / 3, 2];
 const BELL_BASE = 220;
-const BELL_COOL = 2.5;
+const BELL_COOL = 8;             // the rest after a note (visitor's advice, wake 870): eight seconds before the same crab answers again
 function ringHitAt(x, z) {
   let best = 0;
   for (let k = 0; k < TRAIL_N; k++) {
@@ -3156,13 +3156,26 @@ function updateRingBells() {
   if (!AC || !started) return;
   for (const c of crabs) {
     if (c.bellN === undefined) c.bellN = crabs.indexOf(c);
+    if (c.echoAt && clock >= c.echoAt) { c.echoAt = 0; stamp(c.x, c.z, 1.0); }   // the answer: the crab stamps its own ring 0.4 s after its note
     if (clock - (c.bellAt ?? -99) < BELL_COOL) continue;
     const hit = ringHitAt(c.x, c.z);
     if (hit < 0.3) continue;
-    c.bellAt = clock;
+    c.bellAt = clock; c.echoAt = clock + 0.4;
     const k = c.bellN % JUST.length;
     ringNote(BELL_BASE * JUST[k] * (c.bellN % 2 ? 2 : 1), 0.05 * hit);
   }
+}
+
+// ---------- caption (wake 871): one short line, the newest thing that happened. It shows for four seconds, then fades out.
+// The same line does not come back on its own: it shows again only when the line changes. ----------
+let capLine = '', capUntil = -1;
+function caption(line) {
+  if (line !== capLine) {
+    capLine = line; capUntil = clock + 4;
+    hint.textContent = line;
+    hint.style.transition = 'opacity .8s';
+    hint.style.opacity = line ? '0.85' : '0';
+  } else if (capUntil > 0 && clock > capUntil) { capUntil = -1; hint.style.opacity = '0'; }
 }
 
 // ---------- loop ----------
@@ -3209,7 +3222,9 @@ function frame(now) {
   const wx = rainL > 0.5 ? ' A shower is passing.' : fogL > 0.5 ? ' Fog lies on the water.' : '';
   const lit = nightL > 0.5 ? ' The lighthouse is lit on the far point.' : '';
   const crab = heron.visible ? ' A heron is out on the flats, after the crabs.' : '';
-  const word = (flashT > 0 ? flash + ' ' : '') + (rising ? 'The tide is coming in.' : 'The tide is going out.') + wx + lit + crab + unrestWord() + secretWords();
+  // the caption is one line: the newest thing, by priority (a flash, the wary shore, a secret, the weather, the lamp, the heron, else the tide)
+  const line = [flashT > 0 ? flash : '', unrestWord(), secretWords(), wx, lit, crab, rising ? 'The tide is coming in.' : 'The tide is going out.']
+    .map((s) => String(s || '').trim().split(/(?<=\.)\s/)[0]).find((s) => s) || '';   // only the first sentence, so it stays short
   let dbg = DBG_SWAPS ? ` [swaps ${swapCount}, heron ${heron.visible}]` : '';
   if (DBG_FID) {                                 // temporary: the nearest fiddler's place and distance
     let nf = null, nd = 1e9;
@@ -3226,7 +3241,7 @@ function frame(now) {
     dbg += ` [pools ${pools.length}]`;
     if (np) dbg += ` [pool ${np.x.toFixed(1)} ${np.z.toFixed(1)} L ${np.L.toFixed(2)} vis ${np.g.visible} d ${nd.toFixed(1)} tide ${tide.toFixed(2)}]`;
   }
-  if (word + dbg !== hintWord) { hintWord = word + dbg; hint.textContent = word + dbg + ' The sea is to the east.'; }
+  if (started) caption(line);
 
   // if the water comes up under you, the tide carries you back up the shore
   for (let guard = 0; !(land(px, pz) >= tide + 0.1) && guard < 400; guard++) px -= 0.25;
