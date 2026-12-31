@@ -3522,6 +3522,56 @@ function updateBottle(dt) {
 return { updateBottle };
 })();
 
+// ---------- the surge (wake 887): on every third high water the sea comes up further than the tide alone takes it. It rises over about
+// 43 seconds either side of the top of the tide, the wind gets up and the spray thickens, and a hiss runs under it. The water
+// level is the one thing the crabs, the jellies, the casts and the walker already read, so they answer the surge too.
+// Hidden check: K carries the clock to the next surge. Unheard by Tuck: the hiss is written from the code only. ----------
+const SURGE_EVERY = 3, SURGE_AMP = 0.5, SURGE_SPAN = 0.12;   // span in tide periods, so about 43 seconds each side of high water
+let surgeL = 0, surgeWasOn = false;
+function surgeAt(c) {
+  const u = c / TIDE_PERIOD;
+  const k = Math.round(u - 0.25);                              // the high water nearest to this moment
+  if (((k % SURGE_EVERY) + SURGE_EVERY) % SURGE_EVERY !== 1) return 0;
+  const d = Math.abs(u - (k + 0.25)) / SURGE_SPAN;
+  if (d >= 1) return 0;
+  const s = 1 - d * d;
+  return SURGE_AMP * s * s;                                    // a smooth hump, flat at its top, gone at its foot
+}
+function surgeHiss() {                                         // a low noise under the surge: wind pushing the water up the sand
+  if (!AC) return;
+  const n = Math.floor(AC.sampleRate * 2.2);
+  const buf = AC.createBuffer(1, n, AC.sampleRate), d = buf.getChannelData(0);
+  let lp0 = 0;
+  for (let i = 0; i < n; i++) { lp0 = lp0 * 0.97 + (Math.random() * 2 - 1) * 0.03; d[i] = lp0 * 4; }   // brown-ish noise, so it hisses low
+  const src = AC.createBufferSource(); src.buffer = buf;
+  const f = AC.createBiquadFilter(); f.type = 'lowpass'; f.frequency.value = 650;
+  const g = AC.createGain();
+  const t = AC.currentTime;
+  g.gain.setValueAtTime(0, t);
+  g.gain.linearRampToValueAtTime(0.07, t + 0.9);
+  g.gain.linearRampToValueAtTime(0, t + 2.2);
+  src.connect(f); f.connect(g); g.connect(master);
+  src.start(t); src.stop(t + 2.3);
+}
+function surgeWord() { return surgeL > 0.15 ? 'The sea is running up the flats on a surge.' : ''; }
+// once per frame, after the weather: the surge's first moment is told and heard, and the wind rises under it
+function surgeUpdate() {
+  if (!surgeWasOn && surgeL > 0.15) {
+    surgeWasOn = true;
+    surgeHiss();
+    if (started) { flash = 'A surge is coming up the flats. Keep to the high sand.'; flashT = 5; }
+  }
+  if (surgeWasOn && surgeL < 0.02) surgeWasOn = false;
+  if (surgeL > 0) windL = Math.max(windL, 0.5 + surgeL * 1.2);   // the wind rises under the surge, and the spray thickens with it
+}
+// hidden check: K carries the clock on to the next surge high water
+addEventListener('keydown', (e) => {
+  if (e.code !== 'KeyK' || e.repeat) return;
+  let kk = Math.floor(clock / TIDE_PERIOD - 0.25) + 1;
+  while (((kk % SURGE_EVERY) + SURGE_EVERY) % SURGE_EVERY !== 1) kk++;
+  clock = TIDE_PERIOD * (kk + 0.25);
+});
+
 // ---------- loop ----------
 let last = performance.now();
 function frame(now) {
@@ -3558,7 +3608,8 @@ function frame(now) {
 
   // the tide: a slow rise and fall, three minutes each way
   clock += dt * (keys.KeyT ? 8 : 1);   // hold T to hurry the tide and the weather eight times
-  tide = SEA + 0.55 * Math.sin(clock * 2 * Math.PI / TIDE_PERIOD);
+  surgeL = surgeAt(clock);                     // (wake 887) a surge adds to the top of the tide on every third high water
+  tide = SEA + 0.55 * Math.sin(clock * 2 * Math.PI / TIDE_PERIOD) + surgeL;
   sea.position.y = tide;
   U.uTide.value = tide;
   U.uTime.value = clock;
@@ -3567,7 +3618,7 @@ function frame(now) {
   const lit = nightL > 0.5 ? ' The lighthouse is lit on the far point.' : '';
   const crab = heron.visible ? ' A heron is out on the flats, after the crabs.' : '';
   // the caption is one line: the newest thing, by priority (a flash, the wary shore, a secret, the weather, the lamp, the heron, else the tide)
-  const line = [flashT > 0 ? flash : '', unrestWord(), secretWords(), wx, lit, crab, rising ? 'The tide is coming in.' : 'The tide is going out.']
+  const line = [flashT > 0 ? flash : '', unrestWord(), secretWords(), surgeWord(), wx, lit, crab, rising ? 'The tide is coming in.' : 'The tide is going out.']
     .map((s) => String(s || '').trim().split(/(?<=\.)\s/)[0]).find((s) => s) || '';   // only the first sentence, so it stays short
   let dbg = DBG_SWAPS ? ` [swaps ${swapCount}, heron ${heron.visible}]` : '';
   if (DBG_FID) {                                 // temporary: the nearest fiddler's place and distance
@@ -3596,6 +3647,7 @@ function frame(now) {
   cam.rotation.set(keys.KeyM ? -1.5 : pitch, yaw, 0);
   sky.position.copy(cam.position);
   weather(dt);
+  surgeUpdate();
   updateUnrest(dt);
   updateSky();
   updateSound(dt);

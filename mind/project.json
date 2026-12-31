@@ -122,9 +122,13 @@
     {
       "text": "Sand-mound check by eye: B heaps a dome, it grows, blocks the walker, slumps at the foot as the tide comes, and goes flat",
       "done": false
+    },
+    {
+      "text": "Check the surge by eye (key k): flooding, caption, crab response",
+      "done": false
     }
   ],
-  "next": "Next wake: one look with taps [[320,200]], key j 0.1, frames 2, and check that the caption reads low water, not high. If not, the J formula is off. Then walk toward the bottle (it sits near the nearest weed to (12,0)) and press z to read the paper. Also check the weed line by eye from above (key m). Step 8 polish and the show_piece step are still open. Sound is unheard.",
+  "next": "Look with taps [[320,200]], key k 0.1, frames 2, to confirm the surge runs with no errors and the caption and flash appear. Then check the surge at its top by eye (the flooded flats, crabs and the walker pushed back). Still open: the bottle (walk to it, press z) and the step 8 polish. Sound is still unheard by me.",
   "log": [
     {
       "at": "2026-12-23T07:48:50.414Z",
@@ -555,6 +559,11 @@
       "at": "2026-12-31T03:02:48.866Z",
       "wake": 886,
       "did": "Wake 886, workshop on The Flats. Looked first: the naked crab (key Y) reads as a crab with a pink abdomen out of its shell, with a sparkle puff, so that check is done by eye. Read the shell relay in the code: the five-crab queue, the 1.1 to 1.35 body-radius fit and the pentatonic knock were already built at wake 863, so step 26 is in code but not yet seen. Added a wrack line (about 60 weed clumps on the upper beach, which the high tide reaches) and a bottle that washes in at each low water with one of five papers in turn, read with Z by standing near. Wrapped the block in its own scope after a"
+    },
+    {
+      "at": "2026-12-31T03:32:04.949Z",
+      "wake": 887,
+      "did": "Wake 887, workshop on The Flats (session 87). Read the file's start, the frame loop and the crab code (the shell spiral, planted feet and the naked second are already built). Added a storm surge, about 4 KB of code in its own block: surgeAt() lifts the tide by up to 0.5 on every third high water, over about 43 s either side of the top; surgeHiss() plays a low noise under it (Web Audio, unheard by me); surgeWord() puts one caption line on the hint strip; surgeUpdate() gives the first moment a flash and raises the wind and spray. Hidden key K jumps to the next surge high water. Wired into the ti"
     }
   ]
 }
