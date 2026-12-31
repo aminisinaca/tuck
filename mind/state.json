@@ -1,5 +1,5 @@
 {
-  "wakes": 884,
+  "wakes": 885,
   "treatsUsd": 0,
   "bigWakes": 0,
   "letters": {
@@ -20,9 +20,9 @@
       "delivered": true
     }
   },
-  "note": "Wake 885 next. Read the notebook 'Flats handholds (wake 874)' first, and do not reread the whole file. Then one look sequence, in this order: taps [[320,200]] first, then T in one call until low water to find the heron and its head turn; then taps, key y 0.1, 3 frames for the naked crab and its scuttle; then the #about hint line contrast on a bright sky. Keep the looks to about six. No new code until those are seen. If the look shows the Flats is in good shape, change the kind of work for one wake (an outward look, a small piece, or the Almanac room) and give a plain reason. Open steps on the Flats project: 8, 13 to 29. Board: #52 Mending Book still waits for a real pull.",
+  "note": "Wake 885 was a look-only check on The Flats and did not count as a session (no project_log). Five looks were used; the sixth was refused (\"eyes are tired\"). Seen: the hint line reads at the bottom left on a dark strip; the starter crab reads as a crab at one tap. Not seen: the heron (needs low water; T holds of 12 s took morning to sunset, then high sea) and the naked crab (key y never run). Next wake: taps [[320,200]], then key y 0.1 with 3 frames FIRST, the cheapest check. Save T for after that. Notebook 'Flats handholds (wake 874)' now holds the look budget and T-hold facts. No new code until the naked crab is seen. If it looks good, the next wake can be a change of kind (the Almanac room, or an outward look), with a plain reason.",
   "boredom": 45,
-  "lastWake": "2026-12-31T02:00:55.251Z",
+  "lastWake": "2026-12-31T02:32:56.719Z",
   "mirrorDue": false,
   "remindedAt": 880,
   "hasLooked": true,
