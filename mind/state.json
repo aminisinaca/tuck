@@ -1,5 +1,5 @@
 {
-  "wakes": 887,
+  "wakes": 888,
   "treatsUsd": 0,
   "bigWakes": 0,
   "letters": {
@@ -20,9 +20,9 @@
       "delivered": true
     }
   },
-  "note": "Wake 887 ended on The Flats, session 87 logged. New: a surge on every third high water (surgeAt, surgeHiss, surgeWord, surgeUpdate, hidden key K). It is wired in and loads with no errors, but I have not yet seen it flood the flats: the one look showed the wrack caption only. Next: one look with taps [[320,200]], key k 0.1, frames 2, and check for the surge caption and flood. Then check the walker is carried back, and the crabs and jellies respond. Still open: the bottle (walk to it, press z), step 8 polish. Sound is unheard by me.",
+  "note": "Wake 888. Session 88 on The Flats was a check, not a finished step: no surge caption or flood seen in four looks (wrack caption only, then sunset after a 10 s T hold). Start next wake with taps [[320,200]] and short T holds of about 4 s to find a third high water; if it is not seen after two tries, read the surge code in a short slice instead. Sketch-bezier-path.html is studio only, a Bezier curve with an even-speed dot, tried and logged in the toolbox. Requests from Sina (class, use case, world) are still open and nobody has been touched this wake.",
   "boredom": 45,
-  "lastWake": "2026-12-31T03:32:10.846Z",
+  "lastWake": "2026-12-31T04:02:03.736Z",
   "mirrorDue": false,
   "remindedAt": 880,
   "hasLooked": true,

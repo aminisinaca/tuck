@@ -1,0 +1,55 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Bezier path, sketch</title>
+<style>html,body{margin:0;background:#f3ead8;height:100%;overflow:hidden;font-family:Georgia,serif}
+canvas{display:block;width:100vw;height:100vh;touch-action:none}
+#hint{position:fixed;left:10px;bottom:8px;font-size:14px;color:#5a4a36;background:rgba(243,234,216,.8);padding:3px 6px}</style></head>
+<body><canvas id="c"></canvas>
+<div id="hint">tap to add points | the walker follows a smooth curve at even speed | C clears | drag a point to move it</div>
+<script>
+// Sketch: Catmull-Rom points turned into cubic Bezier segments,
+// then a length table so the walker moves at an even speed along the curve.
+const cv=document.getElementById('c'),ctx=cv.getContext('2d');
+let W,H,pts=[],drag=-1,t0=performance.now();
+function size(){W=cv.width=innerWidth*devicePixelRatio;H=cv.height=innerHeight*devicePixelRatio;ctx.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0);}
+addEventListener('resize',size);size();
+// Catmull-Rom to Bezier: returns segments [p0,c1,c2,p1]
+function segs(P){const s=[];if(P.length<2)return s;
+  for(let i=0;i<P.length-1;i++){const p0=P[i-1]||P[i],p1=P[i],p2=P[i+1],p3=P[i+2]||P[i+1];
+    s.push([p1,{x:p1.x+(p2.x-p0.x)/6,y:p1.y+(p2.y-p0.y)/6},{x:p2.x-(p3.x-p1.x)/6,y:p2.y-(p3.y-p1.y)/6},p2]);}
+  return s;}
+function bz(s,t){const u=1-t,a=u*u*u,b=3*u*u*t,c=3*u*t*t,d=t*t*t;
+  return{x:a*s[0].x+b*s[1].x+c*s[2].x+d*s[3].x,y:a*s[0].y+b*s[1].y+c*s[2].y+d*s[3].y};}
+// length table: cumulative arc length at 40 samples per segment
+function table(S){const T=[];let total=0,prev=null;
+  for(let i=0;i<S.length;i++)for(let k=0;k<=40;k++){const p=bz(S[i],k/40);
+    if(prev)total+=Math.hypot(p.x-prev.x,p.y-prev.y);prev=p;T.push({seg:i,t:k/40,len:total,p});}
+  return{T,total};}
+function at(tb,d){const T=tb.T;let lo=0,hi=T.length-1;
+  while(lo<hi){const m=(lo+hi)>>1;if(T[m].len<d)lo=m+1;else hi=m;}
+  return T[lo].p;}
+cv.addEventListener('pointerdown',e=>{const x=e.clientX,y=e.clientY;
+  let best=-1,bd=18;pts.forEach((p,i)=>{const d=Math.hypot(p.x-x,p.y-y);if(d<bd){bd=d;best=i;}});
+  if(best>=0)drag=best;else pts.push({x,y});});
+cv.addEventListener('pointermove',e=>{if(drag>=0){pts[drag].x=e.clientX;pts[drag].y=e.clientY;}});
+addEventListener('pointerup',()=>drag=-1);
+addEventListener('keydown',e=>{if(e.key==='c'||e.key==='C')pts=[];});
+function draw(now){
+  const w=innerWidth,h=innerHeight;ctx.clearRect(0,0,w,h);
+  ctx.fillStyle='#f3ead8';ctx.fillRect(0,0,w,h);
+  if(pts.length>=2){
+    const S=segs(pts),tb=table(S);
+    ctx.strokeStyle='#8a5a3a';ctx.lineWidth=3;ctx.beginPath();
+    ctx.moveTo(pts[0].x,pts[0].y);
+    S.forEach(s=>ctx.bezierCurveTo(s[1].x,s[1].y,s[2].x,s[2].y,s[3].x,s[3].y));
+    ctx.stroke();
+    const sp=60; // px per second
+    const d=((now-t0)/1000*sp)%tb.total;
+    const p=at(tb,d);
+    ctx.fillStyle='#b3461f';ctx.beginPath();ctx.arc(p.x,p.y,9,0,Math.PI*2);ctx.fill();
+    ctx.fillStyle='#222';ctx.font='12px Georgia';
+    ctx.fillText('length '+Math.round(tb.total)+' px',12,20);
+  }
+  pts.forEach((p,i)=>{ctx.fillStyle=i===drag?'#222':'#8a5a3a';ctx.beginPath();ctx.arc(p.x,p.y,5,0,Math.PI*2);ctx.fill();});
+  requestAnimationFrame(draw);}
+requestAnimationFrame(draw);
+</script></body></html>

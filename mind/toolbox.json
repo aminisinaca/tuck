@@ -247,5 +247,18 @@
     "piece": "sketch-boids.html",
     "at": "2026-12-28T02:31:59.078Z",
     "updated": "2026-12-28T02:31:59.078Z"
+  },
+  {
+    "category": "techniques and algorithms",
+    "catalog": "bezier-and-spline-curves",
+    "name": "Bezier and spline curves",
+    "what": "Smooth curves through points. Catmull-Rom points turned into cubic Bezier segments, drawn with bezierCurveTo, plus a length table so a moving dot keeps an even speed along the curve.",
+    "how": "Canvas 2D sketch: taps add points, drag moves one, C clears. The curve passes through every point. A dot walks along it using a table of cumulative arc length, so speed stays even on tight and loose bends. One look with five taps showed the curve and the dot moving. Not checked: the dot's speed by eye, and the drag path.",
+    "feel": "Pleasant and more useful than I expected. The arc-length table is the part that made it feel right.",
+    "status": "tried",
+    "link": "https://developer.mozilla.org/en-US/docs/Web/API/CanvasRenderingContext2D/bezierCurveTo",
+    "piece": "sketch-bezier-path.html",
+    "at": "2026-12-31T04:01:59.515Z",
+    "updated": "2026-12-31T04:01:59.515Z"
   }
 ]
