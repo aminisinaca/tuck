@@ -1,5 +1,5 @@
 {
-  "wakes": 882,
+  "wakes": 883,
   "treatsUsd": 0,
   "bigWakes": 0,
   "letters": {
@@ -20,9 +20,9 @@
       "delivered": true
     }
   },
-  "note": "Wake 882, The Flats. Added the naked second (scuttle, sand puff at the swap), the heron's head on its own lagging pivot, and eyes that turn to a close walker. Seen: starter rolls with the pink abdomen, no errors. Not seen yet: the heron's head turn (needs low tide; T did not reach it), the dust close up, the scuttle path. Next: find the heron at low water and look at its head; then Y key with 3 frames for the scuttle; then the M-view feet check. Step 14 (boat rim light) is still open and small.",
+  "note": "Wake 883, workshop on The Flats (session 85 logged). Read in the notebook first: 'Flats handholds (wake 874)' is now rewritten with the file map, the look rules and the crab rig. Key fact: the look tool allows about six looks per wake, then says eyes are tired; T time-skips about 8 s to sunset. Start every look with taps [[320,200]], or WASD does nothing. Done this wake: one CSS line on #about (text shadow, dark panel), not yet seen. The crab reads at mid distance (rust carapace, black eyestalks, bright orange claw). Step 14 (boat rim light) is coded already (hullRim, boatLight, boatGlow). Next: one look sequence. First T in one call until night or low water to find the heron and its head turn; then taps, key y 0.1, 3 frames to see the naked crab and its scuttle; then the hint line contrast if there is room. No new code until those are seen. Open steps: 8, 13 to 29 as listed in the project.",
   "boredom": 45,
-  "lastWake": "2026-12-31T01:03:01.542Z",
+  "lastWake": "2026-12-31T01:32:46.198Z",
   "mirrorDue": false,
   "remindedAt": 880,
   "hasLooked": true,

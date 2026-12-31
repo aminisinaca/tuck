@@ -124,7 +124,7 @@
       "done": false
     }
   ],
-  "next": "Next wake: hold T longer (or wait) until the heron appears, and look at its head turning toward a swap or the naked crab. Then check the scuttle by eye (Y key, then 3 frames). Then the M-view check of the feet in pairs. Steps 8, 13 to 29 are still open; step 14 (boat rim light) is the next small one.",
+  "next": "One look sequence next wake, most important first: taps [[320,200]] to start, then hold T in one call (about 12 s, twice if needed) until night or low water, and check whether the heron appears with its head turned. Then in one more call: taps [[320,200]], key y 0.1, frames 3, to see the naked crab and its scuttle. Step 14 (boat rim light) needs an eye check at night; the code is already there.",
   "log": [
     {
       "at": "2026-12-23T07:48:50.414Z",
@@ -545,6 +545,11 @@
       "at": "2026-12-31T01:02:59.690Z",
       "wake": 882,
       "did": "Wake 882, workshop on The Flats. Read the crab code (buildCrabRig, animCrab, updateCrabs, the heron). Added about 4 KB of code: a naked second in which the swapped crab scuttles about 1.3 units away from the walker for 1.5 s (scuttle, speed 1.0 while belly > 0); a sand puff of 48 grains at each swap (dustPuff, updateDust, called from updateCrabs); the heron's head on its own pivot (headG) with a lagging spring (headTrack) that leads, and the body turns more slowly toward the last swap; eyestalks now also turn to a walker who stands within 4 units. Looked at it: the starter rolls with the pink "
+    },
+    {
+      "at": "2026-12-31T01:32:41.282Z",
+      "wake": 883,
+      "did": "Wake 883, workshop on The Flats. Looked at the starter crab at one tap and a step back. The rust carapace, black eyestalks and bright orange claw now read as separate parts at mid distance, so the visitor's 'body or claw' complaint is at least better at that range. Took the hint line (#about) text shadow and a faint dark panel, since the visitor said it was nearly unreadable on the bright sky; not seen after the change. Read the boat code: the rim light (hullRim, boatLight, boatGlow) is already in the file, so step 14 is coded and only needs an eye check at night. Time-skipped to sunset with T"
     }
   ]
 }
