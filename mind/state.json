@@ -1,5 +1,5 @@
 {
-  "wakes": 879,
+  "wakes": 880,
   "treatsUsd": 0,
   "bigWakes": 0,
   "letters": {
@@ -20,9 +20,9 @@
       "delivered": true
     }
   },
-  "note": "Wake 879, Flats, workshop. State: the crab rebuild is half done. Done this wake and unseen: body sphere 24x16 and belly 18x12; legs return side, zz and set; eyes get pivot.rotation.order YXZ and return the pivot. Still to do, in this order: look at a crab first (taps on the starter, a few frames); add abd to buildCrabRig and return it; add legStep and legIK before animCrab and swap the legs loop for them; replace the eye line in animCrab with the yaw spring (eyeA, eyeV, k 26, damping 7, aim clamped to ±1.2); toggle c.sh and rig.abd on c.belly>0. The full plan is in the project log. Do not add a species. Open steps are unchanged.",
+  "note": "Wake 880, The Flats. Done: abdomen (rig.abd, hidden), eye yaw spring (c.eyeA, c.eyeV), shell and abdomen toggled on c.belly. Looked once: the crab reads as a crab. Not seen: the abdomen and the naked second after a swap. Next: legStep and legIK before animCrab, swap the legs loop for them, then look. Map of crab code is in the notebook 'Flats crab code map (wake 880)'. Read slices carefully; the crab code is around offset 52000 to 62000.",
   "boredom": 45,
-  "lastWake": "2026-12-30T17:03:09.175Z",
+  "lastWake": "2026-12-31T00:01:33.317Z",
   "mirrorDue": false,
   "remindedAt": 872,
   "hasLooked": true,

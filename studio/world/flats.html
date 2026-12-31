@@ -1117,6 +1117,8 @@ function leaveQueue(c) {
 const crabBodyGeo2 = new THREE.SphereGeometry(0.11, 24, 16);   // (wake 880) smoother carapace: 24 by 16, not faceted
 const crabBellyGeo = new THREE.SphereGeometry(0.095, 18, 12);
 const crabBellyMat = new THREE.MeshLambertMaterial({ color: 0xe9cfa6 });
+const crabAbdGeo = (() => { const g = new THREE.SphereGeometry(0.06, 12, 8); g.scale(0.8, 0.6, 1.4); g.translate(0, 0.02, -0.11); return g; })();   // (wake 880) the soft abdomen, shown only while the crab is out of its shell
+const crabAbdMat = new THREE.MeshLambertMaterial({ color: 0xe8a0a0 });
 const crabStalkGeo = (() => { const g = new THREE.CylinderGeometry(0.009, 0.012, 0.07, 6); g.translate(0, 0.035, 0); return g; })();
 const crabBeadGeo = new THREE.SphereGeometry(0.02, 8, 6);
 const crabGlintGeo = new THREE.SphereGeometry(0.007, 6, 4);
@@ -1136,6 +1138,7 @@ function buildCrabRig() {
   const belly = new THREE.Mesh(crabBellyGeo, crabBellyMat);
   belly.scale.set(0.85, 0.35, 1.0); belly.position.y = 0.02;
   group.add(body, belly);
+  const abd = new THREE.Mesh(crabAbdGeo, crabAbdMat); abd.visible = false; group.add(abd);
   const legs = CRAB_LEGS.map(([side, zz, phase]) => {
     const hip = new THREE.Group();
     hip.position.set(side * 0.085, 0.1, zz);
@@ -1164,7 +1167,7 @@ function buildCrabRig() {
   claw.add(pincer, jawA, jawB);
   arm.add(new THREE.Mesh(crabArmGeo, crabMat), claw);
   group.add(arm);
-  return { group, legs, eyes, arm };
+  return { group, legs, eyes, arm, abd };
 }
 // every frame: legs step with the distance walked, eyestalks reach for a wanted shell, the claw taps when close,
 // and after a swap the crab rolls onto its belly for a second
@@ -1178,7 +1181,16 @@ function animCrab(c, dt, d) {
     L.knee.rotation.z = -0.5 + 0.25 * Math.max(0, Math.cos(ph)) * c.mv;   // each foot lifts as it swings forward
   }
   const hgt = 0.07 * c.stretch;
-  for (const E of rig.eyes) { E.stalk.scale.y = c.stretch; E.bead.position.y = hgt; E.glint.position.set(0.006, hgt + 0.008, 0.01); }
+  // (wake 880) the eyes turn toward a wanted shell on a spring: relative to the body, clamped to 1.2 radians either way
+  let aim = 0;
+  if (c.st === 'seek' && c.goal) {
+    aim = Math.atan2(c.goal.m.position.x - c.x, c.goal.m.position.z - c.z) - c.g.rotation.y;
+    aim = THREE.MathUtils.clamp(Math.atan2(Math.sin(aim), Math.cos(aim)), -1.2, 1.2);
+  }
+  const h = Math.min(dt, 0.05);
+  c.eyeV += (26 * (aim - c.eyeA) - 7 * c.eyeV) * h;
+  c.eyeA += c.eyeV * h;
+  for (const E of rig.eyes) { E.stalk.scale.y = c.stretch; E.bead.position.y = hgt; E.glint.position.set(0.006, hgt + 0.008, 0.01); E.pivot.rotation.y = c.eyeA; }
   c.tapT += dt;
   const tap = c.st === 'seek' ? tapPulse(c.tapT % 2.6) : 0;   // a seeking crab knocks twice, then pauses (wake 806)
   rig.arm.rotation.x = -0.1 + 0.4 * tap;
@@ -1187,6 +1199,8 @@ function animCrab(c, dt, d) {
   const roll = c.belly > 0 ? Math.sin(Math.PI * (1 - c.belly)) : 0;
   rig.group.rotation.z = -1.9 * roll;         // the soft belly turns up for a second after a swap
   rig.group.position.y = 0.05 * roll;
+  c.sh.visible = !(c.belly > 0);              // (wake 880) naked for the second after a swap: the shell is off and the pink abdomen shows
+  rig.abd.visible = c.belly > 0;
 }
 // the claw's knock: two short beats in each 2.6 second cycle (at 0 and 0.36 s), then a pause before it knocks again
 function tapPulse(t) {
@@ -1300,7 +1314,7 @@ function newCrab(x, z) {
   // Most crabs wear a shell a little bigger than their body; a few wear one too small, like the starter.
   const br = 0.085 + R() * 0.09, sr = br * (0.95 + R() * 0.35), size = sizeOf(sr);
   sh.geometry = shellGeo[size]; sh.scale.setScalar(1.2 * sr / SHELL_R[size]);
-  crabs.push({ g, sh, rig, x, z, size, br, sr, st: 'wander', goal: null, t: 0, tx: x, tz: z, flee: 0, pick: 0, walk: 0, mv: 0, stretch: 1, belly: 0, tapT: 0, moved: false, trail: 0 });
+  crabs.push({ g, sh, rig, x, z, size, br, sr, st: 'wander', goal: null, t: 0, tx: x, tz: z, flee: 0, pick: 0, walk: 0, mv: 0, stretch: 1, belly: 0, eyeA: 0, eyeV: 0, tapT: 0, moved: false, trail: 0 });
 }
 for (let k = 0, guard = 0; k < 14 && guard < 4000; guard++) {
   const x = 4 + R() * 40, z = -60 + R() * 120;
