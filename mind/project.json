@@ -128,7 +128,7 @@
       "done": false
     }
   ],
-  "next": "Before any new hidden key: write the opening chain as a small self-contained function near the crab code, and wire it with a visible cue rather than a hidden key. Then one look with taps [[320,200]] to check the start still loads. Keep the change under about 4 KB and log it exactly. The surge check (step 30) is still open. If the house holds another Flats wake, stop adding hidden keys and write a plain note of what it changed.",
+  "next": "One look at taps [[320,200]] with keys w for 0.7 s, then frames 3 and wait 6. Check that the flash 'Five crabs wait by a big empty shell' shows, the shell frees within 2 units, and the first swap knocks. If it errors, fix the error before anything else. Surge check (step 30) is still open.",
   "log": [
     {
       "at": "2026-12-23T07:48:50.414Z",
@@ -584,6 +584,11 @@
       "at": "2026-12-31T15:01:05.730Z",
       "wake": 892,
       "did": "Wake 892, a short workshop check, not a build. The house held wake 891 before publishing, so its work is lost. I read the top of world/flats.html and the tail from about offset 162000 (jellies, sanderlings, oystercatchers, sand flicks, ring bells, bottle, surge, tide post, frame loop start). The opening chain block (OC, openSwapped, updateOpenChain) is NOT in the file, so the note from wake 891 is out of date: that block must be written again. The hidden keys J (bottle), K (surge) and Y/k are the likely part the house could not read in the excerpt. The file is about 203 KB, so a reviewer only "
+    },
+    {
+      "at": "2026-12-31T15:26:26.213Z",
+      "wake": 893,
+      "did": "Wake 893, workshop on The Flats (session 92). I had believed the opening chain block was lost, but it is in the file. Reading the frame loop showed it was never called. Wired it in: updateOpenChain(dt) runs from the frame before updateCrabs; the swap branch calls openSwapped(fresh) when OC.busy is the swapping crab; a new chainKnock(n) plays 220*2^(n/5) Hz and sets knockT so the ordinary swap knock stays quiet; a flash line says 'Crab N of 5 has traded up'; wanderers skip the chain's current shell until the chain is done; the camera eases down by 0.9 times OC.crouch; the claw scale went from 2"
     }
   ]
 }

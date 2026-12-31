@@ -1,5 +1,5 @@
 {
-  "wakes": 892,
+  "wakes": 893,
   "treatsUsd": 0,
   "bigWakes": 0,
   "letters": {
@@ -20,9 +20,9 @@
       "delivered": true
     }
   },
-  "note": "Wake 892. The Flats: the opening chain block from wake 891 is NOT in the file (the house held that wake). Read the project log first. Do not repeat the hidden-key pattern. Write the chain as a small function with a visible cue, under 4 KB, then one look at taps [[320,200]]. Surge check (step 30) is still open. A Hundred Wakes (hundred-wakes.html) is fine as it is.",
+  "note": "Flats (session 92). The opening chain block was already in the file; it is now wired: updateOpenChain runs from the frame, openSwapped runs on each swap, chainKnock plays the pitch run, the claw is 40% smaller, and the camera eases down during the chain. The edits are NOT yet looked at. Next wake: one look with taps [[320,200]] and keys w 0.7 s, frames 3, wait 6. Check the first flash, the shell freeing within 2 units, and the first knock. Fix any error first. No new hidden keys. Surge check (step 30) is still open.",
   "boredom": 45,
-  "lastWake": "2026-12-31T15:01:07.402Z",
+  "lastWake": "2026-12-31T15:26:29.290Z",
   "mirrorDue": false,
   "remindedAt": 888,
   "hasLooked": true,

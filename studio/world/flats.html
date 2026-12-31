@@ -1162,7 +1162,7 @@ function buildCrabRig() {
     return { stalk, bead, glint, pivot };
   });
   const arm = new THREE.Group(); arm.position.set(0.13, 0.1, 0.1);   // out past the dome's side and above its middle, so the claw clears the body (wake 807)
-  const claw = new THREE.Group(); claw.position.z = 0.16; claw.scale.setScalar(2.2);   // the one big claw, larger and set further forward so it clears the shell (wake 807)
+  const claw = new THREE.Group(); claw.position.z = 0.16; claw.scale.setScalar(1.32);   // the one big claw, larger and set further forward so it clears the shell (wake 807)
   const pincer = new THREE.Mesh(crabPincerGeo, crabClawMat); pincer.scale.set(1, 0.8, 1.5);
   const jawA = new THREE.Mesh(crabJawGeo, crabClawMat); jawA.position.set(0.018, 0, 0.07); jawA.rotation.y = 0.25;
   const jawB = new THREE.Mesh(crabJawGeo, crabClawMat); jawB.position.set(-0.018, 0, 0.07); jawB.rotation.y = -0.25;
@@ -1418,8 +1418,21 @@ const OC = { crabs: [], order: [], shell: null, busy: null, at: 0, started: fals
 }
 const starter = OC.crabs[0];   // the smallest crab, which the old starter rules still name
 // a walker who walks into the big shell frees it; the chain runs on its own clock from then
+// the chain's knock: one short tone per swap, at 220 times 2 to the power n/5 Hz (n counts from 0), so the five knocks climb in pitch.
+// It sets knockT, so the ordinary swap knock stays quiet for the same swap.
+function chainKnock(n) {
+  if (!AC) return;
+  knockT = clock;
+  const t = AC.currentTime + 0.02;
+  const o = AC.createOscillator(); o.type = 'sine'; o.frequency.value = 220 * Math.pow(2, n / 5);
+  const g = AC.createGain();
+  g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.14, t + 0.01); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.3);
+  o.connect(g); g.connect(master); o.start(t); o.stop(t + 0.32);
+}
 function openSwapped(fresh) {                            // the swap hook: the old shell goes to the next crab down the line
   OC.busy = null; OC.n++; OC.idx++; OC.shell = fresh; OC.at = clock + 1.2;
+  chainKnock(OC.n - 1);
+  if (OC.idx < OC.order.length) { flash = 'Crab ' + OC.n + ' of 5 has traded up. The next one goes for its shell.'; flashT = 3.5; }
   if (OC.idx >= OC.order.length) { OC.done = true; flash = 'All five have swapped. The smallest shell is left on the sand.'; flashT = 6; }
 }
 function updateOpenChain(dt) {
@@ -1541,7 +1554,7 @@ function updateCrabs(dt) {
         c.pick = 1; if (c === starter) starter.picks = (starter.picks || 0) + 1;
         let best = null, bd = 45;
         for (const s of shellPile) {
-          if (s.size <= c.size || s.queue.length >= 2 || !isDry(s.m.position.x, s.m.position.z) || (relay && relay.offer === s)) continue;   // a shell the water covers cannot be reached
+          if (s.size <= c.size || s.queue.length >= 2 || !isDry(s.m.position.x, s.m.position.z) || (relay && relay.offer === s) || (OC.shell === s && !OC.done)) continue;   // the chain's shell is kept for its own crabs   // a shell the water covers cannot be reached
           const d = Math.hypot(s.m.position.x - c.x, s.m.position.z - c.z);
           if (d < bd) { bd = d; best = s; }
         }
@@ -1575,6 +1588,7 @@ function updateCrabs(dt) {
           else { q.goal = null; q.st = 'wander'; q.t = 0; }                   // too small for it: go back to wandering
         }
         promote(fresh);
+        if (OC.busy === c) openSwapped(fresh);   // the opening chain: the old shell goes on to the next crab down the line
         const chainPart = !!c.chained; c.chained = false;
         c.size = s.size; c.sr = s.r; c.sh.geometry = shellGeo[c.size]; c.sh.scale.setScalar(1.2 * c.sr / SHELL_R[c.size]); swapCount++; c.belly = 1; scuttle(c); dustPuff(c.x, c.z); swapKnock(); swapLook = { x: c.x, z: c.z }; swapLookT = clock;
         chainN = chainPart ? chainN + 1 : 1; chainT = clock;
@@ -3741,7 +3755,7 @@ function frame(now) {
   // if the water comes up under you, the tide carries you back up the shore
   for (let guard = 0; !(land(px, pz) >= tide + 0.1) && guard < 400; guard++) px -= 0.25;
 
-  const targetY = land(px, pz) + 1.6 + (keys.KeyM ? 70 : 0);   // hold M to rise and look straight down at the flats
+  const targetY = land(px, pz) + 1.6 - 0.9 * OC.crouch + (keys.KeyM ? 70 : 0);   // the camera eases down to about 0.7 while the chain runs   // hold M to rise and look straight down at the flats
   camY += (targetY - camY) * Math.min(1, dt * 8);
   cam.position.set(px, camY, pz);
   cam.rotation.set(keys.KeyM ? -1.5 : pitch, yaw, 0);
@@ -3754,6 +3768,7 @@ function frame(now) {
   bottleSys.updateBottle(dt);
   if (tpSys.near) tpSys.near();
   updateSea();
+  updateOpenChain(dt);                           // the opening chain runs from the frame (wake 893): its visible cue is the flash line
   if (started) updateCrabs(dt);
   for (const c of crabs) animCrab(c, dt, Math.hypot(px - c.x, pz - c.z));                  // the crabs wait for the first tap, so the first swap is seen
   updateWishes(dt);
