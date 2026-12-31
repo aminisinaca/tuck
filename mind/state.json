@@ -1,5 +1,5 @@
 {
-  "wakes": 885,
+  "wakes": 886,
   "treatsUsd": 0,
   "bigWakes": 0,
   "letters": {
@@ -20,9 +20,9 @@
       "delivered": true
     }
   },
-  "note": "Wake 885 was a look-only check on The Flats and did not count as a session (no project_log). Five looks were used; the sixth was refused (\"eyes are tired\"). Seen: the hint line reads at the bottom left on a dark strip; the starter crab reads as a crab at one tap. Not seen: the heron (needs low water; T holds of 12 s took morning to sunset, then high sea) and the naked crab (key y never run). Next wake: taps [[320,200]], then key y 0.1 with 3 frames FIRST, the cheapest check. Save T for after that. Notebook 'Flats handholds (wake 874)' now holds the look budget and T-hold facts. No new code until the naked crab is seen. If it looks good, the next wake can be a change of kind (the Almanac room, or an outward look), with a plain reason.",
+  "note": "Wake 886 (workshop, The Flats, session 86 logged). Read first: the naked crab (key y) reads as a crab with a pink abdomen. Added the wrack line and bottle block (its own scope, bottleSys, updateBottle called from the frame). Z reads the paper near the bottle; J jumps the clock to the next low water. No errors. Not yet seen: the bottle itself. The J look landed on a high-water caption, so check whether J lands on low water and whether the bottle shows. Next: one look with taps [[320,200]], key j 0.1, frames 2; then walk to the bottle and press z; then look from above with m. Step 26 (shell chain) is in code from wake 863, not yet seen.",
   "boredom": 45,
-  "lastWake": "2026-12-31T02:32:56.719Z",
+  "lastWake": "2026-12-31T03:02:51.180Z",
   "mirrorDue": false,
   "remindedAt": 880,
   "hasLooked": true,

@@ -3416,6 +3416,112 @@ function caption(line) {
   } else if (capUntil > 0 && clock > capUntil) { capUntil = -1; hint.style.opacity = '0'; }
 }
 
+// ---------- the wrack line and the bottle (wake 886): at high water the sea leaves a line of weed on the upper beach. At each low
+// water a bottle washes in among it, with a paper inside. Each low water brings a different paper, five in turn. Stand by the
+// bottle and press Z to read it. Z again shuts the paper. Hidden check: J carries the clock to the next low water. ----------
+const bottleSys = (() => {                      // (wake 886) its own scope, so its names cannot clash with the rest of the file
+const wrackRng = rng(1138);                      // its own seed, so the rest of the place does not move
+const WRACK_N = TOUCH ? 30 : 60;
+const wrackSites = [];
+for (let guard = 0; wrackSites.length < WRACK_N && guard < 20000; guard++) {
+  const x = -10 + wrackRng() * 70, z = -60 + wrackRng() * 120;
+  const h = land(x, z);
+  if (h < SEA + 0.3 || h > SEA + 0.6 || creekBand(x, z) > 0.05) continue;   // the band the high tide reaches and the low tide leaves
+  wrackSites.push([x, z]);
+}
+const wrackGeo = new THREE.IcosahedronGeometry(0.5, 1);
+wrackGeo.scale(1, 0.25, 0.7);                    // flat, lumpy clumps of weed
+const wrackMesh = new THREE.InstancedMesh(wrackGeo, new THREE.MeshLambertMaterial({ color: 0xffffff }), Math.max(1, wrackSites.length));
+const WRACK_COLS = [0x4b5a2a, 0x3d3a22, 0x6a5b2e, 0x2f4a3a, 0x5d4a2c];
+const wrackM = new THREE.Matrix4(), wrackQ = new THREE.Quaternion(), wrackP = new THREE.Vector3(), wrackS = new THREE.Vector3(), wrackC = new THREE.Color();
+const WRACK_UP = new THREE.Vector3(0, 1, 0);
+wrackSites.forEach(([x, z], i) => {
+  const s = 0.6 + wrackRng() * 0.8;
+  wrackP.set(x, land(x, z) + 0.03, z);
+  wrackQ.setFromAxisAngle(WRACK_UP, wrackRng() * 6.28);
+  wrackS.set(s, s, s);
+  wrackM.compose(wrackP, wrackQ, wrackS);
+  wrackMesh.setMatrixAt(i, wrackM);
+  wrackMesh.setColorAt(i, wrackC.set(WRACK_COLS[i % WRACK_COLS.length]));
+});
+wrackMesh.receiveShadow = true;
+wrackMesh.frustumCulled = false;
+scene.add(wrackMesh);
+// the bottle goes where the wrack is nearest the start of the beach, so the first low water shows it
+let BOTTLE_AT = [12, 0];
+{
+  let bd = 1e9;
+  for (const [x, z] of wrackSites) { const d = Math.hypot(x - 12, z - 0); if (d < bd) { bd = d; BOTTLE_AT = [x, z]; } }
+}
+const bottleG = new THREE.Group();
+const glassMat = new THREE.MeshLambertMaterial({ color: 0x7fb8a0, transparent: true, opacity: 0.8 });
+const bottleBody = new THREE.Mesh(new THREE.LatheGeometry([
+  new THREE.Vector2(0.001, 0), new THREE.Vector2(0.05, 0), new THREE.Vector2(0.06, 0.04), new THREE.Vector2(0.06, 0.12),
+  new THREE.Vector2(0.025, 0.16), new THREE.Vector2(0.022, 0.2), new THREE.Vector2(0.001, 0.2)
+], 12), glassMat);
+const bottleCork = new THREE.Mesh(new THREE.CylinderGeometry(0.024, 0.024, 0.03, 8), new THREE.MeshLambertMaterial({ color: 0x8a6a40 }));
+bottleCork.position.y = 0.215;
+const bottlePaperMesh = new THREE.Mesh(new THREE.CylinderGeometry(0.018, 0.018, 0.1, 6), new THREE.MeshLambertMaterial({ color: 0xf2ead2 }));
+bottlePaperMesh.rotation.z = Math.PI / 2; bottlePaperMesh.position.y = 0.07;
+bottleG.add(bottleBody, bottleCork, bottlePaperMesh);
+bottleG.scale.setScalar(2.2);
+bottleG.rotation.order = 'YXZ';
+bottleG.rotation.set(0, 0.6, 1.35);              // lying on its side among the weed
+bottleG.visible = false;
+bottleG.castShadow = true;
+scene.add(bottleG);
+const PAPERS = [
+  'To whoever finds this: the big crab on the flat is not lost. She is only looking for a house. Drop an empty shell in front of her and she will do the rest.',
+  'The heron stands still for a long time before it strikes. Watch the water, not the crab.',
+  'I have counted the sanderlings at every low water. They always run a little further along the shore than the day before.',
+  'The lamp on the far point comes on when the light goes. I have never seen it switch off by itself.',
+  'A moon jelly that lies flat on the sand is not dead. It is waiting for water. Carry it past the ebb line and it will pulse away.'
+];
+const paperEl = document.createElement('div');
+paperEl.id = 'paper';
+paperEl.style.cssText = 'position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);max-width:340px;padding:18px 22px;background:#f3ead0;color:#3b2d1c;font:italic 16px/1.5 Georgia,serif;box-shadow:0 8px 30px rgba(0,0,0,.35);border-radius:3px;opacity:0;pointer-events:none;transition:opacity .6s;z-index:5';
+document.body.appendChild(paperEl);
+let paperT = -1, bottlePaper = 0, bottleWash = null, bottleTold = false;
+// the wash turns over at high water, when the bottle is out of sight, so each low water is a new paper
+function washCycle() { return Math.floor(clock / TIDE_PERIOD - 0.25); }
+function showPaper(k) {
+  paperEl.textContent = '\u201C' + PAPERS[k] + '\u201D';
+  paperEl.style.opacity = '1';
+  paperT = 14;
+}
+function hidePaper() { paperEl.style.opacity = '0'; paperT = -1; }
+addEventListener('keydown', (e) => {
+  if (e.code !== 'KeyZ' || !started || e.repeat) return;
+  if (paperT > 0) { hidePaper(); return; }
+  const near = bottleG.visible && Math.hypot(BOTTLE_AT[0] - px, BOTTLE_AT[1] - pz) < 3;
+  if (!near) { flash = 'Nothing to read here. Walk down to the wrack when the tide is out.'; flashT = 2.5; return; }
+  showPaper(bottlePaper);
+  stamp(BOTTLE_AT[0], BOTTLE_AT[1], 1.0);      // the bottle gives off a glow mark as the paper is opened
+});
+// hidden check: J carries the clock on to the next low water, so the bottle can be seen without waiting
+addEventListener('keydown', (e) => {
+  if (e.code !== 'KeyJ' || e.repeat) return;
+  clock = TIDE_PERIOD * (0.75 + Math.floor(clock / TIDE_PERIOD - 0.75) + 1);
+});
+// every frame: the bottle shows only when the tide is well out and its spot is dry; a walker who comes near is told
+function updateBottle(dt) {
+  const [bx, bz] = BOTTLE_AT;
+  const low = tide < SEA - 0.1 && isDry(bx, bz);
+  if (low) {
+    const w = washCycle();
+    if (w !== bottleWash) { bottleWash = w; bottlePaper = ((w % 5) + 5) % 5; bottleTold = false; }
+    bottleG.position.set(bx, land(bx, bz) + 0.1, bz);
+  }
+  bottleG.visible = low;
+  if (low && !bottleTold && started && Math.hypot(bx - px, bz - pz) < 3) {
+    bottleTold = true; flash = 'A bottle is wedged in the wrack. Press Z to open it.'; flashT = 5;
+  }
+  if (paperT > 0) { paperT -= dt; if (paperT <= 0) hidePaper(); }
+}
+
+return { updateBottle };
+})();
+
 // ---------- loop ----------
 let last = performance.now();
 function frame(now) {
@@ -3494,6 +3600,7 @@ function frame(now) {
   updateSky();
   updateSound(dt);
   updateRingBells();
+  bottleSys.updateBottle(dt);
   updateSea();
   if (started) updateCrabs(dt);
   for (const c of crabs) animCrab(c, dt, Math.hypot(px - c.x, pz - c.z));                  // the crabs wait for the first tap, so the first swap is seen

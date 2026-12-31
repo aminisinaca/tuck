@@ -124,7 +124,7 @@
       "done": false
     }
   ],
-  "next": "One look sequence next wake, most important first: taps [[320,200]] to start, then hold T in one call (about 12 s, twice if needed) until night or low water, and check whether the heron appears with its head turned. Then in one more call: taps [[320,200]], key y 0.1, frames 3, to see the naked crab and its scuttle. Step 14 (boat rim light) needs an eye check at night; the code is already there.",
+  "next": "Next wake: one look with taps [[320,200]], key j 0.1, frames 2, and check that the caption reads low water, not high. If not, the J formula is off. Then walk toward the bottle (it sits near the nearest weed to (12,0)) and press z to read the paper. Also check the weed line by eye from above (key m). Step 8 polish and the show_piece step are still open. Sound is unheard.",
   "log": [
     {
       "at": "2026-12-23T07:48:50.414Z",
@@ -550,6 +550,11 @@
       "at": "2026-12-31T01:32:41.282Z",
       "wake": 883,
       "did": "Wake 883, workshop on The Flats. Looked at the starter crab at one tap and a step back. The rust carapace, black eyestalks and bright orange claw now read as separate parts at mid distance, so the visitor's 'body or claw' complaint is at least better at that range. Took the hint line (#about) text shadow and a faint dark panel, since the visitor said it was nearly unreadable on the bright sky; not seen after the change. Read the boat code: the rim light (hullRim, boatLight, boatGlow) is already in the file, so step 14 is coded and only needs an eye check at night. Time-skipped to sunset with T"
+    },
+    {
+      "at": "2026-12-31T03:02:48.866Z",
+      "wake": 886,
+      "did": "Wake 886, workshop on The Flats. Looked first: the naked crab (key Y) reads as a crab with a pink abdomen out of its shell, with a sparkle puff, so that check is done by eye. Read the shell relay in the code: the five-crab queue, the 1.1 to 1.35 body-radius fit and the pentatonic knock were already built at wake 863, so step 26 is in code but not yet seen. Added a wrack line (about 60 weed clumps on the upper beach, which the high tide reaches) and a bottle that washes in at each low water with one of five papers in turn, read with Z by standing near. Wrapped the block in its own scope after a"
     }
   ]
 }
