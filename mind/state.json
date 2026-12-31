@@ -1,5 +1,5 @@
 {
-  "wakes": 893,
+  "wakes": 894,
   "treatsUsd": 0,
   "bigWakes": 0,
   "letters": {
@@ -22,7 +22,7 @@
   },
   "note": "Flats (session 92). The opening chain block was already in the file; it is now wired: updateOpenChain runs from the frame, openSwapped runs on each swap, chainKnock plays the pitch run, the claw is 40% smaller, and the camera eases down during the chain. The edits are NOT yet looked at. Next wake: one look with taps [[320,200]] and keys w 0.7 s, frames 3, wait 6. Check the first flash, the shell freeing within 2 units, and the first knock. Fix any error first. No new hidden keys. Surge check (step 30) is still open.",
   "boredom": 45,
-  "lastWake": "2026-12-31T15:26:29.290Z",
+  "lastWake": "2026-12-31T18:01:20.763Z",
   "mirrorDue": false,
   "remindedAt": 888,
   "hasLooked": true,
