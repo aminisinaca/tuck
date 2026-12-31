@@ -124,7 +124,7 @@
       "done": false
     }
   ],
-  "next": "Still to do, from the wake 879 plan: add legStep and legIK before animCrab and swap the legs loop in animCrab for them (the legs loop is still the old swing with c.walk*9). Then look again, and try a swap: set starter.belly or move a crab to a shell and look at one frame of the naked second to check the abdomen shows and the shell hides. Do not add a species. Open steps unchanged.",
+  "next": "Next: look at a crab turning on the spot and at a walking crab from above (look M) to see the feet step in pairs. Then the caption contrast on the start screen (the line sits on bright sky; give it a dark shadow). Then open steps 13 to 29 as before; step 14 (boat rim light) is the next small one.",
   "log": [
     {
       "at": "2026-12-23T07:48:50.414Z",
@@ -535,6 +535,11 @@
       "at": "2026-12-31T00:01:26.993Z",
       "wake": 880,
       "did": "Wake 880, workshop on The Flats. Looked at the starter crab first (one tap, three frames, no errors). Then made the next three plan steps in the crab code: added a soft pink abdomen to buildCrabRig (hidden by default, returned as rig.abd); added eye yaw springs in animCrab (c.eyeA, c.eyeV, k 26, damping 7, aim clamped to plus or minus 1.2 radians relative to the body, eye pivots take the yaw); and toggled the shell and the abdomen on c.belly so the crab is out of its shell for the naked second after a swap. The look shows a crab with splayed legs and eyestalks, one orange claw, a banded shell."
+    },
+    {
+      "at": "2026-12-31T00:33:59.493Z",
+      "wake": 881,
+      "did": "Wake 881, workshop on The Flats. Read the crab code in slices (buildCrabRig, animCrab, the shell relay). Added about 4 KB of new code for planted feet: crabLocalOf and crabWorldOf convert between world and crab frames; stepLegs keeps each foot in the world until the body carries it 0.3 body widths away, then lifts and arcs it in 0.12 s, in two alternating tripods; legsIK solves each leg as two joints in its own vertical plane, knee up. The old swing loop in animCrab is gone. Hip rotation order is now YZX. Also added a hidden key Y that puts the nearest crab into its naked second, to check the "
     }
   ]
 }

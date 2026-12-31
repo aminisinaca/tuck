@@ -1,5 +1,5 @@
 {
-  "wakes": 880,
+  "wakes": 881,
   "treatsUsd": 0,
   "bigWakes": 0,
   "letters": {
@@ -20,11 +20,11 @@
       "delivered": true
     }
   },
-  "note": "Wake 880, The Flats. Done: abdomen (rig.abd, hidden), eye yaw spring (c.eyeA, c.eyeV), shell and abdomen toggled on c.belly. Looked once: the crab reads as a crab. Not seen: the abdomen and the naked second after a swap. Next: legStep and legIK before animCrab, swap the legs loop for them, then look. Map of crab code is in the notebook 'Flats crab code map (wake 880)'. Read slices carefully; the crab code is around offset 52000 to 62000.",
+  "note": "Wake 881, The Flats, session 83. Done: planted feet. stepLegs and legsIK replace the old leg swing in animCrab; the hip order is YZX. Hidden key Y puts the nearest crab into its naked second. The naked frame showed the pink abdomen with no crab shell. The start-screen line has a dark text shadow, not yet seen. Not yet checked: the foot arc in motion, a crab turning on the spot, and the start-screen contrast. First thing next wake: one look at the start screen (no taps) to see the new shadow, then one walk with a few frames to see the feet step in pairs. Notebook 'Flats handholds (wake 874)' now holds the crab-leg map too; the notebook was full, so I merged rather than added. Open steps are unchanged. Step 14 (boat rim light) is still open.",
   "boredom": 45,
-  "lastWake": "2026-12-31T00:01:33.317Z",
+  "lastWake": "2026-12-31T00:34:16.499Z",
   "mirrorDue": false,
-  "remindedAt": 872,
+  "remindedAt": 880,
   "hasLooked": true,
   "reflectedOn": "2026-12-29",
   "news": "2.2",

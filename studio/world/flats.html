@@ -9,7 +9,8 @@ html,body{margin:0;height:100%;overflow:hidden;background:#1d242b;font-family:Ge
 canvas{display:block}
 #intro{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;background:rgba(14,18,22,.5);cursor:pointer;transition:opacity 1.4s;z-index:2;text-align:center;padding:20px;box-sizing:border-box}
 #intro h1{font-weight:normal;font-size:clamp(30px,6vw,56px);margin:0 0 .3em;letter-spacing:.03em}
-#intro p{margin:.25em;font-size:17px;opacity:.92}
+#intro p{margin:.25em;font-size:17px;opacity:.95;text-shadow:0 1px 3px rgba(20,24,28,.95),0 0 10px rgba(20,24,28,.7)}   /* (wake 881) a dark edge, so the line reads over the bright sky */
+#intro h1{text-shadow:0 2px 6px rgba(20,24,28,.9)}
 #intro p.more{font-size:13px;opacity:.68;max-width:600px;margin-top:.7em}
 #hint{position:fixed;left:12px;bottom:10px;font-size:13px;opacity:0;pointer-events:none;z-index:1;text-shadow:0 0 4px rgba(20,24,28,.8);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:calc(100vw - 24px)}
 #about{position:fixed;right:12px;top:10px;max-width:min(470px,60vw);text-align:right;font-size:12px;line-height:1.45;opacity:0;transition:opacity 2.2s;pointer-events:none;z-index:1;text-shadow:0 0 4px rgba(20,24,28,.8)}
@@ -1143,6 +1144,7 @@ function buildCrabRig() {
     const hip = new THREE.Group();
     hip.position.set(side * 0.085, 0.1, zz);
     if (side < 0) hip.rotation.y = Math.PI;      // the left legs are the right legs turned round
+    hip.rotation.order = 'YZX';                  // (wake 881) yaw first, then the leg's vertical plane: set by legsIK each frame
     hip.rotation.z = -0.25;
     const thigh = new THREE.Mesh(crabLegGeo, crabMat);
     const knee = new THREE.Group(); knee.position.x = 0.11; knee.rotation.z = -0.5;
@@ -1169,17 +1171,72 @@ function buildCrabRig() {
   group.add(arm);
   return { group, legs, eyes, arm, abd };
 }
+// ---------- planted feet (wake 881): a foot stays put in the world until the body has carried it 0.3 body widths from its rest
+// spot. Then it lifts and arcs there in 0.12 s. The legs step in two tripods, one set after the other, so at most three feet
+// leave the sand at once. Each leg is solved in its own vertical plane by two joints, and the knee always bends up.
+const CRAB_STEP_T = 0.12, CRAB_STEP_W = 0.3 * 0.22 * 2.2;   // seconds per step; the trigger distance in world units
+const CRAB_L1 = 0.11, CRAB_L2 = 0.12;                        // thigh and shin lengths, as built in buildCrabRig
+function crabLocalOf(c, wx, wz) {                            // world xz to the crab's own xz (its group is scaled 2.2 and turned)
+  const dx = wx - c.x, dz = wz - c.z, th = c.g.rotation.y, c0 = Math.cos(th), s0 = Math.sin(th);
+  return [(dx * c0 - dz * s0) / 2.2, (dx * s0 + dz * c0) / 2.2];
+}
+function crabWorldOf(c, lx, lz) {                            // the reverse of crabLocalOf
+  const th = c.g.rotation.y, x = lx * 2.2, z = lz * 2.2, c0 = Math.cos(th), s0 = Math.sin(th);
+  return [c.x + x * c0 + z * s0, c.z - x * s0 + z * c0];
+}
+function crabRest(c, L) { return crabWorldOf(c, L.side * 0.22, L.zz * 2.2); }   // where this foot wants to be, in the world
+function stepLegs(c, dt) {
+  if (!c.feet) c.feet = c.rig.legs.map((L) => { const [x, z] = crabRest(c, L); return { x, z, sx: x, sz: z, tx: x, tz: z, t: -1, lift: 0 }; });
+  c.gait = c.gait || 0;
+  const legs = c.rig.legs;
+  let busy = false;
+  for (let i = 0; i < legs.length; i++) {      // the feet already in the air finish their arc first
+    const f = c.feet[i];
+    if (f.t < 0) continue;
+    busy = true;
+    f.t = Math.min(1, f.t + dt / CRAB_STEP_T);
+    const e = f.t * f.t * (3 - 2 * f.t);       // ease in and out of the step
+    f.x = f.sx + (f.tx - f.sx) * e; f.z = f.sz + (f.tz - f.sz) * e;
+    f.lift = 0.035 * Math.sin(Math.PI * f.t);
+    if (f.t >= 1) { f.t = -1; f.lift = 0; }
+  }
+  if (busy) return;
+  for (const s of [c.gait, 1 - c.gait]) {      // then the next tripod: its feet that have drifted too far step together
+    let went = false;
+    legs.forEach((L, i) => {
+      if (L.set !== s) return;
+      const f = c.feet[i], [rx, rz] = crabRest(c, L);
+      if (Math.hypot(rx - f.x, rz - f.z) < CRAB_STEP_W) return;
+      f.sx = f.x; f.sz = f.z; f.tx = rx; f.tz = rz; f.t = 0; went = true;
+    });
+    if (went) { c.gait = 1 - s; return; }
+  }
+}
+function legsIK(c) {
+  const gy = land(c.x, c.z) + 0.02;            // the crab's own height on the sand
+  c.rig.legs.forEach((L, i) => {
+    const f = c.feet[i];
+    const [lx, lz] = crabLocalOf(c, f.x, f.z);
+    const ly = (land(f.x, f.z) + f.lift - gy) / 2.2;
+    const vx = lx - L.side * 0.085, vy = ly - 0.1, vz = lz - L.zz;   // from the hip to the foot, in the rig's own axes
+    const hr = Math.hypot(vx, vz);
+    const D = THREE.MathUtils.clamp(Math.hypot(hr, vy), 0.02, CRAB_L1 + CRAB_L2 - 0.002);
+    const phi = Math.atan2(vy, hr);
+    const alpha = Math.acos(THREE.MathUtils.clamp((CRAB_L1 * CRAB_L1 + D * D - CRAB_L2 * CRAB_L2) / (2 * CRAB_L1 * D), -1, 1));
+    const a1 = phi + alpha;                    // the thigh rises first, so the knee stands above the line to the foot
+    const kx = CRAB_L1 * Math.cos(a1), ky = CRAB_L1 * Math.sin(a1);
+    L.hip.rotation.set(0, Math.atan2(-vz, vx), a1);   // yaw toward the foot, then lift the thigh in that plane
+    L.knee.rotation.z = Math.atan2(vy - ky, hr - kx) - a1;
+  });
+}
 // every frame: legs step with the distance walked, eyestalks reach for a wanted shell, the claw taps when close,
 // and after a swap the crab rolls onto its belly for a second
 function animCrab(c, dt, d) {
   const rig = c.rig;
   c.mv += ((c.moved ? 1 : 0) - c.mv) * Math.min(1, dt * 6);
   c.stretch += ((c.st === 'seek' ? 1.4 : 1) - c.stretch) * Math.min(1, dt * 3);
-  for (const L of rig.legs) {
-    const ph = c.walk * 9 + L.phase;
-    L.hip.rotation.z = -0.25 + 0.3 * Math.sin(ph) * c.mv;
-    L.knee.rotation.z = -0.5 + 0.25 * Math.max(0, Math.cos(ph)) * c.mv;   // each foot lifts as it swings forward
-  }
+  stepLegs(c, dt);                            // (wake 881) planted feet, in two tripods
+  legsIK(c);
   const hgt = 0.07 * c.stretch;
   // (wake 880) the eyes turn toward a wanted shell on a spring: relative to the body, clamped to 1.2 radians either way
   let aim = 0;
@@ -1342,6 +1399,13 @@ function dropShell() {
   if (!relay) startRelay(sh);
 }
 addEventListener('keydown', (e) => { if (e.code === 'KeyF' && started && !e.repeat) dropShell(); });
+// (wake 881) a hidden check: Y makes the nearest crab step out of its shell for its naked second, so the abdomen can be seen without waiting for a swap
+addEventListener('keydown', (e) => {
+  if (e.code !== 'KeyY' || !started || e.repeat) return;
+  let best = null, bd = 1e9;
+  for (const c of crabs) { const d = Math.hypot(c.x - px, c.z - pz); if (d < bd) { bd = d; best = c; } }
+  if (best) best.belly = 1;
+});
 // (wake 809) R brings a shower in at once, so the rain and the puddles it leaves can be seen without waiting for the weather clock
 addEventListener('keydown', (e) => {
   if (e.code !== 'KeyR' || !started || e.repeat) return;
