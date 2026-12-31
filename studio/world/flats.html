@@ -1384,13 +1384,62 @@ for (let k = 0, guard = 0; k < 14 && guard < 4000; guard++) {
   newCrab(x, z); k++;
 }
 for (const z of [-20, 0, 18]) placeShell(14, z, 2);   // a few big empty shells to start with
-// the first crab, four units in front of the walker's start: it is in a shell too small for it, and a bigger empty
-// shell lies two units beyond it, so the swap happens within a few seconds of the first step, unprompted
-newCrab(20, 8);
-const starter = crabs[crabs.length - 1];
-starter.size = 0; starter.sh.geometry = shellGeo[0]; starter.br = 0.15; starter.sr = 0.1;   // (wake 863) its body is bigger than the shell it is in
-const starterShell = placeShell(22, 8.4, 2);
-starterShell.claimed = starter; starter.goal = starterShell; starter.st = 'seek';   // claimed from the start, so no other crab can take it first (wake 802)
+// ---------- the opening chain (session 90, wake 891): the first thing a visitor sees. Five crabs sit in an arc three units ahead of
+// the start, and one big empty shell lies half buried beside the largest. Walk into the shell and it is freed. The largest crab
+// takes it and leaves its own shell on the sand; the next crab down takes that one 1.2 s later, and so on to the smallest.
+// Each crab's body is 1.2 times the one below it, so every old shell fits the next crab (the fit is 1.1 to 1.35 body radii).
+// Each swap knocks at 220 times 2 to the power n/5 Hz, and the camera eases down to about 0.7 units while the chain runs.
+// The smallest shell is left on the sand. Unheard by Tuck: the knocks are written from the code only.
+const OC = { crabs: [], order: [], shell: null, busy: null, at: 0, started: false, done: false, idx: 0, n: 0, crouch: 0, armed: false };
+{
+  const BR0 = 0.09, RATIO = 1.2;
+  const sx = 16 + 3.2 * Math.cos(-0.62), sz = 8 + 3.2 * Math.sin(-0.62);   // beside the largest crab, half buried
+  const shellR = BR0 * Math.pow(RATIO, 5);                                 // 1.2 times the largest body
+  const sMesh = new THREE.Mesh(shellGeo[2], shellMat);
+  sMesh.position.set(sx, land(sx, sz) + 0.02, sz);
+  sMesh.rotation.y = 0.6;
+  sMesh.scale.setScalar(1.8 * shellR / SHELL_R[2]);
+  sMesh.castShadow = true;
+  scene.add(sMesh);
+  OC.shell = { m: sMesh, size: 2, r: shellR, claimed: null, queue: [] };   // not in shellPile until a walker frees it, so no wandering crab can take it
+  for (let k = 0; k < 5; k++) {
+    const ang = (2 - k) * 0.2;
+    const x = 16 + 3.2 * Math.cos(ang), z = 8 + 3.2 * Math.sin(ang);
+    newCrab(x, z);
+    const c = crabs[crabs.length - 1];
+    const br = BR0 * Math.pow(RATIO, k);
+    c.br = br; c.sr = br; c.size = sizeOf(br);
+    c.sh.geometry = shellGeo[c.size]; c.sh.scale.setScalar(1.2 * br / SHELL_R[c.size]);
+    c.st = 'idle'; c.tx = c.x; c.tz = c.z; c.goal = null;
+    c.g.rotation.y = Math.atan2(16 - x, 8 - z);                                   // each faces the start
+    OC.crabs[k] = c;
+  }
+  OC.order = [OC.crabs[4], OC.crabs[3], OC.crabs[2], OC.crabs[1], OC.crabs[0]];   // largest first
+}
+const starter = OC.crabs[0];   // the smallest crab, which the old starter rules still name
+// a walker who walks into the big shell frees it; the chain runs on its own clock from then
+function openSwapped(fresh) {                            // the swap hook: the old shell goes to the next crab down the line
+  OC.busy = null; OC.n++; OC.idx++; OC.shell = fresh; OC.at = clock + 1.2;
+  if (OC.idx >= OC.order.length) { OC.done = true; flash = 'All five have swapped. The smallest shell is left on the sand.'; flashT = 6; }
+}
+function updateOpenChain(dt) {
+  if (!OC.shell) return;
+  if (!OC.started) {
+    if (started && !OC.armed) { OC.armed = true; flash = 'Five crabs wait by a big empty shell. Walk into it.'; flashT = 6; }
+    if (started && Math.hypot(OC.shell.m.position.x - px, OC.shell.m.position.z - pz) < 2.0) {
+      OC.started = true; shellPile.push(OC.shell); OC.at = clock + 0.4;
+      flash = 'The shell is free. The biggest crab goes for it first.'; flashT = 4;
+    }
+    return;
+  }
+  if (OC.done) { OC.crouch = Math.max(0, OC.crouch - dt * 0.4); return; }
+  OC.crouch = Math.min(1, OC.crouch + dt * 0.5);
+  if (OC.busy && OC.busy.st !== 'seek') { OC.busy = null; OC.at = clock + 0.6; }   // a crab that lost its way: offer again
+  if (OC.busy || clock < OC.at) return;
+  const c = OC.order[OC.idx];
+  if (!c || !shellPile.includes(OC.shell)) return;
+  c.goal = OC.shell; c.st = 'seek'; OC.shell.claimed = c; OC.busy = c;
+}
 // the crab the walker has just helped, and when: the heron goes for it first, for a while
 let helpedCrab = null, helpedAt = -999, taughtF = false;
 

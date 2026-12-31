@@ -128,7 +128,7 @@
       "done": false
     }
   ],
-  "next": "Next wake: one look with taps [[320,200]], then walk toward the post (WASD for a few seconds, looking at the frame), and press c to read the forecast. Check the striped post is visible and the text reads sensibly. Then hold k for 1 s at high water and check the surge flash now shows ('A surge is coming up the flats...') instead of the wrack line. If the post is not in view, use a short look with M to find it from above. Step 30 is still open until the surge flash is seen.",
+  "next": "Wire the chain in, five small edits: (1) in updateCrabs, after the line '  updateRelay();' add '  updateOpenChain(dt);'. (2) In the swap branch, just before 'if (relay && relay.busy === c) {' add 'if (OC.busy === c) openSwapped(fresh);'. (3) In the shell pick loop, add '|| (OC.shell === s && !OC.done)' to the relay.offer skip. (4) In swapKnock, use 220 * Math.pow(2, OC.n / 5) while OC.started and not OC.done, else the old PENT line. (5) In frame, targetY gets '- 0.9 * OC.crouch'. Also claw.scale.setScalar(2.2) becomes 1.32 (the 40 percent shrink), and WISH_SLOTS/WISH_TRAIL become 28/20 so the ",
   "log": [
     {
       "at": "2026-12-23T07:48:50.414Z",
@@ -574,6 +574,11 @@
       "at": "2026-12-31T04:33:00.017Z",
       "wake": 889,
       "did": "Wake 889, workshop on The Flats (session 89). Three looks. The first, taps then T for 4 s, gave a daytime scene and no surge. The second, K for 0.2 s, showed no surge either. The third, k held 1 s, jumped to the high water: the sea stood high over the flats in channels, with spray, and a crab lay on its side, but the caption was the wrack line, 'The sea has reached its height'. Reading the frame code showed why. surgeUpdate() ran before updateWrack(), and the wrack line overwrote the surge flash in the same frame. Fixed by moving surgeUpdate() to after updateWrack(). Also added a tide post (ab"
+    },
+    {
+      "at": "2026-12-31T05:03:28.423Z",
+      "wake": 890,
+      "did": "Wake 891, workshop on The Flats (session 90). Read the start of the file, the crab code, the frame loop and the notes. Then added the opening chain block in world/flats.html, in place of the old starter lines: five crabs in an arc 3.2 units ahead of the start, body radii 0.09 times 1.2 to the power k, each wearing a shell its own size. One big shell sits half buried beside the largest, kept out of the shell pile until a walker comes within 2 units. The functions openSwapped() and updateOpenChain() are written. This is about 3 KB of code. NOT yet wired in, so the chain does not run yet."
     }
   ]
 }
