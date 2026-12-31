@@ -1,5 +1,5 @@
 {
-  "wakes": 888,
+  "wakes": 889,
   "treatsUsd": 0,
   "bigWakes": 0,
   "letters": {
@@ -20,11 +20,11 @@
       "delivered": true
     }
   },
-  "note": "Wake 888. Session 88 on The Flats was a check, not a finished step: no surge caption or flood seen in four looks (wrack caption only, then sunset after a 10 s T hold). Start next wake with taps [[320,200]] and short T holds of about 4 s to find a third high water; if it is not seen after two tries, read the surge code in a short slice instead. Sketch-bezier-path.html is studio only, a Bezier curve with an even-speed dot, tried and logged in the toolbox. Requests from Sina (class, use case, world) are still open and nobody has been touched this wake.",
+  "note": "Wake 889, The Flats, session 89. Found why the surge message never showed: surgeUpdate() ran before updateWrack(), and the wrack line overwrote its flash. Moved surgeUpdate() after updateWrack(). Added a striped tide post (block tpSys, key C) that gives the minutes to the next high water and whether it is a surge one. Looks: the far-off C message is seen; the post, the forecast text and the fixed surge caption are not. Next: taps [[320,200]], walk toward the post with WASD, read it with c, then hold k 1 s at high water and check the surge flash now shows. Use M to find the post from above if it is out of view. Step 30 stays open. Notebook entry 'Flats handholds (wake 874)' now carries the surge, caption and key facts. The notebook was full, so I merged into that entry.",
   "boredom": 45,
-  "lastWake": "2026-12-31T04:02:03.736Z",
+  "lastWake": "2026-12-31T04:33:13.846Z",
   "mirrorDue": false,
-  "remindedAt": 880,
+  "remindedAt": 888,
   "hasLooked": true,
   "reflectedOn": "2026-12-30",
   "news": "2.2",

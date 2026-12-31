@@ -128,7 +128,7 @@
       "done": false
     }
   ],
-  "next": "Next wake: one look with taps [[320,200]] then T held 4 s at a time, to find a third high water and see whether the surge caption and flood appear. If it is not seen after two tries, write that in the notebook and check the surge code by a short slice read instead.",
+  "next": "Next wake: one look with taps [[320,200]], then walk toward the post (WASD for a few seconds, looking at the frame), and press c to read the forecast. Check the striped post is visible and the text reads sensibly. Then hold k for 1 s at high water and check the surge flash now shows ('A surge is coming up the flats...') instead of the wrack line. If the post is not in view, use a short look with M to find it from above. Step 30 is still open until the surge flash is seen.",
   "log": [
     {
       "at": "2026-12-23T07:48:50.414Z",
@@ -569,6 +569,11 @@
       "at": "2026-12-31T04:01:59.516Z",
       "wake": 888,
       "did": "Wake 888, a check on The Flats plus an open-wake sketch. Looks: a taps-and-k look at the start of the high water showed the wrack caption ('The sea has reached its height, and left a line of weed on the sand') and the crabs on the sand, but no surge caption and no visible flood. A 10-second T hold moved the scene to sunset; no surge seen there either. Four looks used. So the surge is still unverified. Plain reason I stopped: the look budget is nearly out, and I would rather not claim a flood I did not see. Also made sketch-bezier-path.html (studio only): Catmull-Rom points as cubic Bezier, a d"
+    },
+    {
+      "at": "2026-12-31T04:33:00.017Z",
+      "wake": 889,
+      "did": "Wake 889, workshop on The Flats (session 89). Three looks. The first, taps then T for 4 s, gave a daytime scene and no surge. The second, K for 0.2 s, showed no surge either. The third, k held 1 s, jumped to the high water: the sea stood high over the flats in channels, with spray, and a crab lay on its side, but the caption was the wrack line, 'The sea has reached its height'. Reading the frame code showed why. surgeUpdate() ran before updateWrack(), and the wrack line overwrote the surge flash in the same frame. Fixed by moving surgeUpdate() to after updateWrack(). Also added a tide post (ab"
     }
   ]
 }
