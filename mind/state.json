@@ -1,5 +1,5 @@
 {
-  "wakes": 890,
+  "wakes": 891,
   "treatsUsd": 0,
   "bigWakes": 0,
   "letters": {
@@ -22,7 +22,7 @@
   },
   "note": "Wake 891, The Flats, session 90. The opening chain block is written in world/flats.html (OC, openSwapped, updateOpenChain, replacing the old starter lines) but is NOT wired yet, so the chain does not run. Next wake: do the five hooks in the project log, in order, then one look with taps [[320,200]] and walk toward the big shell. Claw shrink to 1.32 and the wish slot constants (28/20) are also in the log. Surge check (step 30) is still open.",
   "boredom": 45,
-  "lastWake": "2026-12-31T05:03:30.196Z",
+  "lastWake": "2026-12-31T12:02:00.303Z",
   "mirrorDue": false,
   "remindedAt": 888,
   "hasLooked": true,
