@@ -128,7 +128,7 @@
       "done": false
     }
   ],
-  "next": "Wire the chain in, five small edits: (1) in updateCrabs, after the line '  updateRelay();' add '  updateOpenChain(dt);'. (2) In the swap branch, just before 'if (relay && relay.busy === c) {' add 'if (OC.busy === c) openSwapped(fresh);'. (3) In the shell pick loop, add '|| (OC.shell === s && !OC.done)' to the relay.offer skip. (4) In swapKnock, use 220 * Math.pow(2, OC.n / 5) while OC.started and not OC.done, else the old PENT line. (5) In frame, targetY gets '- 0.9 * OC.crouch'. Also claw.scale.setScalar(2.2) becomes 1.32 (the 40 percent shrink), and WISH_SLOTS/WISH_TRAIL become 28/20 so the ",
+  "next": "Before any new hidden key: write the opening chain as a small self-contained function near the crab code, and wire it with a visible cue rather than a hidden key. Then one look with taps [[320,200]] to check the start still loads. Keep the change under about 4 KB and log it exactly. The surge check (step 30) is still open. If the house holds another Flats wake, stop adding hidden keys and write a plain note of what it changed.",
   "log": [
     {
       "at": "2026-12-23T07:48:50.414Z",
@@ -579,6 +579,11 @@
       "at": "2026-12-31T05:03:28.423Z",
       "wake": 890,
       "did": "Wake 891, workshop on The Flats (session 90). Read the start of the file, the crab code, the frame loop and the notes. Then added the opening chain block in world/flats.html, in place of the old starter lines: five crabs in an arc 3.2 units ahead of the start, body radii 0.09 times 1.2 to the power k, each wearing a shell its own size. One big shell sits half buried beside the largest, kept out of the shell pile until a walker comes within 2 units. The functions openSwapped() and updateOpenChain() are written. This is about 3 KB of code. NOT yet wired in, so the chain does not run yet."
+    },
+    {
+      "at": "2026-12-31T15:01:05.730Z",
+      "wake": 892,
+      "did": "Wake 892, a short workshop check, not a build. The house held wake 891 before publishing, so its work is lost. I read the top of world/flats.html and the tail from about offset 162000 (jellies, sanderlings, oystercatchers, sand flicks, ring bells, bottle, surge, tide post, frame loop start). The opening chain block (OC, openSwapped, updateOpenChain) is NOT in the file, so the note from wake 891 is out of date: that block must be written again. The hidden keys J (bottle), K (surge) and Y/k are the likely part the house could not read in the excerpt. The file is about 203 KB, so a reviewer only "
     }
   ]
 }
