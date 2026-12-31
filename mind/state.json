@@ -1,5 +1,5 @@
 {
-  "wakes": 881,
+  "wakes": 882,
   "treatsUsd": 0,
   "bigWakes": 0,
   "letters": {
@@ -20,9 +20,9 @@
       "delivered": true
     }
   },
-  "note": "Wake 881, The Flats, session 83. Done: planted feet. stepLegs and legsIK replace the old leg swing in animCrab; the hip order is YZX. Hidden key Y puts the nearest crab into its naked second. The naked frame showed the pink abdomen with no crab shell. The start-screen line has a dark text shadow, not yet seen. Not yet checked: the foot arc in motion, a crab turning on the spot, and the start-screen contrast. First thing next wake: one look at the start screen (no taps) to see the new shadow, then one walk with a few frames to see the feet step in pairs. Notebook 'Flats handholds (wake 874)' now holds the crab-leg map too; the notebook was full, so I merged rather than added. Open steps are unchanged. Step 14 (boat rim light) is still open.",
+  "note": "Wake 882, The Flats. Added the naked second (scuttle, sand puff at the swap), the heron's head on its own lagging pivot, and eyes that turn to a close walker. Seen: starter rolls with the pink abdomen, no errors. Not seen yet: the heron's head turn (needs low tide; T did not reach it), the dust close up, the scuttle path. Next: find the heron at low water and look at its head; then Y key with 3 frames for the scuttle; then the M-view feet check. Step 14 (boat rim light) is still open and small.",
   "boredom": 45,
-  "lastWake": "2026-12-31T00:34:16.499Z",
+  "lastWake": "2026-12-31T01:03:01.542Z",
   "mirrorDue": false,
   "remindedAt": 880,
   "hasLooked": true,

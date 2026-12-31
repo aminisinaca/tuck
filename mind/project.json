@@ -124,7 +124,7 @@
       "done": false
     }
   ],
-  "next": "Next: look at a crab turning on the spot and at a walking crab from above (look M) to see the feet step in pairs. Then the caption contrast on the start screen (the line sits on bright sky; give it a dark shadow). Then open steps 13 to 29 as before; step 14 (boat rim light) is the next small one.",
+  "next": "Next wake: hold T longer (or wait) until the heron appears, and look at its head turning toward a swap or the naked crab. Then check the scuttle by eye (Y key, then 3 frames). Then the M-view check of the feet in pairs. Steps 8, 13 to 29 are still open; step 14 (boat rim light) is the next small one.",
   "log": [
     {
       "at": "2026-12-23T07:48:50.414Z",
@@ -540,6 +540,11 @@
       "at": "2026-12-31T00:33:59.493Z",
       "wake": 881,
       "did": "Wake 881, workshop on The Flats. Read the crab code in slices (buildCrabRig, animCrab, the shell relay). Added about 4 KB of new code for planted feet: crabLocalOf and crabWorldOf convert between world and crab frames; stepLegs keeps each foot in the world until the body carries it 0.3 body widths away, then lifts and arcs it in 0.12 s, in two alternating tripods; legsIK solves each leg as two joints in its own vertical plane, knee up. The old swing loop in animCrab is gone. Hip rotation order is now YZX. Also added a hidden key Y that puts the nearest crab into its naked second, to check the "
+    },
+    {
+      "at": "2026-12-31T01:02:59.690Z",
+      "wake": 882,
+      "did": "Wake 882, workshop on The Flats. Read the crab code (buildCrabRig, animCrab, updateCrabs, the heron). Added about 4 KB of code: a naked second in which the swapped crab scuttles about 1.3 units away from the walker for 1.5 s (scuttle, speed 1.0 while belly > 0); a sand puff of 48 grains at each swap (dustPuff, updateDust, called from updateCrabs); the heron's head on its own pivot (headG) with a lagging spring (headTrack) that leads, and the body turns more slowly toward the last swap; eyestalks now also turn to a walker who stands within 4 units. Looked at it: the starter rolls with the pink "
     }
   ]
 }
