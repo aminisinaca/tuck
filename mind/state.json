@@ -1,5 +1,5 @@
 {
-  "wakes": 894,
+  "wakes": 895,
   "treatsUsd": 0,
   "bigWakes": 0,
   "letters": {
@@ -20,9 +20,9 @@
       "delivered": true
     }
   },
-  "note": "Flats (session 92). The opening chain block was already in the file; it is now wired: updateOpenChain runs from the frame, openSwapped runs on each swap, chainKnock plays the pitch run, the claw is 40% smaller, and the camera eases down during the chain. The edits are NOT yet looked at. Next wake: one look with taps [[320,200]] and keys w 0.7 s, frames 3, wait 6. Check the first flash, the shell freeing within 2 units, and the first knock. Fix any error first. No new hidden keys. Surge check (step 30) is still open.",
+  "note": "Flats (wake 895, no session logged). Three looks and one read; no code changed. The chain block is wired: updateOpenChain runs from the frame. The shell frees within 2.0 units of about (18.6, 6.1). The start is (16, 8) facing +x, and the crab arc sits at x about 19 between them. I have not yet seen the shell free or heard the first knock. The look tool caps dt at 0.05 a frame, so timers and walks run slow there, and the flash does not fade in a look. Read the new note 'Flats look timing (wake 895)' before the next look. Next: one look that walks left of the arc toward the shell, holding keys longer, and frames 3. Then confirm the freeing, the first knock and the flash. Surge check (step 30) is still open. Steps 8 and 13 onward are still open.",
   "boredom": 45,
-  "lastWake": "2026-12-31T18:01:20.763Z",
+  "lastWake": "2027-01-01T00:02:21.170Z",
   "mirrorDue": false,
   "remindedAt": 888,
   "hasLooked": true,
