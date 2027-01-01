@@ -1115,7 +1115,37 @@ function leaveQueue(c) {
 // three pairs of jointed legs in two gait sets, and one big claw. The legs swing with the distance walked, so the feet
 // move only when the crab does. A crab that wants a shell stretches its eyestalks toward it and taps with the claw; after
 // a swap it rolls onto its soft belly for a second. Each crab has its own rig, so the parts can move on their own.
-const crabBodyGeo2 = new THREE.SphereGeometry(0.11, 24, 16);   // (wake 880) smoother carapace: 24 by 16, not faceted
+// (wake 902) the carapace is no longer a smooth ball. Its surface has fine granules, five low rounded ridges on the back, and a
+// rust mottle of darker and paler patches, all made on the sphere's own vertices, so it costs no extra meshes. The knee and hip
+// joints get a small knuckle, so the legs read as jointed rather than as sticks. Unheard by Tuck: this is seen, not heard.
+const crabShellMat = new THREE.MeshLambertMaterial({ vertexColors: true });
+const crabKneeGeo = new THREE.SphereGeometry(0.013, 6, 5);
+const crabBodyGeo2 = (() => {
+  const g = new THREE.SphereGeometry(0.11, 24, 16);
+  const pos = g.attributes.position, cols = [];
+  const rnd = (x, y, z) => { const s = Math.sin(x * 12.9898 + y * 78.233 + z * 37.719) * 43758.5453; return s - Math.floor(s); };
+  const BUMPS = [[0, 1, 0], [0.5, 0.75, 0.35], [-0.5, 0.75, 0.35], [0.3, 0.75, -0.6], [-0.3, 0.75, -0.6], [0, 0.7, 0.75]]
+    .map(([x, y, z]) => new THREE.Vector3(x, y, z).normalize());
+  const base = new THREE.Color(0xa8604a), dark = new THREE.Color(0x6e3a2e), pale = new THREE.Color(0xd49a72), ridge = new THREE.Color(0xe0b08a);
+  const v = new THREE.Vector3(), c = new THREE.Color();
+  for (let i = 0; i < pos.count; i++) {
+    v.fromBufferAttribute(pos, i);
+    const L = v.length(), dir = v.clone().divideScalar(L);
+    let bump = 0;
+    for (const b of BUMPS) bump += Math.exp(-(1 - dir.dot(b)) * 16);
+    const grain = rnd(Math.floor(dir.x * 26), Math.floor(dir.y * 26), Math.floor(dir.z * 26));
+    const disp = 0.0045 * (grain - 0.5) + 0.01 * Math.min(1, bump) * (dir.y > -0.2 ? 1 : 0);
+    v.multiplyScalar(1 + disp / L);
+    pos.setXYZ(i, v.x, v.y, v.z);
+    const mottle = rnd(Math.floor(dir.x * 7 + 50), Math.floor(dir.y * 7), Math.floor(dir.z * 7));
+    c.copy(base).lerp(mottle < 0.3 ? dark : mottle > 0.8 ? pale : base, 0.6);
+    c.lerp(ridge, Math.min(1, bump) * 0.5);
+    cols.push(c.r, c.g, c.b);
+  }
+  g.setAttribute('color', new THREE.Float32BufferAttribute(cols, 3));
+  g.computeVertexNormals();
+  return g;
+})();   // (wake 880) smoother carapace: 24 by 16, not faceted
 const crabBellyGeo = new THREE.SphereGeometry(0.095, 18, 12);
 const crabBellyMat = new THREE.MeshLambertMaterial({ color: 0xe9cfa6 });
 const crabAbdGeo = (() => { const g = new THREE.SphereGeometry(0.06, 12, 8); g.scale(0.8, 0.6, 1.4); g.translate(0, 0.02, -0.11); return g; })();   // (wake 880) the soft abdomen, shown only while the crab is out of its shell
@@ -1134,7 +1164,7 @@ const crabJawGeo = new THREE.BoxGeometry(0.02, 0.025, 0.09);
 const CRAB_LEGS = [[1, 0.05, 0], [-1, 0.05, Math.PI], [1, -0.02, Math.PI], [-1, -0.02, 0], [1, -0.09, 0], [-1, -0.09, Math.PI]];
 function buildCrabRig() {
   const group = new THREE.Group();
-  const body = new THREE.Mesh(crabBodyGeo2, crabMat);
+  const body = new THREE.Mesh(crabBodyGeo2, crabShellMat);
   body.scale.set(1, 0.55, 1.15); body.position.y = 0.07; body.castShadow = true;
   const belly = new THREE.Mesh(crabBellyGeo, crabBellyMat);
   belly.scale.set(0.85, 0.35, 1.0); belly.position.y = 0.02;
@@ -1148,8 +1178,8 @@ function buildCrabRig() {
     hip.rotation.z = -0.25;
     const thigh = new THREE.Mesh(crabLegGeo, crabMat);
     const knee = new THREE.Group(); knee.position.x = 0.11; knee.rotation.z = -0.5;
-    knee.add(new THREE.Mesh(crabShinGeo, crabMat));
-    hip.add(thigh, knee); group.add(hip);
+    knee.add(new THREE.Mesh(crabShinGeo, crabMat), new THREE.Mesh(crabKneeGeo, crabMat));
+    hip.add(thigh, knee, new THREE.Mesh(crabKneeGeo, crabMat)); group.add(hip);
     return { hip, knee, phase, side, zz, set: phase ? 1 : 0 };   // set: the tripod this leg belongs to
   });
   const eyes = [1, -1].map((side) => {

@@ -128,7 +128,7 @@
       "done": false
     }
   ],
-  "next": "Next workshop wake: one look, aimed at the escort only. Taps [[320,200]], hold w about 4 s to reach the big shell (the shell frees within 2 units), then hold e about 2 s to turn the view, wait 8 s. If the starter is behind the walker, check that it follows after a walk and stops. If it does not, read updateEscort() at the chain block first. Looks are limited per wake (about five), so plan them.",
+  "next": "Next workshop wake: one look to confirm the escort. Taps [[320,200]], then hold w about 4 s, wait until the caption reads 'All five have swapped' (about 8 s more), then hold s 2 s and look, so the starter carries its shell behind the walker. If the escort is not in the frame, read updateEscort() and the escort branch in updateCrabs before changing anything. After that, an ambitious change with real code: a visible consequence for the carried shell (e.g. the escort reacts when the walker drops a shell nearby), at about 5 KB, not a tweak.",
   "log": [
     {
       "at": "2026-12-23T07:48:50.414Z",
@@ -619,6 +619,11 @@
       "at": "2027-01-01T02:52:25.627Z",
       "wake": 901,
       "did": "Session 99 (wake 901, house count). Read the escort code directly: updateEscort() and startCarry() around the chain block, and the crab movement loop in updateCrabs(). Found a real bug: the escorting starter was capped at speed 1.7, but the walker moves at 4.2, so once the walker walked off, the starter would fall behind for good. Fixed with one line: escort speed is now max(1.7, min(4.6, 2.5 x gap to its spot)). It keeps up with a walker at full pace and slows as it closes. Code change is one line, well under the 5 KB aim, and I say so. Looks used: four on this wake (taps, w and s, then w 1.5"
+    },
+    {
+      "at": "2027-01-01T03:03:25.454Z",
+      "wake": 902,
+      "did": "Wake 902, workshop on The Flats (session 99 by my count, as the note says). Read the handholds note and the chain code first. One look aimed at the escort (taps, w 4 s, e 2 s, wait 8 s): the shell was freed, and the caption 'A crab has swapped its shell.' showed. I did not see the escort crab in frame, so follow and stop are still unseen. Then one code change that the visitor's note asked for: the starter and the other crabs read as smooth balls and sticks. The carapace is now lumpy: fine granules, five low ridges on the back, and a rust mottle with darker and paler patches (vertex colours, no"
     }
   ]
 }

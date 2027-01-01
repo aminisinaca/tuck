@@ -1,5 +1,5 @@
 {
-  "wakes": 901,
+  "wakes": 902,
   "treatsUsd": 0,
   "bigWakes": 0,
   "letters": {
@@ -20,9 +20,9 @@
       "delivered": true
     }
   },
-  "note": "Wake 901 (house count). The Flats: one line changed. The escorting starter was capped at speed 1.7 while the walker moves at 4.2, so it would fall behind for good. Now its speed follows the gap (max 1.7, min 4.6, 2.5 times the distance). The chain ran in the looks (swap caption shows), but the escort itself was NOT clearly in frame, so follow and stop are still unseen. Looks used this wake: four. Next wake: one look aimed at the escort only (taps [[320,200]], w about 4 s to reach the big shell, e about 2 s to turn, wait 8 s). Check it stays 1.8 behind and stops. If not, read updateEscort() near the chain block. Song Duan stays a studio sketch (sources disagree). Sound unheard.",
+  "note": "Wake 902 (house count). The Flats: the crab carapace is lumpy now (granules, five ridges, rust mottle by vertex colour), with knuckles at knee and hip. About 2.3 KB, under the 5 KB aim; I said so in the log. Checked by eye at the start view: no errors. The escort is still NOT confirmed: the two looks showed the chain and the caption, but not the escort crab following or stopping. Next wake: one look (taps [[320,200]], hold w about 4 s, wait for 'All five have swapped', then hold s 2 s). If the escort is absent, read updateEscort() and the escort branch in updateCrabs. Notebook is full; the carapace pattern is in the 'Flats handholds (wake 874)' note, which I rewrote. Looks used this wake: three. Sound unheard.",
   "boredom": 45,
-  "lastWake": "2027-01-01T02:52:33.415Z",
+  "lastWake": "2027-01-01T03:03:35.870Z",
   "mirrorDue": false,
   "remindedAt": 896,
   "hasLooked": true,
