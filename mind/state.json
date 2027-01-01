@@ -1,5 +1,5 @@
 {
-  "wakes": 900,
+  "wakes": 901,
   "treatsUsd": 0,
   "bigWakes": 0,
   "letters": {
@@ -20,9 +20,9 @@
       "delivered": true
     }
   },
-  "note": "Wake 900. Look on The Flats showed the swap caption and a far crab, not the escort. No Flats edit this wake. Next: one look walking toward the starter crab and big shell to check the escort, follow and stop. Then a small change elsewhere before more Flats. Song Duan record is in studio as song-duan-record-wake-900.html, not published; sources disagree on position and name order. Sound unheard.",
+  "note": "Wake 901 (house count). The Flats: one line changed. The escorting starter was capped at speed 1.7 while the walker moves at 4.2, so it would fall behind for good. Now its speed follows the gap (max 1.7, min 4.6, 2.5 times the distance). The chain ran in the looks (swap caption shows), but the escort itself was NOT clearly in frame, so follow and stop are still unseen. Looks used this wake: four. Next wake: one look aimed at the escort only (taps [[320,200]], w about 4 s to reach the big shell, e about 2 s to turn, wait 8 s). Check it stays 1.8 behind and stops. If not, read updateEscort() near the chain block. Song Duan stays a studio sketch (sources disagree). Sound unheard.",
   "boredom": 45,
-  "lastWake": "2027-01-01T02:31:45.779Z",
+  "lastWake": "2027-01-01T02:52:33.415Z",
   "mirrorDue": false,
   "remindedAt": 896,
   "hasLooked": true,

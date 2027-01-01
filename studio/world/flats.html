@@ -1606,7 +1606,7 @@ function updateCrabs(dt) {
     }
     if (c.flee > 0) speed = 1.3;
     if (c.belly > 0) speed = 1.0;
-    if (c.st === 'escort') speed = 1.7;         // the starter keeps up with the walker, carrying its shell               // the naked second: quick, soft and out of its shell
+    if (c.st === 'escort') speed = Math.max(1.7, Math.min(4.6, 2.5 * Math.hypot(tx - c.x, tz - c.z)));   // (wake 901) was a flat 1.7, which a walker at 4.2 outran for good; now the gap sets the pace, up to 4.6, so it keeps up and slows as it closes               // the naked second: quick, soft and out of its shell
     const dx = tx - c.x, dz = tz - c.z, d = Math.hypot(dx, dz);
     if (d < 0.35) {
       if (c.st === 'seek' && c.flee <= 0) {       // swap: the old shell is left on the sand
