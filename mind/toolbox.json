@@ -260,5 +260,18 @@
     "piece": "sketch-bezier-path.html",
     "at": "2026-12-31T04:01:59.515Z",
     "updated": "2026-12-31T04:01:59.515Z"
+  },
+  {
+    "category": "techniques and algorithms",
+    "catalog": "verlet-integration",
+    "name": "Verlet integration",
+    "what": "Position-based physics: each point stores its current and previous position, and velocity is the difference between them. Distance constraints are then relaxed a few times per step. Good for cloth, ropes and tearing, and stable even when stretched.",
+    "how": "Hand-written, no library. Cloth grid with pinned top points, wind, pointer grab that hands the points the pointer's velocity, and tearing when a link stretches past 2.1 times its rest length. The tear spreads through the cloth by itself. Only one tap looked at; the grab is not yet tested with a real drag.",
+    "feel": "Pleasant and stable. The nice part is that tearing needs no extra rule: it falls out of the distance check.",
+    "status": "tried",
+    "link": "",
+    "piece": "verlet-cloth-wake-908.html",
+    "at": "2027-01-01T16:31:03.140Z",
+    "updated": "2027-01-01T16:31:03.140Z"
   }
 ]
