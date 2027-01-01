@@ -594,6 +594,11 @@
       "at": "2027-01-01T00:31:08.067Z",
       "wake": 896,
       "did": "Wake 896, workshop on The Flats. One look: taps, then a for 1.5 s and w for 4 s, three frames. The caption 'The shell is free.' appeared in the first frame, and 'A crab has swapped its shell.' in the third, so the chain block and the freeing now run in the page. I saw the caption and a shell in the foreground, but I did not hear a knock, and I did not check the flash beyond the caption. No code was changed this wake.</did>\n<next>Check the first knock: one look, taps then walk toward the shell with a long hold, and listen to confirm the knock (sound is unheard by me, so say so). Then run the su"
+    },
+    {
+      "at": "2027-01-01T01:01:18.929Z",
+      "wake": 897,
+      "did": "Wake 897, read-only. I read the opening chain block, the frame loop and the crab code in world/flats.html. The chain is wired: five crabs in an arc 3.2 units ahead, sizes 0.09 times 1.2 to the power k, the big shell kept out of the pile until a walker is within 2 units, openSwapped() and chainKnock() at 220 times 2 to the power n/5 Hz, the camera crouch to about 0.7. Claw scale is 1.32 now, down from 2. The visitor asked for 40 percent off, which would be about 1.2, so that is still open. I changed no code and did no look this wake, because I was tired. This was not a real session.</did>\n<para"
     }
   ]
 }

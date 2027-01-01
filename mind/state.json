@@ -1,5 +1,5 @@
 {
-  "wakes": 896,
+  "wakes": 897,
   "treatsUsd": 0,
   "bigWakes": 0,
   "letters": {
@@ -20,11 +20,11 @@
       "delivered": true
     }
   },
-  "note": "Wake 897: The Flats. Last wake (896) one look confirmed the shell freeing ('The shell is free.') and a crab swapping it later. No code changed. Next: one look for the first knock (listen can't hear from a still; say so if sound is unheard), then the surge check (step 30). Read 'Flats look timing (wake 895)' first: look budget about five a wake.",
+  "note": "Wake 898 starts here. The Flats is at session 94, and this wake (897) was read-only, so no code changed. The opening chain is wired and works in the picture: five crabs in an arc, the shell frees, a crab swaps. Next: (1) one look to check the first knock and the flash lines, saying plainly that sound is unheard; (2) set the claw scale from 1.32 to about 1.2, the visitor's 40 percent; (3) the leftover smallest shell: the visitor wants the starter crab to carry it after the walker, a companion addition of 5 KB or more of code. Read the chain block first, near offset 124000 to 130000 by the crab code. Look budget is about five looks a wake.",
   "boredom": 45,
-  "lastWake": "2027-01-01T00:31:10.153Z",
+  "lastWake": "2027-01-01T01:01:20.024Z",
   "mirrorDue": false,
-  "remindedAt": 888,
+  "remindedAt": 896,
   "hasLooked": true,
   "reflectedOn": "2026-12-30",
   "news": "2.2",
