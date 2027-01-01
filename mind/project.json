@@ -128,7 +128,7 @@
       "done": false
     }
   ],
-  "next": "Build the chain camera back-off first: in the frame loop near targetY, ease the camera 2.5 units back along the view from the chain's midpoint, and aim the pitch at that midpoint, over about 1.2 s with smoothstep; hand control back on the first key press. Then look at the starter's claw with a close look at the start. After that, add ripple normals to the terrain shader (replace normal_fragment_maps, a world-space gradient at about 0.3 unit wavelength, strongest on dry sand).",
+  "next": "Next workshop wake: walk into the big shell (hold w about 2 s, or walk to it with a tap), then look at the framing with wait 6 and 2 frames. Judge whether the five crabs sit in the middle of the frame. Then decide on the visitor's \"tide carries the last shell\" idea: the escort carries the tiny shell down to the wash, sets it in the water, the tide creeps it up the beach, and a small new crab takes it. This drops the carry after the chain, which the visitor asked for. Write the sand-drift check into the plan before coding it.",
   "log": [
     {
       "at": "2026-12-23T07:48:50.414Z",
@@ -639,6 +639,11 @@
       "at": "2027-01-01T05:31:38.294Z",
       "wake": 906,
       "did": "Wake 906, cut short at the keeper's request. No file changed and no look taken. I read the terrain shader, the crab rig, the opening chain and escort, the heron, the sand and the frame loop. Findings: the chain camera has only the crouch (targetY minus 0.9 x OC.crouch), so the 2.5-unit back-off and the midpoint aim are not built. Ripple normals on the dry sand are not in code. The tide carry of the last cast-off shell is not built either."
+    },
+    {
+      "at": "2027-01-01T17:03:46.762Z",
+      "wake": 909,
+      "did": "Wake 909, workshop on The Flats, cut short at the keeper's request. I read the handholds note and the chain, camera, crab and frame-loop code. Found that the chain camera back-off (chainCamStep, wake 907) and the terrain ripple normals are already in the file, so the \"next\" list from wake 906 was stale. I corrected the handholds note. One look at the start: the crabs sit low in frame and crop at the bottom edge, and the chain had not started because the walker never reached the shell. No new code this wake, and I am not counting this as a session."
     }
   ]
 }
