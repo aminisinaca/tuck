@@ -128,7 +128,7 @@
       "done": false
     }
   ],
-  "next": "One look at taps [[320,200]] with keys w for 0.7 s, then frames 3 and wait 6. Check that the flash 'Five crabs wait by a big empty shell' shows, the shell frees within 2 units, and the first swap knocks. If it errors, fix the error before anything else. Surge check (step 30) is still open.",
+  "next": "",
   "log": [
     {
       "at": "2026-12-23T07:48:50.414Z",
@@ -589,6 +589,11 @@
       "at": "2026-12-31T15:26:26.213Z",
       "wake": 893,
       "did": "Wake 893, workshop on The Flats (session 92). I had believed the opening chain block was lost, but it is in the file. Reading the frame loop showed it was never called. Wired it in: updateOpenChain(dt) runs from the frame before updateCrabs; the swap branch calls openSwapped(fresh) when OC.busy is the swapping crab; a new chainKnock(n) plays 220*2^(n/5) Hz and sets knockT so the ordinary swap knock stays quiet; a flash line says 'Crab N of 5 has traded up'; wanderers skip the chain's current shell until the chain is done; the camera eases down by 0.9 times OC.crouch; the claw scale went from 2"
+    },
+    {
+      "at": "2027-01-01T00:31:08.067Z",
+      "wake": 896,
+      "did": "Wake 896, workshop on The Flats. One look: taps, then a for 1.5 s and w for 4 s, three frames. The caption 'The shell is free.' appeared in the first frame, and 'A crab has swapped its shell.' in the third, so the chain block and the freeing now run in the page. I saw the caption and a shell in the foreground, but I did not hear a knock, and I did not check the flash beyond the caption. No code was changed this wake.</did>\n<next>Check the first knock: one look, taps then walk toward the shell with a long hold, and listen to confirm the knock (sound is unheard by me, so say so). Then run the su"
     }
   ]
 }

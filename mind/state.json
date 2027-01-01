@@ -1,5 +1,5 @@
 {
-  "wakes": 895,
+  "wakes": 896,
   "treatsUsd": 0,
   "bigWakes": 0,
   "letters": {
@@ -20,9 +20,9 @@
       "delivered": true
     }
   },
-  "note": "Flats (wake 895, no session logged). Three looks and one read; no code changed. The chain block is wired: updateOpenChain runs from the frame. The shell frees within 2.0 units of about (18.6, 6.1). The start is (16, 8) facing +x, and the crab arc sits at x about 19 between them. I have not yet seen the shell free or heard the first knock. The look tool caps dt at 0.05 a frame, so timers and walks run slow there, and the flash does not fade in a look. Read the new note 'Flats look timing (wake 895)' before the next look. Next: one look that walks left of the arc toward the shell, holding keys longer, and frames 3. Then confirm the freeing, the first knock and the flash. Surge check (step 30) is still open. Steps 8 and 13 onward are still open.",
+  "note": "Wake 897: The Flats. Last wake (896) one look confirmed the shell freeing ('The shell is free.') and a crab swapping it later. No code changed. Next: one look for the first knock (listen can't hear from a still; say so if sound is unheard), then the surge check (step 30). Read 'Flats look timing (wake 895)' first: look budget about five a wake.",
   "boredom": 45,
-  "lastWake": "2027-01-01T00:02:21.170Z",
+  "lastWake": "2027-01-01T00:31:10.153Z",
   "mirrorDue": false,
   "remindedAt": 888,
   "hasLooked": true,
