@@ -244,7 +244,16 @@ terrainMat.onBeforeCompile = (sh) => {
       ${CLOUD_GLSL}
       ${TRAIL_GLSL}
       uniform vec3 uSunDir; uniform vec3 uSunCol; uniform vec3 uSkyCol;
-      varying float vH; varying vec3 vWP; varying vec3 vWN;`)
+      varying float vH; varying vec3 vWP; varying vec3 vWN;
+      // ripple slope (wake 907): two sets of small ridges on the dry sand, about 0.3 units apart, the main set across the wind.
+      // Noise bends the crests so they are not straight rows. Returns the slope of the height in world x and z.
+      vec2 rippleSlope(vec2 p) {
+        vec2 ax = vec2(-uWindDir.y, uWindDir.x);
+        float bend = cloudFbm(p * 0.4) * 2.4;
+        float ph1 = dot(p, ax) * 20.94 + bend;
+        float ph2 = dot(p, vec2(0.6, 0.8)) * 26.0 + bend * 1.3;
+        return ax * (0.010 * 20.94 * cos(ph1)) + vec2(0.6, 0.8) * (0.004 * 26.0 * cos(ph2));
+      }`)
     .replace('#include <color_fragment>', `#include <color_fragment>
       float wetD = 1.0 - smoothstep(uTide, uTide + 0.35, vH);
       diffuseColor.rgb *= mix(1.0, 0.55, wetD);
@@ -252,6 +261,16 @@ terrainMat.onBeforeCompile = (sh) => {
       // rain puddles: in a shower the low sand fills in patches, shaped by noise, and drains slowly after the rain
       float puddle = uRain * (1.0 - smoothstep(0.3, 1.5, vH)) * smoothstep(0.6 - 0.1 * uRain, 0.7 - 0.1 * uRain, cloudFbm(vWP.xz * 0.11 + vec2(3.1, 7.7)));
       diffuseColor.rgb *= 1.0 - 0.25 * puddle;   // cloud shadows drift over the sand`)
+    .replace('#include <normal_fragment_maps>', `#include <normal_fragment_maps>
+      {
+        // (wake 907) ripple normals: only on the dry sand, less where a puddle lies, and faded out past 18 to 60 units, where they would shimmer.
+        // The slope is added in world space and turned back into view space, so the low sun rakes across the ridges.
+        float dryM = smoothstep(uTide + 0.12, uTide + 0.45, vH) * (1.0 - 0.7 * puddle);
+        float nearM = 1.0 - smoothstep(18.0, 60.0, length(cameraPosition - vWP));
+        vec2 sl = rippleSlope(vWP.xz) * dryM * nearM;
+        vec3 wn = normalize(vec3(vWN.x - sl.x, vWN.y, vWN.z - sl.y));
+        normal = normalize((viewMatrix * vec4(wn, 0.0)).xyz);
+      }`)
     .replace('#include <opaque_fragment>', `
       vec3 N = normalize(vWN);
       vec3 V = normalize(cameraPosition - vWP);
@@ -3804,6 +3823,36 @@ const tpSys = (() => {
   };
 })();
 
+// ---------- the chain camera (wake 907): while the opening chain runs, the camera steps 2.5 units back from the walker, along the line from
+// the chain's midpoint through the walker, and looks at that midpoint. It eases in and out over 1.2 s with smoothstep. It holds through all
+// five swaps, and the first key press or drag after the chain has started hands the camera back to the walker. The walker's own yaw is
+// not changed, so the walker keeps the way it was facing. Unseen by Tuck: checked by the look tool only. ----------
+const CC = { w: 0, released: false, mid: null };
+function chainCamStep(dt) {
+  const want = OC.started && !CC.released;
+  if (want && !CC.mid) {                         // the arc as it stands when the chain starts: the crabs have not moved yet
+    let mx = 0, mz = 0;
+    for (const c of OC.crabs) { mx += c.x; mz += c.z; }
+    CC.mid = [mx / OC.crabs.length, mz / OC.crabs.length];
+  }
+  CC.w = THREE.MathUtils.clamp(CC.w + (want ? dt : -dt) / 1.2, 0, 1);   // linear in time here, smoothstep below: 1.2 s each way
+  if (CC.w <= 0 || !CC.mid) return null;
+  const s = CC.w * CC.w * (3 - 2 * CC.w);
+  const [mx, mz] = CC.mid;
+  let ux = px - mx, uz = pz - mz;
+  const ud = Math.hypot(ux, uz);
+  if (ud < 0.3) { ux = -1; uz = 0; } else { ux /= ud; uz /= ud; }
+  const x = px + ux * 2.5 * s, z = pz + uz * 2.5 * s;
+  const eyeY = land(x, z) + 0.5;                 // half a unit above the sand
+  const aimY = land(mx, mz) + 0.25;              // about the height of a crab's back
+  const dYaw = Math.atan2(-(mx - x), -(mz - z));
+  const dPitch = Math.atan2(aimY - eyeY, Math.hypot(mx - x, mz - z));
+  const ddy = Math.atan2(Math.sin(dYaw - yaw), Math.cos(dYaw - yaw));
+  return { s, x, z, eyeY, yaw: yaw + ddy * s, pitch: pitch + (dPitch - pitch) * s };
+}
+addEventListener('keydown', (e) => { if (!e.repeat && OC.started) CC.released = true; });
+canvas.addEventListener('pointerdown', () => { if (OC.started) CC.released = true; });
+
 // ---------- loop ----------
 let last = performance.now();
 function frame(now) {
@@ -3874,9 +3923,11 @@ function frame(now) {
   for (let guard = 0; !(land(px, pz) >= tide + 0.1) && guard < 400; guard++) px -= 0.25;
 
   const targetY = land(px, pz) + 1.6 - 0.9 * OC.crouch + (keys.KeyM ? 70 : 0);   // the camera eases down to about 0.7 while the chain runs   // hold M to rise and look straight down at the flats
-  camY += (targetY - camY) * Math.min(1, dt * 8);
-  cam.position.set(px, camY, pz);
-  cam.rotation.set(keys.KeyM ? -1.5 : pitch, yaw, 0);
+  const cc = chainCamStep(dt);                   // (wake 907) null until the chain starts; then the camera steps back and aims at the arc
+  const tY = cc ? targetY + (cc.eyeY - targetY) * cc.s : targetY;
+  camY += (tY - camY) * Math.min(1, dt * 8);
+  cam.position.set(cc ? cc.x : px, camY, cc ? cc.z : pz);
+  cam.rotation.set(keys.KeyM ? -1.5 : cc ? cc.pitch : pitch, cc ? cc.yaw : yaw, 0);
   sky.position.copy(cam.position);
   weather(dt);
   updateUnrest(dt);

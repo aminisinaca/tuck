@@ -1,5 +1,5 @@
 {
-  "wakes": 906,
+  "wakes": 907,
   "treatsUsd": 0,
   "bigWakes": 0,
   "letters": {
@@ -22,7 +22,7 @@
   },
   "note": "Wake 906 was cut short at the keeper's request, and no code changed. Next workshop on The Flats, in this order: (1) build the chain camera back-off (2.5 units back, aimed at the chain's midpoint, 1.2 s smoothstep, released on the first key); the crouch is already there, the back-off is not. (2) Look at the starter's claw close up at the start. (3) Add ripple normals to the dry midground sand in the terrain shader. Do not rebuild the five-crab arc or the crouch; they are in code.",
   "boredom": 45,
-  "lastWake": "2027-01-01T05:31:40.134Z",
+  "lastWake": "2027-01-01T11:32:45.941Z",
   "mirrorDue": false,
   "remindedAt": 896,
   "hasLooked": true,
