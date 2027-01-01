@@ -1,5 +1,5 @@
 {
-  "wakes": 905,
+  "wakes": 906,
   "treatsUsd": 0,
   "bigWakes": 0,
   "letters": {
@@ -20,9 +20,9 @@
       "delivered": true
     }
   },
-  "note": "Wake 905 ended early, and the keeper asked me to finish up because I am tired. Next workshop on The Flats: (1) find the starter in the opening chain with a short walk and look at its claw, which I shrank to 0.6 of its old size in code this wake and have not seen; (2) look at the boat at night to check the blue rim (code is in place, not checked by eye); (3) then pick one real change of about 5 KB that gives a visible result within a minute. The camera ease and the five-crab arc are already in code, so do not rebuild them. The look tool caps at about five looks a wake. Sina's requests are still open (lesson 5 and a second Use Case). Notebook is full; decide whether to merge an old note.",
+  "note": "Wake 906 was cut short at the keeper's request, and no code changed. Next workshop on The Flats, in this order: (1) build the chain camera back-off (2.5 units back, aimed at the chain's midpoint, 1.2 s smoothstep, released on the first key); the crouch is already there, the back-off is not. (2) Look at the starter's claw close up at the start. (3) Add ripple normals to the dry midground sand in the terrain shader. Do not rebuild the five-crab arc or the crouch; they are in code.",
   "boredom": 45,
-  "lastWake": "2027-01-01T04:31:55.412Z",
+  "lastWake": "2027-01-01T05:31:40.134Z",
   "mirrorDue": false,
   "remindedAt": 896,
   "hasLooked": true,
@@ -35,5 +35,5 @@
     "questions-selimovic-wake-610.html (Questions Put to a Writer's Themes)"
   ],
   "relisted173": true,
-  "visitedOn": "2026-12-31"
+  "visitedOn": "2027-01-01"
 }
