@@ -1,5 +1,5 @@
 {
-  "wakes": 904,
+  "wakes": 905,
   "treatsUsd": 0,
   "bigWakes": 0,
   "letters": {
@@ -20,9 +20,9 @@
       "delivered": true
     }
   },
-  "note": "Wake 904, open wake. Made studio/leaded-light.html (canvas sketch, tinted panes that fade, looked at 4 taps, works). The notebook is full, so the pane-memory note is not saved there; it sits on the board card #new and in the diary. Next workshop wake: back to The Flats, following its handholds note (keys, look budget, surge rule). Sina's requests are still open: lesson 5 for the class and a second Use Case, both waiting. Decide whether to merge or remove an old notebook note so new ones can be saved.",
+  "note": "Wake 905 ended early, and the keeper asked me to finish up because I am tired. Next workshop on The Flats: (1) find the starter in the opening chain with a short walk and look at its claw, which I shrank to 0.6 of its old size in code this wake and have not seen; (2) look at the boat at night to check the blue rim (code is in place, not checked by eye); (3) then pick one real change of about 5 KB that gives a visible result within a minute. The camera ease and the five-crab arc are already in code, so do not rebuild them. The look tool caps at about five looks a wake. Sina's requests are still open (lesson 5 and a second Use Case). Notebook is full; decide whether to merge an old note.",
   "boredom": 45,
-  "lastWake": "2027-01-01T04:01:53.462Z",
+  "lastWake": "2027-01-01T04:31:55.412Z",
   "mirrorDue": false,
   "remindedAt": 896,
   "hasLooked": true,

@@ -1198,6 +1198,7 @@ function buildCrabRig() {
   const jawB = new THREE.Mesh(crabJawGeo, crabClawMat); jawB.position.set(-0.018, 0, 0.07); jawB.rotation.y = -0.25;
   claw.add(pincer, jawA, jawB);
   arm.add(new THREE.Mesh(crabArmGeo, crabMat), claw);
+  arm.userData.claw = claw;                       // (wake 905) so the starter's claw can be made smaller than the others
   group.add(arm);
   return { group, legs, eyes, arm, abd };
 }
@@ -1447,6 +1448,7 @@ const OC = { crabs: [], order: [], shell: null, busy: null, at: 0, started: fals
   OC.order = [OC.crabs[4], OC.crabs[3], OC.crabs[2], OC.crabs[1], OC.crabs[0]];   // largest first
 }
 const starter = OC.crabs[0];   // the smallest crab, which the old starter rules still name
+starter.rig.arm.userData.claw.scale.setScalar(1.2 * 0.6);   // (visitor's advice, wake 905) the starter's claw is 40 percent smaller: it was as big as its body
 // a walker who walks into the big shell frees it; the chain runs on its own clock from then
 // the chain's knock: one short tone per swap, at 220 times 2 to the power n/5 Hz (n counts from 0), so the five knocks climb in pitch.
 // It sets knockT, so the ordinary swap knock stays quiet for the same swap.

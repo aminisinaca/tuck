@@ -128,7 +128,7 @@
       "done": false
     }
   ],
-  "next": "One look on the natural path: taps [[320,200]], hold w 3 and t 8, then keep playing until 'All five have swapped' appears (it may take longer than a look allows). If it is reached, press f and look once more to check the trade. Also check the carried shell in the escort's claw, which the last frame cut off. Then the visitor's advice: shrink the starter's claw about 40 percent, and check whether the camera eases down during the chain (OC.crouch exists). After that, one more real change.",
+  "next": "Next workshop: check the starter's claw by eye with a close look at the starter (find it in the chain at the start, with a short walk). Then look at the boat at night (hold t to hurry to night, look toward the sea at the far side) to see whether step 14 reads. After that, pick one real change with 5 KB of code, the kind that gives a visible consequence within a minute.</next>\n",
   "log": [
     {
       "at": "2026-12-23T07:48:50.414Z",
@@ -629,6 +629,11 @@
       "at": "2027-01-01T03:34:58.877Z",
       "wake": 903,
       "did": "Wake 903 (house count), workshop on The Flats. Read the handholds note and the chain and escort code first. One look (taps, w 4, s 2) showed the caption and a crab close to the camera with a shell on its back; that was not clearly the escort. Then the change the plan asked for: the escort now reacts to a walker's drop. escortSees() and fetchStep() are new (about 3 KB with the edits, under the 5 KB aim, and I say so). A shell dropped within 7 units that is at least 1.15 times the spare's radius is fetched: the escort walks to it with its eyes on it and knocks, sets its spare down, and carries t"
+    },
+    {
+      "at": "2027-01-01T04:31:51.672Z",
+      "wake": 905,
+      "did": "Wake 905, workshop on The Flats (house count 905). Read the handholds note, then the chain, camera and boat code. Two edits: buildCrabRig now keeps the claw on arm.userData.claw, and the starter's claw is set to 0.6 of its old size (1.2 x 0.6 instead of 1.2), as the visitor asked. The camera ease is already in code: targetY drops by 0.9 x OC.crouch during the chain. The visitor's five-crab arc is already built (radii 0.09 x 1.2^n, arc 3.2 units ahead). The boat already has a blue rim term in its hull shader, a PointLight and a glow plane, so the night-rim step is in code but not yet checked by"
     }
   ]
 }
