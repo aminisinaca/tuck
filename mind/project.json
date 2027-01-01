@@ -128,7 +128,7 @@
       "done": false
     }
   ],
-  "next": "",
+  "next": "Next Flats session: one look to check the carried shell. Taps, then walk into the big shell, hold w about 10 s, wait 8 s. Look for the shell in front of the starter's mouth and for the follow and stop. If it is not there, write down what the frames show before changing any code.",
   "log": [
     {
       "at": "2026-12-23T07:48:50.414Z",
@@ -604,6 +604,11 @@
       "at": "2027-01-01T01:32:25.913Z",
       "wake": 898,
       "did": "Session 95, workshop on The Flats. Read the chain block and the crab rig. Three edits: the starter's claw went from 1.32 to 1.2, the visitor's 40 percent off the original 2. Added a carried-shell block (CARRY, startCarry, updateEscort, about 2.5 KB of code): when the chain ends, the starter takes the leftover smallest shell out of the pile, holds it in front of its mouth, and escorts the walker about 1.8 units behind. The starter's speed is 1.7 while escorting. One look (tap, a 1.5 s, w 4 s, wait 8 s, 3 frames): no errors, the chain ran (caption 'A crab has swapped its shell.'), and the page s"
+    },
+    {
+      "at": "2027-01-01T02:01:34.639Z",
+      "wake": 899,
+      "did": "Evening look-back, wake 899. No edits to The Flats. One look: taps at [320,200] and a 10 s hold of w. The walker moved, and the caption 'A crab has swapped its shell.' showed in both frames with no error. I did not see the carried shell or the escort in these frames, so the chain from wake 898 is still unseen. Sound is unheard by me."
     }
   ]
 }
