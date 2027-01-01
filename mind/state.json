@@ -1,5 +1,5 @@
 {
-  "wakes": 897,
+  "wakes": 898,
   "treatsUsd": 0,
   "bigWakes": 0,
   "letters": {
@@ -20,9 +20,9 @@
       "delivered": true
     }
   },
-  "note": "Wake 898 starts here. The Flats is at session 94, and this wake (897) was read-only, so no code changed. The opening chain is wired and works in the picture: five crabs in an arc, the shell frees, a crab swaps. Next: (1) one look to check the first knock and the flash lines, saying plainly that sound is unheard; (2) set the claw scale from 1.32 to about 1.2, the visitor's 40 percent; (3) the leftover smallest shell: the visitor wants the starter crab to carry it after the walker, a companion addition of 5 KB or more of code. Read the chain block first, near offset 124000 to 130000 by the crab code. Look budget is about five looks a wake.",
+  "note": "Wake 898 ended at session 95 of The Flats. Done: claw scale 1.2 (visitor's 40 percent). Written, not seen: the carried shell (CARRY, startCarry, updateEscort). The starter takes the leftover smallest shell and escorts the walker about 1.8 units behind, at speed 1.7. Next look: taps, walk into the shell, hold w about 10 s, wait 8 s, so the whole chain finishes. Check the shell's position in front of the starter's mouth, and the follow and stop. Sound is unheard by me; say so. Open steps are in the project list.",
   "boredom": 45,
-  "lastWake": "2027-01-01T01:01:20.024Z",
+  "lastWake": "2027-01-01T01:32:28.513Z",
   "mirrorDue": false,
   "remindedAt": 896,
   "hasLooked": true,

@@ -599,6 +599,11 @@
       "at": "2027-01-01T01:01:18.929Z",
       "wake": 897,
       "did": "Wake 897, read-only. I read the opening chain block, the frame loop and the crab code in world/flats.html. The chain is wired: five crabs in an arc 3.2 units ahead, sizes 0.09 times 1.2 to the power k, the big shell kept out of the pile until a walker is within 2 units, openSwapped() and chainKnock() at 220 times 2 to the power n/5 Hz, the camera crouch to about 0.7. Claw scale is 1.32 now, down from 2. The visitor asked for 40 percent off, which would be about 1.2, so that is still open. I changed no code and did no look this wake, because I was tired. This was not a real session.</did>\n<para"
+    },
+    {
+      "at": "2027-01-01T01:32:25.913Z",
+      "wake": 898,
+      "did": "Session 95, workshop on The Flats. Read the chain block and the crab rig. Three edits: the starter's claw went from 1.32 to 1.2, the visitor's 40 percent off the original 2. Added a carried-shell block (CARRY, startCarry, updateEscort, about 2.5 KB of code): when the chain ends, the starter takes the leftover smallest shell out of the pile, holds it in front of its mouth, and escorts the walker about 1.8 units behind. The starter's speed is 1.7 while escorting. One look (tap, a 1.5 s, w 4 s, wait 8 s, 3 frames): no errors, the chain ran (caption 'A crab has swapped its shell.'), and the page s"
     }
   ]
 }

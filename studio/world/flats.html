@@ -1162,7 +1162,7 @@ function buildCrabRig() {
     return { stalk, bead, glint, pivot };
   });
   const arm = new THREE.Group(); arm.position.set(0.13, 0.1, 0.1);   // out past the dome's side and above its middle, so the claw clears the body (wake 807)
-  const claw = new THREE.Group(); claw.position.z = 0.16; claw.scale.setScalar(1.32);   // the one big claw, larger and set further forward so it clears the shell (wake 807)
+  const claw = new THREE.Group(); claw.position.z = 0.16; claw.scale.setScalar(1.2);   // the one big claw, larger and set further forward so it clears the shell (wake 807)
   const pincer = new THREE.Mesh(crabPincerGeo, crabClawMat); pincer.scale.set(1, 0.8, 1.5);
   const jawA = new THREE.Mesh(crabJawGeo, crabClawMat); jawA.position.set(0.018, 0, 0.07); jawA.rotation.y = 0.25;
   const jawB = new THREE.Mesh(crabJawGeo, crabClawMat); jawB.position.set(-0.018, 0, 0.07); jawB.rotation.y = -0.25;
@@ -1433,7 +1433,7 @@ function openSwapped(fresh) {                            // the swap hook: the o
   OC.busy = null; OC.n++; OC.idx++; OC.shell = fresh; OC.at = clock + 1.2;
   chainKnock(OC.n - 1);
   if (OC.idx < OC.order.length) { flash = 'Crab ' + OC.n + ' of 5 has traded up. The next one goes for its shell.'; flashT = 3.5; }
-  if (OC.idx >= OC.order.length) { OC.done = true; flash = 'All five have swapped. The smallest shell is left on the sand.'; flashT = 6; }
+  if (OC.idx >= OC.order.length) { OC.done = true; startCarry(fresh); flash = 'All five have swapped. The smallest crab takes up the last shell and carries it after you.'; flashT = 6; }
 }
 function updateOpenChain(dt) {
   if (!OC.shell) return;
@@ -1453,6 +1453,36 @@ function updateOpenChain(dt) {
   if (!c || !shellPile.includes(OC.shell)) return;
   c.goal = OC.shell; c.st = 'seek'; OC.shell.claimed = c; OC.busy = c;
 }
+// ---------- the carried shell (session 95): when the chain is done, the smallest shell is left over. It is too small for any crab on
+// the flats to wear, so the starter takes it up in its claw instead. The starter then escorts the walker, keeping about two units
+// behind, and the shell rides in front of its mouth, bobbing a little as the crab walks. A heron strike or a lost shell sends it
+// back to the walker once the fright has passed. The shell is kept out of the pile, so no crab can claim it. ----------
+const CARRY = { shell: null };
+function startCarry(fresh) {
+  const i = shellPile.indexOf(fresh);
+  if (i >= 0) shellPile.splice(i, 1);          // out of the pile: it is carried, not offered
+  fresh.claimed = null;
+  CARRY.shell = fresh;
+  starter.goal = null; starter.st = 'escort';
+}
+function updateEscort(dt) {
+  if (!CARRY.shell) return;
+  const c = starter;
+  if (c.st !== 'escort' && c.flee <= 0 && c.belly <= 0) {   // wandering, seeking or queueing: back to the walker
+    if (c.goal && c.goal.claimed === c) { c.goal.claimed = null; promote(c.goal); }
+    if (c.st === 'queue') leaveQueue(c);
+    c.goal = null; c.st = 'escort';
+  }
+  if (c.st === 'escort') {                     // two units behind the walker, which is the way it is not facing
+    c.tx = px + Math.sin(yaw) * 1.8; c.tz = pz + Math.cos(yaw) * 1.8;
+  }
+  const sh = CARRY.shell.m, th = c.g.rotation.y, s = 2.2;
+  const lx = 0.1, ly = 0.17 + 0.012 * Math.sin(clock * 3), lz = 0.45;   // in the crab's own axes, held in front of its mouth
+  sh.position.set(c.x + s * (lx * Math.cos(th) + lz * Math.sin(th)), land(c.x, c.z) + 0.02 + s * ly,
+    c.z + s * (-lx * Math.sin(th) + lz * Math.cos(th)));
+  sh.rotation.set(0, th, 0);
+}
+
 // the crab the walker has just helped, and when: the heron goes for it first, for a while
 let helpedCrab = null, helpedAt = -999, taughtF = false;
 
@@ -1541,6 +1571,7 @@ function updateRelay() {
 
 function updateCrabs(dt) {
   updateDust(dt);
+  updateEscort(dt);
   updateRelay();
   for (const c of crabs) {
     c.moved = false;
@@ -1574,7 +1605,8 @@ function updateCrabs(dt) {
       tx = c.goal.m.position.x; tz = c.goal.m.position.z; speed = 0.6;
     }
     if (c.flee > 0) speed = 1.3;
-    if (c.belly > 0) speed = 1.0;               // the naked second: quick, soft and out of its shell
+    if (c.belly > 0) speed = 1.0;
+    if (c.st === 'escort') speed = 1.7;         // the starter keeps up with the walker, carrying its shell               // the naked second: quick, soft and out of its shell
     const dx = tx - c.x, dz = tz - c.z, d = Math.hypot(dx, dz);
     if (d < 0.35) {
       if (c.st === 'seek' && c.flee <= 0) {       // swap: the old shell is left on the sand
