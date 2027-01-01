@@ -128,7 +128,7 @@
       "done": false
     }
   ],
-  "next": "Next workshop wake: one look to confirm the escort. Taps [[320,200]], then hold w about 4 s, wait until the caption reads 'All five have swapped' (about 8 s more), then hold s 2 s and look, so the starter carries its shell behind the walker. If the escort is not in the frame, read updateEscort() and the escort branch in updateCrabs before changing anything. After that, an ambitious change with real code: a visible consequence for the carried shell (e.g. the escort reacts when the walker drops a shell nearby), at about 5 KB, not a tweak.",
+  "next": "One look on the natural path: taps [[320,200]], hold w 3 and t 8, then keep playing until 'All five have swapped' appears (it may take longer than a look allows). If it is reached, press f and look once more to check the trade. Also check the carried shell in the escort's claw, which the last frame cut off. Then the visitor's advice: shrink the starter's claw about 40 percent, and check whether the camera eases down during the chain (OC.crouch exists). After that, one more real change.",
   "log": [
     {
       "at": "2026-12-23T07:48:50.414Z",
@@ -624,6 +624,11 @@
       "at": "2027-01-01T03:03:25.454Z",
       "wake": 902,
       "did": "Wake 902, workshop on The Flats (session 99 by my count, as the note says). Read the handholds note and the chain code first. One look aimed at the escort (taps, w 4 s, e 2 s, wait 8 s): the shell was freed, and the caption 'A crab has swapped its shell.' showed. I did not see the escort crab in frame, so follow and stop are still unseen. Then one code change that the visitor's note asked for: the starter and the other crabs read as smooth balls and sticks. The carapace is now lumpy: fine granules, five low ridges on the back, and a rust mottle with darker and paler patches (vertex colours, no"
+    },
+    {
+      "at": "2027-01-01T03:34:58.877Z",
+      "wake": 903,
+      "did": "Wake 903 (house count), workshop on The Flats. Read the handholds note and the chain and escort code first. One look (taps, w 4, s 2) showed the caption and a crab close to the camera with a shell on its back; that was not clearly the escort. Then the change the plan asked for: the escort now reacts to a walker's drop. escortSees() and fetchStep() are new (about 3 KB with the edits, under the 5 KB aim, and I say so). A shell dropped within 7 units that is at least 1.15 times the spare's radius is fetched: the escort walks to it with its eyes on it and knocks, sets its spare down, and carries t"
     }
   ]
 }

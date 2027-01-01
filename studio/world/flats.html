@@ -1264,13 +1264,13 @@ function legsIK(c) {
 function animCrab(c, dt, d) {
   const rig = c.rig;
   c.mv += ((c.moved ? 1 : 0) - c.mv) * Math.min(1, dt * 6);
-  c.stretch += ((c.st === 'seek' ? 1.4 : 1) - c.stretch) * Math.min(1, dt * 3);
+  c.stretch += (((c.st === 'seek' || c.st === 'fetch') ? 1.4 : 1) - c.stretch) * Math.min(1, dt * 3);
   stepLegs(c, dt);                            // (wake 881) planted feet, in two tripods
   legsIK(c);
   const hgt = 0.07 * c.stretch;
   // (wake 880) the eyes turn toward a wanted shell on a spring: relative to the body, clamped to 1.2 radians either way
   let aim = 0;
-  if (c.st === 'seek' && c.goal) {
+  if ((c.st === 'seek' || c.st === 'fetch') && c.goal) {
     aim = Math.atan2(c.goal.m.position.x - c.x, c.goal.m.position.z - c.z) - c.g.rotation.y;
     aim = THREE.MathUtils.clamp(Math.atan2(Math.sin(aim), Math.cos(aim)), -1.2, 1.2);
   }
@@ -1283,7 +1283,7 @@ function animCrab(c, dt, d) {
   c.eyeA += c.eyeV * h;
   for (const E of rig.eyes) { E.stalk.scale.y = c.stretch; E.bead.position.y = hgt; E.glint.position.set(0.006, hgt + 0.008, 0.01); E.pivot.rotation.y = c.eyeA; }
   c.tapT += dt;
-  const tap = c.st === 'seek' ? tapPulse(c.tapT % 2.6) : 0;   // a seeking crab knocks twice, then pauses (wake 806)
+  const tap = (c.st === 'seek' || c.st === 'fetch') ? tapPulse(c.tapT % 2.6) : 0;   // a seeking crab knocks twice, then pauses (wake 806)
   rig.arm.rotation.x = -0.1 + 0.4 * tap;
   if (c.belly === 1) wishDots(c);             // the frame of the swap: a puff of wishes goes up from the crab
   if (c.belly > 0) c.belly -= dt;
@@ -1498,7 +1498,9 @@ function startCarry(fresh) {
 function updateEscort(dt) {
   if (!CARRY.shell) return;
   const c = starter;
-  if (c.st !== 'escort' && c.flee <= 0 && c.belly <= 0) {   // wandering, seeking or queueing: back to the walker
+  if (c.st === 'fetch') fetchStep(c);          // (wake 903) the escort may be on a fetch for a shell the walker dropped
+  if (c.st !== 'escort' && c.st !== 'fetch' && c.flee <= 0 && c.belly <= 0) {   // wandering, seeking or queueing: back to the walker
+    if (ESC.target) { shellPile.push(ESC.target); ESC.target.claimed = null; ESC.target = null; }   // a fetch cut short by a strike: the shell goes back on the sand
     if (c.goal && c.goal.claimed === c) { c.goal.claimed = null; promote(c.goal); }
     if (c.st === 'queue') leaveQueue(c);
     c.goal = null; c.st = 'escort';
@@ -1513,6 +1515,49 @@ function updateEscort(dt) {
   sh.rotation.set(0, th, 0);
 }
 
+// ---------- the escort's fetch (wake 903): a shell the walker drops close to the escort is looked at. A shell bigger than the spare in its
+// claw is fetched: the escort walks to it with its eyes locked on it, knocks, sets its spare down on the sand and takes up the new shell,
+// and the heron turns to see the trade. A smaller shell is only glanced at. The fetch is not a swap, so no crab wears the shell. It is cut
+// short, and the shell goes back on the sand, if the escort is struck, the water covers the shell, or the walk takes over twelve seconds. ----------
+const ESC = { target: null, at: 0 };
+function escortSees(sh) {                          // called by dropShell for a shell the walker has just put down
+  const c = starter;
+  if (!CARRY.shell || c.st !== 'escort' || c.flee > 0 || c.belly > 0) return false;
+  if (Math.hypot(sh.m.position.x - c.x, sh.m.position.z - c.z) > 7) return false;
+  if (sh.r < CARRY.shell.r * 1.15) {
+    flash = 'The escort glances at the smaller shell, and keeps close to you.'; flashT = 4;
+    return false;
+  }
+  const i = shellPile.indexOf(sh);
+  if (i >= 0) shellPile.splice(i, 1);            // out of the pile, so no wandering crab can take it on the way
+  ESC.target = sh; ESC.at = clock;
+  c.st = 'fetch'; c.goal = sh;
+  flash = 'The escort turns toward your shell. It is bigger than the one the crab carries.'; flashT = 4;
+  return true;
+}
+function fetchStep(c) {                            // every frame while the escort is on a fetch
+  const t = ESC.target;
+  const tx = t ? t.m.position.x : 0, tz = t ? t.m.position.z : 0;
+  if (!t || clock - ESC.at > 12 || !isDry(tx, tz)) {   // cut short: the shell goes back on the sand, and the escort walks with the walker again
+    if (t) { t.claimed = null; shellPile.push(t); }
+    ESC.target = null; c.goal = null; c.st = 'escort';
+    return;
+  }
+  c.goal = t; c.tx = tx; c.tz = tz;
+  if (Math.hypot(c.x - tx, c.z - tz) > 0.5) return;
+  // arrival: the spare is set down in front of the crab, and the new shell is taken up in its claw
+  const spare = CARRY.shell, th = c.g.rotation.y;
+  const px2 = c.x + 0.5 * Math.sin(th), pz2 = c.z + 0.5 * Math.cos(th);
+  spare.m.position.set(px2, land(px2, pz2) + 0.02, pz2);
+  if (!spare.queue) spare.queue = [];
+  spare.claimed = null; shellPile.push(spare);
+  CARRY.shell = t; ESC.target = null;
+  c.goal = null; c.st = 'escort'; c.tapT = 0;
+  swapKnock(); stamp(c.x, c.z, 1.0); dustPuff(c.x, c.z); wishDots(c);
+  swapLook = { x: c.x, z: c.z }; swapLookT = clock;   // the heron turns to see the trade
+  flash = 'The escort sets its spare down and takes up your shell. It carries that one now.'; flashT = 6;
+}
+
 // the crab the walker has just helped, and when: the heron goes for it first, for a while
 let helpedCrab = null, helpedAt = -999, taughtF = false;
 
@@ -1522,6 +1567,7 @@ function dropShell() {
   // (wake 863) a dropped shell has a radius from 0.12 to 0.24. If a crab nearby fits it, it starts a relay down the beach.
   const r = 0.12 + Math.random() * 0.12;
   const sh = placeShell(x, z, sizeOf(r), r); startle(0.04);
+  if (escortSees(sh)) return;                    // (wake 903) the escort may fetch it instead of the crabs
   if (!relay) startRelay(sh);
 }
 addEventListener('keydown', (e) => { if (e.code === 'KeyF' && started && !e.repeat) dropShell(); });
@@ -1531,6 +1577,13 @@ addEventListener('keydown', (e) => {
   let best = null, bd = 1e9;
   for (const c of crabs) { const d = Math.hypot(c.x - px, c.z - pz); if (d < bd) { bd = d; best = c; } }
   if (best) best.belly = 1;
+});
+// (wake 903) a hidden check: J skips the opening chain and leaves a small spare in the escort's claw, so a walker's drop can be tried at once
+addEventListener('keydown', (e) => {
+  if (e.code !== 'KeyJ' || !started || e.repeat || OC.done) return;
+  OC.started = true; OC.done = true; OC.armed = true;
+  startCarry(placeShell(starter.x, starter.z, 0, 0.09));
+  flash = 'A small spare shell is in the escort\'s claw. Drop a bigger one with F.'; flashT = 4;
 });
 // (wake 809) R brings a shower in at once, so the rain and the puddles it leaves can be seen without waiting for the weather clock
 addEventListener('keydown', (e) => {
@@ -1635,6 +1688,7 @@ function updateCrabs(dt) {
       tx = c.goal.m.position.x; tz = c.goal.m.position.z; speed = 0.6;
     }
     if (c.flee > 0) speed = 1.3;
+    if (c.st === 'fetch') speed = 2.2;          // (wake 903) the escort hurries to a shell the walker dropped
     if (c.belly > 0) speed = 1.0;
     if (c.st === 'escort') speed = Math.max(1.7, Math.min(4.6, 2.5 * Math.hypot(tx - c.x, tz - c.z)));   // (wake 901) was a flat 1.7, which a walker at 4.2 outran for good; now the gap sets the pace, up to 4.6, so it keeps up and slows as it closes               // the naked second: quick, soft and out of its shell
     const dx = tx - c.x, dz = tz - c.z, d = Math.hypot(dx, dz);
