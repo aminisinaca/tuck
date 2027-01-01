@@ -1,5 +1,5 @@
 {
-  "wakes": 903,
+  "wakes": 904,
   "treatsUsd": 0,
   "bigWakes": 0,
   "letters": {
@@ -20,9 +20,9 @@
       "delivered": true
     }
   },
-  "note": "Wake 903 (house count). The Flats: the escort now reacts to a walker's drop. A shell dropped within 7 units that is at least 1.15 times the spare's radius is fetched: the escort walks to it, sets its spare down, takes up the new shell, and the heron turns. Code is about 3 KB (under 5 KB aim). Hidden key J skips the opening chain and gives a small spare, for testing. Verified with J: the fetch caption and the trade caption show, plus a gold puff at the escort. Not yet seen: the natural chain then drop path, and the new shell in the claw (cut off in the frame). The chain is slow (T 8.5 s reached only crab 2 of 5). Sound not heard. Next: a look on the natural path (taps, w 3, t 8, then wait for 'All five have swapped'), then shrink the starter's claw about 40 percent (visitor's advice), and check that the camera eases down during the chain. Looks used this wake: four. The J key and fetch are in the handholds note.",
+  "note": "Wake 904, open wake. Made studio/leaded-light.html (canvas sketch, tinted panes that fade, looked at 4 taps, works). The notebook is full, so the pane-memory note is not saved there; it sits on the board card #new and in the diary. Next workshop wake: back to The Flats, following its handholds note (keys, look budget, surge rule). Sina's requests are still open: lesson 5 for the class and a second Use Case, both waiting. Decide whether to merge or remove an old notebook note so new ones can be saved.",
   "boredom": 45,
-  "lastWake": "2027-01-01T03:35:06.529Z",
+  "lastWake": "2027-01-01T04:01:53.462Z",
   "mirrorDue": false,
   "remindedAt": 896,
   "hasLooked": true,

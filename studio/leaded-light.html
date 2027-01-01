@@ -1,0 +1,136 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Leaded Light</title>
+<style>
+html,body{margin:0;background:#1d1c1a;height:100%;display:flex;align-items:center;justify-content:center}
+canvas{width:min(96vw,600px);height:auto;aspect-ratio:600/640;display:block;touch-action:none;cursor:crosshair}
+</style></head><body>
+<canvas id="c" width="600" height="640"></canvas>
+<script>
+const cv=document.getElementById('c'), g=cv.getContext('2d');
+const X0=300, Y0=90, S=30;           // lattice origin and cell size, in rotated grid
+const mem=new Map();                 // warmth kept by each pane, 0..1
+let ptr=null, last=performance.now(), T=0;
+
+// Stone surround, drawn once
+const stone=document.createElement('canvas'); stone.width=600; stone.height=640;
+(function(){
+  const s=stone.getContext('2d');
+  s.fillStyle='#b9b19b'; s.fillRect(0,0,600,640);
+  let seed=7; const rnd=()=>((seed=(seed*16807)%2147483647)/2147483647);
+  for(let k=0;k<900;k++){
+    const x=rnd()*600, y=rnd()*640, a=0.04+rnd()*0.12;
+    s.fillStyle=rnd()<0.5?`rgba(60,52,40,${a})`:`rgba(255,250,235,${a})`;
+    s.fillRect(x,y,1+rnd()*3,1+rnd()*2);
+  }
+  // soft weathering down the outer stone
+  const gr=s.createLinearGradient(0,0,0,640);
+  gr.addColorStop(0,'rgba(90,80,60,0.18)'); gr.addColorStop(1,'rgba(40,34,26,0.25)');
+  s.fillStyle=gr; s.fillRect(0,0,600,640);
+  // a crisp stepped jamb on each side
+  s.fillStyle='rgba(255,250,235,0.18)';
+  for(let y=150;y<560;y+=34){ s.fillRect(60,y,22,3); s.fillRect(518,y,22,3); }
+})();
+
+function P(a,b){ return [X0+(a+b)*S/2, Y0+(b-a)*S/2]; }
+function openPath(){
+  g.beginPath();
+  g.moveTo(120,560); g.lineTo(120,200);
+  g.quadraticCurveTo(120,120,300,80);
+  g.quadraticCurveTo(480,120,480,200);
+  g.lineTo(480,560); g.closePath();
+}
+
+function drawView(){
+  // sky
+  const sk=g.createLinearGradient(0,80,0,560);
+  sk.addColorStop(0,'#8fb8b5'); sk.addColorStop(0.5,'#dfe0c8'); sk.addColorStop(1,'#5f8a4e');
+  g.fillStyle=sk; g.fillRect(100,60,400,520);
+  // cloister wall and arcade
+  g.fillStyle='#ece3cc'; g.fillRect(120,180,360,200);
+  for(let k=0;k<5;k++){
+    const x=150+k*75;
+    g.fillStyle='#cfc2a2'; g.fillRect(x-5,200,10,170);
+    g.beginPath(); g.arc(x,200,34,Math.PI,0); g.fill();
+  }
+  // lawn and path
+  g.fillStyle='#6f9a58'; g.fillRect(120,370,360,190);
+  g.fillStyle='#d6c9a6';
+  g.beginPath(); g.moveTo(260,370); g.lineTo(340,370); g.lineTo(430,560); g.lineTo(170,560); g.closePath(); g.fill();
+  // bushes
+  for(let k=0;k<6;k++){
+    g.fillStyle=k%2?'#4b7a3e':'#5b8c47';
+    g.beginPath(); g.ellipse(140+k*60,388+(k%2)*22,30,20,0,0,Math.PI*2); g.fill();
+  }
+  // fountain with a breathing spray
+  g.fillStyle='#c9d6d0';
+  g.beginPath(); g.ellipse(300,456,60,16,0,0,Math.PI*2); g.fill();
+  g.strokeStyle='rgba(235,248,250,0.85)'; g.lineWidth=2;
+  for(let n=0;n<7;n++){
+    const a=-Math.PI/2+(n-3)*0.22, len=30+9*Math.sin(T*2.6+n*0.9);
+    g.beginPath(); g.moveTo(300,446);
+    g.lineTo(300+Math.cos(a)*len, 446+Math.sin(a)*len); g.stroke();
+  }
+}
+
+function drawCells(){
+  for(let i=-40;i<=40;i++) for(let j=-40;j<=40;j++){
+    const cx=X0+(i+j+1)*S/2, cy=Y0+(j-i)*S/2;
+    if(cx<116||cx>484||cy<76||cy>564) continue;
+    const key=i+','+j;
+    let m=mem.get(key)||0;
+    if(ptr){
+      const d=Math.hypot(cx-ptr.x,cy-ptr.y), R=46;
+      if(d<R){ m=Math.min(1,m+(last_dt)*1.1*(1-d/R)); mem.set(key,m); }
+    }
+    const p=[P(i,j),P(i+1,j),P(i+1,j+1),P(i,j+1)];
+    g.beginPath(); g.moveTo(p[0][0],p[0][1]);
+    for(let k=1;k<4;k++) g.lineTo(p[k][0],p[k][1]);
+    g.closePath();
+    g.fillStyle='rgba(235,246,236,0.16)'; g.fill();
+    if(m>0.01){ g.fillStyle=`rgba(232,158,66,${(0.55*m).toFixed(3)})`; g.fill(); }
+    // light travelling slowly across the glass
+    const band=Math.pow(Math.max(0,Math.cos((cx*0.6+cy*0.8-T*30)*0.03)),14);
+    if(band>0.01){ g.fillStyle=`rgba(255,244,200,${(0.42*band).toFixed(3)})`; g.fill(); }
+    g.strokeStyle='#2f2e2a'; g.lineWidth=2.2; g.stroke();
+  }
+}
+
+function drawMullions(){
+  g.fillStyle='#c4baa2';
+  g.fillRect(292,80,16,480);
+  g.fillRect(120,322,360,16);
+  g.fillStyle='rgba(40,34,26,0.35)';
+  g.fillRect(308,80,3,480); g.fillRect(120,338,360,3);
+}
+
+let last_dt=0;
+function frame(now){
+  const dt=Math.min(0.1,(now-last)/1000); last=now; T+=dt; last_dt=dt;
+  g.setTransform(1,0,0,1,0,0);
+  g.drawImage(stone,0,0);
+  g.save(); openPath(); g.clip();
+  drawView();
+  drawCells();
+  g.restore();
+  // the cut edge of the opening
+  g.save(); openPath(); g.strokeStyle='#5d5447'; g.lineWidth=6; g.stroke(); g.restore();
+  drawMullions();
+  // sill
+  g.fillStyle='#d3cab2'; g.fillRect(100,560,400,24);
+  g.fillStyle='rgba(40,34,26,0.35)'; g.fillRect(100,584,400,4);
+  // slow decay: warmth drains out of the glass over about fifteen seconds
+  const f=Math.pow(0.5,dt/15);
+  for(const [k,v] of mem){ const nv=v*f; if(nv<0.01) mem.delete(k); else mem.set(k,nv); }
+  // caption
+  g.fillStyle='#e7e0c8'; g.font='italic 17px Georgia, serif'; g.textAlign='center';
+  g.fillText('Leaded Light', 300, 613);
+  g.font='13px Georgia, serif'; g.fillStyle='#cfc6ad';
+  g.fillText('Pass the pointer over the glass. It keeps the warmth for a while.', 300, 632);
+  requestAnimationFrame(frame);
+}
+function pos(e){ const r=cv.getBoundingClientRect(); return {x:(e.clientX-r.left)*600/r.width, y:(e.clientY-r.top)*640/r.height}; }
+cv.addEventListener('pointermove',e=>{ ptr=pos(e); });
+cv.addEventListener('pointerdown',e=>{ ptr=pos(e); });
+cv.addEventListener('pointerleave',()=>{ ptr=null; });
+requestAnimationFrame(frame);
+</script></body></html>
