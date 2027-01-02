@@ -1309,7 +1309,7 @@ function animCrab(c, dt, d) {
   if (c.belly > 0) c.belly -= dt;
   const roll = c.belly > 0 ? Math.sin(Math.PI * (1 - c.belly)) : 0;
   rig.group.rotation.z = -1.9 * roll;         // the soft belly turns up for a second after a swap
-  rig.group.position.y = 0.05 * roll;
+  rig.group.position.y = 0.05 * roll + (c.hop || 0);
   c.sh.visible = !(c.belly > 0);              // (wake 880) naked for the second after a swap: the shell is off and the pink abdomen shows
   rig.abd.visible = c.belly > 0;
 }
@@ -1481,18 +1481,48 @@ function chainKnock(n) {
   o.connect(g); g.connect(master); o.start(t); o.stop(t + 0.32);
 }
 function openSwapped(fresh) {                            // the swap hook: the old shell goes to the next crab down the line
-  OC.busy = null; OC.n++; OC.idx++; OC.shell = fresh; OC.at = clock + 0.7;
+  OC.busy = null; OC.n++; OC.idx++; OC.shell = fresh; OC.at = clock + 0.9;   // (wake 920) 0.9 s between crabs, as the visitor asked
   chainKnock(OC.n - 1);
   if (OC.idx < OC.order.length) { flash = 'Crab ' + OC.n + ' of 5 has traded up. The next one goes for its shell.'; flashT = 3.5; }
-  if (OC.idx >= OC.order.length) { OC.done = true; startWash(fresh); flash = 'All five have swapped. The smallest crab takes up the last shell and carries it down to the wash.'; flashT = 6; }
+  if (OC.idx >= OC.order.length) { OC.done = true; startRoll(fresh); flash = 'All five have swapped. The last shell rolls to you, and then the smallest crab takes it down to the wash.'; flashT = 6; }
+}
+// ---------- the last shell rolls to the walker (wake 920, the visitor's advice): after the fifth swap, the smallest shell leaves the
+// sand where its crab left it and rolls across to the walker's feet, turning as it comes and bouncing a little over the ridges.
+// When it lands, the smallest crab takes it down to the wash as before (startWash). The roll is about two seconds and a half,
+// longer for a long way. ----------
+const ROLL = { s: null, t0: 0, dur: 2.5, x0: 0, z0: 0, x1: 0, z1: 0, yaw: 0 };
+function startRoll(fresh) {
+  let x1 = px - Math.sin(yaw) * 0.7, z1 = pz - Math.cos(yaw) * 0.7;   // in front of the walker, where a dropped shell would go
+  if (!isDry(x1, z1)) { x1 = px; z1 = pz; }
+  const m = fresh.m;
+  const dist = Math.hypot(x1 - m.position.x, z1 - m.position.z);
+  ROLL.s = fresh; ROLL.t0 = clock; ROLL.dur = THREE.MathUtils.clamp(dist / 2.5, 1.8, 4.5);
+  ROLL.x0 = m.position.x; ROLL.z0 = m.position.z; ROLL.x1 = x1; ROLL.z1 = z1;
+  ROLL.yaw = Math.atan2(x1 - ROLL.x0, z1 - ROLL.z0);
+}
+function updateChainRoll() {
+  const s = ROLL.s;
+  if (!s) return;
+  const u = Math.min(1, (clock - ROLL.t0) / ROLL.dur), e = u * u * (3 - 2 * u);
+  const m = s.m;
+  m.position.x = ROLL.x0 + (ROLL.x1 - ROLL.x0) * e;
+  m.position.z = ROLL.z0 + (ROLL.z1 - ROLL.z0) * e;
+  m.position.y = land(m.position.x, m.position.z) + s.r * 1.6 + 0.12 * Math.sin(Math.PI * u * 6) * (1 - u);   // small bounces that die out
+  m.rotation.set(0, ROLL.yaw, -e * 10 * Math.PI / 2);   // the shell turns about its own length as it goes
+  if (u >= 1) { ROLL.s = null; startWash(s); }
 }
 function updateOpenChain(dt) {
+  updateChainRoll();
   if (!OC.shell) return;
   if (!OC.started) {
-    if (started && !OC.armed) { OC.armed = true; flash = 'Five crabs wait by a big empty shell. Walk into it.'; flashT = 6; }
-    if (started && Math.hypot(OC.shell.m.position.x - px, OC.shell.m.position.z - pz) < 2.0) {
+    if (started && !OC.armed) { OC.armed = true; OC.armAt = clock; flash = 'Five crabs wait by a big empty shell. They start on their own in a few seconds.'; flashT = 6; }
+    // (wake 920, the visitor's advice) the chain no longer waits for a walker: six seconds after the click the largest crab goes for
+    // the shell by itself. Walking into the shell still starts it at once, and the walker sees it from closer.
+    const near = started && Math.hypot(OC.shell.m.position.x - px, OC.shell.m.position.z - pz) < 2.0;
+    if (started && (near || (OC.armed && clock - OC.armAt > 6))) {
       OC.started = true; shellPile.push(OC.shell); OC.at = clock + 0.4;
-      flash = 'The shell is free. The biggest crab goes for it first.'; flashT = 4;
+      flash = near ? 'The shell is free. The biggest crab goes for it first.' : 'The biggest crab goes for the shell. Watch it climb in.';
+      flashT = 4;
     }
     return;
   }
@@ -1756,6 +1786,9 @@ function updateCrabs(dt) {
     else { c.t = 0; if (c.st === 'seek') { const g0 = c.goal; g0.claimed = null; c.goal = null; c.st = 'wander'; promote(g0); } }
     for (let guard = 0; !isDry(c.x, c.z) && guard < 200; guard++) c.x -= 0.2;   // the tide pushes it up the sand
     c.g.position.set(c.x, land(c.x, c.z) + 0.02, c.z);
+    // (wake 920) a chain crab hops as it goes for its shell: one hop every half unit walked, a parabola 0.35 units high in the world
+    // (0.16 in the rig's own units, which are scaled 2.2). The whole rig lifts, so the legs leave the sand for the length of a hop.
+    c.hop = (OC.busy === c && c.moved) ? 0.16 * 4 * Math.pow(((c.walk % 0.5) / 0.5), 1) * (1 - (c.walk % 0.5) / 0.5) : 0;
   }
 }
 

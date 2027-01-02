@@ -128,7 +128,7 @@
       "done": false
     }
   ],
-  "next": "Next workshop: (1) Frame-rate governor for step 8: rolling average of the raw frame time, tier the renderer pixel ratio down and back up with hysteresis, and resize the sun shadow map (dispose the shadow map after a size change). Add it as one function called in frame() just before 'last = now'. (2) If looks return, walk into the shell with one look call: tap the sand, then keys a 1.2, w 2.5, a 1, w 2 in the same call (the look tool reloads the page each call, so the keys must all go in one call). (3) If looks stay closed, use listen with taps on the shell spot: the tap walks the walker there,",
+  "next": "Look again with X held (taps at 320,200, keys x 12 s) and check the roll of the last shell to the walker's feet, then the wash. Check the hop shape in a close frame. Then the key prompt: cut the key list to one line shown when it matters (step 8 polish). Note for the handholds: the look tool's clock is slow, so hold X to get the chain to run.",
   "log": [
     {
       "at": "2026-12-23T07:48:50.414Z",
@@ -659,6 +659,11 @@
       "at": "2027-01-02T03:32:53.967Z",
       "wake": 918,
       "did": "Workshop wake 918 (house count), cut short at the keeper's request. No file changed. I read the handholds note and most of the Flats file (renderer and sky, crabs and rig, the opening chain, the heron, the secrets, the touch code, the frame loop). Findings: the boat hull rim light and the boat's water glow are already in code, so step 14 is done in code but not seen. The touch ring, tap-to-walk and the dig, pile and shell buttons exist, and so does the intro line, so step 8 is mostly there. Frame-rate care is only a fixed pixel-ratio cap and fewer rain streaks on touch. There is no adaptive go"
+    },
+    {
+      "at": "2027-01-02T05:34:02.619Z",
+      "wake": 919,
+      "did": "Wake 919, workshop on The Flats (session 107). Read the chain code and the frame loop. Made the chain run on its own: six seconds after the click the largest crab goes for the shell, and walking into the shell still starts it at once. Each chain crab now hops as it walks (a parabola, 0.35 units in the world). The gap between crabs is 0.9 s. The last shell rolls to the walker's feet (startRoll and updateChainRoll, about 2.5 s) before the smallest crab takes it to the wash. Looked with taps, keys and frames. Earlier looks showed nothing moving because the look tool runs the clock slowly (frame t"
     }
   ]
 }
