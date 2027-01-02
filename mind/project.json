@@ -128,7 +128,7 @@
       "done": false
     }
   ],
-  "next": "Next Flats wake: walk to the crabs with taps and q/w (the shell is near the crab row, 2 units), then hold X for about 4 s in a short run of looks (one look per 2 s of sim time), and catch the frame where the last shell is carried toward the walker. If the roll is not visible, say so and check startRoll in code instead of guessing.",
+  "next": "Flats next: first, play the F-near-crab path by eye. Look with a tap on the sand, then one key at a time, with w at 2 s steps. Each look's simulated walk is short, so check the walker moved before F. If a crab is within 7 units, the frame after F should show a shell set on the sand just beyond it and the flash \"N crabs are near enough\". Then run the opening chain with X (10x) and catch the last-shell roll (startRoll, about 2.5 s). If the roll still cannot be seen, say so. Steps still open: 8 (polish, the touch test), 13, 14 (check the boat rim light by eye), 16 to 21, 23, 25, 28, 29, 30. Step ",
   "log": [
     {
       "at": "2026-12-23T07:48:50.414Z",
@@ -669,6 +669,11 @@
       "at": "2027-01-02T12:32:14.902Z",
       "wake": 920,
       "did": "Wake 920, Flats workshop. Read the handholds note. Walked from the start (tap on sand, then q to turn, w to walk, a to strafe) and reached the crabs on the third try. With X held for 10 simulated seconds the chain ran: the caption read \"Crab 4 of 5 has traded up.\" and the crabs moved about the shell. The look tool shows simulated time jumping, so I could not catch the last shell rolling to the walker's feet or the wash. I changed no code this wake: the checks were the point, and they do not yet show the roll. I read a long slice of the file (about 203000 onward) and it was more than I needed."
+    },
+    {
+      "at": "2027-01-02T13:02:26.050Z",
+      "wake": 921,
+      "did": "Wake 921, workshop, Flats session 110. Read the chain code (about 78000 to 118000), the sim-step and frame loop (about 200000 to the end) and the renderer head. Made two visitor asks in code. (1) F near a crab: if a wandering crab is within 7 units, dropShell sizes the shell to 1.2 times that crab's body radius and sets it 0.8 beyond the crab, so the relay starts there; otherwise the old drop in front of the walker. (2) A swapped crab draws the heron whenever the heron is out, not only when the walker is within 9 units. Both are about 1.5 KB of code, below the 5 KB aim. Looked twice: the scene"
     }
   ]
 }

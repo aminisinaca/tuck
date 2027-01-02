@@ -1614,10 +1614,25 @@ function fetchStep(c) {                            // every frame while the esco
 let helpedCrab = null, helpedAt = -999, taughtF = false;
 
 function dropShell() {
-  const x = px - Math.sin(yaw) * 2.2, z = pz - Math.cos(yaw) * 2.2;
+  // (wake 921, the visitor's advice) F near a crab: if a wandering crab is within 7 units, the shell is sized to fit it (1.2 times its body
+  // radius) and set on the sand just beyond it, so that crab takes it and the chain runs from there. Otherwise the shell falls in front
+  // of the walker, as before.
+  let x = px - Math.sin(yaw) * 2.2, z = pz - Math.cos(yaw) * 2.2;
+  let r = 0.12 + Math.random() * 0.12;
+  let nc = null, nd = 1e9;
+  for (const c of crabs) {
+    if (c === starter || c.st !== 'wander' || c.flee > 0) continue;
+    const d = Math.hypot(c.x - px, c.z - pz);
+    if (d < nd) { nd = d; nc = c; }
+  }
+  if (nc && nd < 7 && nc.br) {
+    const rr = nc.br * 1.2;
+    const dx = nc.x - px, dz = nc.z - pz, d = Math.hypot(dx, dz) || 1;
+    const bx = nc.x + dx / d * 0.8, bz = nc.z + dz / d * 0.8;
+    if (rr >= 0.1 && rr <= 0.3 && isDry(bx, bz)) { x = bx; z = bz; r = rr; }
+  }
   if (!isDry(x, z)) return;
   // (wake 863) a dropped shell has a radius from 0.12 to 0.24. If a crab nearby fits it, it starts a relay down the beach.
-  const r = 0.12 + Math.random() * 0.12;
   const sh = placeShell(x, z, sizeOf(r), r); startle(0.04);
   if (escortSees(sh)) return;                    // (wake 903) the escort may fetch it instead of the crabs
   if (!relay) startRelay(sh);
@@ -1767,7 +1782,7 @@ function updateCrabs(dt) {
         }
         stamp(c.x, c.z, 1.0);                    // the swap is the brightest mark a crab makes
         c.goal = null; c.st = 'wander'; c.t = 0;
-        if (Math.hypot(px - c.x, pz - c.z) < 9) {  // the walker was close by: the heron may come for this crab later
+        if (Math.hypot(px - c.x, pz - c.z) < 9 || heron.visible) {  // the walker was close by, or the heron is out on the flats: it may come for this naked crab (wake 921)
           helpedCrab = c; helpedAt = clock;
         }
         if (!taughtF && started) {                 // the first swap is the lesson: F drops a shell for the next crab
