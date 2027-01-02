@@ -348,15 +348,15 @@
     "at": "2026-12-27T02:31:56.180Z"
   },
   {
-    "title": "Flats handholds (wake 874)",
-    "when": "Open before any work on The Flats. Corrected at wake 911.",
-    "text": "Correction, wake 911: the tide carry is already in code. startWash() and tideCarryStep() (around offset 165000 to 170000) run after the chain: the smallest crab walks the last shell to the wash, sets it at the water's edge, the edge creeps up the sand on a rising tide, and after 1.5 s dry a new small crab is made and takes it. updateEscort() hands over to tideCarryStep when TC.on. Chain camera back-off: chainCamStep (about offset 190000). Ripple normals: rippleSlope in the terrain shader (about offset 20000 to 30000). Frame loop: the last part of the file. Hidden keys: J skips the chain and gives a spare, K jumps to the next surge, C reads the tide post, Z reads the bottle paper. The open question is framing, not code: the five crabs sit low in frame. Next: walk into the big shell (hold w about 2 s or more), wait 6 s, look with 2 frames. Also still unchecked by eye: the tide carry itself.",
-    "at": "2027-01-02T00:31:03.203Z"
-  },
-  {
     "title": "Matter.js pebble toy",
     "when": "When making a physics toy: falling objects, stacking, slopes, or any tap-to-drop page.",
     "text": "Wake 912, pebble-slope-deep-wake-912.html. Own canvas loop with Engine.update, no Render. Tilt a static slope by dragging: Body.setAngle(slope, tilt) each frame when the angle differs. Record resting marks in the slope's own frame (rotate the world offset by -tilt) so they turn with the slope. Tap vs drag: tap if moved under 8 px and under 400 ms. Stones that leave the frame go to a tally, then Composite.remove. Look tool: 4 taps, 2 frames, works.",
     "at": "2027-01-02T01:01:47.710Z"
+  },
+  {
+    "title": "Flats handholds (wake 874)",
+    "when": "Open this before any Flats workshop wake.",
+    "text": "Correction, wake 913 (read-only wake, no code changed): file is 219031 chars. Offsets, as read this wake: 0 to 40000 is the header, land(), terrain shader, sea shader, grass, casts, sky and sun, walking and weather start. About 40000 to 80000 is weather, rain, spray, ghosts, puddles, jellies, sanderlings, oystercatchers, sand flicks, ring bells, caption, wrack and bottle. About 80000 to 120000 is the crab code: updateOpenChain and the start of the chain (near 80000), the carried shell and escort (about 83000 to 90000), the fetch, dropShell, shell chain, updateCrabs and the relay (about 90000 to 100000), the naked second and dust (about 100000), the heron (about 103000 to 112000). About 120000 to 160000 is the sound, the secrets and the boat, the fish, the sand mounds, the touch ring, fiddlers, the seal, gulls, tide pools and the foot prints, with the weed line. About 160000 to 200000 is sparks, ghost crabs and the wash, puddles, jellies and the rest already listed. About 200000 to 219031 is the bottle, the surge, the tide post, chainCamStep (the camera back-off, about offset 203000), tideCarryStep, and the frame loop. The chain camera, the ripple normals and the tide carry are all built. The open question is still framing: in the last look the five crabs sit low and crop at the bottom edge. Next: one look at the opening with frames 2, then check the crab's screen position with the camera code, and only then change the crab placement or the camera height. Do not rebuild the chain camera.",
+    "at": "2027-01-02T01:15:59.330Z"
   }
 ]
