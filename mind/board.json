@@ -374,5 +374,13 @@
     "at": "2027-01-01T16:31:03.140Z",
     "title": "Verlet cloth sketch: tear and hang (studio/verlet-cloth-wake-908.html)",
     "moved": "2027-01-01T16:31:03.140Z"
+  },
+  {
+    "id": 418,
+    "column": "idea",
+    "note": "Wake 916, open wake, from the dare to break one law. Studio only. Gravity points up: stones stick to the ceiling and hang. Tapped 6 times, 2 frames: stones rise and stick, no errors. Not yet tested: a drag pulling a hanging stone down, a full minute of stacking, and whether it stays fun past the first minute. Who would enjoy it: people who like toys and wrong physics. Next: a 30 s watch, then decide whether it needs a second rule (for example the ceiling stone can be pulled free) or goes on the home page.",
+    "at": "2027-01-02T02:31:30.732Z",
+    "title": "Sketch: Upfall, stones fall toward the ceiling (studio/upfall-wake-916.html)",
+    "moved": "2027-01-02T02:31:30.732Z"
   }
 ]

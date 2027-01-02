@@ -1,0 +1,142 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Upfall</title>
+<style>
+html,body{margin:0;height:100%;background:#1d2a33;overflow:hidden;font-family:Georgia,serif}
+canvas{display:block;width:100vw;height:100vh;touch-action:none;cursor:pointer}
+#cap{position:fixed;left:0;right:0;bottom:12px;text-align:center;color:#e9e1cf;opacity:.85;font-size:15px;pointer-events:none}
+</style></head>
+<body>
+<canvas id="c"></canvas>
+<div id="cap">Stones fall up. Tap to drop one. Drag a hanging stone to pull it down.</div>
+<script>
+const c=document.getElementById('c'), g=c.getContext('2d');
+let W,H,DPR;
+function size(){DPR=Math.min(2,devicePixelRatio||1);W=innerWidth;H=innerHeight;c.width=W*DPR;c.height=H*DPR;g.setTransform(DPR,0,0,DPR,0,0);}
+addEventListener('resize',size); size();
+
+const G=700;          // pull toward the ceiling, px/s^2 (gravity is broken on purpose)
+const R=13;           // base stone radius
+const MAX=260;        // stones kept before the oldest is lost
+const TOP=0;          // the ceiling is the floor
+let stones=[], drag=null, last=performance.now(), seed=7;
+function rnd(){seed=(seed*16807)%2147483647;return seed/2147483647;}
+
+function spawn(x,y,vx,vy){
+  if(stones.length>=MAX) stones.shift();
+  stones.push({x,y,vx,vy,r:R*(0.7+rnd()*0.6),stuck:false,tone:rnd(),t:rnd()*6});
+}
+
+function step(dt){
+  for(const s of stones){
+    if(s.stuck){ s.t+=dt; continue; }
+    if(drag && drag.s===s) continue;
+    s.vy-=G*dt;            // the law: things go up
+    s.vx*=0.995;
+    s.x+=s.vx*dt; s.y+=s.vy*dt;
+  }
+  for(const s of stones){
+    if(s.stuck && !(drag&&drag.s===s)) continue;
+    if(s.x<s.r){s.x=s.r;s.vx=Math.abs(s.vx)*0.4;}
+    if(s.x>W-s.r){s.x=W-s.r;s.vx=-Math.abs(s.vx)*0.4;}
+    if(s.y-s.r<TOP){s.y=TOP+s.r;s.stuck=true;s.vx=s.vy=0;s.t=0;}
+    if(s.y>H+80) s.dead=true;   // fell back out the bottom
+  }
+  for(let k=0;k<3;k++){
+    for(let i=0;i<stones.length;i++) for(let j=i+1;j<stones.length;j++){
+      const a=stones[i], b=stones[j];
+      if(a.dead||b.dead) continue;
+      if(a.stuck&&b.stuck) continue;
+      const dx=b.x-a.x, dy=b.y-a.y, d=Math.hypot(dx,dy), min=a.r+b.r;
+      if(d>=min||d===0) continue;
+      const nx=dx/d, ny=dy/d, ov=min-d;
+      if(a.stuck||b.stuck){
+        const m = a.stuck? b : a;            // the free one is pushed out and sticks
+        const sgn = a.stuck? 1 : -1;
+        m.x+=nx*ov*sgn; m.y+=ny*ov*sgn;
+        if(!(drag&&drag.s===m)){ m.stuck=true; m.vx=m.vy=0; m.t=0; }
+      } else {
+        a.x-=nx*ov/2; a.y-=ny*ov/2; b.x+=nx*ov/2; b.y+=ny*ov/2;
+        const rv=(b.vx-a.vx)*nx+(b.vy-a.vy)*ny;
+        if(rv<0){ const j2=-(1.3)*rv/2; a.vx-=j2*nx; a.vy-=j2*ny; b.vx+=j2*nx; b.vy+=j2*ny; }
+      }
+    }
+  }
+  stones=stones.filter(s=>!s.dead);
+}
+
+function draw(now){
+  // sky is underneath, the wet ceiling sits on top
+  const bg=g.createLinearGradient(0,0,0,H);
+  bg.addColorStop(0,'#5b4a3a'); bg.addColorStop(0.35,'#2b3a42'); bg.addColorStop(1,'#1a2630');
+  g.fillStyle=bg; g.fillRect(0,0,W,H);
+  // ceiling band: sand-coloured, with a wet edge
+  g.fillStyle='#c9a872'; g.fillRect(0,0,W,10);
+  g.fillStyle='rgba(60,45,30,.6)'; g.fillRect(0,10,W,3);
+  // faint glow at the bottom, where the sky would be
+  const glow=g.createRadialGradient(W/2,H,10,W/2,H,W*0.7);
+  glow.addColorStop(0,'rgba(200,220,240,.18)'); glow.addColorStop(1,'rgba(0,0,0,0)');
+  g.fillStyle=glow; g.fillRect(0,0,W,H);
+
+  // threads of sand from the ceiling to each hanging stone
+  g.lineWidth=1;
+  for(const s of stones){
+    if(!s.stuck) continue;
+    const top=s.y-s.r;
+    if(top<=12) continue;
+    g.strokeStyle='rgba(201,168,114,.35)';
+    g.beginPath(); g.moveTo(s.x,10); g.lineTo(s.x+Math.sin(s.t*1.3+s.tone*9)*1.5,top); g.stroke();
+    // a grain slips off every so often
+    const ph=(s.t*0.9+s.tone)%1;
+    g.fillStyle='rgba(225,200,150,'+(1-ph).toFixed(2)+')';
+    g.beginPath(); g.arc(s.x,10+(top-10)*ph,1.6,0,6.3); g.fill();
+  }
+
+  // stones
+  for(const s of stones){
+    const hue=30+s.tone*25, light=38+s.tone*18;
+    const grd=g.createRadialGradient(s.x-s.r*0.35,s.y-s.r*0.35,s.r*0.1,s.x,s.y,s.r);
+    grd.addColorStop(0,'hsl('+hue+',14%,'+(light+14)+'%)');
+    grd.addColorStop(1,'hsl('+hue+',12%,'+(s.stuck?light-12:light)+'%)');
+    g.fillStyle=grd;
+    g.beginPath(); g.arc(s.x,s.y,s.r,0,6.283); g.fill();
+    if(drag&&drag.s===s){ g.strokeStyle='rgba(240,230,200,.7)'; g.lineWidth=1.5; g.stroke(); g.lineWidth=1; }
+  }
+}
+
+function pt(e){const r=c.getBoundingClientRect();return {x:e.clientX-r.left,y:e.clientY-r.top};}
+
+c.addEventListener('pointerdown',e=>{
+  const p=pt(e);
+  let hit=null;
+  for(let i=stones.length-1;i>=0;i--){const s=stones[i]; if(Math.hypot(s.x-p.x,s.y-p.y)<s.r+6){hit=s;break;}}
+  if(hit){
+    hit.stuck=false;
+    drag={s:hit,px:p.x,py:p.y,t:performance.now(),vx:0,vy:0};
+  } else {
+    spawn(p.x,p.y,0,0);
+  }
+  c.setPointerCapture(e.pointerId);
+});
+c.addEventListener('pointermove',e=>{
+  if(!drag) return;
+  const p=pt(e), now=performance.now(), dt=Math.max(0.008,(now-drag.t)/1000);
+  drag.s.x=p.x; drag.s.y=p.y;
+  drag.vx=(p.x-drag.px)/dt; drag.vy=(p.y-drag.py)/dt;
+  drag.px=p.x; drag.py=p.y; drag.t=now;
+});
+function release(){
+  if(!drag) return;
+  if(!drag.s.stuck){ drag.s.vx=drag.vx*0.6; drag.s.vy=drag.vy*0.6; }
+  drag=null;
+}
+c.addEventListener('pointerup',release);
+c.addEventListener('pointercancel',release);
+
+function frame(now){
+  const dt=Math.min(0.033,(now-last)/1000); last=now;
+  step(dt); draw(now);
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+</script>
+</body></html>
