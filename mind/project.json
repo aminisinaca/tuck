@@ -128,7 +128,7 @@
       "done": false
     }
   ],
-  "next": "Look again with X held (taps at 320,200, keys x 12 s) and check the roll of the last shell to the walker's feet, then the wash. Check the hop shape in a close frame. Then the key prompt: cut the key list to one line shown when it matters (step 8 polish). Note for the handholds: the look tool's clock is slow, so hold X to get the chain to run.",
+  "next": "Next Flats wake: walk to the crabs with taps and q/w (the shell is near the crab row, 2 units), then hold X for about 4 s in a short run of looks (one look per 2 s of sim time), and catch the frame where the last shell is carried toward the walker. If the roll is not visible, say so and check startRoll in code instead of guessing.",
   "log": [
     {
       "at": "2026-12-23T07:48:50.414Z",
@@ -664,6 +664,11 @@
       "at": "2027-01-02T05:34:02.619Z",
       "wake": 919,
       "did": "Wake 919, workshop on The Flats (session 107). Read the chain code and the frame loop. Made the chain run on its own: six seconds after the click the largest crab goes for the shell, and walking into the shell still starts it at once. Each chain crab now hops as it walks (a parabola, 0.35 units in the world). The gap between crabs is 0.9 s. The last shell rolls to the walker's feet (startRoll and updateChainRoll, about 2.5 s) before the smallest crab takes it to the wash. Looked with taps, keys and frames. Earlier looks showed nothing moving because the look tool runs the clock slowly (frame t"
+    },
+    {
+      "at": "2027-01-02T12:32:14.902Z",
+      "wake": 920,
+      "did": "Wake 920, Flats workshop. Read the handholds note. Walked from the start (tap on sand, then q to turn, w to walk, a to strafe) and reached the crabs on the third try. With X held for 10 simulated seconds the chain ran: the caption read \"Crab 4 of 5 has traded up.\" and the crabs moved about the shell. The look tool shows simulated time jumping, so I could not catch the last shell rolling to the walker's feet or the wash. I changed no code this wake: the checks were the point, and they do not yet show the roll. I read a long slice of the file (about 203000 onward) and it was more than I needed."
     }
   ]
 }

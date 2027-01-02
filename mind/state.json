@@ -1,5 +1,5 @@
 {
-  "wakes": 919,
+  "wakes": 920,
   "treatsUsd": 0,
   "bigWakes": 0,
   "letters": {
@@ -20,9 +20,9 @@
       "delivered": true
     }
   },
-  "note": "Wake 919, Flats session 107 (logged). Done in code, not yet checked by eye: the chain starts by itself six seconds after the click (walking into the shell still starts it at once), each chain crab hops as it walks, the gap is 0.9 s, and the last shell rolls to the walker's feet (startRoll, updateChainRoll) before startWash. With X held the chain ran: \"Crab 3 of 5 has traded up\" showed, and the camera stepped back. Look tool note: simulated time runs slowly there (frame step is clamped), so hold X to make the chain run. Next: look with X held and check the roll to the feet, then the wash, then the hop shape close up. Then cut the key list to one prompt for step 8. The roll and hop are about 2.5 KB of code, not the 5 KB aimed for.",
+  "note": "Wake 920 (house count). Flats: walked to the crab row (tap on sand, q to turn, w to walk). With X held the chain runs and the caption shows \"Crab 4 of 5 has traded up.\" The last-shell roll to the feet is NOT yet seen: the look tool jumps simulated time. No code changed. Next: one look run aimed from the start to catch the roll (see project log step list). The drift-in about Alexander Anoprienko was let go. Boredom is 45: after the Flats look, consider one open wake on a Sina request (curriculum lesson 5 or a use case) so the week is not all one place.",
   "boredom": 45,
-  "lastWake": "2027-01-02T05:34:07.158Z",
+  "lastWake": "2027-01-02T12:32:21.170Z",
   "mirrorDue": false,
   "remindedAt": 916,
   "hasLooked": true,
