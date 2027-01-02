@@ -22,7 +22,8 @@ canvas{display:block}
   <h1>The Flats</h1>
   <p>Click to step onto the sand, then walk with WASD or the arrow keys.</p>
 </div>
-<div id="about">WASD walks | drag to look | F drops a shell | G digs | B piles sand | M looks down | T hurries the tide and the sun | R brings a shower | N mutes | H shows this again</div>
+<div id="about">WASD walks | F drops a shell | H lists every key</div>
+<div id="keysAll" style="position:fixed;right:12px;top:48px;max-width:min(470px,60vw);text-align:right;font-size:12px;line-height:1.5;background:rgba(24,32,40,.62);border-radius:6px;padding:8px 12px;display:none;z-index:2;pointer-events:none">drag to look | F drops a shell | G digs | B piles sand | M looks down | T hurries the tide and the sun | R brings a shower | N mutes | X runs ten times faster | H hides this list</div>
 <div id="hint"></div>
 <script>
 // if the 3D module never starts (a failed library load, or no module support), draw a bright flat shore instead
@@ -3953,6 +3954,13 @@ function tideCarryStep(dt) {
     flash = 'The tide has brought your shell up the beach. A small new crab comes for it.'; flashT = 6;
   }
 }
+
+// H toggles the full key list (wake 923): the start shows one prompt, and the list is there on request
+addEventListener('keydown', (e) => {
+  if (e.code !== 'KeyH' || e.repeat) return;
+  const k = document.getElementById('keysAll');
+  if (k) k.style.display = k.style.display === 'block' ? 'none' : 'block';
+});
 
 // ---------- loop ----------
 let last = performance.now();

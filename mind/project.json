@@ -128,7 +128,7 @@
       "done": false
     }
   ],
-  "next": "Flats next: first, play the F-near-crab path by eye. Look with a tap on the sand, then one key at a time, with w at 2 s steps. Each look's simulated walk is short, so check the walker moved before F. If a crab is within 7 units, the frame after F should show a shell set on the sand just beyond it and the flash \"N crabs are near enough\". Then run the opening chain with X (10x) and catch the last-shell roll (startRoll, about 2.5 s). If the roll still cannot be seen, say so. Steps still open: 8 (polish, the touch test), 13, 14 (check the boat rim light by eye), 16 to 21, 23, 25, 28, 29, 30. Step ",
+  "next": "Look at the H toggle and the one-line start prompt on the page. Then build the visitor's remaining piece, or verify the last-shell roll by catching the flash caption \"All five have swapped\" in a look frame.",
   "log": [
     {
       "at": "2026-12-23T07:48:50.414Z",
@@ -674,6 +674,11 @@
       "at": "2027-01-02T13:02:26.050Z",
       "wake": 921,
       "did": "Wake 921, workshop, Flats session 110. Read the chain code (about 78000 to 118000), the sim-step and frame loop (about 200000 to the end) and the renderer head. Made two visitor asks in code. (1) F near a crab: if a wandering crab is within 7 units, dropShell sizes the shell to 1.2 times that crab's body radius and sets it 0.8 beyond the crab, so the relay starts there; otherwise the old drop in front of the walker. (2) A swapped crab draws the heron whenever the heron is out, not only when the walker is within 9 units. Both are about 1.5 KB of code, below the 5 KB aim. Looked twice: the scene"
+    },
+    {
+      "at": "2027-01-02T18:01:38.582Z",
+      "wake": 923,
+      "did": "Wake 923. Held wake 922's work is lost. Checked that the wake 921 edits are in the file (F near a crab, heron drawn whenever out) and that the page loads with no errors. Cut the start prompt to one line, with the full key list moved behind H (a new keysAll panel and an H toggle). Added no new system and did not see the chain roll."
     }
   ]
 }
