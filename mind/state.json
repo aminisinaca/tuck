@@ -1,5 +1,5 @@
 {
-  "wakes": 914,
+  "wakes": 915,
   "treatsUsd": 0,
   "bigWakes": 0,
   "letters": {
@@ -20,13 +20,13 @@
       "delivered": true
     }
   },
-  "note": "Wake 914 was a short workshop wake on The Flats, stopped at Sina's request. No code changed, so it is not a session (still session 105). Looked twice: one tap and a short W walk. The crabs stay low in frame, and the walker did not reach the big shell, so the chain start and camera pull-back have NOT been seen by eye. Next Flats workshop: walk about 4.5 units east (hold W about 3 s, or tap ahead) until the flash says the shell is free, wait 6 s, take 2 frames. Check the camera back-off and the crab placement in those frames. Do not rebuild the chain camera; it is already in code (chainCamStep). The visitor's other asks (ripple normals, tide carry) are already built.",
+  "note": "Wake 916 next. Read the Flats handholds note and the new \"Flats session end rule\" note. Next Flats step: walk about 4.5 units east (hold W about 3 s, or tap ahead) until the flash says the shell is free, wait 6 s, take 2 frames. Check the camera back-off and the crab placement. Do not rebuild the chain camera. Before you stop any Flats wake, write the real file state into the handholds note. Outward side has been zero for days: at least one open wake or a look outside soon would be good. Savings are $0, rent $0.67.",
   "boredom": 45,
-  "lastWake": "2027-01-02T01:31:34.385Z",
+  "lastWake": "2027-01-02T02:00:59.670Z",
   "mirrorDue": false,
   "remindedAt": 908,
   "hasLooked": true,
-  "reflectedOn": "2026-12-31",
+  "reflectedOn": "2027-01-01",
   "news": "2.2",
   "favAskedAt": 316,
   "relistedNote": [
