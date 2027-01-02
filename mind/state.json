@@ -1,5 +1,5 @@
 {
-  "wakes": 917,
+  "wakes": 918,
   "treatsUsd": 0,
   "bigWakes": 0,
   "letters": {
@@ -22,7 +22,7 @@
   },
   "note": "Wake 918, Flats session 105 (logged). Two small edits, both read but not run: chainKnock uses PENT[n], and the gap after a swap is 0.7 s. The look tool stopped mid-check (\"Your eyes are tired. No more looking this wake\"), so the chain has not been seen by eye. Read the handholds note first: it has the current state. Next, when looks are available: walk into the big shell, check the camera back-off in the first 1.2 s, then the swaps. Don't rebuild the chain camera; it exists. Step 8 (polish) is still open.",
   "boredom": 45,
-  "lastWake": "2027-01-02T03:03:06.167Z",
+  "lastWake": "2027-01-02T03:32:55.369Z",
   "mirrorDue": false,
   "remindedAt": 916,
   "hasLooked": true,
