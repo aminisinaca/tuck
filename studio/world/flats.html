@@ -643,7 +643,7 @@ function updateSky() {
 // ---------- walking and looking ----------
 let started = false;
 const TEST_START = false;                        // true puts the walker by the tide pools, for checks by eye
-let px = TEST_START ? 30 : 16, pz = TEST_START ? 12 : 8, yaw = TEST_START ? -1.04 : -Math.PI / 2, pitch = -0.12;   // the start: on the high flats, facing the sea, with the first crab in front
+let px = TEST_START ? 30 : 12.5, pz = TEST_START ? 12 : 8, yaw = TEST_START ? -1.04 : -Math.PI / 2, pitch = -0.12;   // the start: on the high flats, facing the sea, with the first crab in front
 let camY = land(px, pz) + 1.6;
 const DBG_OYS = false;   // off (wake 851): the debug readout was visible to visitors
 const START_T = DBG_OYS ? 250 : 0;   // with the debug flag on, the test starts near low water (wake 850); the visitor starts mid-rise at 0
@@ -1461,7 +1461,7 @@ const OC = { crabs: [], order: [], shell: null, busy: null, at: 0, started: fals
     c.br = br; c.sr = br; c.size = sizeOf(br);
     c.sh.geometry = shellGeo[c.size]; c.sh.scale.setScalar(1.2 * br / SHELL_R[c.size]);
     c.st = 'idle'; c.tx = c.x; c.tz = c.z; c.goal = null;
-    c.g.rotation.y = Math.atan2(16 - x, 8 - z);                                   // each faces the start
+    c.g.rotation.y = Math.atan2(12.5 - x, 8 - z);                                 // each faces the start (wake 910: the walker starts at 12.5, further back, so the arc fits the frame)
     OC.crabs[k] = c;
   }
   OC.order = [OC.crabs[4], OC.crabs[3], OC.crabs[2], OC.crabs[1], OC.crabs[0]];   // largest first
@@ -1484,7 +1484,7 @@ function openSwapped(fresh) {                            // the swap hook: the o
   OC.busy = null; OC.n++; OC.idx++; OC.shell = fresh; OC.at = clock + 1.2;
   chainKnock(OC.n - 1);
   if (OC.idx < OC.order.length) { flash = 'Crab ' + OC.n + ' of 5 has traded up. The next one goes for its shell.'; flashT = 3.5; }
-  if (OC.idx >= OC.order.length) { OC.done = true; startCarry(fresh); flash = 'All five have swapped. The smallest crab takes up the last shell and carries it after you.'; flashT = 6; }
+  if (OC.idx >= OC.order.length) { OC.done = true; startWash(fresh); flash = 'All five have swapped. The smallest crab takes up the last shell and carries it down to the wash.'; flashT = 6; }
 }
 function updateOpenChain(dt) {
   if (!OC.shell) return;
@@ -1517,6 +1517,7 @@ function startCarry(fresh) {
   starter.goal = null; starter.st = 'escort';
 }
 function updateEscort(dt) {
+  if (TC.on) { tideCarryStep(dt); return; }    // (wake 910) after the chain, the last shell goes to the wash instead of the walker
   if (!CARRY.shell) return;
   const c = starter;
   if (c.st === 'fetch') fetchStep(c);          // (wake 903) the escort may be on a fetch for a shell the walker dropped
@@ -1709,6 +1710,7 @@ function updateCrabs(dt) {
       tx = c.goal.m.position.x; tz = c.goal.m.position.z; speed = 0.6;
     }
     if (c.flee > 0) speed = 1.3;
+    if (c.st === 'carry') speed = 1.3;          // (wake 910) the smallest crab walks the last shell down to the wash
     if (c.st === 'fetch') speed = 2.2;          // (wake 903) the escort hurries to a shell the walker dropped
     if (c.belly > 0) speed = 1.0;
     if (c.st === 'escort') speed = Math.max(1.7, Math.min(4.6, 2.5 * Math.hypot(tx - c.x, tz - c.z)));   // (wake 901) was a flat 1.7, which a walker at 4.2 outran for good; now the gap sets the pace, up to 4.6, so it keeps up and slows as it closes               // the naked second: quick, soft and out of its shell
@@ -3852,6 +3854,57 @@ function chainCamStep(dt) {
 }
 addEventListener('keydown', (e) => { if (!e.repeat && OC.started) CC.released = true; });
 canvas.addEventListener('pointerdown', () => { if (OC.started) CC.released = true; });
+
+// ---------- the wash (wake 910): after the chain, the smallest crab walks the last shell down to the wash and sets it at the water's edge.
+// While the tide comes in, the edge moves landward and the shell moves with it. When it lies dry for a moment, a new small crab comes up and takes it.
+const TC = { on: false, phase: 'off', shell: null, x: 0, z: 0, wz: 8, dryT: 0 };
+function startWash(fresh) {
+  const i = shellPile.indexOf(fresh);
+  if (i >= 0) shellPile.splice(i, 1);
+  fresh.claimed = null;
+  TC.on = true; TC.phase = 'walk'; TC.shell = fresh; TC.wz = THREE.MathUtils.clamp(starter.z, -20, 20); TC.dryT = 0;
+}
+function tideCarryStep(dt) {
+  const c = starter, sh = TC.shell;
+  if (!sh) { TC.on = false; return; }
+  const rising = Math.cos(clock * 2 * Math.PI / TIDE_PERIOD) > 0;
+  if (TC.phase === 'walk') {
+    if (c.st !== 'carry') { c.st = 'carry'; c.goal = null; }
+    c.tx = shoreX(TC.wz, tide) - 0.35; c.tz = TC.wz;       // dry sand just landward of the water
+    const th = c.g.rotation.y, s = 2.2;                     // the shell held in front of the crab's mouth
+    sh.m.position.set(c.x + s * (0.1 * Math.cos(th) + 0.45 * Math.sin(th)), land(c.x, c.z) + 0.02 + s * 0.17,
+      c.z + s * (-0.1 * Math.sin(th) + 0.45 * Math.cos(th)));
+    sh.m.rotation.set(0, th, 0);
+    if (Math.hypot(c.x - c.tx, c.z - c.tz) < 0.5) {
+      TC.phase = 'wash';
+      TC.x = shoreX(TC.wz, tide - 0.02); TC.z = TC.wz;      // set down at the very edge, partly in the water
+      sh.m.position.set(TC.x, land(TC.x, TC.z) + 0.02, TC.z);
+      c.st = 'wander'; c.goal = null; c.t = 0; c.tx = c.x; c.tz = c.z;
+      dustPuff(TC.x, TC.z); stamp(TC.x, TC.z, 0.8);
+      flash = 'The smallest crab sets your last shell at the water\'s edge. The tide will bring it up the sand.'; flashT = 6;
+    }
+    return;
+  }
+  if (TC.phase === 'wash') {
+    if (rising) { const xe = shoreX(TC.z, tide - 0.02); if (xe < TC.x) TC.x = xe; }   // the edge moves landward and takes the shell
+    sh.m.position.set(TC.x, land(TC.x, TC.z) + 0.02, TC.z);
+    TC.dryT = isDry(TC.x, TC.z) ? TC.dryT + dt : 0;
+    if (TC.dryT < 1.5) return;
+    let c2 = null;
+    for (const [dx, dz] of [[-6, 0], [-6, 3], [-6, -3], [-9, 0], [-4, 4], [-4, -4]]) {
+      if (isDry(TC.x + dx, TC.z + dz)) { newCrab(TC.x + dx, TC.z + dz); c2 = crabs[crabs.length - 1]; break; }
+    }
+    if (!c2) { TC.dryT = 0; return; }                        // no dry spot yet: look again shortly
+    const tiny = sh.r / 1.22;                                // the body is a little smaller than the shell: it fits (1.1 to 1.35)
+    c2.br = tiny; c2.sr = tiny; c2.size = sizeOf(tiny);
+    c2.sh.geometry = shellGeo[c2.size]; c2.sh.scale.setScalar(1.2 * tiny / SHELL_R[c2.size]);
+    shellPile.push(sh); sh.claimed = c2;
+    c2.goal = sh; c2.st = 'seek'; c2.t = 0; c2.tapT = 0;
+    TC.on = false; TC.phase = 'done'; TC.shell = null;
+    stamp(TC.x, TC.z, 1.0);
+    flash = 'The tide has brought your shell up the beach. A small new crab comes for it.'; flashT = 6;
+  }
+}
 
 // ---------- loop ----------
 let last = performance.now();
