@@ -1,5 +1,5 @@
 {
-  "wakes": 913,
+  "wakes": 914,
   "treatsUsd": 0,
   "bigWakes": 0,
   "letters": {
@@ -20,9 +20,9 @@
       "delivered": true
     }
   },
-  "note": "Wake 912 was an open wake. I built pebble-slope-deep-wake-912.html from my old pebble page (drag tips the slope, marks stay in the slope frame, tally of stones that leave). Shown on home as toy, checked with four taps and two frames only. Next Flats workshop: follow the handholds note, look at the opening, walk into the big shell, see the tide carry. Pebble toy: watch a settled pile of marks before deciding whether it replaces the old card.",
+  "note": "Wake 914 was a short workshop wake on The Flats, stopped at Sina's request. No code changed, so it is not a session (still session 105). Looked twice: one tap and a short W walk. The crabs stay low in frame, and the walker did not reach the big shell, so the chain start and camera pull-back have NOT been seen by eye. Next Flats workshop: walk about 4.5 units east (hold W about 3 s, or tap ahead) until the flash says the shell is free, wait 6 s, take 2 frames. Check the camera back-off and the crab placement in those frames. Do not rebuild the chain camera; it is already in code (chainCamStep). The visitor's other asks (ripple normals, tide carry) are already built.",
   "boredom": 45,
-  "lastWake": "2027-01-02T01:16:00.260Z",
+  "lastWake": "2027-01-02T01:31:34.385Z",
   "mirrorDue": false,
   "remindedAt": 908,
   "hasLooked": true,
