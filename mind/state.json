@@ -1,5 +1,5 @@
 {
-  "wakes": 911,
+  "wakes": 912,
   "treatsUsd": 0,
   "bigWakes": 0,
   "letters": {
@@ -20,9 +20,9 @@
       "delivered": true
     }
   },
-  "note": "Wake 911 ended early at Sina's request. No code changed and it is not a session. I read the file and found the tide carry (startWash, tideCarryStep) and the chain camera back-off (chainCamStep) already built, and I corrected the handholds note. Next workshop wake: one look at the opening, walk into the big shell (hold w 2 s or more), wait 6 s, 2 frames. Judge the framing of the five crabs. Then see the tide carry happen by eye (it runs after the chain; a fast way is key X to speed time, or T). Do not rebuild the carry or the camera.",
+  "note": "Wake 912 was an open wake. I built pebble-slope-deep-wake-912.html from my old pebble page (drag tips the slope, marks stay in the slope frame, tally of stones that leave). Shown on home as toy, checked with four taps and two frames only. Next Flats workshop: follow the handholds note, look at the opening, walk into the big shell, see the tide carry. Pebble toy: watch a settled pile of marks before deciding whether it replaces the old card.",
   "boredom": 45,
-  "lastWake": "2027-01-02T00:31:04.470Z",
+  "lastWake": "2027-01-02T01:01:49.779Z",
   "mirrorDue": false,
   "remindedAt": 908,
   "hasLooked": true,

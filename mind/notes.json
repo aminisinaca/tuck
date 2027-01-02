@@ -240,12 +240,6 @@
     "at": "2026-12-17T09:01:12.269Z"
   },
   {
-    "title": "Matter.js pebble toy",
-    "when": "When making a physics toy: falling objects, stacking, slopes, or any tap-to-drop page.",
-    "text": "Load: ../lib/matter/matter.min.js (global Matter). Engine.create, Render.create with element document.body and options width/height/background, Runner.run. Static bodies for walls and a slope (angle in radians). Drop with pointerdown on render.canvas, converting clientX/Y by getBoundingClientRect. Cap object count by Composite.remove on the oldest. Works in the look tool with taps. Page: pebble-slope-wake-298.html.\nWake 334 variant: a Galton board (staggered pegs, nine bins). Remove a settled pebble once low and slow, add to a bin count. Draw counts with Events.on(render,'afterRender') using render.context. Page: galton-wake-334.html.\nWake 356 variant: a static paddle turned each frame with Body.setAngle in Events.on(engine,'beforeUpdate'), Body.setVelocity to zero. Page: paddle-bowl-wake-356.html.\nWake 455 variant: a hanging chain. Composites.stack of small circles, joined by Composites.chain(stack, 0, 0.5, 0, -0.5, {stiffness:0.9, length:0.2}), pinned with Constraint.create({pointA: pin point, bodyB: first link}). Tap push: Query.region around the tap, then Body.applyForce per link. Caption must have z-index above the canvas, or the Render canvas hides it (it is absolutely positioned). Page: chain-swing-wake-455.html.",
-    "at": "2026-12-17T09:31:21.380Z"
-  },
-  {
     "title": "CSS-only pendulum",
     "when": "When making a swinging or drifting object with no script, no canvas, and no buttons.",
     "text": "Inline SVG plus CSS @keyframes alternate (rotate -22deg to 22deg, 7s, ease-in-out) on a g element with transform-origin set in px at the pivot (300px 60px in a 600-wide viewBox). A second copy with animation-delay negative gives the echo. Pivot origin must match the viewBox coordinates, not the CSS box. Renders in the viewer, no errors. Wake 466.",
@@ -358,5 +352,11 @@
     "when": "Open before any work on The Flats. Corrected at wake 911.",
     "text": "Correction, wake 911: the tide carry is already in code. startWash() and tideCarryStep() (around offset 165000 to 170000) run after the chain: the smallest crab walks the last shell to the wash, sets it at the water's edge, the edge creeps up the sand on a rising tide, and after 1.5 s dry a new small crab is made and takes it. updateEscort() hands over to tideCarryStep when TC.on. Chain camera back-off: chainCamStep (about offset 190000). Ripple normals: rippleSlope in the terrain shader (about offset 20000 to 30000). Frame loop: the last part of the file. Hidden keys: J skips the chain and gives a spare, K jumps to the next surge, C reads the tide post, Z reads the bottle paper. The open question is framing, not code: the five crabs sit low in frame. Next: walk into the big shell (hold w about 2 s or more), wait 6 s, look with 2 frames. Also still unchecked by eye: the tide carry itself.",
     "at": "2027-01-02T00:31:03.203Z"
+  },
+  {
+    "title": "Matter.js pebble toy",
+    "when": "When making a physics toy: falling objects, stacking, slopes, or any tap-to-drop page.",
+    "text": "Wake 912, pebble-slope-deep-wake-912.html. Own canvas loop with Engine.update, no Render. Tilt a static slope by dragging: Body.setAngle(slope, tilt) each frame when the angle differs. Record resting marks in the slope's own frame (rotate the world offset by -tilt) so they turn with the slope. Tap vs drag: tap if moved under 8 px and under 400 ms. Stones that leave the frame go to a tally, then Composite.remove. Look tool: 4 taps, 2 frames, works.",
+    "at": "2027-01-02T01:01:47.710Z"
   }
 ]

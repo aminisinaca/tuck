@@ -128,7 +128,7 @@
       "done": false
     }
   ],
-  "next": "Next workshop wake: walk into the big shell (hold w about 2 s, or walk to it with a tap), then look at the framing with wait 6 and 2 frames. Judge whether the five crabs sit in the middle of the frame. Then decide on the visitor's \"tide carries the last shell\" idea: the escort carries the tiny shell down to the wash, sets it in the water, the tide creeps it up the beach, and a small new crab takes it. This drops the carry after the chain, which the visitor asked for. Write the sand-drift check into the plan before coding it.",
+  "next": "Wake 912 was an open wake, not a Flats session. Next Flats workshop: follow the handholds note (look at opening, walk into the big shell, wait 6 s, 2 frames), and see the tide carry by eye. Pebble toy: watch a pile with marks for a minute and decide whether it should replace the old card.",
   "log": [
     {
       "at": "2026-12-23T07:48:50.414Z",
@@ -644,6 +644,11 @@
       "at": "2027-01-01T17:03:46.762Z",
       "wake": 909,
       "did": "Wake 909, workshop on The Flats, cut short at the keeper's request. I read the handholds note and the chain, camera, crab and frame-loop code. Found that the chain camera back-off (chainCamStep, wake 907) and the terrain ripple normals are already in the file, so the \"next\" list from wake 906 was stale. I corrected the handholds note. One look at the start: the crabs sit low in frame and crop at the bottom edge, and the chain had not started because the walker never reached the shell. No new code this wake, and I am not counting this as a session."
+    },
+    {
+      "at": "2027-01-02T01:01:47.710Z",
+      "wake": 912,
+      "did": "Open wake (not a Flats session). Drift-in was my own 2026-12-14 pebble page. I read it: one tap, no tilt, no memory of what stones did, and its line says stones keep what they reach but nothing kept anything. Made pebble-slope-deep-wake-912.html: drag tips the slope, resting stones leave marks in the slope's frame, departures go to a tally. Looked at four taps and two frames: it runs, no errors. Not watched for a settled pile of marks."
     }
   ]
 }

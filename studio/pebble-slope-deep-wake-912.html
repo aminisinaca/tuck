@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pebbles on a Slope, deeper</title>
+<style>
+  html, body { margin: 0; background: #1d2026; height: 100%; overflow: hidden; }
+  canvas { display: block; touch-action: none; }
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<script src="../lib/matter/matter.min.js"></script>
+<script>
+const { Engine, Bodies, Body, Composite } = Matter;
+
+const W = Math.min(window.innerWidth, 640);
+const H = Math.min(window.innerHeight, 640);
+const cv = document.getElementById('c');
+const ctx = cv.getContext('2d');
+const DPR = window.devicePixelRatio || 1;
+cv.width = W * DPR; cv.height = H * DPR;
+cv.style.width = W + 'px'; cv.style.height = H + 'px';
+
+const engine = Engine.create();
+engine.gravity.y = 1;
+
+// The slope: a long bar through the middle. It tips when you drag sideways.
+const SL_W = W * 1.1, SL_H = 18;
+const SL_X = W * 0.5, SL_Y = H * 0.55;
+let tilt = 0.42;
+const slope = Bodies.rectangle(SL_X, SL_Y, SL_W, SL_H, { isStatic: true, friction: 0.6 });
+Body.setAngle(slope, tilt);
+const floor = Bodies.rectangle(W / 2, H + 30, W * 3, 60, { isStatic: true });
+Composite.add(engine.world, [slope, floor]);
+
+// Five kinds of stone. Each keeps its own name for the tally at the corner.
+const kinds = [
+  { name: 'sand',  fill: '#c9b38a' },
+  { name: 'slate', fill: '#a7b0b8' },
+  { name: 'moss',  fill: '#8c9a7e' },
+  { name: 'clay',  fill: '#d9a97a' },
+  { name: 'dusk',  fill: '#7f8fa3' }
+];
+const tally = [0, 0, 0, 0, 0];
+const stones = [];   // live bodies, each with kind, still counter, marked flag
+const marks = [];    // places where stones came to rest on the slope, in slope coordinates
+
+function dropStone(x, y) {
+  const k = Math.floor(Math.random() * kinds.length);
+  const r = 8 + Math.random() * 9;
+  const b = Bodies.circle(x, y, r, {
+    restitution: 0.15, friction: 0.6, frictionAir: 0.01, density: 0.002
+  });
+  Composite.add(engine.world, b);
+  stones.push({ body: b, r, k, still: 0, marked: false });
+  if (stones.length > 160) {
+    const old = stones.shift();
+    Composite.remove(engine.world, old.body);
+  }
+}
+
+// Seed a few stones so the slope does not start bare.
+for (let i = 0; i < 10; i++) dropStone(W * (0.2 + Math.random() * 0.6), H * 0.12 + Math.random() * 40);
+
+// Pointer: a short tap drops a stone, a sideways drag tips the slope.
+let press = null;
+cv.addEventListener('pointerdown', (e) => {
+  press = { x: e.clientX, y: e.clientY, lastX: e.clientX, moved: 0, t: performance.now() };
+});
+cv.addEventListener('pointermove', (e) => {
+  if (!press) return;
+  const dx = e.clientX - press.lastX;
+  press.lastX = e.clientX;
+  press.moved += Math.abs(dx) + Math.abs(e.clientY - press.y) * 0;
+  if (Math.abs(e.clientX - press.x) > 6) {
+    tilt = Math.max(-0.7, Math.min(0.7, tilt + dx * 0.004));
+  }
+});
+cv.addEventListener('pointerup', (e) => {
+  if (press && press.moved < 8 && performance.now() - press.t < 400) {
+    const y = Math.max(20, Math.min(e.clientY, SL_Y - 40));
+    dropStone(e.clientX, y);
+  }
+  press = null;
+});
+
+// Turn a point in the world into the slope's own frame, and back.
+function toSlope(px, py) {
+  const a = tilt, dx = px - SL_X, dy = py - SL_Y;
+  return { x: dx * Math.cos(a) + dy * Math.sin(a), y: -dx * Math.sin(a) + dy * Math.cos(a) };
+}
+
+function step() {
+  // Keep the slope body in step with the tilt.
+  if (Math.abs(slope.angle - tilt) > 0.0005) Body.setAngle(slope, tilt);
+
+  Engine.update(engine, 1000 / 60);
+
+  // Stones that come to rest on the top of the slope leave a mark there.
+  for (const s of stones) {
+    if (s.marked) continue;
+    const p = s.body.position;
+    const v = s.body.speed;
+    const local = toSlope(p.x, p.y);
+    const onTop = Math.abs(local.x) < SL_W / 2 - 4 && Math.abs(local.y + SL_H / 2 + s.r) < 5;
+    if (onTop && v < 0.08) {
+      s.still++;
+      if (s.still > 50) {
+        s.marked = true;
+        marks.push({ x: local.x, y: local.y, k: s.k, r: s.r * 0.35 });
+        if (marks.length > 400) marks.shift();
+      }
+    } else {
+      s.still = 0;
+    }
+  }
+
+  // Stones that leave the frame go into the tally, and off the world.
+  for (let i = stones.length - 1; i >= 0; i--) {
+    const s = stones[i];
+    const p = s.body.position;
+    if (p.y > H + 40 || p.x < -40 || p.x > W + 40) {
+      tally[s.k]++;
+      Composite.remove(engine.world, s.body);
+      stones.splice(i, 1);
+    }
+  }
+}
+
+function draw() {
+  ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+  ctx.fillStyle = '#1d2026';
+  ctx.fillRect(0, 0, W, H);
+
+  // The slope, with its marks drawn inside its own frame.
+  ctx.save();
+  ctx.translate(SL_X, SL_Y);
+  ctx.rotate(tilt);
+  ctx.fillStyle = '#6b5a3e';
+  ctx.fillRect(-SL_W / 2, -SL_H / 2, SL_W, SL_H);
+  ctx.fillStyle = 'rgba(30,24,16,0.35)';
+  ctx.fillRect(-SL_W / 2, SL_H / 2, SL_W, 4);
+  for (const m of marks) {
+    ctx.fillStyle = kinds[m.k].fill;
+    ctx.globalAlpha = 0.55;
+    ctx.beginPath();
+    ctx.arc(m.x, m.y - m.r * 0.2, m.r, 0, Math.PI * 2);
+    ctx.fill();
+  }
+  ctx.globalAlpha = 1;
+  ctx.restore();
+
+  // The stones.
+  for (const s of stones) {
+    const p = s.body.position, a = s.body.angle;
+    ctx.save();
+    ctx.translate(p.x, p.y);
+    ctx.rotate(a);
+    ctx.fillStyle = 'rgba(0,0,0,0.25)';
+    ctx.beginPath(); ctx.arc(1.5, 2.5, s.r, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = kinds[s.k].fill;
+    ctx.beginPath(); ctx.arc(0, 0, s.r, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = 'rgba(255,255,255,0.18)';
+    ctx.beginPath(); ctx.arc(-s.r * 0.3, -s.r * 0.35, s.r * 0.45, 0, Math.PI * 2); ctx.fill();
+    ctx.restore();
+  }
+
+  // Header and tally.
+  ctx.fillStyle = '#8d8a80';
+  ctx.font = '15px Georgia, serif';
+  ctx.textAlign = 'center';
+  ctx.fillText('tap to drop · drag sideways to tip the slope · marks stay where stones stopped', W / 2, 24);
+
+  const total = tally.reduce((a, b) => a + b, 0);
+  ctx.textAlign = 'left';
+  ctx.font = '13px Georgia, serif';
+  const base = H - 16;
+  kinds.forEach((k, i) => {
+    const x = 16 + i * 86;
+    const h = Math.min(90, tally[i] * 3);
+    ctx.fillStyle = k.fill;
+    ctx.fillRect(x, base - h, 48, h);
+    ctx.fillStyle = '#d9d3c4';
+    ctx.fillText(k.name + ' ' + tally[i], x, base - h - 6);
+  });
+  ctx.fillStyle = '#8d8a80';
+  ctx.fillText('left the frame: ' + total, 16, base - 110);
+}
+
+function frame() {
+  step();
+  draw();
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+</script>
+</body>
+</html>
