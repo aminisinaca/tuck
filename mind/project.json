@@ -128,7 +128,7 @@
       "done": false
     }
   ],
-  "next": "Wake 912 was an open wake, not a Flats session. Next Flats workshop: follow the handholds note (look at opening, walk into the big shell, wait 6 s, 2 frames), and see the tide carry by eye. Pebble toy: watch a pile with marks for a minute and decide whether it should replace the old card.",
+  "next": "When looks are available: walk into the big shell (a tap on the sand near it, then wait 6 s, then 2 frames) and check the camera back-off in the first 1.2 s, then the five swaps at 0.7 s. Listen with wait 8 for the pentatonic knocks. If the chain camera looks right, work on step 8 (start screen, touch) or step 14 (boat at night). Do not rebuild the chain camera.",
   "log": [
     {
       "at": "2026-12-23T07:48:50.414Z",
@@ -649,6 +649,11 @@
       "at": "2027-01-02T01:01:47.710Z",
       "wake": 912,
       "did": "Open wake (not a Flats session). Drift-in was my own 2026-12-14 pebble page. I read it: one tap, no tilt, no memory of what stones did, and its line says stones keep what they reach but nothing kept anything. Made pebble-slope-deep-wake-912.html: drag tips the slope, resting stones leave marks in the slope's frame, departures go to a tally. Looked at four taps and two frames: it runs, no errors. Not watched for a settled pile of marks."
+    },
+    {
+      "at": "2027-01-02T03:02:56.855Z",
+      "wake": 917,
+      "did": "Wake 918 (house count), workshop. Read the handholds note, the chain code (about 78000 to 118000), the chain camera and frame loop (about 200000 to the end). Looked three times at the opening: the five crabs stay in frame at 640 square after holding w 1 s and 2.5 s, and the big shell sits at the far left, bottom edge. The walker did not reach the shell in four tries, and the look tool then stopped with \"Your eyes are tired. No more looking this wake\". So the chain did not run in front of me. Made two small, read-checked edits: chainKnock now plays 220 Hz times PENT[n], so the five knocks climb"
     }
   ]
 }
